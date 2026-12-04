@@ -39,10 +39,10 @@ local NotableDBClass = newClass("NotableDBControl", "ListControl", function(self
 	self.controls.sort = new("DropDownControl", {"TOPLEFT",self,"TOPLEFT"}, {0, -headerHeight, 360, 18}, self.sortDropList, function(index, value)
 		self:SetSortMode(value.sortMode)
 	end)
-	self.controls.search = new("EditControl", {"TOPLEFT",self.controls.sort,"BOTTOMLEFT"}, {0, 2, 258, 18}, "", "Search", "%c", 100, function()
+	self.controls.search = new("EditControl", {"TOPLEFT",self.controls.sort,"BOTTOMLEFT"}, {0, 2, 258, 18}, "", T("Search"), "%c", 100, function()
 		self.listBuildFlag = true
 	end, nil, nil, true)
-	self.controls.searchMode = new("DropDownControl", {"LEFT",self.controls.search,"RIGHT"}, {2, 0, 100, 18}, { "Anywhere", "Names", "Modifiers" }, function(index, value)
+	self.controls.searchMode = new("DropDownControl", {"LEFT",self.controls.search,"RIGHT"}, {2, 0, 100, 18}, { T("Anywhere"), T("Names"), T("Modifiers") }, function(index, value)
 		self.listBuildFlag = true
 	end)
 
@@ -58,7 +58,7 @@ local NotableDBClass = newClass("NotableDBControl", "ListControl", function(self
 	end
 	self.emotionImages = getEmotionImages()
 
-	self.controls.emotionLabel = new("LabelControl", {"TOPLEFT", self.controls.search, "BOTTOMLEFT"}, {0, 6, 100, 16}, "Emotions: ")
+	self.controls.emotionLabel = new("LabelControl", {"TOPLEFT", self.controls.search, "BOTTOMLEFT"}, {0, 6, 100, 16}, T("Emotions: "))
 	self.emotionsAvailable = { }
 	local function emoCheckOnChange(name)
 		self.emotionsAvailable[name] = true
@@ -145,7 +145,7 @@ function NotableDBClass:BuildSortOrder()
 	for id, stat in ipairs(data.powerStatList) do
 		if not stat.ignoreForItems then
 			t_insert(self.sortDropList, {
-				label="Sort by "..stat.label,
+				label=T("Sort by {1}", data.powerStatList.GetLabel(stat)),
 				sortMode=stat.itemField or stat.stat,
 				itemField=stat.itemField,
 				stat=stat.stat,
@@ -289,7 +289,7 @@ end
 ---@param node table
 function NotableDBClass:AddValueTooltip(tooltip, index, node)
 	local dropdownDropped = self.controls.type and self.controls.type.dropped or self.controls.sort.dropped or self.controls.searchMode.dropped
-	if dropdownDropped or (main.popups[1] and main.popups[1].title ~= "Anoint Item") then
+	if dropdownDropped or (main.popups[1] and main.popups[1].title ~= T("Anoint Item")) then
 		tooltip:Clear()
 		return
 	end

@@ -66,17 +66,17 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 			local spec = self.specList[selIndex]
 			if spec then
 				local used, ascUsed, secondaryAscUsed, sockets = spec:CountAllocNodes()
-				tooltip:AddLine(16, "Class: "..spec.curClassName)
-				tooltip:AddLine(16, "Ascendancy: "..spec.curAscendClassName)
-				tooltip:AddLine(16, "Points used: "..used)
+				tooltip:AddLine(16, T("Class:").." "..spec.curClassName)
+				tooltip:AddLine(16, T("Ascendancy:").." "..spec.curAscendClassName)
+				tooltip:AddLine(16, T("Points used:").." "..used)
 				if sockets > 0 then
-					tooltip:AddLine(16, "Jewel sockets: "..sockets)
+					tooltip:AddLine(16, T("Jewel sockets:").." "..sockets)
 				end
 				if selIndex ~= self.activeSpec then
 					local calcFunc, calcBase = self.build.calcsTab:GetMiscCalculator()
 					if calcFunc then
 						local output = calcFunc({ spec = spec })
-						self.build:AddStatComparesToTooltip(tooltip, calcBase, output, "^7Switching to this tree will give you:")
+						self.build:AddStatComparesToTooltip(tooltip, calcBase, output, "^7"..T("Switching to this tree will give you:"))
 					end
 					if spec.curClassId == self.build.spec.curClassId then
 						local respec = 0
@@ -97,25 +97,25 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 							local goldCost = data.goldRespecPrices[build.characterLevel]
 							local totalGold = (respec * goldCost) + (respecAscendancy * goldCost * 5)
 							local goldStr = formatNumSep(tostring(totalGold))
-							tooltip:AddLine(16, "^xFFD700" .. goldStr .. " Gold ^7required to switch to this tree.")
+							tooltip:AddLine(16, "^xFFD700"..T("{1} Gold ^7required to switch to this tree.", goldStr))
 							if respec > 0 then
-								local nodeWord = respec == 1 and "Passive node to be refunded" or "Passive nodes to be refunded"
+								local nodeWord = respec == 1 and T("Passive node to be refunded") or T("Passive nodes to be refunded")
 								tooltip:AddLine(16, s_format("^7\t%d %s.", respec, nodeWord))
 							end
 							if respecAscendancy > 0 then
-								local ascendWord = respecAscendancy == 1 and "Ascendancy node to be refunded" or "Ascendancy nodes to be refunded"
+								local ascendWord = respecAscendancy == 1 and T("Ascendancy node to be refunded") or T("Ascendancy nodes to be refunded")
 								tooltip:AddLine(16, s_format("^7\t%d %s.", respecAscendancy, ascendWord))
 							end
 						end
 					end
 				end
-				tooltip:AddLine(16, "^7Game Version: "..treeVersions[spec.treeVersion].display)
+				tooltip:AddLine(16, "^7"..T("Game Version:").." "..treeVersions[spec.treeVersion].display)
 			end
 		end
 	end
 
 	-- Compare checkbox
-	self.controls.compareCheck = new("CheckBoxControl", { "LEFT", self.controls.specSelect, "RIGHT" }, { 74, 0, 20 }, "Compare:", function(state)
+	self.controls.compareCheck = new("CheckBoxControl", { "LEFT", self.controls.specSelect, "RIGHT" }, { 74, 0, 20 }, T("Compare:"), function(state)
 		self.isComparing = state
 		self:SetCompareSpec(self.activeCompareSpec)
 		self.controls.compareSelect.shown = state
@@ -138,11 +138,11 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 	self.controls.compareSelect.maxDroppedWidth = 1000
 	self.controls.compareSelect.enableDroppedWidth = true
 	self.controls.compareSelect.enableChangeBoxWidth = true
-	self.controls.reset = new("ButtonControl", { "LEFT", self.controls.compareCheck, "RIGHT" }, { 8, 0, 100, 20 }, "Reset Tree", function()
+	self.controls.reset = new("ButtonControl", { "LEFT", self.controls.compareCheck, "RIGHT" }, { 8, 0, 100, 20 }, T("Reset Tree"), function()
 		local controls = { }
 		local buttonY = 65
-		controls.warningLabel = new("LabelControl", nil, { 0, 30, 0, 16 }, "^7Warning: resetting your passive tree cannot be undone.\n")
-		controls.reset = new("ButtonControl", nil, { -65, buttonY, 100, 20 }, "Reset", function()
+		controls.warningLabel = new("LabelControl", nil, { 0, 30, 0, 16 }, "^7"..T("Warning: resetting your passive tree cannot be undone.").."\n")
+		controls.reset = new("ButtonControl", nil, { -65, buttonY, 100, 20 }, T("Reset"), function()
 			wipeTable(self.build.spec.hashOverrides) -- reset attribute nodes to "Attribute"
 			self.build.spec:ResetNodes()
 			self.build.spec:BuildAllDependsAndPaths()
@@ -150,10 +150,10 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 			self.build.buildFlag = true
 			main:ClosePopup()
 		end)
-		controls.cancel = new("ButtonControl", nil, { 65, buttonY, 100, 20 }, "Cancel", function()
+		controls.cancel = new("ButtonControl", nil, { 65, buttonY, 100, 20 }, T("Cancel"), function()
 			main:ClosePopup()
 		end)
-		main:OpenPopup(470, 100, "Reset Tree", controls, nil, "edit", "cancel")
+		main:OpenPopup(470, 100, T("Reset Tree"), controls, nil, "edit", "cancel")
 	end)
 
 	-- Tree Version Dropdown
@@ -165,7 +165,7 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 		}
 		t_insert(self.treeVersions, value)
 	end
-	self.controls.versionText = new("LabelControl", { "LEFT", self.controls.reset, "RIGHT" }, { 8, 0, 0, 16 }, "Version:")
+	self.controls.versionText = new("LabelControl", { "LEFT", self.controls.reset, "RIGHT" }, { 8, 0, 0, 16 }, T("Version:"))
 	self.controls.versionSelect = new("DropDownControl", { "LEFT", self.controls.versionText, "RIGHT" }, { 8, 0, 60, 20 }, self.treeVersions, function(index, selected)
 		if selected.value ~= self.build.spec.treeVersion then
 			self:OpenVersionConvertPopup(selected.value, true)
@@ -177,11 +177,11 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 	self.controls.versionSelect.selIndex = #self.treeVersions
 
 	-- Tree Search Textbox
-	self.controls.treeSearch = new("EditControl", { "LEFT", self.controls.versionSelect, "RIGHT" }, { 8, 0, main.portraitMode and 200 or 300, 20 }, "", "Search", "%c", 100, function(buf)
+	self.controls.treeSearch = new("EditControl", { "LEFT", self.controls.versionSelect, "RIGHT" }, { 8, 0, main.portraitMode and 200 or 300, 20 }, "", T("Search"), "%c", 100, function(buf)
 		self.viewer.searchStr = buf
 		self.searchFlag = buf ~= self.viewer.searchStrSaved
 	end, nil, nil, true)
-	self.controls.treeSearch.tooltipText = "Uses Lua pattern matching for complex searches.\nPrefix your search with \"oil:\" to search by anoint recipe.\nTo search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc)"
+	self.controls.treeSearch.tooltipText = T("Uses Lua pattern matching for complex searches.\nPrefix your search with \"oil:\" to search by anoint recipe.\nTo search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc)")
 
 	self.tradeLeaguesList = { }
 	-- Find Timeless Jewel Button
@@ -191,7 +191,7 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 	--end)
 
 	-- Show Node Power Checkbox
-	self.controls.treeHeatMap = new("CheckBoxControl", { "LEFT", self.controls.treeSearch, "RIGHT" }, { 130, 0, 20 }, "Show Node Power:", function(state)
+	self.controls.treeHeatMap = new("CheckBoxControl", { "LEFT", self.controls.treeSearch, "RIGHT" }, { 130, 0, 20 }, T("Show Node Power:"), function(state)
 		self.viewer.showHeatMap = state
 		self.controls.treeHeatMapStatSelect.shown = state
 
@@ -201,9 +201,9 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 	end)
 
 	-- Control for setting max node depth to limit calculation time of the heat map
-	self.controls.nodePowerMaxDepthSelect = new("DropDownControl", { "LEFT", self.controls.treeHeatMap, "RIGHT" }, { 8, 0, 55, 20 }, { "All", 5, 10, 15, "Custom" }, function(index, value)
+	self.controls.nodePowerMaxDepthSelect = new("DropDownControl", { "LEFT", self.controls.treeHeatMap, "RIGHT" }, { 8, 0, 55, 20 }, { T("All"), 5, 10, 15, T("Custom") }, function(index, value)
 		-- Show custom value control and resize/move elements
-		self.isCustomMaxDepth = value == "Custom"
+		self.isCustomMaxDepth = index == 5
 		if self.isCustomMaxDepth then
 			self.controls.nodePowerMaxDepthSelect.width = 70
 			self.controls.nodePowerMaxDepthCustom.shown = true
@@ -231,7 +231,7 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 			end
 		end
 	end)
-	self.controls.nodePowerMaxDepthSelect.tooltipText = "Limit of Node distance to search (lower = faster)"
+	self.controls.nodePowerMaxDepthSelect.tooltipText = T("Limit of Node distance to search (lower = faster)")
 
 	-- Control for setting max node depth by custom value
 	self.controls.nodePowerMaxDepthCustom = new("EditControl", { "LEFT", self.controls.nodePowerMaxDepthSelect, "RIGHT" }, { 8, 0, 70, 20 }, "0", nil, "%D", nil, function(value)
@@ -250,19 +250,21 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 	end)
 	self.controls.treeHeatMap.tooltipText = function()
 		local offCol, defCol = main.nodePowerTheme:match("(%a+)/(%a+)")
-		return "When enabled, an estimate of the offensive and defensive strength of\neach unallocated passive is calculated and displayed visually.\nOffensive power shows as "..offCol:lower()..", defensive power as "..defCol:lower().."."
+		return T("When enabled, an estimate of the offensive and defensive strength of\neach unallocated passive is calculated and displayed visually.\nOffensive power shows as {1}, defensive power as {2}.", T(offCol):lower(), T(defCol):lower())
 	end
 
 	self.powerStatList = { }
 	for _, stat in ipairs(data.powerStatList) do
 		if not stat.ignoreForNodes then
-			t_insert(self.powerStatList, stat)
+			local displayStat = copyTable(stat, true)
+			displayStat.label = data.powerStatList.GetLabel(stat)
+			t_insert(self.powerStatList, displayStat)
 		end
 	end
 
 	-- Show/Hide Power Report Button
 	self.controls.powerReport = new("ButtonControl", { "LEFT", self.controls.treeHeatMapStatSelect, "RIGHT" }, { 8, 0, 150, 20 },
-		function() return self.controls.powerReportList.shown and "Hide Power Report" or "Show Power Report" end, function()
+		function() return self.controls.powerReportList.shown and T("Hide Power Report") or T("Show Power Report") end, function()
 		self.controls.powerReportList.shown = not self.controls.powerReportList.shown
 	end)
 
@@ -287,11 +289,11 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 			return
 		end
 
-		local message = percent and string.format("Building Power Report... (%d%%)", percent) or "Building Power Report..."
+		local message = T("Building Power Report")..(percent and string.format("... (%d%%)", percent) or "...")
 
 		self.controls.powerReportList.label = message
 		self.lastProgressToastUpdate = now
-		local toastIndex = findToastIndex("^Building Power Report")
+		local toastIndex = findToastIndex("^"..T("Building Power Report"))
 		if toastIndex then
 			main.toastMessages[toastIndex] = message
 		else
@@ -301,10 +303,10 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 	end
 	-- Completion callback from the CalcsTab power builder coroutine
 	self.build.powerBuilderCallback = function()
-		local powerStat = self.build.calcsTab.powerStat or data.powerStatList[1]
+		local powerStat = self.build.calcsTab.powerStat or self.powerStatList[1]
 		local report = self:BuildPowerReportList(powerStat)
 		self.controls.powerReportList:SetReport(powerStat, report)
-		local toastIndex = findToastIndex("^Building Power Report")
+		local toastIndex = findToastIndex("^"..T("Building Power Report"))
 		if self.powerBuilderToastActive and toastIndex then
 			-- Remove the toast from the queue instead of triggering hide animation
 			-- This prevents issues when the toast is not currently displayed (queued behind another toast)
@@ -319,7 +321,7 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 		self.powerBuilderToastActive = false
 	end
 
-	self.controls.specConvertText = new("LabelControl", { "BOTTOMLEFT", self.controls.specSelect, "TOPLEFT" }, { 0, -14, 0, 16 }, "^7This is an older tree version, which may not be fully compatible with the current game version.")
+	self.controls.specConvertText = new("LabelControl", { "BOTTOMLEFT", self.controls.specSelect, "TOPLEFT" }, { 0, -14, 0, 16 }, "^7"..T("This is an older tree version, which may not be fully compatible with the current game version."))
 	self.controls.specConvertText.shown = function()
 		return self.showConvert
 	end
@@ -327,10 +329,10 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 		return latestTreeVersion .. (self.specList[self.activeSpec].treeVersion:match("^" .. latestTreeVersion .. "(.*)") or "")
 	end
 	local function buildConvertButtonLabel()
-		return colorCodes.POSITIVE.."Convert to "..treeVersions[getLatestTreeVersion()].display
+		return colorCodes.POSITIVE..T("Convert to {1}", treeVersions[getLatestTreeVersion()].display)
 	end
 	local function buildConvertAllButtonLabel()
-		return colorCodes.POSITIVE.."Convert all trees to "..treeVersions[getLatestTreeVersion()].display
+		return colorCodes.POSITIVE..T("Convert all trees to {1}", treeVersions[getLatestTreeVersion()].display)
 	end
 	self.controls.specConvert = new("ButtonControl", { "LEFT", self.controls.specConvertText, "RIGHT" }, { 8, 0, function() return DrawStringWidth(16, "VAR", buildConvertButtonLabel()) + 20 end, 20 }, buildConvertButtonLabel, function()
 		self:ConvertToVersion(getLatestTreeVersion(), false, true)
@@ -442,7 +444,7 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	local newSpecList = self:GetSpecList()
 	self.controls.compareSelect.selIndex = self.activeCompareSpec
 	self.controls.compareSelect:SetList(newSpecList)
-	t_insert(newSpecList, "Manage trees... (ctrl-m)")
+	t_insert(newSpecList, T("Manage trees... (ctrl-m)"))
 	self.controls.specSelect.selIndex = self.activeSpec
 	self.controls.specSelect:SetList(newSpecList)
 
@@ -480,7 +482,7 @@ end
 function TreeTabClass:GetSpecList()
 	local newSpecList = { }
 	for _, spec in ipairs(self.specList) do
-		t_insert(newSpecList, (spec.treeVersion ~= latestTreeVersion and ("["..treeVersions[spec.treeVersion].display.."] ") or "")..(spec.title or "Default"))
+		t_insert(newSpecList, (spec.treeVersion ~= latestTreeVersion and ("["..treeVersions[spec.treeVersion].display.."] ") or "")..DisplaySetTitle(spec.title))
 	end
 	return newSpecList
 end
@@ -499,7 +501,7 @@ function TreeTabClass:Load(xml, dbFileName)
 		if type(node) == "table" then
 			if node.elem == "Spec" then
 				if node.attrib.treeVersion and not treeVersions[node.attrib.treeVersion] then
-					main:OpenMessagePopup("Unknown Passive Tree Version", "The build you are trying to load uses an unrecognised version of the passive skill tree.\nYou may need to update the program before loading this build.")
+					main:OpenMessagePopup(T("Unknown Passive Tree Version"), T("The build you are trying to load uses an unrecognised version of the passive skill tree.\nYou may need to update the program before loading this build."))
 					return true
 				end
 				local newSpec = new("PassiveSpec", self.build, node.attrib.treeVersion or defaultTreeVersion)
@@ -601,7 +603,7 @@ function TreeTabClass:ConvertToVersion(version, remove, success, ignoreRuthlessC
 	end
 	self.modFlag = true
 	if success then
-		main:OpenMessagePopup("Tree Converted", "The tree has been converted to "..treeVersions[version].display..".\nNote that some or all of the passives may have been de-allocated due to changes in the tree.\n\nYou can switch back to the old tree using the tree selector at the bottom left.")
+		main:OpenMessagePopup(T("Tree Converted"), T("The tree has been converted to {1}.\nNote that some or all of the passives may have been de-allocated due to changes in the tree.\n\nYou can switch back to the old tree using the tree selector at the bottom left.", treeVersions[version].display))
 	end
 end
 
@@ -622,21 +624,21 @@ end
 
 function TreeTabClass:OpenSpecManagePopup()
 	local importTree =
-		new("ButtonControl", nil, {-99, 259, 90, 20}, "Import Tree", function()
+		new("ButtonControl", nil, {-99, 259, 90, 20}, T("Import Tree"), function()
 			self:OpenImportPopup()
 		end)
 	local exportTree =
-		new("ButtonControl", {"LEFT", importTree, "RIGHT"}, {8, 0, 90, 20}, "Export Tree", function()
+		new("ButtonControl", {"LEFT", importTree, "RIGHT"}, {8, 0, 90, 20}, T("Export Tree"), function()
 			self:OpenExportPopup()
 		end)
 	importTree.enabled = false
 	exportTree.enabled = false
 
-	main:OpenPopup(370, 290, "Manage Passive Trees", {
+	main:OpenPopup(370, 290, T("Manage Passive Trees"), {
 		new("PassiveSpecListControl", nil, {0, 50, 350, 200}, self),
 		importTree,
 		exportTree,
-		new("ButtonControl", {"LEFT", exportTree, "RIGHT"}, {8, 0, 90, 20}, "Done", function()
+		new("ButtonControl", {"LEFT", exportTree, "RIGHT"}, {8, 0, 90, 20}, T("Done"), function()
 			main:ClosePopup()
 		end),
 	})
@@ -656,35 +658,33 @@ end
 
 function TreeTabClass:OpenVersionConvertPopup(version, ignoreRuthlessCheck)
 	local controls = { }
-	controls.warningLabel = new("LabelControl", nil, {0, 20, 0, 16}, "^7Warning: some or all of the passives may be de-allocated due to changes in the tree.\n\n" ..
-		"Convert will replace your current tree.\nCopy + Convert will backup your current tree.\n")
-	controls.convert = new("ButtonControl", nil, {-125, 105, 100, 20}, "Convert", function()
+	controls.warningLabel = new("LabelControl", nil, {0, 20, 0, 16}, "^7"..T("Warning: some or all of the passives may be de-allocated due to changes in the tree.\n\nConvert will replace your current tree.\nCopy + Convert will backup your current tree.").."\n")
+	controls.convert = new("ButtonControl", nil, {-125, 105, 100, 20}, T("Convert"), function()
 		self:ConvertToVersion(version, true, false, ignoreRuthlessCheck)
 		main:ClosePopup()
 	end)
-	controls.convertCopy = new("ButtonControl", nil, {0, 105, 125, 20}, "Copy + Convert", function()
+	controls.convertCopy = new("ButtonControl", nil, {0, 105, 125, 20}, T("Copy + Convert"), function()
 		self:ConvertToVersion(version, false, false, ignoreRuthlessCheck)
 		main:ClosePopup()
 	end)
-	controls.cancel = new("ButtonControl", nil, {125, 105, 100, 20}, "Cancel", function()
+	controls.cancel = new("ButtonControl", nil, {125, 105, 100, 20}, T("Cancel"), function()
 		self.controls.versionSelect:SelByValue(self.build.spec.treeVersion, 'value')
 		main:ClosePopup()
 	end)
-	main:OpenPopup(570, 140, "Convert to Version "..treeVersions[version].display, controls, "convert", "edit")
+	main:OpenPopup(570, 140, T("Convert to Version {1}", treeVersions[version].display), controls, "convert", "edit")
 end
 
 function TreeTabClass:OpenVersionConvertAllPopup(version)
 	local controls = { }
-	controls.warningLabel = new("LabelControl", nil, {0, 20, 0, 16}, "^7Warning: some or all of the passives may be de-allocated due to changes in the tree.\n\n" ..
-		"Convert will replace all trees that are not Version "..treeVersions[version].display..".\nThis action cannot be undone.\n")
-	controls.convert = new("ButtonControl", nil, {-58, 105, 100, 20}, "Convert", function()
+	controls.warningLabel = new("LabelControl", nil, {0, 20, 0, 16}, "^7"..T("Warning: some or all of the passives may be de-allocated due to changes in the tree.\n\nConvert will replace all trees that are not Version {1}.\nThis action cannot be undone.", treeVersions[version].display).."\n")
+	controls.convert = new("ButtonControl", nil, {-58, 105, 100, 20}, T("Convert"), function()
 		self:ConvertAllToVersion(version)
 		main:ClosePopup()
 	end)
-	controls.cancel = new("ButtonControl", nil, {58, 105, 100, 20}, "Cancel", function()
+	controls.cancel = new("ButtonControl", nil, {58, 105, 100, 20}, T("Cancel"), function()
 		main:ClosePopup()
 	end)
-	main:OpenPopup(570, 140, "Convert all to Version "..treeVersions[version].display, controls, "convert", "edit")
+	main:OpenPopup(570, 140, T("Convert all to Version {1}", treeVersions[version].display), controls, "convert", "edit")
 end
 
 function TreeTabClass:OpenImportPopup()
@@ -747,18 +747,18 @@ function TreeTabClass:OpenImportPopup()
 		return latestTreeVersion .. (isRuthless and "_ruthless" or "")
 	end
 
-	controls.nameLabel = new("LabelControl", nil, {-180, 20, 0, 16}, "Enter name for this passive tree:")
+	controls.nameLabel = new("LabelControl", nil, {-180, 20, 0, 16}, T("Enter name for this passive tree:"))
 	controls.name = new("EditControl", nil, {100, 20, 350, 18}, "", nil, nil, nil, function(buf)
 		controls.msg.label = ""
 		controls.import.enabled = buf:match("%S") and controls.edit.buf:match("%S")
 	end)
-	controls.editLabel = new("LabelControl", nil, {-150, 45, 0, 16}, "Enter passive tree link:")
+	controls.editLabel = new("LabelControl", nil, {-150, 45, 0, 16}, T("Enter passive tree link:"))
 	controls.edit = new("EditControl", nil, {100, 45, 350, 18}, "", nil, nil, nil, function(buf)
 		controls.msg.label = ""
 		controls.import.enabled = buf:match("%S") and controls.name.buf:match("%S")
 	end)
 	controls.msg = new("LabelControl", nil, {0, 65, 0, 16}, "")
-	controls.import = new("ButtonControl", nil, {-45, 85, 80, 20}, "Import", function()
+	controls.import = new("ButtonControl", nil, {-45, 85, 80, 20}, T("Import"), function()
 		local treeLink = controls.edit.buf
 		if #treeLink == 0 then
 			return
@@ -766,7 +766,7 @@ function TreeTabClass:OpenImportPopup()
 		-- EG: http://poeurl.com/dABz
 		if treeLink:match("poeurl%.com/") then
 			controls.import.enabled = false
-			controls.msg.label = "Resolving PoEURL link..."
+			controls.msg.label = T("Resolving PoEURL link...")
 			local id = LaunchSubScript([[
 				local treeLink = ...
 				local curl = require("lcurl.safe")
@@ -808,25 +808,25 @@ function TreeTabClass:OpenImportPopup()
 		end
 	end)
 	controls.import.enabled = false
-	controls.cancel = new("ButtonControl", nil, {45, 85, 80, 20}, "Cancel", function()
+	controls.cancel = new("ButtonControl", nil, {45, 85, 80, 20}, T("Cancel"), function()
 		main:ClosePopup()
 	end)
-	main:OpenPopup(580, 115, "Import Tree", controls, "import", "name")
+	main:OpenPopup(580, 115, T("Import Tree"), controls, "import", "name")
 end
 
 function TreeTabClass:OpenExportPopup()
 	local treeLink = self.build.spec:EncodeURL(treeVersions[self.build.spec.treeVersion].url)
 	local popup
 	local controls = { }
-	controls.label = new("LabelControl", nil, {0, 20, 0, 16}, "Passive tree link:")
+	controls.label = new("LabelControl", nil, {0, 20, 0, 16}, T("Passive tree link:"))
 	controls.edit = new("EditControl", nil, {0, 40, 350, 18}, treeLink, nil, "%Z")
-	controls.shrink = new("ButtonControl", nil, {-90, 70, 140, 20}, "Shrink with PoEURL", function()
+	controls.shrink = new("ButtonControl", nil, {-90, 70, 140, 20}, T("Shrink with PoEURL"), function()
 		controls.shrink.enabled = false
-		controls.shrink.label = "Shrinking..."
+		controls.shrink.label = T("Shrinking...")
 		launch:DownloadPage("http://poeurl.com/shrink.php?url="..treeLink, function(response, errMsg)
-			controls.shrink.label = "Done"
+			controls.shrink.label = T("Done")
 			if errMsg or not response.body:match("%S") then
-				main:OpenMessagePopup("PoEURL Shortener", "Failed to get PoEURL link. Try again later.")
+				main:OpenMessagePopup("PoEURL Shortener", T("Failed to get PoEURL link. Try again later."))
 			else
 				treeLink = "http://poeurl.com/"..response.body
 				controls.edit:SetText(treeLink)
@@ -834,22 +834,22 @@ function TreeTabClass:OpenExportPopup()
 			end
 		end)
 	end)
-	controls.copy = new("ButtonControl", nil, {30, 70, 80, 20}, "Copy", function()
+	controls.copy = new("ButtonControl", nil, {30, 70, 80, 20}, T("Copy"), function()
 		Copy(treeLink)
 	end)
-	controls.done = new("ButtonControl", nil, {120, 70, 80, 20}, "Done", function()
+	controls.done = new("ButtonControl", nil, {120, 70, 80, 20}, T("Done"), function()
 		main:ClosePopup()
 	end)
-	popup = main:OpenPopup(380, 100, "Export Tree", controls, "done", "edit")
+	popup = main:OpenPopup(380, 100, T("Export Tree"), controls, "done", "edit")
 end
 
 function TreeTabClass:ModifyAttributePopup(hoverNode)
 	local controls = { }
 	local spec = self.build.spec
-	local attributes = { "Strength", "Dexterity", "Intelligence" }
+	local attributes = { T("Strength"), T("Dexterity"), T("Intelligence") }
 	
 	controls.attrSelect = new("DropDownControl", {"TOPLEFT",nil,"TOPLEFT"}, {225, 30, 100, 18}, attributes, nil)
-	controls.save = new("ButtonControl", nil, {-50, 65, 80, 20}, "Allocate", function()
+	controls.save = new("ButtonControl", nil, {-50, 65, 80, 20}, T("Allocate"), function()
 		spec:SwitchAttributeNode(hoverNode.id, controls.attrSelect.selIndex)
 		spec.attributeIndex = controls.attrSelect.selIndex
 		spec:AllocNode(hoverNode, spec.tracePath and hoverNode == spec.tracePath[#spec.tracePath] and spec.tracePath)
@@ -857,17 +857,16 @@ function TreeTabClass:ModifyAttributePopup(hoverNode)
 		self.build.buildFlag = true
 		main:ClosePopup()
 	end)
-	controls.close = new("ButtonControl", nil, {50, 65, 80, 20}, "Cancel", function()
+	controls.close = new("ButtonControl", nil, {50, 65, 80, 20}, T("Cancel"), function()
 		spec:DeallocNode(hoverNode)
 		main:ClosePopup()
 	end)
 	controls.hotkeyTooltip = new("LabelControl", nil, {0, 100, 0, 16}, 
-		"^8You can switch attributes quicker by holding hotkeys while allocating:\n"..colorCodes.INTELLIGENCE.."\"1\" or \"I\" for Intelligence, "
-		..colorCodes.STRENGTH.."\"2\" or \"S\" for Strength, "..colorCodes.DEXTERITY.."\"3\" or \"D\" for Dexterity\n\n"
-		..colorCodes.RARE.."Right-click ^8an allocated node to toggle attribute types or to set an\n" .. 
-		"unallocated node to your last used attribute\n\n"
+		"^8"..T("You can switch attributes quicker by holding hotkeys while allocating:").."\n"..colorCodes.INTELLIGENCE..T("\"1\" or \"I\" for Intelligence, ")
+		..colorCodes.STRENGTH..T("\"2\" or \"S\" for Strength, ")..colorCodes.DEXTERITY..T("\"3\" or \"D\" for Dexterity").."\n\n"
+		..colorCodes.RARE..T("Right-click ^8an allocated node to toggle attribute types or to set an\nunallocated node to your last used attribute").."\n\n"
 	)
-	main:OpenPopup(550, 185, "Choose Attribute", controls, "save")
+	main:OpenPopup(550, 185, T("Choose Attribute"), controls, "save")
 end
 
 function TreeTabClass:SaveMasteryPopup(node, listControl)
@@ -877,7 +876,7 @@ function TreeTabClass:SaveMasteryPopup(node, listControl)
 		local effect = self.build.spec.tree.masteryEffects[listControl.selValue.id]
 		node.sd = effect.sd
 		node.allMasteryOptions = false
-		node.reminderText = { "Tip: Right click to select a different effect" }
+		node.reminderText = { T("Tip: Right click to select a different effect") }
 		self.build.spec.tree:ProcessStats(node)
 		self.build.spec.masterySelections[node.id] = effect.id
 		if not node.alloc then
@@ -905,7 +904,7 @@ function TreeTabClass:OpenMasteryPopup(node, viewPort)
 	--Check to make sure that the effects list has a potential mod to apply to a mastery
 	if not (next(effects) == nil) then
 		local passiveMasteryControlHeight = (#effects + 1) * 14 + 2
-		controls.close =  new("ButtonControl", nil, {0, 30 + passiveMasteryControlHeight, 90, 20}, "Cancel", function()
+		controls.close =  new("ButtonControl", nil, {0, 30 + passiveMasteryControlHeight, 90, 20}, T("Cancel"), function()
 			node.sd = cachedSd
 			node.allMasteryOptions = cachedAllMasteryOption
 			self.build.spec.tree:ProcessStats(node)
@@ -1853,7 +1852,7 @@ function TreeTabClass:FindTimelessJewel()
 	for _, stat in ipairs(data.powerStatList) do
 		if not stat.ignoreForItems and stat.label ~= "Name" then
 			t_insert(fallbackWeightsList, {
-				label = "Sort by " .. stat.label,
+				label = T("Sort by {1}", data.powerStatList.GetLabel(stat)),
 				stat = stat.stat,
 				transform = stat.transform,
 			})

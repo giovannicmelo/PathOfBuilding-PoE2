@@ -190,7 +190,7 @@ function CompareTabClass:InitControls()
 		local anchor = i == 1
 			and {"TOPLEFT", self.controls.subTabAnchor, "TOPLEFT"}
 			or {"LEFT", self.controls[prevName], "RIGHT"}
-		self.controls["subTab" .. tabName] = new("ButtonControl", anchor, {i == 1 and 0 or 4, 0, 72, 20}, tabName, function()
+		self.controls["subTab" .. tabName] = new("ButtonControl", anchor, {i == 1 and 0 or 4, 0, 72, 20}, T(tabName), function()
 			-- Clear tree overlay compareSpec when leaving TREE mode
 			if self.compareViewMode == "TREE" and self.treeOverlayMode
 					and self.primaryBuild.treeTab and self.primaryBuild.treeTab.viewer then
@@ -211,7 +211,7 @@ function CompareTabClass:InitControls()
 	end
 
 	-- Build B selector dropdown
-	self.controls.compareBuildLabel = new("LabelControl", {"TOPLEFT", self.controls.subTabAnchor, "TOPLEFT"}, {0, -88, 0, 16}, "^7Compare with:")
+	self.controls.compareBuildLabel = new("LabelControl", {"TOPLEFT", self.controls.subTabAnchor, "TOPLEFT"}, {0, -88, 0, 16}, "^7"..T("Compare with:"))
 	self.controls.compareBuildSelect = new("DropDownControl", {"LEFT", self.controls.compareBuildLabel, "RIGHT"}, {4, 0, 250, 20}, {}, function(index, value)
 		if index and index > 0 and index <= #self.compareEntries then
 			self.activeCompareIndex = index
@@ -223,12 +223,12 @@ function CompareTabClass:InitControls()
 	end
 
 	-- Import button (opens import popup)
-	self.controls.importBtn = new("ButtonControl", {"LEFT", self.controls.compareBuildSelect, "RIGHT"}, {8, 0, 100, 20}, "Import...", function()
+	self.controls.importBtn = new("ButtonControl", {"LEFT", self.controls.compareBuildSelect, "RIGHT"}, {8, 0, 100, 20}, T("Import..."), function()
 		self:OpenImportPopup()
 	end)
 
 	-- Re-import current build button
-	self.controls.reimportBtn = new("ButtonControl", {"LEFT", self.controls.importBtn, "RIGHT"}, {4, 0, 140, 20}, "Re-import Current", function()
+	self.controls.reimportBtn = new("ButtonControl", {"LEFT", self.controls.importBtn, "RIGHT"}, {4, 0, 140, 20}, T("Re-import Current"), function()
 		self:ReimportPrimary()
 	end)
 	self.controls.reimportBtn.tooltipFunc = function(tooltip)
@@ -238,15 +238,15 @@ function CompareTabClass:InitControls()
 			local charSelect = importTab.controls.charSelect
 			local charData = charSelect and charSelect.list and charSelect.list[charSelect.selIndex]
 			if charData and charData.char then
-				tooltip:AddLine(16, "Re-import character from the game server:")
+				tooltip:AddLine(16, T("Re-import character from the game server:"))
 				tooltip:AddLine(14, "^7" .. charData.char.name .. " (" .. charData.char.class .. ", " .. charData.char.league .. ")")
 			else
-				tooltip:AddLine(16, "Re-import the currently selected character.")
+				tooltip:AddLine(16, T("Re-import the currently selected character."))
 			end
-			tooltip:AddLine(14, "^7Refreshes passive tree, jewels, items, and skills.")
+			tooltip:AddLine(14, "^7"..T("Refreshes passive tree, jewels, items, and skills."))
 		else
-			tooltip:AddLine(16, "^7No character selected.")
-			tooltip:AddLine(14, "^7Go to Import/Export Build tab and select a character first.")
+			tooltip:AddLine(16, "^7"..T("No character selected."))
+			tooltip:AddLine(14, "^7"..T("Go to Import/Export Build tab and select a character first."))
 		end
 	end
 	self.controls.reimportBtn.enabled = function()
@@ -255,7 +255,7 @@ function CompareTabClass:InitControls()
 	end
 
 	-- Remove comparison build button
-	self.controls.removeBtn = new("ButtonControl", {"LEFT", self.controls.reimportBtn, "RIGHT"}, {4, 0, 70, 20}, "Remove", function()
+	self.controls.removeBtn = new("ButtonControl", {"LEFT", self.controls.reimportBtn, "RIGHT"}, {4, 0, 70, 20}, T("Remove"), function()
 		if self.activeCompareIndex > 0 and self.activeCompareIndex <= #self.compareEntries then
 			self:RemoveBuild(self.activeCompareIndex)
 		end
@@ -272,7 +272,7 @@ function CompareTabClass:InitControls()
 	end
 
 	-- Tree spec selector for comparison build
-	self.controls.compareSpecLabel = new("LabelControl", {"TOPLEFT", self.controls.subTabAnchor, "TOPLEFT"}, {0, -54, 0, 16}, "^7Tree set:")
+	self.controls.compareSpecLabel = new("LabelControl", {"TOPLEFT", self.controls.subTabAnchor, "TOPLEFT"}, {0, -54, 0, 16}, "^7"..T("Tree set:"))
 	self.controls.compareSpecLabel.shown = setsEnabled
 	self.controls.compareSpecSelect = new("DropDownControl", {"LEFT", self.controls.compareSpecLabel, "RIGHT"}, {2, 0, 150, 20}, {}, function(index, value)
 		local entry = self:GetActiveCompare()
@@ -289,7 +289,7 @@ function CompareTabClass:InitControls()
 	self.controls.compareSpecSelect.enableDroppedWidth = true
 
 	-- Skill set selector for comparison build
-	self.controls.compareSkillSetLabel = new("LabelControl", {"LEFT", self.controls.compareSpecSelect, "RIGHT"}, {8, 0, 0, 16}, "^7Skill set:")
+	self.controls.compareSkillSetLabel = new("LabelControl", {"LEFT", self.controls.compareSpecSelect, "RIGHT"}, {8, 0, 0, 16}, "^7"..T("Skill set:"))
 	self.controls.compareSkillSetLabel.shown = setsEnabled
 	self.controls.compareSkillSetSelect = new("DropDownControl", {"LEFT", self.controls.compareSkillSetLabel, "RIGHT"}, {2, 0, 150, 20}, {}, function(index, value)
 		local entry = self:GetActiveCompare()
@@ -299,7 +299,7 @@ function CompareTabClass:InitControls()
 	end)
 	self.controls.compareSkillSetSelect.enabled = setsEnabled
 	-- Item set selector for comparison build
-	self.controls.compareItemSetLabel = new("LabelControl", {"LEFT", self.controls.compareSkillSetSelect, "RIGHT"}, {8, 0, 0, 16}, "^7Item set:")
+	self.controls.compareItemSetLabel = new("LabelControl", {"LEFT", self.controls.compareSkillSetSelect, "RIGHT"}, {8, 0, 0, 16}, "^7"..T("Item set:"))
 	self.controls.compareItemSetLabel.shown = setsEnabled
 	self.controls.compareItemSetSelect = new("DropDownControl", {"LEFT", self.controls.compareItemSetLabel, "RIGHT"}, {2, 0, 150, 20}, {}, function(index, value)
 		local entry = self:GetActiveCompare()
@@ -309,7 +309,7 @@ function CompareTabClass:InitControls()
 	end)
 	self.controls.compareItemSetSelect.enabled = setsEnabled
 	-- Config set selector for comparison build
-	self.controls.compareConfigSetLabel = new("LabelControl", {"LEFT", self.controls.compareItemSetSelect, "RIGHT"}, {8, 0, 0, 16}, "^7Config set:")
+	self.controls.compareConfigSetLabel = new("LabelControl", {"LEFT", self.controls.compareItemSetSelect, "RIGHT"}, {8, 0, 0, 16}, "^7"..T("Config set:"))
 	self.controls.compareConfigSetLabel.shown = setsEnabled
 	self.controls.compareConfigSetSelect = new("DropDownControl", {"LEFT", self.controls.compareConfigSetLabel, "RIGHT"}, {2, 0, 150, 20}, {}, function(index, value)
 		local entry = self:GetActiveCompare()
@@ -328,7 +328,7 @@ function CompareTabClass:InitControls()
 	-- ============================================================
 	-- Comparison build main skill selector (row between sets and sub-tabs)
 	-- ============================================================
-	self.controls.cmpSkillLabel = new("LabelControl", {"TOPLEFT", self.controls.subTabAnchor, "TOPLEFT"}, {0, -32, 0, 16}, "^7Skill:")
+	self.controls.cmpSkillLabel = new("LabelControl", {"TOPLEFT", self.controls.subTabAnchor, "TOPLEFT"}, {0, -32, 0, 16}, "^7"..T("Skill:"))
 	self.controls.cmpSkillLabel.shown = setsEnabled
 
 	-- Socket group dropdown
@@ -385,7 +385,7 @@ function CompareTabClass:InitControls()
 	self.controls.cmpSkillPart.shown = false
 
 	-- Stage count
-	self.controls.cmpStageCountLabel = new("LabelControl", {"LEFT", self.controls.cmpSkillPart, "RIGHT"}, {6, 0, 0, 16}, "^7Stages:")
+	self.controls.cmpStageCountLabel = new("LabelControl", {"LEFT", self.controls.cmpSkillPart, "RIGHT"}, {6, 0, 0, 16}, "^7"..T("Stages:"))
 	self.controls.cmpStageCountLabel.shown = function() return self.controls.cmpStageCount.shown end
 	self.controls.cmpStageCount = new("EditControl", {"LEFT", self.controls.cmpStageCountLabel, "RIGHT"}, {4, 0, 52, 20}, "", nil, "%D", 5, function(buf)
 		local entry = self:GetActiveCompare()
@@ -404,7 +404,7 @@ function CompareTabClass:InitControls()
 	self.controls.cmpStageCount.shown = false
 
 	-- Mine count
-	self.controls.cmpMineCountLabel = new("LabelControl", {"LEFT", self.controls.cmpStageCount, "RIGHT"}, {6, 0, 0, 16}, "^7Mines:")
+	self.controls.cmpMineCountLabel = new("LabelControl", {"LEFT", self.controls.cmpStageCount, "RIGHT"}, {6, 0, 0, 16}, "^7"..T("Mines:"))
 	self.controls.cmpMineCountLabel.shown = function() return self.controls.cmpMineCount.shown end
 	self.controls.cmpMineCount = new("EditControl", {"LEFT", self.controls.cmpMineCountLabel, "RIGHT"}, {4, 0, 52, 20}, "", nil, "%D", 5, function(buf)
 		local entry = self:GetActiveCompare()
@@ -481,10 +481,10 @@ function CompareTabClass:InitControls()
 	-- Calcs view skill detail controls (per-build, independent of sidebar & regular Calcs tab)
 	-- ============================================================
 	local calcsBuffModeDropList = {
-		{ label = "Unbuffed", buffMode = "UNBUFFED" },
-		{ label = "Buffed", buffMode = "BUFFED" },
-		{ label = "In Combat", buffMode = "COMBAT" },
-		{ label = "Effective DPS", buffMode = "EFFECTIVE" },
+		{ label = T("Unbuffed"), buffMode = "UNBUFFED" },
+		{ label = T("Buffed"), buffMode = "BUFFED" },
+		{ label = T("In Combat"), buffMode = "COMBAT" },
+		{ label = T("Effective DPS"), buffMode = "EFFECTIVE" },
 	}
 	-- Primary build calcs skill controls
 	self.controls.primCalcsSocketGroup = new("DropDownControl", nil, {0, 0, 200, 18}, {}, function(index, value)
@@ -546,7 +546,7 @@ function CompareTabClass:InitControls()
 	self.controls.primCalcsShowMinion = new("CheckBoxControl", nil, {0, 0, 18}, nil, function(state)
 		self.primaryBuild.calcsTab.input.showMinion = state
 		self.primaryBuild.buildFlag = true
-	end, "Show stats for the minion instead of the player.")
+	end, T("Show stats for the minion instead of the player."))
 	self.controls.primCalcsShowMinion.shown = false
 
 	self.controls.primCalcsMinion = new("DropDownControl", nil, {0, 0, 140, 18}, {}, function(index, value)
@@ -689,7 +689,7 @@ function CompareTabClass:InitControls()
 			entry.calcsTab.input.showMinion = state
 			entry.buildFlag = true
 		end
-	end, "Show stats for the minion instead of the player.")
+	end, T("Show stats for the minion instead of the player."))
 	self.controls.cmpCalcsShowMinion.shown = false
 
 	self.controls.cmpCalcsMinion = new("DropDownControl", nil, {0, 0, 140, 18}, {}, function(index, value)
@@ -765,9 +765,9 @@ function CompareTabClass:InitControls()
 	end)
 	self.controls.cmpCalcsMode.shown = false
 
-	self.controls.calcsShowOnlyDifferencesCheck = new("CheckBoxControl", nil, {0, 0, 18}, "Show only differences", function(state)
+	self.controls.calcsShowOnlyDifferencesCheck = new("CheckBoxControl", nil, {0, 0, 18}, T("Show only differences"), function(state)
 		self.calcsShowOnlyDifferences = state
-	end, "Show only rows that differ between both builds. Disable to include unchanged rows.")
+	end, T("Show only rows that differ between both builds. Disable to include unchanged rows."))
 	self.controls.calcsShowOnlyDifferencesCheck.shown = function()
 		return self.compareViewMode == "CALCS" and self:GetActiveCompare() ~= nil
 	end
@@ -792,7 +792,7 @@ function CompareTabClass:InitControls()
 	end
 
 	-- Overlay toggle checkbox
-	self.controls.treeOverlayCheck = new("CheckBoxControl", nil, {0, 0, 20}, "Overlay comparison", function(state)
+	self.controls.treeOverlayCheck = new("CheckBoxControl", nil, {0, 0, 20}, T("Overlay comparison"), function(state)
 		self.treeOverlayMode = state
 		self.treeSearchNeedsSync = true
 		if not state and self.primaryBuild.treeTab and self.primaryBuild.treeTab.viewer then
@@ -802,7 +802,7 @@ function CompareTabClass:InitControls()
 	self.controls.treeOverlayCheck.shown = treeFooterShown
 
 	-- Overlay-mode search (single search for primary viewer)
-	self.controls.overlayTreeSearch = new("EditControl", nil, {0, 0, 300, 20}, "", "Search", "%c", 100, function(buf)
+	self.controls.overlayTreeSearch = new("EditControl", nil, {0, 0, 300, 20}, "", T("Search"), "%c", 100, function(buf)
 		if self.primaryBuild.treeTab and self.primaryBuild.treeTab.viewer then
 			self.primaryBuild.treeTab.viewer.searchStr = buf
 		end
@@ -812,7 +812,7 @@ function CompareTabClass:InitControls()
 	end
 
 	-- Items expanded mode toggle
-	self.controls.itemsExpandedCheck = new("CheckBoxControl", nil, {0, 0, 20}, "Expanded mode", function(state)
+	self.controls.itemsExpandedCheck = new("CheckBoxControl", nil, {0, 0, 20}, T("Expanded mode"), function(state)
 		self.itemsExpandedMode = state
 		self.scrollY = 0
 	end)
@@ -824,7 +824,7 @@ function CompareTabClass:InitControls()
 	local itemsShown = function()
 		return self.compareViewMode == "ITEMS" and self:GetActiveCompare() ~= nil
 	end
-	self.controls.primaryItemSetLabel = new("LabelControl", nil, {0, 0, 0, 16}, "^7Item set:")
+	self.controls.primaryItemSetLabel = new("LabelControl", nil, {0, 0, 0, 16}, "^7"..T("Item set:"))
 	self.controls.primaryItemSetLabel.shown = itemsShown
 	self.controls.primaryItemSetSelect = new("DropDownControl", nil, {0, 0, 216, 20}, {}, function(index, value)
 		if self.primaryBuild.itemsTab and self.primaryBuild.itemsTab.itemSetOrderList[index] then
@@ -836,7 +836,7 @@ function CompareTabClass:InitControls()
 	self.controls.primaryItemSetSelect.shown = itemsShown
 
 	-- Item set dropdown for compare build
-	self.controls.compareItemSetLabel2 = new("LabelControl", nil, {0, 0, 0, 16}, "^7Item set:")
+	self.controls.compareItemSetLabel2 = new("LabelControl", nil, {0, 0, 0, 16}, "^7"..T("Item set:"))
 	self.controls.compareItemSetLabel2.shown = itemsShown
 	self.controls.compareItemSetSelect2 = new("DropDownControl", nil, {0, 0, 216, 20}, {}, function(index, value)
 		local entry = self:GetActiveCompare()
@@ -848,7 +848,7 @@ function CompareTabClass:InitControls()
 	self.controls.compareItemSetSelect2.shown = itemsShown
 
 	-- Tree set dropdown for primary build
-	self.controls.primaryTreeSetLabel = new("LabelControl", nil, {0, 0, 0, 16}, "^7Tree set:")
+	self.controls.primaryTreeSetLabel = new("LabelControl", nil, {0, 0, 0, 16}, "^7"..T("Tree set:"))
 	self.controls.primaryTreeSetLabel.shown = itemsShown
 	self.controls.primaryTreeSetSelect = new("DropDownControl", nil, {0, 0, 216, 20}, {}, function(index, value)
 		if self.primaryBuild.treeTab and self.primaryBuild.treeTab.specList[index] then
@@ -862,7 +862,7 @@ function CompareTabClass:InitControls()
 	self.controls.primaryTreeSetSelect.enableDroppedWidth = true
 
 	-- Tree set dropdown for compare build
-	self.controls.compareTreeSetLabel = new("LabelControl", nil, {0, 0, 0, 16}, "^7Tree set:")
+	self.controls.compareTreeSetLabel = new("LabelControl", nil, {0, 0, 0, 16}, "^7"..T("Tree set:"))
 	self.controls.compareTreeSetLabel.shown = itemsShown
 	self.controls.compareTreeSetSelect = new("DropDownControl", nil, {0, 0, 216, 20}, {}, function(index, value)
 		local entry = self:GetActiveCompare()
@@ -903,7 +903,7 @@ function CompareTabClass:InitControls()
 	self.controls.leftVersionSelect.shown = treeFooterShown
 
 	-- Left search (footer, side-by-side only)
-	self.controls.leftTreeSearch = new("EditControl", {"TOPLEFT", self.controls.leftFooterAnchor, "TOPLEFT"}, {0, 0, 200, 20}, "", "Search", "%c", 100, function(buf)
+	self.controls.leftTreeSearch = new("EditControl", {"TOPLEFT", self.controls.leftFooterAnchor, "TOPLEFT"}, {0, 0, 200, 20}, "", T("Search"), "%c", 100, function(buf)
 		if self.primaryBuild.treeTab and self.primaryBuild.treeTab.viewer then
 			self.primaryBuild.treeTab.viewer.searchStr = buf
 		end
@@ -936,7 +936,7 @@ function CompareTabClass:InitControls()
 	self.controls.rightVersionSelect.shown = treeFooterShown
 
 	-- Copy compared tree to primary build
-	self.controls.copySpecBtn = new("ButtonControl", {"LEFT", self.controls.rightVersionSelect, "RIGHT"}, {4, 0, 76, 20}, "Copy tree", function()
+	self.controls.copySpecBtn = new("ButtonControl", {"LEFT", self.controls.rightVersionSelect, "RIGHT"}, {4, 0, 76, 20}, T("Copy tree"), function()
 		self:CopyCompareSpecToPrimary(false)
 	end)
 	self.controls.copySpecBtn.shown = treeFooterShown
@@ -945,14 +945,14 @@ function CompareTabClass:InitControls()
 		return entry and entry.treeTab and entry.treeTab.specList[entry.treeTab.activeSpec] ~= nil
 	end
 
-	self.controls.copySpecUseBtn = new("ButtonControl", {"LEFT", self.controls.copySpecBtn, "RIGHT"}, {2, 0, 100, 20}, "Copy and use", function()
+	self.controls.copySpecUseBtn = new("ButtonControl", {"LEFT", self.controls.copySpecBtn, "RIGHT"}, {2, 0, 100, 20}, T("Copy and use"), function()
 		self:CopyCompareSpecToPrimary(true)
 	end)
 	self.controls.copySpecUseBtn.shown = treeFooterShown
 	self.controls.copySpecUseBtn.enabled = self.controls.copySpecBtn.enabled
 
 	-- Right search (footer, side-by-side only)
-	self.controls.rightTreeSearch = new("EditControl", {"TOPLEFT", self.controls.rightFooterAnchor, "TOPLEFT"}, {0, 0, 200, 20}, "", "Search", "%c", 100, function(buf)
+	self.controls.rightTreeSearch = new("EditControl", {"TOPLEFT", self.controls.rightFooterAnchor, "TOPLEFT"}, {0, 0, 200, 20}, "", T("Search"), "%c", 100, function(buf)
 		local entry = self:GetActiveCompare()
 		if entry and entry.treeTab and entry.treeTab.viewer then
 			entry.treeTab.viewer.searchStr = buf
@@ -962,7 +962,7 @@ function CompareTabClass:InitControls()
 
 	-- Config view: "Copy Config from Compare Build" button
 	self.controls.copyConfigBtn = new("ButtonControl", nil, {0, 0, 240, 20},
-		"Copy Config from Compare Build",
+		T("Copy Config from Compare Build"),
 		function() self:CopyCompareConfig() end)
 	self.controls.copyConfigBtn.shown = function()
 		return self.compareViewMode == "CONFIG" and self:GetActiveCompare() ~= nil
@@ -971,7 +971,7 @@ function CompareTabClass:InitControls()
 	-- Config view: "Show All / Hide Ineligible" toggle button
 	self.controls.configToggleBtn = new("ButtonControl", nil, {0, 0, 240, 20},
 		function()
-			return self.configToggle and "Hide Ineligible Configurations" or "Show All Configurations"
+			return self.configToggle and T("Hide Ineligible Configurations") or T("Show All Configurations")
 		end,
 		function()
 			self.configToggle = not self.configToggle
@@ -981,7 +981,7 @@ function CompareTabClass:InitControls()
 	end
 
 	-- Config view: search bar
-	self.controls.configSearchEdit = new("EditControl", nil, {0, 0, 240, 20}, "", "Search", "%c", 100, nil, nil, nil, true)
+	self.controls.configSearchEdit = new("EditControl", nil, {0, 0, 240, 20}, "", T("Search"), "%c", 100, nil, nil, nil, true)
 	self.controls.configSearchEdit.shown = function()
 		return self.compareViewMode == "CONFIG" and self:GetActiveCompare() ~= nil
 	end
@@ -990,7 +990,7 @@ function CompareTabClass:InitControls()
 	local configShown = function()
 		return self.compareViewMode == "CONFIG" and self:GetActiveCompare() ~= nil
 	end
-	self.controls.configPrimarySetLabel = new("LabelControl", nil, {0, 0, 0, 16}, "^7Config set:")
+	self.controls.configPrimarySetLabel = new("LabelControl", nil, {0, 0, 0, 16}, "^7"..T("Config set:"))
 	self.controls.configPrimarySetLabel.shown = configShown
 	self.controls.configPrimarySetSelect = new("DropDownControl", nil, {0, 0, 150, 20}, nil, function(index, value)
 		local configTab = self.primaryBuild.configTab
@@ -1014,10 +1014,12 @@ function CompareTabClass:InitControls()
 	end
 
 	-- Metric dropdown
-	local powerStatList = { { label = "-- Select Metric --", stat = nil } }
+	local powerStatList = { { label = T("-- Select Metric --"), stat = nil } }
 	for _, entry in ipairs(data.powerStatList) do
 		if entry.stat and not entry.ignoreForNodes then
-			t_insert(powerStatList, entry)
+			local displayEntry = copyTable(entry, true)
+			displayEntry.label = data.powerStatList.GetLabel(entry)
+			t_insert(powerStatList, displayEntry)
 		end
 	end
 	self.controls.comparePowerStatSelect = new("DropDownControl", nil, {0, 0, 200, 20}, powerStatList, function(index, value)
@@ -1037,42 +1039,42 @@ function CompareTabClass:InitControls()
 		if mode == "OUT" or self.controls.comparePowerStatSelect.dropped then
 			return
 		end
-		tooltip:AddLine(14, "Select a metric to calculate power report")
+		tooltip:AddLine(14, T("Select a metric to calculate power report"))
 	end
 
 	-- Category checkboxes
 	self.controls.comparePowerTreeCheck = new("CheckBoxControl", nil, {0, 0, 18}, "Tree:", function(state)
 		self.comparePowerCategories.treeNodes = state
 		self.comparePowerDirty = true
-	end, "Include passive tree nodes from compared build")
+	end, T("Include passive tree nodes from compared build"))
 	self.controls.comparePowerTreeCheck.shown = powerReportShown
 	self.controls.comparePowerTreeCheck.state = true
 
 	self.controls.comparePowerItemsCheck = new("CheckBoxControl", nil, {0, 0, 18}, "Items:", function(state)
 		self.comparePowerCategories.items = state
 		self.comparePowerDirty = true
-	end, "Include items from compared build")
+	end, T("Include items from compared build"))
 	self.controls.comparePowerItemsCheck.shown = powerReportShown
 	self.controls.comparePowerItemsCheck.state = true
 
 	self.controls.comparePowerGemsCheck = new("CheckBoxControl", nil, {0, 0, 18}, "Skill gems:", function(state)
 		self.comparePowerCategories.skillGems = state
 		self.comparePowerDirty = true
-	end, "Include skill gem groups unique to compared build")
+	end, T("Include skill gem groups unique to compared build"))
 	self.controls.comparePowerGemsCheck.shown = powerReportShown
 	self.controls.comparePowerGemsCheck.state = true
 
 	self.controls.comparePowerSupportGemsCheck = new("CheckBoxControl", nil, {0, 0, 18}, "Support gems:", function(state)
 		self.comparePowerCategories.supportGems = state
 		self.comparePowerDirty = true
-	end, "Include support gems from compared build's active skill")
+	end, T("Include support gems from compared build's active skill"))
 	self.controls.comparePowerSupportGemsCheck.shown = powerReportShown
 	self.controls.comparePowerSupportGemsCheck.state = true
 
 	self.controls.comparePowerConfigCheck = new("CheckBoxControl", nil, {0, 0, 18}, "Config:", function(state)
 		self.comparePowerCategories.config = state
 		self.comparePowerDirty = true
-	end, "Include config option differences from compared build")
+	end, T("Include config option differences from compared build"))
 	self.controls.comparePowerConfigCheck.shown = powerReportShown
 	self.controls.comparePowerConfigCheck.state = true
 
@@ -1115,7 +1117,7 @@ end
 
 -- Get a short display name from a build name (strips "AccountName - " prefix)
 function CompareTabClass:GetShortBuildName(fullName)
-	if not fullName then return "Your Build" end
+	if not fullName then return T("Your Build") end
 	local dashPos = fullName:find(" %- ")
 	if dashPos then
 		return fullName:sub(dashPos + 3)
@@ -1135,7 +1137,7 @@ function CompareTabClass:PopulateSetDropdown(tab, orderListField, setsField, act
 	if orderList then
 		for index, setId in ipairs(orderList) do
 			local set = sets[setId]
-			t_insert(list, (set and set.title) or "Default")
+			t_insert(list, DisplaySetTitle(set and set.title))
 			if setId == activeId then
 				control.selIndex = index
 			end
@@ -1146,9 +1148,9 @@ end
 
 -- Format a config value for read-only display
 function CompareTabClass:FormatConfigValue(varData, val)
-	if val == nil then return "^8(not set)" end
+	if val == nil then return "^8"..T("(not set)") end
 	if varData.type == "check" then
-		return val and (colorCodes.POSITIVE .. "Yes") or (colorCodes.NEGATIVE .. "No")
+		return val and (colorCodes.POSITIVE .. T("Yes")) or (colorCodes.NEGATIVE .. T("No"))
 	elseif varData.type == "list" and varData.list then
 		for _, item in ipairs(varData.list) do
 			if item.val == val then
@@ -1362,7 +1364,7 @@ end
 function CompareTabClass:UpdateBuildSelector()
 	local list = {}
 	for i, entry in ipairs(self.compareEntries) do
-		t_insert(list, entry.label or ("Build " .. i))
+		t_insert(list, entry.label or T("Build {1}", i))
 	end
 	self.controls.compareBuildSelect.list = list
 	if self.activeCompareIndex > 0 and self.activeCompareIndex <= #list then
@@ -1410,7 +1412,7 @@ function CompareTabClass:CopyCompareSpecToPrimary(andUse)
 	local itemsSpecSelect = self.primaryBuild.itemsTab.controls.specSelect
 	local newSpecList = {}
 	for i = 1, #primaryTreeTab.specList do
-		newSpecList[i] = primaryTreeTab.specList[i].title or "Default"
+		newSpecList[i] = DisplaySetTitle(primaryTreeTab.specList[i].title)
 	end
 	itemsSpecSelect:SetList(newSpecList)
 	itemsSpecSelect.selIndex = primaryTreeTab.activeSpec
@@ -1515,7 +1517,7 @@ function CompareTabClass:OpenImportPopup()
 	-- Use a local variable for state text so it doesn't go into the controls table
 	-- (PopupDialog iterates all controls table entries and expects them to be control objects)
 	local stateText = ""
-	controls.label = new("LabelControl", nil, {0, 20, 0, 16}, "^7Paste a build code or URL to import as comparison:")
+	controls.label = new("LabelControl", nil, {0, 20, 0, 16}, "^7"..T("Paste a build code or URL to import as comparison:"))
 	controls.input = new("EditControl", nil, {0, 50, 450, 20}, "", nil, nil, nil, nil, nil, nil, true)
 	controls.input.enterFunc = function()
 		if controls.input.buf and controls.input.buf ~= "" then
@@ -1523,12 +1525,12 @@ function CompareTabClass:OpenImportPopup()
 		end
 	end
 
-	controls.name = new("EditControl", nil, {0, 80, 450, 20}, "", "Name (optional)", nil, 100, nil)
+	controls.name = new("EditControl", nil, {0, 80, 450, 20}, "", T("Name (optional)"), nil, 100, nil)
 	controls.state = new("LabelControl", {"TOPLEFT", controls.name, "BOTTOMLEFT"}, {0, 4, 0, 16})
 	controls.state.label = function()
 		return stateText or ""
 	end
-	controls.go = new("ButtonControl", nil, {-118, 130, 80, 20}, "Import", function()
+	controls.go = new("ButtonControl", nil, {-118, 130, 80, 20}, T("Import"), function()
 		local buf = controls.input.buf
 		if not buf or buf == "" then
 			return
@@ -1538,15 +1540,15 @@ function CompareTabClass:OpenImportPopup()
 		-- Check if it's a URL
 		for _, site in ipairs(buildSites.websiteList) do
 			if buf:match(site.matchURL) then
-				stateText = colorCodes.WARNING .. "Downloading..."
+				stateText = colorCodes.WARNING .. T("Downloading...")
 				buildSites.DownloadBuild(buf, site, function(isSuccess, codeData)
 					if isSuccess then
 						local xmlText = Inflate(common.base64.decode(codeData:gsub("-","+"):gsub("_","/")))
 						if xmlText then
-							self:ImportBuild(xmlText, customName or ("Imported from " .. site.label))
+							self:ImportBuild(xmlText, customName or T("Imported from {1}", site.label))
 							main:ClosePopup()
 						else
-							stateText = colorCodes.NEGATIVE .. "Failed to decode build data"
+							stateText = colorCodes.NEGATIVE .. T("Failed to decode build data")
 						end
 					else
 						stateText = colorCodes.NEGATIVE .. tostring(codeData)
@@ -1562,17 +1564,17 @@ function CompareTabClass:OpenImportPopup()
 			self:ImportBuild(xmlText, customName or "Imported build")
 			main:ClosePopup()
 		else
-			stateText = colorCodes.NEGATIVE .. "Invalid build code"
+			stateText = colorCodes.NEGATIVE .. T("Invalid build code")
 		end
 	end)
-	controls.importFolder = new("ButtonControl", nil, {0, 130, 140, 20}, "Import from Folder", function()
+	controls.importFolder = new("ButtonControl", nil, {0, 130, 140, 20}, T("Import from Folder"), function()
 		main:ClosePopup()
 		self:OpenImportFolderPopup()
 	end)
-	controls.cancel = new("ButtonControl", nil, {118, 130, 80, 20}, "Cancel", function()
+	controls.cancel = new("ButtonControl", nil, {118, 130, 80, 20}, T("Cancel"), function()
 		main:ClosePopup()
 	end)
-	main:OpenPopup(500, 160, "Import Comparison Build", controls, "go", "input", "cancel")
+	main:OpenPopup(500, 160, T("Import Comparison Build"), controls, "go", "input", "cancel")
 end
 
 -- Open the "Import from Folder" popup: browse the user's local builds folder and
@@ -1604,24 +1606,24 @@ function CompareTabClass:OpenImportFolderPopup()
 	local function importBuildEntry(build)
 		local fileHnd = io.open(build.fullFileName, "r")
 		if not fileHnd then
-			main:OpenMessagePopup("Import Error", "Couldn't open '"..build.fullFileName.."'.")
+			main:OpenMessagePopup(T("Import Error"), T("Couldn't open '{1}'.", build.fullFileName))
 			return
 		end
 		local xmlText = fileHnd:read("*a")
 		fileHnd:close()
 		if not xmlText or xmlText == "" then
-			main:OpenMessagePopup("Import Error", "Build file is empty or unreadable.")
+			main:OpenMessagePopup(T("Import Error"), T("Build file is empty or unreadable."))
 			return
 		end
 		if self:ImportBuild(xmlText, build.buildName) then
 			main:ClosePopup()
 		else
-			main:OpenMessagePopup("Import Error", "Failed to import build for comparison.")
+			main:OpenMessagePopup(T("Import Error"), T("Failed to import build for comparison."))
 		end
 	end
 
 	-- Search box and sort dropdown sit above the build list.
-	controls.searchText = new("EditControl", {"TOPLEFT", nil, "TOPLEFT"}, {15, 25, 450, 20}, "", "Search", "%c%(%)", 100, function(buf)
+	controls.searchText = new("EditControl", {"TOPLEFT", nil, "TOPLEFT"}, {15, 25, 450, 20}, "", T("Search"), "%c%(%)", 100, function(buf)
 		searchText = buf
 		listHost:BuildList()
 	end, nil, nil, true)
@@ -1665,18 +1667,18 @@ function CompareTabClass:OpenImportFolderPopup()
 	-- Populate the initial list now that the control (and its path control) exist.
 	listHost:BuildList()
 
-	controls.open = new("ButtonControl", {"TOPLEFT", nil, "TOPLEFT"}, {255, 465, 80, 20}, "Open", function()
+	controls.open = new("ButtonControl", {"TOPLEFT", nil, "TOPLEFT"}, {255, 465, 80, 20}, T("Open"), function()
 		local sel = controls.buildList.selValue
 		if sel then
 			controls.buildList:LoadBuild(sel)
 		end
 	end)
 	controls.open.enabled = function() return controls.buildList.selValue ~= nil end
-	controls.close = new("ButtonControl", {"TOPLEFT", nil, "TOPLEFT"}, {365, 465, 80, 20}, "Close", function()
+	controls.close = new("ButtonControl", {"TOPLEFT", nil, "TOPLEFT"}, {365, 465, 80, 20}, T("Close"), function()
 		main:ClosePopup()
 	end)
 
-	main:OpenPopup(700, 500, "Import from Folder", controls, "open", "searchText", "close")
+	main:OpenPopup(700, 500, T("Import from Folder"), controls, "open", "searchText", "close")
 end
 
 -- ============================================================
@@ -1809,7 +1811,7 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 		DrawString(self.controls.leftSpecSelect.x, contentVP.y + 4, "LEFT", 18, "VAR",
 			colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
 		DrawString(self.controls.rightSpecSelect.x, contentVP.y + 4, "LEFT", 18, "VAR",
-			colorCodes.WARNING .. (compareEntry.label or "Compare Build"))
+			colorCodes.WARNING .. (compareEntry.label or T("Compare Build")))
 	end
 
 	if not compareEntry then
@@ -1817,9 +1819,9 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 		SetViewport(contentVP.x, contentVP.y, contentVP.width, contentVP.height)
 		SetDrawColor(1, 1, 1)
 		DrawString(0, 40, "CENTER", 20, "VAR",
-			"^7No comparison build loaded.")
+			"^7"..T("No comparison build loaded."))
 		DrawString(0, 70, "CENTER", 16, "VAR",
-			"^7Click " .. colorCodes.POSITIVE .. "Import..." .. "^7 above to import a build to compare against.")
+			"^7"..T("Click ") .. colorCodes.POSITIVE .. T("Import...") .. "^7"..T(" above to import a build to compare against."))
 		SetViewport()
 	else
 		-- Position items expanded mode checkbox and item set dropdowns (inside content area, top-left)
@@ -1829,7 +1831,7 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 			self.controls.itemsExpandedCheck.y = contentVP.y + 8
 
 			local colWidth = self.itemsColWidth or m_floor(contentVP.width / 2)
-			local itemSetLabelW = DrawStringWidth(16, "VAR", "^7Item set:") + 4
+			local itemSetLabelW = DrawStringWidth(16, "VAR", "^7"..T("Item set:")) + 4
 			local scrollOffsetX = -((self.controls.itemsHScrollBar and self.controls.itemsHScrollBar.offset) or 0)
 
 			-- Item set dropdowns
@@ -1852,7 +1854,7 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 			DrawString(self.controls.primaryItemSetLabel.x, buildLabelY, "LEFT", 18, "VAR",
 				colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
 			DrawString(self.controls.compareItemSetLabel2.x, buildLabelY, "LEFT", 18, "VAR",
-				colorCodes.WARNING .. (compareEntry.label or "Compare Build"))
+				colorCodes.WARNING .. (compareEntry.label or T("Compare Build")))
 			SetDrawColor(0.5, 0.5, 0.5)
 			DrawImage(nil, contentVP.x + 4, contentVP.y + LAYOUT.itemsCheckboxOffset - 2, contentVP.width - 8, 2)
 
@@ -2121,7 +2123,7 @@ function CompareTabClass:LayoutConfigView(contentVP, compareEntry)
 	local pSetList = {}
 	for index, setId in ipairs(pConfigTab.configSetOrderList) do
 		local configSet = pConfigTab.configSets[setId]
-		t_insert(pSetList, configSet and configSet.title or "Default")
+		t_insert(pSetList, DisplaySetTitle(configSet and configSet.title))
 		if setId == pConfigTab.activeConfigSetId then
 			self.controls.configPrimarySetSelect.selIndex = index
 		end
@@ -2423,9 +2425,9 @@ function CompareTabClass:LayoutCalcsSkillControls(vp, compareEntry)
 	if primaryOutput or compareOutput then
 		local wrapWidth = colWidth - 8
 		local infoLabels = {
-			BuffList = "Aura/Buff Skills",
-			CombatList = "Combat Buffs",
-			CurseList = "Curses/Debuffs",
+			BuffList = T("Aura/Buff Skills"),
+			CombatList = T("Combat Buffs"),
+			CurseList = T("Curses/Debuffs"),
 		}
 		local infoKeys = { "BuffList", "CombatList", "CurseList" }
 		for _, key in ipairs(infoKeys) do
@@ -3173,7 +3175,7 @@ function CompareTabClass:DrawSummary(vp, compareEntry)
 	local col2R = LAYOUT.summaryCol2Right
 
 	local primaryName = self:GetShortBuildName(self.primaryBuild.buildName)
-	local compareName = compareEntry.label or "Compare Build"
+	local compareName = compareEntry.label or T("Compare Build")
 	local primaryNameW = DrawStringWidth(headerHeight, "VAR", primaryName)
 	local compareNameW = DrawStringWidth(headerHeight, "VAR", compareName)
 
@@ -3184,11 +3186,11 @@ function CompareTabClass:DrawSummary(vp, compareEntry)
 
 	SetViewport(vp.x, vp.y, vp.width, headerReserve)
 	SetDrawColor(1, 1, 1)
-	DrawString(col1, 4, "LEFT", headerHeight, "VAR", "^7Stat")
+	DrawString(col1, 4, "LEFT", headerHeight, "VAR", "^7"..T("Stat"))
 	DrawString(col2R, 4, "RIGHT_X", headerHeight, "VAR", colorCodes.POSITIVE .. primaryName)
 	DrawString(col3R, 4, "RIGHT_X", headerHeight, "VAR",
 		colorCodes.WARNING .. compareName)
-	DrawString(col4, 4, "LEFT", headerHeight, "VAR", "^7Difference")
+	DrawString(col4, 4, "LEFT", headerHeight, "VAR", "^7"..T("Difference"))
 	SetDrawColor(0.5, 0.5, 0.5)
 	DrawImage(nil, 4, headerHeight + 8, vp.width - 8, 2)
 
@@ -3214,7 +3216,7 @@ function CompareTabClass:DrawSummary(vp, compareEntry)
 
 	-- Header
 	SetDrawColor(1, 1, 1)
-	DrawString(LAYOUT.powerReportLeft, drawY, "LEFT", 20, "VAR", "^7Compare Power Report")
+	DrawString(LAYOUT.powerReportLeft, drawY, "LEFT", 20, "VAR", "^7"..T("Compare Power Report"))
 	drawY = drawY + 24
 
 	-- Run the coroutine driver (advances calculation each frame)
@@ -3230,7 +3232,7 @@ function CompareTabClass:DrawSummary(vp, compareEntry)
 	self.controls.comparePowerStatSelect.y = controlY
 
 	-- Label for dropdown
-	DrawString(LAYOUT.powerReportLeft, drawY, "LEFT", 16, "VAR", "^7Metric:")
+	DrawString(LAYOUT.powerReportLeft, drawY, "LEFT", 16, "VAR", "^7"..T("Metric:"))
 
 	-- Category checkboxes (positioned to the right of dropdown)
 	local checkX = ctrlBaseX + 280
@@ -3482,7 +3484,7 @@ function CompareTabClass:DrawItemExpanded(item, x, startY, colWidth, otherModMap
 	local drawY = startY
 
 	if not item then
-		DrawString(x, drawY, "LEFT", fontSize, "VAR", "^8(empty)")
+		DrawString(x, drawY, "LEFT", fontSize, "VAR", "^8"..T("(empty)"))
 		return lineHeight
 	end
 
@@ -3498,24 +3500,24 @@ function CompareTabClass:DrawItemExpanded(item, x, startY, colWidth, otherModMap
 			local weaponData = item.weaponData and item.weaponData[1]
 			if weaponData then
 				if weaponData.PhysicalDPS then
-					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FPhys DPS: " .. colorCodes.MAGIC .. "%.1f", weaponData.PhysicalDPS))
+					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("Phys DPS:") .. " " .. colorCodes.MAGIC .. "%.1f", weaponData.PhysicalDPS))
 					drawY = drawY + lineHeight
 				end
 				if weaponData.ElementalDPS then
-					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FEle DPS: " .. colorCodes.MAGIC .. "%.1f", weaponData.ElementalDPS))
+					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("Ele DPS:") .. " " .. colorCodes.MAGIC .. "%.1f", weaponData.ElementalDPS))
 					drawY = drawY + lineHeight
 				end
 				if weaponData.ChaosDPS then
-					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FChaos DPS: " .. colorCodes.MAGIC .. "%.1f", weaponData.ChaosDPS))
+					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("Chaos DPS:") .. " " .. colorCodes.MAGIC .. "%.1f", weaponData.ChaosDPS))
 					drawY = drawY + lineHeight
 				end
 				if weaponData.TotalDPS then
-					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FTotal DPS: " .. colorCodes.MAGIC .. "%.1f", weaponData.TotalDPS))
+					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("Total DPS:") .. " " .. colorCodes.MAGIC .. "%.1f", weaponData.TotalDPS))
 					drawY = drawY + lineHeight
 				end
-				DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FCrit: " .. colorCodes.MAGIC .. "%.2f%%", weaponData.CritChance))
+				DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("Crit:") .. " " .. colorCodes.MAGIC .. "%.2f%%", weaponData.CritChance))
 				drawY = drawY + lineHeight
-				DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FAPS: " .. colorCodes.MAGIC .. "%.2f", weaponData.AttackRate))
+				DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("APS:") .. " " .. colorCodes.MAGIC .. "%.2f", weaponData.AttackRate))
 				drawY = drawY + lineHeight
 			end
 		elseif base.armour then
@@ -3527,15 +3529,15 @@ function CompareTabClass:DrawItemExpanded(item, x, startY, colWidth, otherModMap
 				local energyShield = item:GetArmourDataValue("EnergyShield", level)
 				local ward = item:GetArmourDataValue("Ward", level)
 				if armour > 0 then
-					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FArmour: " .. colorCodes.MAGIC .. "%d", armour))
+					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("Armour:") .. " " .. colorCodes.MAGIC .. "%d", armour))
 					drawY = drawY + lineHeight
 				end
 				if evasion > 0 then
-					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FEvasion: " .. colorCodes.MAGIC .. "%d", evasion))
+					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("Evasion:") .. " " .. colorCodes.MAGIC .. "%d", evasion))
 					drawY = drawY + lineHeight
 				end
 				if energyShield > 0 then
-					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FES: " .. colorCodes.MAGIC .. "%d", energyShield))
+					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("ES:") .. " " .. colorCodes.MAGIC .. "%d", energyShield))
 					drawY = drawY + lineHeight
 				end
 				if ward > 0 then
@@ -3543,7 +3545,7 @@ function CompareTabClass:DrawItemExpanded(item, x, startY, colWidth, otherModMap
 					drawY = drawY + lineHeight
 				end
 				if armourData.BlockChance and armourData.BlockChance > 0 then
-					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FBlock: " .. colorCodes.MAGIC .. "%d%%", armourData.BlockChance))
+					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("Block:") .. " " .. colorCodes.MAGIC .. "%d%%", armourData.BlockChance))
 					drawY = drawY + lineHeight
 				end
 			end
@@ -3551,19 +3553,19 @@ function CompareTabClass:DrawItemExpanded(item, x, startY, colWidth, otherModMap
 			local flaskData = item.flaskData
 			if flaskData then
 				if flaskData.lifeTotal then
-					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FLife: " .. colorCodes.MAGIC .. "%d ^x7F7F7F(%.1fs)", flaskData.lifeTotal, flaskData.duration or 0))
+					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("Life:") .. " " .. colorCodes.MAGIC .. "%d ^x7F7F7F(%.1fs)", flaskData.lifeTotal, flaskData.duration or 0))
 					drawY = drawY + lineHeight
 				end
 				if flaskData.manaTotal then
-					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FMana: " .. colorCodes.MAGIC .. "%d ^x7F7F7F(%.1fs)", flaskData.manaTotal, flaskData.duration or 0))
+					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("Mana:") .. " " .. colorCodes.MAGIC .. "%d ^x7F7F7F(%.1fs)", flaskData.manaTotal, flaskData.duration or 0))
 					drawY = drawY + lineHeight
 				end
 				if not flaskData.lifeTotal and not flaskData.manaTotal and flaskData.duration then
-					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FDuration: " .. colorCodes.MAGIC .. "%.2fs", flaskData.duration))
+					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("Duration:") .. " " .. colorCodes.MAGIC .. "%.2fs", flaskData.duration))
 					drawY = drawY + lineHeight
 				end
 				if flaskData.chargesUsed and flaskData.chargesMax then
-					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FCharges: " .. colorCodes.MAGIC .. "%d/%d", flaskData.chargesUsed, flaskData.chargesMax))
+					DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("Charges:") .. " " .. colorCodes.MAGIC .. "%d/%d", flaskData.chargesUsed, flaskData.chargesMax))
 					drawY = drawY + lineHeight
 				end
 				-- Flask buff mods
@@ -3579,7 +3581,7 @@ function CompareTabClass:DrawItemExpanded(item, x, startY, colWidth, otherModMap
 
 		-- Quality (if not shown in type-specific section)
 		if item.quality and item.quality > 0 and not base.weapon and not base.armour and not base.flask then
-			DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7FQuality: " .. colorCodes.MAGIC .. "+%d%%", item.quality))
+			DrawString(x, drawY, "LEFT", fontSize, "VAR", s_format("^x7F7F7F" .. T("Quality:") .. " " .. colorCodes.MAGIC .. "+%d%%", item.quality))
 			drawY = drawY + lineHeight
 		end
 	end
@@ -3628,15 +3630,15 @@ function CompareTabClass:DrawItemExpanded(item, x, startY, colWidth, otherModMap
 
 	-- Corrupted/Split/Mirrored
 	if item.corrupted then
-		DrawString(x, drawY, "LEFT", fontSize, "VAR", colorCodes.NEGATIVE .. "Corrupted")
+		DrawString(x, drawY, "LEFT", fontSize, "VAR", colorCodes.NEGATIVE .. T("Corrupted"))
 		drawY = drawY + lineHeight
 	end
 	if item.split then
-		DrawString(x, drawY, "LEFT", fontSize, "VAR", colorCodes.NEGATIVE .. "Split")
+		DrawString(x, drawY, "LEFT", fontSize, "VAR", colorCodes.NEGATIVE .. T("Split"))
 		drawY = drawY + lineHeight
 	end
 	if item.mirrored then
-		DrawString(x, drawY, "LEFT", fontSize, "VAR", colorCodes.NEGATIVE .. "Mirrored")
+		DrawString(x, drawY, "LEFT", fontSize, "VAR", colorCodes.NEGATIVE .. T("Mirrored"))
 		drawY = drawY + lineHeight
 	end
 
@@ -3685,7 +3687,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 
 	local maxDiffW = 0
 	for _, diffLabel in ipairs({
-		"^8(both empty)",
+		"^8"..T("(both empty)"),
 		colorCodes.POSITIVE .. "(match)",
 		colorCodes.NEGATIVE .. "(missing)",
 		colorCodes.TIP .. "(extra)",
@@ -3737,7 +3739,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	-- Headers
 	SetDrawColor(1, 1, 1)
 	DrawString(scrollOffsetX + 10, drawY, "LEFT", 18, "VAR", colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
-	DrawString(scrollOffsetX + colWidth + 10, drawY, "LEFT", 18, "VAR", colorCodes.WARNING .. (compareEntry.label or "Compare Build"))
+	DrawString(scrollOffsetX + colWidth + 10, drawY, "LEFT", 18, "VAR", colorCodes.WARNING .. (compareEntry.label or T("Compare Build")))
 	drawY = drawY + 24
 
 	-- Helper: process copy/buy button hover state and click events for a slot.
@@ -3851,7 +3853,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 
 	-- Convert drawY to absolute screen coords for control positioning
 	local absY = vp.y + checkboxOffset + drawY
-	local treeSetLabelW = DrawStringWidth(16, "VAR", "^7Tree set:") + 4
+	local treeSetLabelW = DrawStringWidth(16, "VAR", "^7"..T("Tree set:")) + 4
 
 	self.controls.primaryTreeSetLabel.x = vp.x + scrollOffsetX + 10
 	self.controls.primaryTreeSetLabel.y = absY + 2
@@ -3879,7 +3881,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	if #jewelSlots > 0 then
 		-- Section header
 		SetDrawColor(1, 1, 1)
-		DrawString(scrollOffsetX + 10, drawY, "LEFT", 16, "VAR", "^7-- Jewels --")
+		DrawString(scrollOffsetX + 10, drawY, "LEFT", 16, "VAR", "^7"..T("-- Jewels --"))
 		drawY = drawY + 20
 
 		for _, jEntry in ipairs(jewelSlots) do
@@ -3944,14 +3946,14 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 			local slotLabel = pSlot and pSlot.label or hoverEquipSlotName
 			local header
 			if selItem then
-				header = string.format("^7Equipping this item in %s will give you:\n(replacing %s%s^7)", slotLabel, colorCodes[selItem.rarity] or "^7", selItem.name)
+				header = "^7"..T("Equipping this item in {1} will give you:\n(replacing {2}^7)", slotLabel, (colorCodes[selItem.rarity] or "^7")..selItem.name)
 			else
-				header = string.format("^7Equipping this item in %s will give you:", slotLabel)
+				header = "^7"..T("Equipping this item in {1} will give you:", slotLabel)
 			end
 			local count = self.primaryBuild:AddStatComparesToTooltip(self.itemTooltip, calcBase, output, header)
 			if count == 0 then
 				self.itemTooltip:AddLine(14, header)
-				self.itemTooltip:AddLine(14, "^7No changes.")
+				self.itemTooltip:AddLine(14, "^7"..T("No changes."))
 			end
 		end
 		SetDrawLayer(nil, 100)
@@ -4208,7 +4210,7 @@ function CompareTabClass:DrawSkills(vp, compareEntry)
 
 	-- Build display lists once and measure widest primary-side content
 	local function getGroupLabel(group, idx)
-		local groupLabel = group.displayLabel or group.label or ("Group " .. idx)
+		local groupLabel = group.displayLabel or group.label or T("Group {1}", idx)
 		if group.slot then
 			groupLabel = groupLabel .. " (" .. group.slot .. ")"
 		end
@@ -4268,7 +4270,7 @@ function CompareTabClass:DrawSkills(vp, compareEntry)
 
 	SetDrawColor(1, 1, 1)
 	DrawString(vp.x + scrollOffsetX + 10, vp.y + 4, "LEFT", 18, "VAR", colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
-	DrawString(vp.x + scrollOffsetX + colWidth + 10, vp.y + 4, "LEFT", 18, "VAR", colorCodes.WARNING .. (compareEntry.label or "Compare Build"))
+	DrawString(vp.x + scrollOffsetX + colWidth + 10, vp.y + 4, "LEFT", 18, "VAR", colorCodes.WARNING .. (compareEntry.label or T("Compare Build")))
 	SetDrawColor(0.5, 0.5, 0.5)
 	DrawImage(nil, vp.x + 4, vp.y + headerReserve, vp.width - 8, 2)
 
@@ -4394,7 +4396,7 @@ function CompareTabClass:DrawCalcsSkillHeader(vp, compareEntry, headerHeight, pr
 	DrawString(leftX, y + 2, "LEFT", 18, "VAR",
 		colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
 	DrawString(rightX, y + 2, "LEFT", 18, "VAR",
-		colorCodes.WARNING .. (compareEntry.label or "Compare Build"))
+		colorCodes.WARNING .. (compareEntry.label or T("Compare Build")))
 	y = y + rowH
 
 	-- Draw labels next to each control row
@@ -4402,7 +4404,7 @@ function CompareTabClass:DrawCalcsSkillHeader(vp, compareEntry, headerHeight, pr
 		if control.shown == false or (type(control.shown) == "function" and not control:IsShown()) then
 			return false
 		end
-		DrawString(x, cy + 2, "LEFT", 14, "VAR", "^7" .. label .. ":")
+		DrawString(x, cy + 2, "LEFT", 14, "VAR", "^7" .. T(label) .. ":")
 		return true
 	end
 
@@ -4467,9 +4469,9 @@ function CompareTabClass:DrawCalcsSkillHeader(vp, compareEntry, headerHeight, pr
 		local cursorX, cursorY = GetCursorPos()
 		local wrapWidth = colWidth - 8
 		local infoLines = {
-			{ label = "Aura/Buff Skills", key = "BuffList", breakdown = "SkillBuffs" },
-			{ label = "Combat Buffs", key = "CombatList" },
-			{ label = "Curses/Debuffs", key = "CurseList", breakdown = "SkillDebuffs" },
+			{ label = T("Aura/Buff Skills"), key = "BuffList", breakdown = "SkillBuffs" },
+			{ label = T("Combat Buffs"), key = "CombatList" },
+			{ label = T("Curses/Debuffs"), key = "CurseList", breakdown = "SkillDebuffs" },
 		}
 		for _, info in ipairs(infoLines) do
 			local primaryValue = primaryOutput and primaryOutput[info.key]
@@ -4837,7 +4839,7 @@ function CompareTabClass:DrawConfig(vp, compareEntry, headerOnly)
 	DrawString(headerBaseX + LAYOUT.configCol3 - 8, colHeaderY, "RIGHT_X", columnHeaderHeight, "VAR",
 		colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
 	DrawString(headerBaseX + LAYOUT.configCol3, colHeaderY, "LEFT", columnHeaderHeight, "VAR",
-		colorCodes.WARNING .. (compareEntry.label or "Compare Build"))
+		colorCodes.WARNING .. (compareEntry.label or T("Compare Build")))
 	SetDrawColor(0.5, 0.5, 0.5)
 	DrawImage(nil, 4, colHeaderY + columnHeaderHeight + 4, vp.width - 8, 2)
 	if headerOnly then
@@ -4909,7 +4911,7 @@ function CompareTabClass:DrawConfig(vp, compareEntry, headerOnly)
 
 	if #self.configSectionLayout == 0 then
 		DrawString(10, -self.scrollY, "LEFT", 16, "VAR",
-			colorCodes.POSITIVE .. "No configuration options to display.")
+			colorCodes.POSITIVE .. T("No configuration options to display."))
 	end
 
 	SetViewport()

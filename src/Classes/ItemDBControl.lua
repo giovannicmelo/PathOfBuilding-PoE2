@@ -24,14 +24,24 @@ local ItemDBClass = newClass("ItemDBControl", "ListControl", function(self, anch
 	self.sortOrder = { }
 	self.sortMode = "NAME"
 	self.leaguesAndTypesLoaded = false
-	self.leagueList = { "Any league", "No league" }
+	-- The first two entries are only matched by index, so they can be translated in place
+	self.leagueList = { T("Any league"), T("No league") }
+	-- typeList and slotList are matched by text: the dropdowns show translated copies and the filters use the index
 	self.typeList = { "Any type", "Armour", "Jewellery", "One Handed Melee", "Two Handed Melee" }
 	self.slotList = { "Any slot", "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring", "Belt", "Jewel" }
+	self.typeLabels = { }
+	for i, type in ipairs(self.typeList) do
+		self.typeLabels[i] = T(type)
+	end
+	local slotLabels = { }
+	for i, slot in ipairs(self.slotList) do
+		slotLabels[i] = T(slot)
+	end
 	local baseY = dbType == "RARE" and -22 or -62
-	self.controls.slot = new("DropDownControl", {"BOTTOMLEFT",self,"TOPLEFT"}, {0, baseY, 179, 18}, self.slotList, function(index, value)
+	self.controls.slot = new("DropDownControl", {"BOTTOMLEFT",self,"TOPLEFT"}, {0, baseY, 179, 18}, slotLabels, function(index, value)
 		self.listBuildFlag = true
 	end)
-	self.controls.type = new("DropDownControl", {"LEFT",self.controls.slot,"RIGHT"}, {2, 0, 179, 18}, self.typeList, function(index, value)
+	self.controls.type = new("DropDownControl", {"LEFT",self.controls.slot,"RIGHT"}, {2, 0, 179, 18}, self.typeLabels, function(index, value)
 		self.listBuildFlag = true
 	end)
 	if dbType == "UNIQUE" then
@@ -41,17 +51,17 @@ local ItemDBClass = newClass("ItemDBControl", "ListControl", function(self, anch
 		self.controls.league = new("DropDownControl", {"LEFT",self.controls.sort,"RIGHT"}, {2, 0, 179, 18}, self.leagueList, function(index, value)
 			self.listBuildFlag = true
 		end)
-		self.controls.requirement = new("DropDownControl", {"LEFT",self.controls.sort,"BOTTOMLEFT"}, {0, 11, 179, 18}, { "Any requirements", "Current level", "Current attributes", "Current useable" }, function(index, value)
+		self.controls.requirement = new("DropDownControl", {"LEFT",self.controls.sort,"BOTTOMLEFT"}, {0, 11, 179, 18}, { T("Any requirements"), T("Current level"), T("Current attributes"), T("Current useable") }, function(index, value)
 			self.listBuildFlag = true
 		end)
-		self.controls.obtainable = new("DropDownControl", {"LEFT",self.controls.requirement,"RIGHT"}, {2, 0, 179, 18}, { "Obtainable", "Any source", "Unobtainable", "Vendor Recipe", "Upgraded", "Boss Item", "Corruption"}, function(index, value)
+		self.controls.obtainable = new("DropDownControl", {"LEFT",self.controls.requirement,"RIGHT"}, {2, 0, 179, 18}, { T("Obtainable"), T("Any source"), T("Unobtainable"), T("Vendor Recipe"), T("Upgraded"), T("Boss Item"), T("Corruption")}, function(index, value)
 			self.listBuildFlag = true
 		end)
 	end
-	self.controls.search = new("EditControl", {"BOTTOMLEFT",self,"TOPLEFT"}, {0, -2, 258, 18}, "", "Search", "%c", 100, function()
+	self.controls.search = new("EditControl", {"BOTTOMLEFT",self,"TOPLEFT"}, {0, -2, 258, 18}, "", T("Search"), "%c", 100, function()
 		self.listBuildFlag = true
 	end, nil, nil, true)
-	self.controls.searchMode = new("DropDownControl", {"LEFT",self.controls.search,"RIGHT"}, {2, 0, 100, 18}, { "Anywhere", "Names", "Modifiers" }, function(index, value)
+	self.controls.searchMode = new("DropDownControl", {"LEFT",self.controls.search,"RIGHT"}, {2, 0, 100, 18}, { T("Anywhere"), T("Names"), T("Modifiers") }, function(index, value)
 		self.listBuildFlag = true
 	end)
 	self:BuildSortOrder()
@@ -74,6 +84,7 @@ function ItemDBClass:LoadLeaguesAndTypes()
 	end
 	for type in pairsSortByKey(typeFlag) do
 		t_insert(self.typeList, type)
+		t_insert(self.typeLabels, T(type))
 	end
 	self.leaguesAndTypesLoaded = true
 end
@@ -205,7 +216,7 @@ function ItemDBClass:BuildSortOrder()
 	for id, stat in ipairs(data.powerStatList) do
 		if not stat.ignoreForItems then
 			t_insert(self.sortDropList, {
-				label="Sort by "..stat.label,
+				label=T("Sort by {1}", data.powerStatList.GetLabel(stat)),
 				sortMode=stat.itemField or stat.stat,
 				itemField=stat.itemField,
 				stat=stat.stat,
@@ -250,7 +261,7 @@ function ItemDBClass:ListBuilder()
 			item.measuredPower = item.measuredPower or -math.huge
 			local now = GetTime()
 			if now - start > 50 then
-				self.defaultText = "^7Sorting... ("..m_floor(itemIndex/#list*100).."%)"
+				self.defaultText = "^7"..T("Sorting... ({1}%)", m_floor(itemIndex/#list*100))
 				coroutine.yield()
 				start = now
 			end
@@ -280,7 +291,7 @@ function ItemDBClass:ListBuilder()
 	end)
 
 	self.list = list
-	self.defaultText = "^7No items found that match those filters."
+	self.defaultText = "^7"..T("No items found that match those filters.")
 end
 
 function ItemDBClass:Draw(viewPort)
@@ -303,7 +314,7 @@ function ItemDBClass:Draw(viewPort)
 		end
 	end
 	if self.db.loading then
-		self.defaultText = "^7Loading..."
+		self.defaultText = "^7"..T("Loading...")
 	elseif not self.leaguesAndTypesLoaded then
 		self:LoadLeaguesAndTypes()
 	end

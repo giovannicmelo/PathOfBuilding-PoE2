@@ -39,7 +39,7 @@ local ItemSlotClass = newClass("ItemSlotControl", "DropDownControl", function(se
 		self.controls.activate.enabled = function()
 			return self.selItemId ~= 0
 		end
-		self.controls.activate.tooltipText = "Activate this flask."
+		self.controls.activate.tooltipText = T("Activate this flask.")
 		self.labelOffset = -24
 	elseif slotName:match("Charm") then
 		self.controls.activate = new("CheckBoxControl", {"RIGHT",self,"LEFT"}, {-2, 0, 20}, nil, function(state)
@@ -51,7 +51,7 @@ local ItemSlotClass = newClass("ItemSlotControl", "DropDownControl", function(se
 		self.controls.activate.enabled = function()
 			return self.selItemId ~= 0
 		end
-		self.controls.activate.tooltipText = "Activate this charm."
+		self.controls.activate.tooltipText = T("Activate this charm.")
 		self.labelOffset = -24
 	else
 		self.labelOffset = -2
@@ -67,7 +67,7 @@ local ItemSlotClass = newClass("ItemSlotControl", "DropDownControl", function(se
 			itemsTab:AddItemTooltip(tooltip, item, self)
 		end
 	end
-	self.label = slotLabel or slotName
+	self.label = T(slotLabel or slotName)
 	self.nodeId = nodeId
 end)
 

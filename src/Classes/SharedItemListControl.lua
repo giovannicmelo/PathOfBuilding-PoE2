@@ -10,10 +10,10 @@ local t_remove = table.remove
 local SharedItemListClass = newClass("SharedItemListControl", "ListControl", function(self, anchor, rect, itemsTab, forceTooltip)
 	self.ListControl(anchor, rect, 16, "VERTICAL", true, main.sharedItemList, forceTooltip)
 	self.itemsTab = itemsTab
-	self.label = "^7Shared items:"
-	self.defaultText = "^x7F7F7FThis is a list of items that will be shared between all of\nyour builds.\nYou can add items to this list by dragging them from\none of the other lists."
+	self.label = "^7"..T("Shared items:")
+	self.defaultText = "^x7F7F7F"..T("This is a list of items that will be shared between all of\nyour builds.\nYou can add items to this list by dragging them from\none of the other lists.")
 	self.dragTargetList = { }
-	self.controls.delete = new("ButtonControl", {"BOTTOMRIGHT",self,"TOPRIGHT"}, {0, -2, 60, 18}, "Delete", function()
+	self.controls.delete = new("ButtonControl", {"BOTTOMRIGHT",self,"TOPRIGHT"}, {0, -2, 60, 18}, T("Delete"), function()
 		self:OnSelDelete(self.selIndex, self.selValue)
 	end)
 	self.controls.delete.enabled = function()
@@ -64,7 +64,7 @@ function SharedItemListClass:OnSelCopy(index, item)
 end
 
 function SharedItemListClass:OnSelDelete(index, item)
-	main:OpenConfirmPopup("Delete Item", "Are you sure you want to remove '"..item.name.."' from the shared item list?", "Delete", function()
+	main:OpenConfirmPopup(T("Delete Item"), T("Are you sure you want to remove '{1}' from the shared item list?", item.name), T("Delete"), function()
 		t_remove(self.list, index)
 		self.selIndex = nil
 		self.selValue = nil

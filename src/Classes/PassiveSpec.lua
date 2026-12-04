@@ -414,7 +414,7 @@ function PassiveSpecClass:AllocateMasteryEffects(masteryEffects, endian)
 		if effect then
 			self.allocNodes[id].sd = effect.sd
 			self.allocNodes[id].allMasteryOptions = false
-			self.allocNodes[id].reminderText = { "Tip: Right click to select a different effect" }
+			self.allocNodes[id].reminderText = { T("Tip: Right click to select a different effect") }
 			self.tree:ProcessStats(self.allocNodes[id])
 			self.masterySelections[id] = effectId
 			self.allocatedMasteryCount = self.allocatedMasteryCount + 1
@@ -1727,7 +1727,7 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 				if effect and self.allocNodes[id] then
 					node.sd = effect.sd
 					node.allMasteryOptions = false
-					node.reminderText = { "Tip: Right click to select a different effect" }
+					node.reminderText = { T("Tip: Right click to select a different effect") }
 					self.tree:ProcessStats(node)
 					self.allocatedMasteryCount = self.allocatedMasteryCount + 1
 					if not self.allocatedMasteryTypes[self.allocNodes[id].name] then

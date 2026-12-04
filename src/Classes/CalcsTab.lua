@@ -32,7 +32,12 @@ local CalcsTabClass = newClass("CalcsTab", "UndoHandler", "ControlHost", "Contro
 	self.colWidth = 230
 	self.sectionList = { }
 
-	self.controls.search = new("EditControl", {"TOPLEFT",self,"TOPLEFT"}, {4, 5, 260, 20}, "", "Search", "%c", 100, nil, nil, nil, true)
+	local translatedBuffModes = { }
+	for i, entry in ipairs(buffModeDropList) do
+		translatedBuffModes[i] = { label = T(entry.label), buffMode = entry.buffMode }
+	end
+
+	self.controls.search = new("EditControl", {"TOPLEFT",self,"TOPLEFT"}, {4, 5, 260, 20}, "", T("Search"), "%c", 100, nil, nil, nil, true)
 	t_insert(self.controls, self.controls.search)
 
 	-- Special section for skill/mode selection
@@ -98,7 +103,7 @@ local CalcsTabClass = newClass("CalcsTab", "UndoHandler", "ControlHost", "Contro
 			control = new("CheckBoxControl", nil, {0, 0, 18}, nil, function(state)
 				self.input.showMinion = state
 				self:AddUndoState()
-			end, "Show stats for the minion instead of the player.")
+			end, T("Show stats for the minion instead of the player."))
 		}, },
 		{ label = "Minion", flag = "minion", { controlName = "mainSkillMinion",
 			control = new("DropDownControl", nil, {0, 0, 160, 16}, nil, function(index, value)
@@ -127,12 +132,12 @@ local CalcsTabClass = newClass("CalcsTab", "UndoHandler", "ControlHost", "Contro
 			end)
 		} },
 		{ label = "Spectre Library", flag = "spectre", { controlName = "mainSkillMinionLibrary",
-			control = new("ButtonControl", nil, {0, 0, 100, 16}, "Manage Spectres...", function()
+			control = new("ButtonControl", nil, {0, 0, 100, 16}, T("Manage Spectres..."), function()
 				self.build:OpenSpectreLibrary("spectre")
 			end)
 		} },
 		{ label = "Beast Library", flag = "summonBeast", { controlName = "mainSkillBeastLibrary",
-			control = new("ButtonControl", nil, {0, 0, 100, 16}, "Manage Beasts...", function()
+			control = new("ButtonControl", nil, {0, 0, 100, 16}, T("Manage Beasts..."), function()
 			self.build:OpenSpectreLibrary("beast")
 			end)
 		} },
@@ -158,11 +163,11 @@ local CalcsTabClass = newClass("CalcsTab", "UndoHandler", "ControlHost", "Contro
 		} },
 		{ label = "Calculation Mode", { 
 			controlName = "mode", 
-			control = new("DropDownControl", nil, {0, 0, 100, 16}, buffModeDropList, function(index, value) 
+			control = new("DropDownControl", nil, {0, 0, 100, 16}, translatedBuffModes, function(index, value) 
 				self.input.misc_buffMode = value.buffMode 
 				self:AddUndoState()
 				self.build.buildFlag = true
-			end, [[
+			end, T[[
 This controls the calculation of the stats shown in this tab.
 The stats in the sidebar are always shown in Effective DPS mode, regardless of this setting.
 

@@ -103,20 +103,20 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 
 	-- Controls: top bar, left side
 	self.anchorTopBarLeft = new("Control", nil, {4, 4, 0, 20})
-	self.controls.back = new("ButtonControl", {"LEFT",self.anchorTopBarLeft,"RIGHT"}, {0, 0, 60, 20}, "<< Back", function()
+	self.controls.back = new("ButtonControl", {"LEFT",self.anchorTopBarLeft,"RIGHT"}, {0, 0, 60, 20}, T("<< Back"), function()
 		if self.unsaved then
 			self:OpenSavePopup("LIST")
 		else
 			self:CloseBuild()
 		end
 	end)
-	self.controls.save = new("ButtonControl", {"LEFT",self.controls.back,"RIGHT"}, {8, 0, 50, 20}, "Save", function()
+	self.controls.save = new("ButtonControl", {"LEFT",self.controls.back,"RIGHT"}, {8, 0, 50, 20}, T("Save"), function()
 		self:SaveDBFile()
 	end)
 	self.controls.save.enabled = function()
 		return not self.dbFileName or self.unsaved
 	end
-	self.controls.saveAs = new("ButtonControl", {"LEFT",self.controls.save,"RIGHT"}, {8, 0, 70, 20}, "Save As", function()
+	self.controls.saveAs = new("ButtonControl", {"LEFT",self.controls.save,"RIGHT"}, {8, 0, 80, 20}, T("Save As"), function()
 		self:OpenSaveAsPopup()
 	end)
 	self.controls.saveAs.enabled = function()
@@ -147,7 +147,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		DrawImage(nil, x + 92, y + 1, self.strWidth + 4, 18)
 		SetDrawColor(1, 1, 1)
 		SetViewport(x, y + 2, self.strWidth + 94, 16)
-		DrawString(0, 0, "LEFT", 16, "VAR", "Current build:  "..self.buildName)
+		DrawString(0, 0, "LEFT", 16, "VAR", T("Current build:").."  "..self.buildName)
 		SetViewport()
 		if control:IsMouseInBounds() then
 			SetDrawLayer(nil, 10)
@@ -195,25 +195,25 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 			SetDrawLayer(nil, 0)
 		end
 	end
-	self.controls.levelScalingButton = new("ButtonControl", {"LEFT",self.controls.pointDisplay,"RIGHT"}, {8, 0, 50, 20}, self.characterLevelAutoMode and "Auto" or "Manual", function()
+	self.controls.levelScalingButton = new("ButtonControl", {"LEFT",self.controls.pointDisplay,"RIGHT"}, {8, 0, 50, 20}, self.characterLevelAutoMode and T("Auto") or T("Manual"), function()
 		self.characterLevelAutoMode = not self.characterLevelAutoMode
-		self.controls.levelScalingButton.label = self.characterLevelAutoMode and "Auto" or "Manual"
+		self.controls.levelScalingButton.label = self.characterLevelAutoMode and T("Auto") or T("Manual")
 		self.configTab:BuildModList()
 		self.modFlag = true
 		self.buildFlag = true
 	end)
-	self.controls.characterLevel = new("EditControl", {"LEFT",self.controls.levelScalingButton,"RIGHT"}, {10, 0, 106, 20}, "", "Level", "%D", 3, function(buf)
+	self.controls.characterLevel = new("EditControl", {"LEFT",self.controls.levelScalingButton,"RIGHT"}, {10, 0, 106, 20}, "", T("Level"), "%D", 3, function(buf)
 		self.characterLevel = m_min(m_max(tonumber(buf) or 1, 1), 100)
 		self.configTab:BuildModList()
 		self.modFlag = true
 		self.buildFlag = true
 		self.characterLevelAutoMode = false
-		self.controls.levelScalingButton.label = "Manual"
+		self.controls.levelScalingButton.label = T("Manual")
 	end)
 	self.controls.characterLevel:SetText(self.characterLevel)
 	self.controls.characterLevel.tooltipFunc = function(tooltip)
 		if tooltip:CheckForUpdate(self.characterLevel) then
-			tooltip:AddLine(16, "Experience multiplier:")
+			tooltip:AddLine(16, T("Experience multiplier:"))
 			local playerLevel = self.characterLevel
 			local safeZone = 3 + m_floor(playerLevel / 16)
 			for level, expLevel in ipairs(self.data.monsterExperienceLevelMap) do
@@ -248,13 +248,13 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 				self.buildFlag = true
 				self.treeTab.viewer.searchStrCached = ""
 			else
-				main:OpenConfirmPopup("Class Change", "Changing class to "..value.label.." will reset your passive tree.\nThis can be avoided by connecting one of the "..value.label.." starting nodes to your tree.", "Continue", function()
+				main:OpenConfirmPopup(T("Class Change"), T("Changing class to {1} will reset your passive tree.\nThis can be avoided by connecting one of the {1} starting nodes to your tree.", value.label), T("Continue"), function()
 					self.spec:SelectClass(value.classId)
 					self.spec:AddUndoState()
 					self.spec:SetWindowTitleWithBuildClass()
 					self.buildFlag = true
 					self.treeTab.viewer.searchStrCached = ""
-				end, "Connect Path", function()
+				end, T("Connect Path"), function()
 					if self.spec:ConnectToClass(value.classId) then
 						self.spec:SelectClass(value.classId)
 						self.spec:AddUndoState()
@@ -273,21 +273,21 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		self.buildFlag = true
 	end)
 	self.controls.buildLoadouts = new("DropDownControl", {"LEFT",self.controls.ascendDrop,"RIGHT"}, {8, 0, 190, 20}, {}, function(index, value)
-		if value == "^7^7Loadouts:" or value == "^7^7-----" then
+		if value == "^7^7"..T("Loadouts:") or value == "^7^7-----" then
 			self.controls.buildLoadouts:SetSel(1)
 			return
 		end
-		if value == "^7^7Sync" then
+		if value == "^7^7"..T("Sync") then
 			self:SyncLoadouts()
 			self.controls.buildLoadouts:SetSel(1)
 			return
 		end
-		if value == "^7^7Help >>" then
+		if value == "^7^7"..T("Help >>") then
 			main:OpenAboutPopup(7)
 			self.controls.buildLoadouts:SetSel(1)
 			return
 		end
-		if value == "^7^7Manage" then
+		if value == "^7^7"..T("Manage") then
 			self:OpenBuildSetManagePopup()
 		end
 
@@ -315,45 +315,45 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		return buildNameConditional() and 60 or 36
 	end
 
-	self.controls.modeImport = new("ButtonControl", {"TOPLEFT",self.anchorSideBar,"TOPLEFT"}, {0, 0, 134, 20}, "Import/Export Build", function()
+	self.controls.modeImport = new("ButtonControl", {"TOPLEFT",self.anchorSideBar,"TOPLEFT"}, {0, 0, 134, 20}, T("Import/Export Build"), function()
 		self.viewMode = "IMPORT"
 		self.importTab:RefreshAuthStatus()
 	end)
 	self.controls.modeImport.locked = function() return self.viewMode == "IMPORT" end
-	self.controls.modeNotes = new("ButtonControl", {"LEFT",self.controls.modeImport,"RIGHT"}, {4, 0, 58, 20}, "Notes", function()
+	self.controls.modeNotes = new("ButtonControl", {"LEFT",self.controls.modeImport,"RIGHT"}, {4, 0, 58, 20}, T("Notes"), function()
 		self.viewMode = "NOTES"
 	end)
 	self.controls.modeNotes.locked = function() return self.viewMode == "NOTES" end
-	self.controls.modeConfig = new("ButtonControl", {"TOPRIGHT",self.anchorSideBar,"TOPLEFT"}, {300, 0, 100, 20}, "Configuration", function()
+	self.controls.modeConfig = new("ButtonControl", {"TOPRIGHT",self.anchorSideBar,"TOPLEFT"}, {300, 0, 100, 20}, T("Configuration"), function()
 		self.viewMode = "CONFIG"
 	end)
 	self.controls.modeConfig.locked = function() return self.viewMode == "CONFIG" end
-	self.controls.modeTree = new("ButtonControl", {"TOPLEFT",self.anchorSideBar,"TOPLEFT"}, {0, 26, 72, 20}, "Tree", function()
+	self.controls.modeTree = new("ButtonControl", {"TOPLEFT",self.anchorSideBar,"TOPLEFT"}, {0, 26, 72, 20}, T("Tree"), function()
 		self.viewMode = "TREE"
 	end)
 	self.controls.modeTree.locked = function() return self.viewMode == "TREE" end
-	self.controls.modeSkills = new("ButtonControl", {"LEFT",self.controls.modeTree,"RIGHT"}, {4, 0, 72, 20}, "Skills", function()
+	self.controls.modeSkills = new("ButtonControl", {"LEFT",self.controls.modeTree,"RIGHT"}, {4, 0, 72, 20}, T("Skills"), function()
 		self.viewMode = "SKILLS"
 	end)
 	self.controls.modeSkills.locked = function() return self.viewMode == "SKILLS" end
-	self.controls.modeItems = new("ButtonControl", {"LEFT",self.controls.modeSkills,"RIGHT"}, {4, 0, 72, 20}, "Items", function()
+	self.controls.modeItems = new("ButtonControl", {"LEFT",self.controls.modeSkills,"RIGHT"}, {4, 0, 72, 20}, T("Items"), function()
 		self.viewMode = "ITEMS"
 	end)
 	self.controls.modeItems.locked = function() return self.viewMode == "ITEMS" end
-	self.controls.modeCalcs = new("ButtonControl", {"LEFT",self.controls.modeItems,"RIGHT"}, {4, 0, 72, 20}, "Calcs", function()
+	self.controls.modeCalcs = new("ButtonControl", {"LEFT",self.controls.modeItems,"RIGHT"}, {4, 0, 72, 20}, T("Calcs"), function()
 		self.viewMode = "CALCS"
 	end)
 	self.controls.modeCalcs.locked = function() return self.viewMode == "CALCS" end
-	self.controls.modeParty = new("ButtonControl", {"TOPLEFT",self.anchorSideBar,"TOPLEFT"}, {0, 52, 72, 20}, "Party", function()
+	self.controls.modeParty = new("ButtonControl", {"TOPLEFT",self.anchorSideBar,"TOPLEFT"}, {0, 52, 72, 20}, T("Party"), function()
 		self.viewMode = "PARTY"
 	end)
 	self.controls.modeParty.locked = function() return self.viewMode == "PARTY" end
-	self.controls.modeCompare = new("ButtonControl", {"LEFT",self.controls.modeParty,"RIGHT"}, {4, 0, 72, 20}, "Compare", function()
+	self.controls.modeCompare = new("ButtonControl", {"LEFT",self.controls.modeParty,"RIGHT"}, {4, 0, 72, 20}, T("Compare"), function()
 		self.viewMode = "COMPARE"
 	end)
 	self.controls.modeCompare.locked = function() return self.viewMode == "COMPARE" end
 	-- Skills
-	self.controls.mainSkillLabel = new("LabelControl", {"TOPLEFT",self.anchorSideBar,"TOPLEFT"}, {0, 80, 300, 16}, "^7Main Skill:")
+	self.controls.mainSkillLabel = new("LabelControl", {"TOPLEFT",self.anchorSideBar,"TOPLEFT"}, {0, 80, 300, 16}, "^7"..T("Main Skill:"))
 	self.controls.mainSocketGroup = new("DropDownControl", {"TOPLEFT",self.controls.mainSkillLabel,"BOTTOMLEFT"}, {0, 2, 300, 18}, nil, function(index, value)
 		self.mainSocketGroup = index
 		self.modFlag = true
@@ -387,7 +387,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		self.modFlag = true
 		self.buildFlag = true
 	end)
-	self.controls.mainSkillStageCountLabel = new("LabelControl", {"TOPLEFT",self.controls.mainSkillPart,"BOTTOMLEFT",true}, {0, 3, 0, 16}, "^7Stages:") {
+	self.controls.mainSkillStageCountLabel = new("LabelControl", {"TOPLEFT",self.controls.mainSkillPart,"BOTTOMLEFT",true}, {0, 3, 0, 16}, "^7"..T("Stages:")) {
 		shown = function()
 			return self.controls.mainSkillStageCount:IsShown()
 		end,
@@ -399,7 +399,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		self.modFlag = true
 		self.buildFlag = true
 	end)
-	self.controls.mainSkillMineCountLabel = new("LabelControl", {"TOPLEFT",self.controls.mainSkillStageCountLabel,"BOTTOMLEFT",true}, {0, 3, 0, 16}, "^7Active Mines:") {
+	self.controls.mainSkillMineCountLabel = new("LabelControl", {"TOPLEFT",self.controls.mainSkillStageCountLabel,"BOTTOMLEFT",true}, {0, 3, 0, 16}, "^7"..T("Active Mines:")) {
 		shown = function()
 			return self.controls.mainSkillMineCount:IsShown()
 		end,
@@ -449,13 +449,13 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		if value.itemSetId then
 			self.itemsTab:AddItemSetTooltip(tooltip, self.itemsTab.itemSets[value.itemSetId])
 			tooltip:AddSeparator(14)
-			tooltip:AddLine(14, colorCodes.TIP.."Tip: You can drag items from the Items tab onto this dropdown to equip them onto the minion.")
+			tooltip:AddLine(14, colorCodes.TIP..T("Tip: You can drag items from the Items tab onto this dropdown to equip them onto the minion."))
 		end
 	end
-	self.controls.mainSkillMinionLibrary = new("ButtonControl", {"LEFT",self.controls.mainSkillMinion,"RIGHT"}, {2, 0, 120, 18}, "Manage Spectres...", function()
+	self.controls.mainSkillMinionLibrary = new("ButtonControl", {"LEFT",self.controls.mainSkillMinion,"RIGHT"}, {2, 0, 120, 18}, T("Manage Spectres..."), function()
 		self:OpenSpectreLibrary("spectre")
 	end)
-	self.controls.mainSkillBeastLibrary = new("ButtonControl", {"LEFT",self.controls.mainSkillMinion,"RIGHT"}, {2, 0, 120, 18}, "Manage Beasts...", function()
+	self.controls.mainSkillBeastLibrary = new("ButtonControl", {"LEFT",self.controls.mainSkillMinion,"RIGHT"}, {2, 0, 120, 18}, T("Manage Beasts..."), function()
 		self:OpenSpectreLibrary("beast")
 	end)
 	self.controls.mainSkillMinionSkill = new("DropDownControl", {"TOPLEFT",self.controls.mainSkillMinion,"BOTTOMLEFT",true}, {0, 2, 200, 16}, nil, function(index, value)
@@ -490,7 +490,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		if #self.controls.warnings.lines > 0 then
 			local count = 0
 			for _ in pairs(self.controls.warnings.lines) do count = count + 1 end
-			control.str = string.format(colorCodes.NEGATIVE.."%d Warnings", count)
+			control.str = colorCodes.NEGATIVE..T("{1} Warnings", count)
 			local x, y = control:GetPos()
 			local width, height = control:GetSize()
 			DrawString(x, y + 2, "LEFT", 16, "FIXED", control.str)
@@ -615,10 +615,10 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 end
 
 function buildMode:SyncLoadouts()
-	self.controls.buildLoadouts.list = {"No Loadouts"}
+	self.controls.buildLoadouts.list = {T("No Loadouts")}
 	self.loadoutsList = {}
 
-	local filteredList = {"^7^7Loadouts:"}
+	local filteredList = {"^7^7"..T("Loadouts:")}
 	local filteredSpecs = {}
 	local treeList = {}
 	local itemList = {}
@@ -713,9 +713,9 @@ function buildMode:SyncLoadouts()
 
 	-- giving the options unique formatting so it can not match with user-created sets
 	t_insert(filteredList, "^7^7-----")
-	t_insert(filteredList, "^7^7Manage")
-	t_insert(filteredList, "^7^7Sync")
-	t_insert(filteredList, "^7^7Help >>")
+	t_insert(filteredList, "^7^7"..T("Manage"))
+	t_insert(filteredList, "^7^7"..T("Sync"))
+	t_insert(filteredList, "^7^7"..T("Help >>"))
 
 	if #filteredList > 0 then
 		self.controls.buildLoadouts.list = filteredList
@@ -1020,42 +1020,43 @@ function buildMode:EstimatePlayerProgress()
 		-- Ascendancy points for lab
 		-- this is a recommendation for beginners who are using Path of Building for the first time and trying to map out progress in PoB
 		local labSuggest = level < 33 and ""
-			or level < 55 and "\nLabyrinth: Normal Lab"
-			or level < 68 and "\nLabyrinth: Cruel Lab"
-			or level < 75 and "\nLabyrinth: Merciless Lab"
-			or level < 90 and "\nLabyrinth: Uber Lab"
+			or level < 55 and "\n"..T("Labyrinth: Normal Lab")
+			or level < 68 and "\n"..T("Labyrinth: Cruel Lab")
+			or level < 75 and "\n"..T("Labyrinth: Merciless Lab")
+			or level < 90 and "\n"..T("Labyrinth: Uber Lab")
 			or ""
 
 		local normalPassives = PointsUsed - m_min(weaponSet1Used, weaponSet2Used)
-		if normalPassives > usedMax then InsertIfNew(self.controls.warnings.lines, "You have too many passive points allocated") end
-		if AscUsed > ascMax then InsertIfNew(self.controls.warnings.lines, "You have too many ascendancy points allocated") end
-		if SecondaryAscUsed > secondaryAscMax then InsertIfNew(self.controls.warnings.lines, "You have too many secondary ascendancy points allocated") end
+		if normalPassives > usedMax then InsertIfNew(self.controls.warnings.lines, T("You have too many passive points allocated")) end
+		if AscUsed > ascMax then InsertIfNew(self.controls.warnings.lines, T("You have too many ascendancy points allocated")) end
+		if SecondaryAscUsed > secondaryAscMax then InsertIfNew(self.controls.warnings.lines, T("You have too many secondary ascendancy points allocated")) end
 
 		-- if you are using more than maxWeaponSets + extraWeaponSets, you are using too many weapon sets
 		local warningsWeaponSet = false
 		if weaponSet1Used > (maxWeaponSets + extraWeaponSets) then
 			warningsWeaponSet = true
-			InsertIfNew(self.controls.warnings.lines, string.format(
-				"You have allocated %d too many weapon set 1 passives",
+			InsertIfNew(self.controls.warnings.lines, T(
+				"You have allocated {1} too many weapon set 1 passives",
 				math.abs((maxWeaponSets + extraWeaponSets) - weaponSet1Used)
 			))
 		end
 		if weaponSet2Used > (maxWeaponSets + extraWeaponSets) then
 			warningsWeaponSet = true
-			InsertIfNew(self.controls.warnings.lines, string.format(
-				"You have allocated %d too many weapon set 2 passives",
+			InsertIfNew(self.controls.warnings.lines, T(
+				"You have allocated {1} too many weapon set 2 passives",
 				math.abs((maxWeaponSets + extraWeaponSets) - weaponSet2Used)
 			))
 		end
 
 		if not warningsWeaponSet and weaponSet1Used ~= weaponSet2Used then
-			InsertIfNew(self.controls.warnings.lines, string.format(
-				"You have %d Weapon set 2 passives available",
-				math.abs(weaponSet2Used - weaponSet1Used)
+			InsertIfNew(self.controls.warnings.lines, T(
+				"You have {1} Weapon set {2} passives available",
+				math.abs(weaponSet2Used - weaponSet1Used),
+				2
 			))
 		end
 
-		self.Act = act == self.maxActs and "Endgame" or "Act " .. act
+		self.Act = act == self.maxActs and T("Endgame") or T("Act {1}", act)
 
 		self.controls.pointDisplay.str = string.format(
 			"%s%3d / %3d %s%2d / %2d %s%2d / %2d   %s%d / %d",
@@ -1068,10 +1069,10 @@ function buildMode:EstimatePlayerProgress()
 			AscUsed > ascMax and colorCodes.NEGATIVE or "^7",
 			AscUsed, ascMax
 		)
-		self.controls.pointDisplay.req = string.format(
-			"Required Level: %d\nEstimated Progress:\nAct: %s\nExtra Skillpoints: %d%s",
-			level, self.Act, extra, labSuggest
-		)
+		self.controls.pointDisplay.req = T(
+			"Required Level: {1}\nEstimated Progress:\nAct: {2}\nExtra Skillpoints: {3}",
+			level, self.Act, extra
+		)..labSuggest
 	end
 end
 
@@ -1419,44 +1420,44 @@ end
 function buildMode:OpenConversionPopup()
 	local controls = { }
 	local currentVersion = treeVersions[latestTreeVersion].display
-	controls.note = new("LabelControl", nil, {0, 20, 0, 16}, colorCodes.TIP..[[
+	controls.note = new("LabelControl", nil, {0, 20, 0, 16}, colorCodes.TIP..T[[
 Info:^7 You are trying to load a build created for a version of Path of Exile that is
 not supported by us. You will have to convert it to the current game version to load it.
 To use a build newer than the current supported game version, you may have to update.
 To use a build older than the current supported game version, we recommend loading it
 in an older version of Path of Building Community instead.
 ]])
-	controls.label = new("LabelControl", nil, {0, 110, 0, 16}, colorCodes.WARNING..[[
+	controls.label = new("LabelControl", nil, {0, 110, 0, 16}, colorCodes.WARNING..T[[
 Warning:^7 Converting a build to a different game version may have side effects.
 For example, if the passive tree has changed, then some passives may be deallocated.
 You should create a backup copy of the build before proceeding.
 ]])
-	controls.convert = new("ButtonControl", nil, {-40, 170, 120, 20}, "Convert to ".. currentVersion, function()
+	controls.convert = new("ButtonControl", nil, {-40, 170, 120, 20}, T("Convert to {1}", currentVersion), function()
 		main:ClosePopup()
 		self:Shutdown()
 		self:Init(self.dbFileName, self.buildName, nil, true)
 	end)
-	controls.cancel = new("ButtonControl", nil, {60, 170, 70, 20}, "Cancel", function()
+	controls.cancel = new("ButtonControl", nil, {60, 170, 70, 20}, T("Cancel"), function()
 		main:ClosePopup()
 		self:CloseBuild()
 	end)
-	main:OpenPopup(580, 200, "Game Version", controls, "convert", nil, "cancel")
+	main:OpenPopup(580, 200, T("Game Version"), controls, "convert", nil, "cancel")
 end
 
 function buildMode:OpenSavePopup(mode)
 	local modeDesc = {
-		["LIST"] = "now?",
-		["EXIT"] = "before exiting?",
-		["UPDATE"] = "before updating?",
+		["LIST"] = T("now?"),
+		["EXIT"] = T("before exiting?"),
+		["UPDATE"] = T("before updating?"),
 	}
 	local controls = { }
-	controls.label = new("LabelControl", nil, {0, 20, 0, 16}, "^7This build has unsaved changes.\nDo you want to save them "..modeDesc[mode])
-	controls.save = new("ButtonControl", nil, {-90, 70, 80, 20}, "Save", function()
+	controls.label = new("LabelControl", nil, {0, 20, 0, 16}, "^7"..T("This build has unsaved changes.\nDo you want to save them {1}", modeDesc[mode]))
+	controls.save = new("ButtonControl", nil, {-90, 70, 80, 20}, T("Save"), function()
 		main:ClosePopup()
 		self.actionOnSave = mode
 		self:SaveDBFile()
 	end)
-	controls.noSave = new("ButtonControl", nil, {0, 70, 80, 20}, "Don't Save", function()
+	controls.noSave = new("ButtonControl", nil, {0, 70, 80, 20}, T("Don't Save"), function()
 		main:ClosePopup()
 		if mode == "LIST" then
 			self:CloseBuild()
@@ -1466,10 +1467,10 @@ function buildMode:OpenSavePopup(mode)
 			launch:ApplyUpdate(launch.updateAvailable)
 		end
 	end)
-	controls.close = new("ButtonControl", nil, {90, 70, 80, 20}, "Cancel", function()
+	controls.close = new("ButtonControl", nil, {90, 70, 80, 20}, T("Cancel"), function()
 		main:ClosePopup()
 	end)
-	main:OpenPopup(300, 100, "Save Changes", controls)
+	main:OpenPopup(300, 100, T("Save Changes"), controls)
 end
 
 function buildMode:OpenSaveAsPopup()
@@ -1489,13 +1490,13 @@ function buildMode:OpenSaveAsPopup()
 			end
 		end
 	end
-	controls.label = new("LabelControl", nil, {0, 20, 0, 16}, "^7Enter new build name:")
+	controls.label = new("LabelControl", nil, {0, 20, 0, 16}, "^7"..T("Enter new build name:"))
 	controls.edit = new("EditControl", nil, {0, 40, 450, 20},
 	(self.buildName or self.dbFileName):gsub("[\\/:%*%?\"<>|%c]", "-"), nil, "\\/:%*%?\"<>|%c", 100, function(buf)
 		updateBuildName()
 	end)
-	controls.folderLabel = new("LabelControl", {"TOPLEFT",nil,"TOPLEFT"}, {10, 70, 0, 16}, "^7Folder:")
-	controls.newFolder = new("ButtonControl", {"TOPLEFT",nil,"TOPLEFT"}, {100, 67, 94, 20}, "New Folder...", function()
+	controls.folderLabel = new("LabelControl", {"TOPLEFT",nil,"TOPLEFT"}, {10, 70, 0, 16}, "^7"..T("Folder:"))
+	controls.newFolder = new("ButtonControl", {"TOPLEFT",nil,"TOPLEFT"}, {100, 67, 94, 20}, T("New Folder..."), function()
 		main:OpenNewFolderPopup(main.buildPath..controls.folder.subPath, function(newFolderName)
 			if newFolderName then
 				controls.folder:OpenFolder(newFolderName)
@@ -1505,7 +1506,7 @@ function buildMode:OpenSaveAsPopup()
 	controls.folder = new("FolderListControl", nil, {0, 115, 450, 100}, self.dbFileSubPath, function(subPath)
 		updateBuildName()
 	end)
-	controls.save = new("ButtonControl", nil, {-45, 225, 80, 20}, "Save", function()
+	controls.save = new("ButtonControl", nil, {-45, 225, 80, 20}, T("Save"), function()
 		main:ClosePopup()
 		self.dbFileName = newFileName
 		self.buildName = newBuildName
@@ -1513,7 +1514,7 @@ function buildMode:OpenSaveAsPopup()
 		self:SaveDBFile()
 		self.spec:SetWindowTitleWithBuildClass()
 	end)
-	controls.close = new("ButtonControl", nil, {45, 225, 80, 20}, "Cancel", function()
+	controls.close = new("ButtonControl", nil, {45, 225, 80, 20}, T("Cancel"), function()
 		main:ClosePopup()
 		self.actionOnSave = nil
 	end)
@@ -1525,7 +1526,7 @@ function buildMode:OpenSaveAsPopup()
 		controls.save.enabled = false
 	end
 
-	main:OpenPopup(470, 255, self.dbFileName and "Save As" or "Save", controls, "save", "edit", "close")
+	main:OpenPopup(470, 255, self.dbFileName and T("Save As") or T("Save"), controls, "save", "edit", "close")
 end
 
 -- Open the spectre library popup
@@ -1942,7 +1943,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 	if controls.warnings then controls.warnings.shown = #controls.warnings.lines > 0 end
 	controls.statSet.shown = false
 	if #controls.mainSocketGroup.list == 0 then
-		controls.mainSocketGroup.list[1] = { val = 1, label = "<No skills added yet>" }
+		controls.mainSocketGroup.list[1] = { val = 1, label = T("<No skills added yet>") }
 		controls.mainSkill.shown = false
 		controls.mainSkillPart.shown = false
 		controls.mainSkillMineCount.shown = false
@@ -2012,7 +2013,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 						for _, itemSetId in ipairs(self.itemsTab.itemSetOrderList) do
 							local itemSet = self.itemsTab.itemSets[itemSetId]
 							t_insert(controls.mainSkillMinion.list, {
-								label = itemSet.title or "Default Item Set",
+								label = itemSet.title or T("Default Item Set"),
 								itemSetId = itemSetId,
 							})
 						end
@@ -2062,7 +2063,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 							controls.mainSkillMinionSkillStatSet.enabled = #controls.mainSkillMinionSkillStatSet.list > 1
 						end
 					else
-						t_insert(controls.mainSkillMinion.list, "<No spectres in build>")
+						t_insert(controls.mainSkillMinion.list, T("<No spectres in build>"))
 					end
 				end
 			end
@@ -2150,7 +2151,7 @@ function buildMode:AddDisplayStatList(statList, actor)
 						end
 						t_insert(statBoxList, {
 							height = 16,
-							labelColor..statData.label..":",
+							labelColor..T(statData.label)..":",
 							self:FormatStat(statData, statVal, overCapStatVal, colorOverride),
 						})
 					end
@@ -2163,7 +2164,7 @@ function buildMode:AddDisplayStatList(statList, actor)
 				end
 			elseif statData.label and statData.condFunc and statData.condFunc(actor.output) then
 				t_insert(statBoxList, {
-					height = 16, labelColor..statData.label..":",
+					height = 16, labelColor..T(statData.label)..":",
 					"^7"..actor.output[statData.labelStat].."%^x808080" .. " (" .. statData.val  .. ")",})
 			elseif not statBoxList[#statBoxList] or statBoxList[#statBoxList][1] then
 				t_insert(statBoxList, { height = 6 })
@@ -2288,7 +2289,7 @@ function buildMode:CompareStatList(tooltip, statList, actor, baseOutput, compare
 
 				valStr = formatNumSep(valStr)
 
-				local line = s_format("%s%s %s", color, valStr, statData.label)
+				local line = s_format("%s%s %s", color, valStr, T(statData.label))
 				local pcPerPt = ""
 				if statData.compPercent and statVal1 ~= 0 and statVal2 ~= 0 then
 					local pc = statVal1 / statVal2 * 100 - 100
@@ -2314,11 +2315,11 @@ end
 function buildMode:AddStatComparesToTooltip(tooltip, baseOutput, compareOutput, header, nodeCount)
 	local count = 0
 	if self.calcsTab.mainEnv.player.mainSkill.minion and baseOutput.Minion and compareOutput.Minion then
-		count = count + self:CompareStatList(tooltip, self.minionDisplayStats, self.calcsTab.mainEnv.minion, baseOutput.Minion, compareOutput.Minion, header.."\n^7Minion:", nodeCount)
+		count = count + self:CompareStatList(tooltip, self.minionDisplayStats, self.calcsTab.mainEnv.minion, baseOutput.Minion, compareOutput.Minion, header.."\n^7"..T("Minion:"), nodeCount)
 		if count > 0 then
-			header = "^7Player:"
+			header = "^7"..T("Player:")
 		else
-			header = header.."\n^7Player:"
+			header = header.."\n^7"..T("Player:")
 		end
 	end
 	count = count + self:CompareStatList(tooltip, self.displayStats, self.calcsTab.mainEnv.player, baseOutput, compareOutput, header, nodeCount)
@@ -2331,9 +2332,9 @@ do
 	function buildMode:AddRequirementsToTooltip(tooltip, level, str, dex, int, strBase, dexBase, intBase)
 		if level and level > 0 then
 			if tooltip.tooltipHeader ~= "GEM" then
-				t_insert(req, s_format("^x7F7F7FLevel %s%d", main:StatColor(level, nil, self.characterLevel), level))
+				t_insert(req, s_format("^x7F7F7F"..T("Level").." %s%d", main:StatColor(level, nil, self.characterLevel), level))
 			else
-				t_insert(req, s_format("^7Level %s%d", main:StatColor(level, nil, self.characterLevel), level))
+				t_insert(req, s_format("^7"..T("Level").." %s%d", main:StatColor(level, nil, self.characterLevel), level))
 			end
 		end
 		-- Convert normal attributes to Omni attributes
@@ -2352,22 +2353,22 @@ do
 		else
 			local attrTextColor = (tooltip.tooltipHeader == "GEM") and "^7" or "^x7F7F7F"
 			if str and (str > 7 or str > self.calcsTab.mainOutput.Str) then
-				t_insert(req, s_format("%s%d %s%s", main:StatColor(str, strBase, self.calcsTab.mainOutput.Str), str, attrTextColor, level and "Str" or "Strength"))
+				t_insert(req, s_format("%s%d %s%s", main:StatColor(str, strBase, self.calcsTab.mainOutput.Str), str, attrTextColor, level and T("Str") or T("Strength")))
 			end
 			if dex and (dex > 7 or dex > self.calcsTab.mainOutput.Dex) then
-				t_insert(req, s_format("%s%d %s%s", main:StatColor(dex, dexBase, self.calcsTab.mainOutput.Dex), dex, attrTextColor, level and "Dex" or "Dexterity"))
+				t_insert(req, s_format("%s%d %s%s", main:StatColor(dex, dexBase, self.calcsTab.mainOutput.Dex), dex, attrTextColor, level and T("Dex") or T("Dexterity")))
 			end
 			if int and (int > 7 or int > self.calcsTab.mainOutput.Int) then
-				t_insert(req, s_format("%s%d %s%s", main:StatColor(int, intBase, self.calcsTab.mainOutput.Int), int, attrTextColor, level and "Int" or "Intelligence"))
+				t_insert(req, s_format("%s%d %s%s", main:StatColor(int, intBase, self.calcsTab.mainOutput.Int), int, attrTextColor, level and T("Int") or T("Intelligence")))
 			end
 		end
 		if req[1] then
 			local fontSizeBig = main.showFlavourText and 18 or 16
 			if tooltip.tooltipHeader ~= "GEM" then
-				tooltip:AddLine(fontSizeBig, "^x7F7F7FRequires "..table.concat(req, "^x7F7F7F, "), "FONTIN SC")
+				tooltip:AddLine(fontSizeBig, "^x7F7F7F"..T("Requires").." "..table.concat(req, "^x7F7F7F, "), "FONTIN SC")
 				tooltip:AddSeparator(10)
 			else
-				tooltip:AddLine(fontSizeBig, "   ^x7F7F7FRequires: "..table.concat(req, "^7, "), "FONTIN SC")
+				tooltip:AddLine(fontSizeBig, "   ^x7F7F7F"..T("Requires:").." "..table.concat(req, "^7, "), "FONTIN SC")
 			end
 		end
 		wipeTable(req)

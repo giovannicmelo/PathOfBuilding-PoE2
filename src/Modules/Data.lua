@@ -209,6 +209,18 @@ function data.powerStatList.GetFromOutput(output, statTable, skipTransform)
 	end
 	return getEntry()
 end
+
+---Returns the label of a power stat in the current language, for display only.
+---The English label stays in the table, because it is compared and saved.
+---@param statTable PowerStat Table with stats as in data.powerStatList
+---@return string
+function data.powerStatList.GetLabel(statTable)
+	local minionLabel = statTable.label:match("^Minion (.+)")
+	if minionLabel then
+		return T("Minion {1}", T(minionLabel))
+	end
+	return T(statTable.label)
+end
 -- these stats don't exist on minions or generally don't exist on both player and minion
 local minionNonApplicableStats = {
 	AverageDamage = true,

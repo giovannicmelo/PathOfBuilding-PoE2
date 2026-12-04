@@ -15,6 +15,14 @@ end
 
 function formatCalcStr(str, actor, colData)
 	if not actor then return "" end
+	-- Plain header cells ("Physical:", or a colour code followed by text) are translated; cells with placeholders are not
+	if not str:find("{", 1, true) then
+		local colour, text = str:match("^(%^x%x%x%x%x%x%x)(.*)$")
+		if not colour then
+			colour, text = str:match("^(%^%d)(.*)$")
+		end
+		return colour and colour..T(text) or T(str)
+	end
 	str = str:gsub("{output:([%a%.:]+)}", function(c)
 		local ns, var = c:match("^(%a+)%.(%a+)$")
 		if ns then

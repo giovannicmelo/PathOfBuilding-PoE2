@@ -74,7 +74,7 @@ function PassiveSpecListClass:GetRowValue(column, index, spec)
 	if column == 1 then
 		local used = spec:CountAllocNodes()
 		return (spec.treeVersion ~= latestTreeVersion and ("["..treeVersions[spec.treeVersion].display.."] ") or "")
-			.. (spec.title or "Default") 
+			.. DisplaySetTitle(spec.title) 
 			.. " (" .. (spec.curAscendClassName ~= "None" and spec.curAscendClassName or spec.curClassName) .. ", " .. used .. " points)" 
 			.. (index == self.treeTab.activeSpec and "  ^9(Current)" or "")
 	end
@@ -122,7 +122,7 @@ function PassiveSpecListClass:UpdateItemsTabPassiveTreeDropdown()
 	local secondarySpecList = self.treeTab.build.itemsTab.controls.specSelect
 	local newSpecList = { }
 	for i = 1, #self.list do
-		newSpecList[i] = self.list[i].title or "Default"
+		newSpecList[i] = DisplaySetTitle(self.list[i].title)
 	end
 	secondarySpecList:SetList(newSpecList)
 	secondarySpecList.selIndex = self.treeTab.activeSpec

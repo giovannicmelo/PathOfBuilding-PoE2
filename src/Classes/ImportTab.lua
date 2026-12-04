@@ -28,13 +28,13 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 
 
 	self.charImportMode = "AUTHENTICATION"
-	self.charImportStatus = colorCodes.WARNING.."Not authenticated"
-	self.controls.sectionCharImport = new("SectionControl", {"TOPLEFT",self,"TOPLEFT"}, {10, 18, 650, 200}, "Character Import")
+	self.charImportStatus = colorCodes.WARNING..T("Not authenticated")
+	self.controls.sectionCharImport = new("SectionControl", {"TOPLEFT",self,"TOPLEFT"}, {10, 18, 650, 200}, T("Character Import"))
 	self.controls.charImportStatusLabel = new("LabelControl", {"TOPLEFT",self.controls.sectionCharImport,"TOPLEFT"}, {6, 14, 200, 16}, function()
-		return "^7Character import status: "..(type(self.charImportStatus) == "function" and self.charImportStatus() or self.charImportStatus)
+		return "^7"..T("Character import status:").." "..(type(self.charImportStatus) == "function" and self.charImportStatus() or self.charImportStatus)
 	end)
 
-	self.controls.logoutApiButton = new("ButtonControl", {"TOPLEFT",self.controls.charImportStatusLabel,"TOPRIGHT"}, {4, 0, 180, 16}, "^7Logout from Path of Exile API", function()
+	self.controls.logoutApiButton = new("ButtonControl", {"TOPLEFT",self.controls.charImportStatusLabel,"TOPRIGHT"}, {4, 0, 180, 16}, "^7"..T("Logout from Path of Exile API"), function()
 		main.lastToken = nil
 		main.api.authToken = nil
 		main.lastRefreshToken = nil
@@ -43,7 +43,7 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 		main.api.tokenExpiry = nil
 		main:SaveSettings()
 		self.charImportMode = "AUTHENTICATION"
-		self.charImportStatus = colorCodes.WARNING.."Not authenticated"
+		self.charImportStatus = colorCodes.WARNING..T("Not authenticated")
 	end)
 	self.controls.logoutApiButton.shown = function()
 		return (self.charImportMode == "SELECTCHAR" or self.charImportMode == "GETACCOUNTNAME") and main.api.authToken ~= nil
@@ -53,11 +53,11 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 	self.controls.sectionCharImport.height = function() return self.charImportMode == "AUTHENTICATION" and 60 or 200 end
 
 	-- Stage: Authenticate
-	self.controls.authenticateButton = new("ButtonControl", {"TOPLEFT",self.controls.characterImportAnchor,"TOPLEFT"}, {0, 0, 200, 16}, "^7Authorize with Path of Exile", function()
+	self.controls.authenticateButton = new("ButtonControl", {"TOPLEFT",self.controls.characterImportAnchor,"TOPLEFT"}, {0, 0, 200, 16}, "^7"..T("Authorize with Path of Exile"), function()
 		main.api:FetchAuthToken(function(_, errCode)
 			if main.api.authToken then
 				self.charImportMode = "GETACCOUNTNAME"
-				self.charImportStatus = "Authenticated"
+				self.charImportStatus = T("Authenticated")
 
 				main.lastToken = main.api.authToken
 				main.lastRefreshToken = main.api.refreshToken
@@ -65,36 +65,36 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 				main:SaveSettings()
 				self:DownloadCharacterList()
 			elseif errCode and errCode ~= main.api.ERROR_NO_AUTH then
-				self.charImportStatus = colorCodes.NEGATIVE .. "Authentication failed: " .. errCode
+				self.charImportStatus = colorCodes.NEGATIVE .. T("Authentication failed: {1}", errCode)
 			else
-				self.charImportStatus = colorCodes.WARNING.."Not authenticated"
+				self.charImportStatus = colorCodes.WARNING..T("Not authenticated")
 			end
 		end)
 		local clickTime = os.time()
-		self.charImportStatus = function() return "Logging in... (" .. m_max(0, (clickTime + 30) - os.time()) .. ")" end
+		self.charImportStatus = function() return T("Logging in... ({1})", m_max(0, (clickTime + 30) - os.time())) end
 	end)
 	self.controls.authenticateButton.shown = function()
 		return self.charImportMode == "AUTHENTICATION"
 	end
 
 	-- Stage: fetch characters
-	self.controls.accountNameHeader = new("LabelControl", {"TOPLEFT",self.controls.characterImportAnchor,"TOPLEFT"}, {0, 0, 200, 16}, "^7To start importing a character, select your character's realm:")
+	self.controls.accountNameHeader = new("LabelControl", {"TOPLEFT",self.controls.characterImportAnchor,"TOPLEFT"}, {0, 0, 200, 16}, "^7"..T("To start importing a character, select your character's realm:"))
 	self.controls.accountNameHeader.shown = function()
 		return self.charImportMode == "GETACCOUNTNAME"
 	end
 	self.controls.accountRealm = new("DropDownControl", {"TOPLEFT",self.controls.accountNameHeader,"BOTTOMLEFT"}, {0, 4, 60, 20}, realmList)
 	self.controls.accountRealm:SelByValue(main.lastRealm or "PC", "id")
 
-	self.controls.accountNameGo = new("ButtonControl", {"LEFT",self.controls.accountNameHeader,"RIGHT"}, {8, 0, 60, 20}, "Start", function()
+	self.controls.accountNameGo = new("ButtonControl", {"LEFT",self.controls.accountNameHeader,"RIGHT"}, {8, 0, 60, 20}, T("Start"), function()
 		self:DownloadCharacterList()
 	end)
 
 	-- Stage: select character and import data
-	self.controls.charSelectHeader = new("LabelControl", {"TOPLEFT",self.controls.sectionCharImport,"TOPLEFT"}, {6, 40, 200, 16}, "^7Choose character to import data from:")
+	self.controls.charSelectHeader = new("LabelControl", {"TOPLEFT",self.controls.sectionCharImport,"TOPLEFT"}, {6, 40, 200, 16}, "^7"..T("Choose character to import data from:"))
 	self.controls.charSelectHeader.shown = function()
 		return self.charImportMode == "SELECTCHAR" or self.charImportMode == "IMPORTING"
 	end
-	self.controls.charSelectLeagueLabel = new("LabelControl", {"TOPLEFT",self.controls.charSelectHeader,"BOTTOMLEFT"}, {0, 6, 0, 14}, "^7League:")
+	self.controls.charSelectLeagueLabel = new("LabelControl", {"TOPLEFT",self.controls.charSelectHeader,"BOTTOMLEFT"}, {0, 6, 0, 14}, "^7"..T("League:"))
 	self.controls.charSelectLeague = new("DropDownControl", {"LEFT",self.controls.charSelectLeagueLabel,"RIGHT"}, {4, 0, 150, 18}, nil, function(index, value)
 		self:BuildCharacterList(value.league)
 	end)
@@ -102,10 +102,10 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 	self.controls.charSelect.enabled = function()
 		return self.charImportMode == "SELECTCHAR"
 	end
-	self.controls.charImportHeader = new("LabelControl", {"TOPLEFT",self.controls.charSelect,"BOTTOMLEFT"}, {0, 16, 200, 16}, "^7Import:")
-	self.controls.charImportTree = new("ButtonControl", {"LEFT",self.controls.charImportHeader, "RIGHT"}, {8, 0, 170, 20}, "Passive Tree and Jewels", function()
+	self.controls.charImportHeader = new("LabelControl", {"TOPLEFT",self.controls.charSelect,"BOTTOMLEFT"}, {0, 16, 200, 16}, "^7"..T("Import:"))
+	self.controls.charImportTree = new("ButtonControl", {"LEFT",self.controls.charImportHeader, "RIGHT"}, {8, 0, 170, 20}, T("Passive Tree and Jewels"), function()
 		if self.build.spec:CountAllocNodes() > 0 then
-			main:OpenConfirmPopup("Character Import", "Importing the passive tree will overwrite your current tree.", "Import", function()
+			main:OpenConfirmPopup(T("Character Import"), T("Importing the passive tree will overwrite your current tree."), T("Import"), function()
 				self:DownloadPassiveTree()
 			end)
 		else
@@ -115,32 +115,32 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 	self.controls.charImportTree.enabled = function()
 		return self.charImportMode == "SELECTCHAR"
 	end
-	self.controls.charImportTreeClearJewels = new("CheckBoxControl", {"LEFT",self.controls.charImportTree,"RIGHT"}, {90, 0, 18}, "Delete jewels:", nil, "Delete all existing jewels when importing.", true)
-	self.controls.charImportItems = new("ButtonControl", {"LEFT",self.controls.charImportTree, "LEFT"}, {0, 36, 110, 20}, "Items and Skills", function()
+	self.controls.charImportTreeClearJewels = new("CheckBoxControl", {"LEFT",self.controls.charImportTree,"RIGHT"}, {90, 0, 18}, T("Delete jewels:"), nil, T("Delete all existing jewels when importing."), true)
+	self.controls.charImportItems = new("ButtonControl", {"LEFT",self.controls.charImportTree, "LEFT"}, {0, 36, 110, 20}, T("Items and Skills"), function()
 		self:DownloadItems()
 	end)
 	self.controls.charImportItems.enabled = function()
 		return self.charImportMode == "SELECTCHAR"
 	end
-	self.controls.charImportItemsClearSkills = new("CheckBoxControl", {"LEFT",self.controls.charImportItems,"RIGHT"}, {85, 0, 18}, "Delete skills:", nil, "Delete all existing skills when importing.", true)
-	self.controls.charImportItemsClearItems = new("CheckBoxControl", {"LEFT",self.controls.charImportItems,"RIGHT"}, {220, 0, 18}, "Delete equipment:", nil, "Delete all equipped items when importing.", true)
-	self.controls.charImportItemsIgnoreWeaponSwap = new("CheckBoxControl", {"LEFT",self.controls.charImportItems,"RIGHT"}, {380, 0, 18}, "Ignore weapon swap:", nil, "Ignore items and skills in weapon swap.", false)
+	self.controls.charImportItemsClearSkills = new("CheckBoxControl", {"LEFT",self.controls.charImportItems,"RIGHT"}, {85, 0, 18}, T("Delete skills:"), nil, T("Delete all existing skills when importing."), true)
+	self.controls.charImportItemsClearItems = new("CheckBoxControl", {"LEFT",self.controls.charImportItems,"RIGHT"}, {220, 0, 18}, T("Delete equipment:"), nil, T("Delete all equipped items when importing."), true)
+	self.controls.charImportItemsIgnoreWeaponSwap = new("CheckBoxControl", {"LEFT",self.controls.charImportItems,"RIGHT"}, {380, 0, 18}, T("Ignore weapon swap:"), nil, T("Ignore items and skills in weapon swap."), false)
 
 	-- Build import/export
-	self.controls.sectionBuild = new("SectionControl", {"TOPLEFT",self.controls.sectionCharImport,"BOTTOMLEFT",true}, {0, 18, 650, 182}, "Build Sharing")
-	self.controls.generateCodeLabel = new("LabelControl", {"TOPLEFT",self.controls.sectionBuild,"TOPLEFT"}, {6, 14, 0, 16}, "^7Generate a code to share this build with other Path of Building users:")
-	self.controls.generateCode = new("ButtonControl", {"LEFT",self.controls.generateCodeLabel,"RIGHT"}, {4, 0, 80, 20}, "Generate", function()
+	self.controls.sectionBuild = new("SectionControl", {"TOPLEFT",self.controls.sectionCharImport,"BOTTOMLEFT",true}, {0, 18, 650, 182}, T("Build Sharing"))
+	self.controls.generateCodeLabel = new("LabelControl", {"TOPLEFT",self.controls.sectionBuild,"TOPLEFT"}, {6, 14, 0, 16}, "^7"..T("Generate a code to share this build with other Path of Building users:"))
+	self.controls.generateCode = new("ButtonControl", {"LEFT",self.controls.generateCodeLabel,"RIGHT"}, {4, 0, 80, 20}, T("Generate"), function()
 		self.controls.generateCodeOut:SetText(common.base64.encode(Deflate(self.build:SaveDB("code"))):gsub("+","-"):gsub("/","_"))
 	end)
-	self.controls.enablePartyExportBuffs = new("CheckBoxControl", {"LEFT",self.controls.generateCode,"RIGHT"}, {100, 0, 18}, "Export Support", function(state)
+	self.controls.enablePartyExportBuffs = new("CheckBoxControl", {"LEFT",self.controls.generateCode,"RIGHT"}, {100, 0, 18}, T("Export Support"), function(state)
 		self.build.partyTab.enableExportBuffs = state
 		self.build.buildFlag = true
-	end, "This is for party play, to export support character, it enables the exporting of auras, curses and modifiers to the enemy", false)
-	self.controls.generateCodeOut = new("EditControl", {"TOPLEFT",self.controls.generateCodeLabel,"BOTTOMLEFT"}, {0, 8, 250, 20}, "", "Code", "%Z")
+	end, T("This is for party play, to export support character, it enables the exporting of auras, curses and modifiers to the enemy"), false)
+	self.controls.generateCodeOut = new("EditControl", {"TOPLEFT",self.controls.generateCodeLabel,"BOTTOMLEFT"}, {0, 8, 250, 20}, "", T("Code"), "%Z")
 	self.controls.generateCodeOut.enabled = function()
 		return #self.controls.generateCodeOut.buf > 0
 	end
-	self.controls.generateCodeCopy = new("ButtonControl", {"LEFT",self.controls.generateCodeOut,"RIGHT"}, {8, 0, 60, 20}, "Copy", function()
+	self.controls.generateCodeCopy = new("ButtonControl", {"LEFT",self.controls.generateCodeOut,"RIGHT"}, {8, 0, 60, 20}, T("Copy"), function()
 		Copy(self.controls.generateCodeOut.buf)
 		self.controls.generateCodeOut:SetText("")
 	end)
@@ -165,16 +165,16 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 		self.exportWebsiteSelected = selectedWebsite.id
 	end)
 	self.controls.exportFrom:SelByValue(self.exportWebsiteSelected or main.lastExportWebsite or "Pastebin", "id")
-	self.controls.generateCodeByLink = new("ButtonControl", { "LEFT", self.controls.exportFrom, "RIGHT"}, {8, 0, 100, 20}, "Share", function()
+	self.controls.generateCodeByLink = new("ButtonControl", { "LEFT", self.controls.exportFrom, "RIGHT"}, {8, 0, 100, 20}, T("Share"), function()
 		local exportWebsite = exportWebsitesList[self.controls.exportFrom.selIndex]
 		local subScriptId = buildSites.UploadBuild(self.controls.generateCodeOut.buf, exportWebsite)
 		if subScriptId then
 			self.controls.generateCodeOut:SetText("")
-			self.controls.generateCodeByLink.label = "Creating link..."
+			self.controls.generateCodeByLink.label = T("Creating link...")
 			launch:RegisterSubScript(subScriptId, function(pasteLink, errMsg)
-				self.controls.generateCodeByLink.label = "Share"
+				self.controls.generateCodeByLink.label = T("Share")
 				if errMsg then
-					main:OpenMessagePopup(exportWebsite.id, "Error creating link:\n"..errMsg)
+					main:OpenMessagePopup(exportWebsite.id, T("Error creating link:").."\n"..errMsg)
 				else
 					self.controls.generateCodeOut:SetText(exportWebsite.codeOut..pasteLink)
 				end
@@ -197,8 +197,8 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 		end
 		return #self.controls.generateCodeOut.buf > 0
 	end
-	self.controls.generateCodeNote = new("LabelControl", {"TOPLEFT",self.controls.generateCodeOut,"BOTTOMLEFT"}, {0, 4, 0, 14}, "^7Note: this code can be very long; you can use 'Share' to shrink it.")
-	self.controls.importCodeHeader = new("LabelControl", {"TOPLEFT",self.controls.generateCodeNote,"BOTTOMLEFT"}, {0, 26, 0, 16}, "^7To import a build, enter URL or code here:")
+	self.controls.generateCodeNote = new("LabelControl", {"TOPLEFT",self.controls.generateCodeOut,"BOTTOMLEFT"}, {0, 4, 0, 14}, "^7"..T("Note: this code can be very long; you can use 'Share' to shrink it."))
+	self.controls.importCodeHeader = new("LabelControl", {"TOPLEFT",self.controls.generateCodeNote,"BOTTOMLEFT"}, {0, 26, 0, 16}, "^7"..T("To import a build, enter URL or code here:"))
 
 	local importCodeHandle = function (buf)
 		self.importCodeSite = nil
@@ -215,7 +215,7 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 			self.controls.importCodeMode.selIndex = 2
 		end
 
-		self.importCodeDetail = colorCodes.NEGATIVE.."Invalid input"
+		self.importCodeDetail = colorCodes.NEGATIVE..T("Invalid input")
 		local urlText = buf:gsub("^[%s?]+", ""):gsub("[%s?]+$", "") -- Quick Trim
 		if urlText:match("youtube%.com/redirect%?") or urlText:match("google%.com/url%?") then
 			local nested_url = urlText:gsub(".*[?&]q=([^&]+).*", "%1")
@@ -226,7 +226,7 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 			if urlText:match(buildSites.websiteList[j].matchURL) then
 				self.controls.importCodeIn.text = urlText
 				self.importCodeValid = true
-				self.importCodeDetail = colorCodes.POSITIVE.."URL is valid ("..buildSites.websiteList[j].label..")"
+				self.importCodeDetail = colorCodes.POSITIVE..T("URL is valid ({1})", buildSites.websiteList[j].label)
 				self.importCodeSite = j
 				if buf ~= urlText then
 					self.controls.importCodeIn:SetText(urlText, false)
@@ -239,20 +239,20 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 		if launch.devMode and urlText:match("^%{.*%}$") ~= nil then
 			local jsonData, _, errDecode = dkjson.decode(urlText)
 			if errDecode then
-				self.importCodeDetail = colorCodes.NEGATIVE.."Invalid JSON format (decode error)"
+				self.importCodeDetail = colorCodes.NEGATIVE..T("Invalid JSON format (decode error)")
 				return
 			end
 			if not jsonData.character then
-				self.importCodeDetail = colorCodes.NEGATIVE.."Invalid JSON format (character missing)"
+				self.importCodeDetail = colorCodes.NEGATIVE..T("Invalid JSON format (character missing)")
 				return
 			end
 			jsonData = jsonData.character
 			if not jsonData.equipment or not jsonData.passives then
-				self.importCodeDetail = colorCodes.NEGATIVE.."Invalid JSON format (equipment or passives missing)"
+				self.importCodeDetail = colorCodes.NEGATIVE..T("Invalid JSON format (equipment or passives missing)")
 				return
 			end
 			self.importCodeJson = jsonData
-			self.importCodeDetail = colorCodes.POSITIVE.."JSON is valid"
+			self.importCodeDetail = colorCodes.POSITIVE..T("JSON is valid")
 			self.importCodeValid = true
 			return
 		end
@@ -265,7 +265,7 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 			Copy(xmlText)
 		end
 		self.importCodeValid = true
-		self.importCodeDetail = colorCodes.POSITIVE.."Code is valid"
+		self.importCodeDetail = colorCodes.POSITIVE..T("Code is valid")
 		self.importCodeXML = xmlText
 	end
 
@@ -275,7 +275,7 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 		end
 
 		if self.controls.importCodeMode.selIndex == 1 then
-			main:OpenConfirmPopup("Build Import", colorCodes.WARNING.."Warning:^7 Importing to the current build will erase ALL existing data for this build.", "Import", function()
+			main:OpenConfirmPopup(T("Build Import"), colorCodes.WARNING..T("Warning:^7 Importing to the current build will erase ALL existing data for this build."), T("Import"), function()
 				self.build:Shutdown()
 				self.build:Init(self.build.dbFileName, self.build.buildName, self.importCodeXML, false, self.importCodeSite and self.controls.importCodeIn.buf or nil)
 				self.build.viewMode = "TREE"
@@ -286,7 +286,7 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 				if self.build.compareTab:ImportBuild(self.importCodeXML, "Imported comparison") then
 					self.build.viewMode = "COMPARE"
 				else
-					main:OpenMessagePopup("Import Error", "Failed to import build for comparison.")
+					main:OpenMessagePopup(T("Import Error"), T("Failed to import build for comparison."))
 				end
 			end
 		else
@@ -306,11 +306,11 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 	self.controls.importCodeState.label = function()
 		return self.importCodeDetail or ""
 	end
-	self.controls.importCodeMode = new("DropDownControl", {"TOPLEFT",self.controls.importCodeIn,"BOTTOMLEFT"}, {0, 4, 200, 20}, { "Import to this build", "Import to a new build", "Import as comparison" })
+	self.controls.importCodeMode = new("DropDownControl", {"TOPLEFT",self.controls.importCodeIn,"BOTTOMLEFT"}, {0, 4, 200, 20}, { T("Import to this build"), T("Import to a new build"), T("Import as comparison") })
 	self.controls.importCodeMode.enabled = function()
 		return (self.build.dbFileName or self.controls.importCodeMode.selIndex == 3) and self.importCodeValid
 	end
-	self.controls.importCodeGo = new("ButtonControl", {"LEFT",self.controls.importCodeMode,"RIGHT"}, {8, 0, 160, 20}, "Import", function()
+	self.controls.importCodeGo = new("ButtonControl", {"LEFT",self.controls.importCodeMode,"RIGHT"}, {8, 0, 160, 20}, T("Import"), function()
 		if self.importCodeSite and not self.importCodeXML then
 			self.importCodeFetching = true
 			local selectedWebsite = buildSites.websiteList[self.importCodeSite]
@@ -337,7 +337,7 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 		importSelectedBuild()
 	end)
 	self.controls.importCodeGo.label = function ()
-		return self.importCodeFetching and "Retrieving paste.." or "Import"
+		return self.importCodeFetching and T("Retrieving paste..") or T("Import")
 	end
 	self.controls.importCodeGo.enabled = function()
 		return self.importCodeValid and not self.importCodeFetching
@@ -357,14 +357,14 @@ function ImportTabClass:RefreshAuthStatus()
 			if valid then
 				if self.charImportMode == "AUTHENTICATION" then
 					self.charImportMode = "GETACCOUNTNAME"
-					self.charImportStatus = "Authenticated"
+					self.charImportStatus = T("Authenticated")
 				end
 				if updateSettings then
 					self:SaveApiSettings()
 				end
 			else
 				self.charImportMode = "AUTHENTICATION"
-				self.charImportStatus = colorCodes.WARNING.."Not authenticated"
+				self.charImportStatus = colorCodes.WARNING..T("Not authenticated")
 			end
 		end)
 end
@@ -444,7 +444,7 @@ function ImportTabClass:DownloadCharacterList()
 	end
 
 	self.charImportMode = "DOWNLOADCHARLIST"
-	self.charImportStatus = "Retrieving character list..."
+	self.charImportStatus = T("Retrieving character list...")
 	local realm = realmList[self.controls.accountRealm.selIndex]
 	main.api:DownloadCharacterList(realm.realmCode, function(body, errMsg, updateSettings)
 		if updateSettings then
@@ -452,44 +452,44 @@ function ImportTabClass:DownloadCharacterList()
 		end
 		if errMsg == main.api.ERROR_NO_AUTH then
 			self.charImportMode = "AUTHENTICATION"
-			self.charImportStatus = colorCodes.WARNING.."Not authenticated"
+			self.charImportStatus = colorCodes.WARNING..T("Not authenticated")
 			return
 		elseif errMsg == "Response code: 401" then
-			self.charImportStatus = colorCodes.NEGATIVE.."Sign-in is required."
+			self.charImportStatus = colorCodes.NEGATIVE..T("Sign-in is required.")
 			self.charImportMode = "GETSESSIONID"
 			return
 		elseif errMsg == "Response code: 403" then
-			self.charImportStatus = colorCodes.NEGATIVE.."Account profile is private."
+			self.charImportStatus = colorCodes.NEGATIVE..T("Account profile is private.")
 			self.charImportMode = "GETSESSIONID"
 			return
 		elseif errMsg == "Response code: 404" then
-			self.charImportStatus = colorCodes.NEGATIVE.."Account name is incorrect."
+			self.charImportStatus = colorCodes.NEGATIVE..T("Account name is incorrect.")
 			self.charImportMode = "GETACCOUNTNAME"
 			return
 		elseif errMsg == "Response code: 429" then
-			self.charImportStatus = function() return colorCodes.NEGATIVE.."Requests are being sent too fast, try again in " .. tostring(m_max(0, body - os.time())) .. " seconds." end
+			self.charImportStatus = function() return colorCodes.NEGATIVE..T("Requests are being sent too fast, try again in {1} seconds.", m_max(0, body - os.time())) end
 			self.charImportMode = "GETACCOUNTNAME"
 			return
 		elseif errMsg then
-			self.charImportStatus = colorCodes.NEGATIVE.."Error retrieving character list, try again ("..errMsg:gsub("\n"," ")..")"
+			self.charImportStatus = colorCodes.NEGATIVE..T("Error retrieving character list, try again ({1})", (errMsg:gsub("\n"," ")))
 			self.charImportMode = "GETACCOUNTNAME"
 			return
 		end
 		local charList, _pos, errDecode = dkjson.decode(body)
 		if errDecode then
-			self.charImportStatus = colorCodes.NEGATIVE.."Error processing character list, try again later"
+			self.charImportStatus = colorCodes.NEGATIVE..T("Error processing character list, try again later")
 			self.charImportMode = "GETACCOUNTNAME"
 			return
 		end
 		charList = charList.characters
 		--ConPrintTable(charList)
 		if #charList == 0 then
-			self.charImportStatus = colorCodes.NEGATIVE.."The account has no characters to import."
+			self.charImportStatus = colorCodes.NEGATIVE..T("The account has no characters to import.")
 			self.charImportMode = "GETACCOUNTNAME"
 			return
 		end
 
-		self.charImportStatus = "Character list successfully retrieved."
+		self.charImportStatus = T("Character list successfully retrieved.")
 		self.charImportMode = "SELECTCHAR"
 		self.lastRealm = realm.id
 		main.lastRealm = realm.id
@@ -513,7 +513,7 @@ function ImportTabClass:DownloadCharacterList()
 			})
 		end
 		t_insert(self.controls.charSelectLeague.list, {
-			label = "All",
+			label = T("All"),
 		})
 		-- set the league combo to the last used if possible, used for previously imported characters
 			if self.lastLeague then
@@ -587,7 +587,7 @@ end
 
 function ImportTabClass:DownloadCharacter(callback)
 	self.charImportMode = "IMPORTING"
-	self.charImportStatus = "Retrieving character data..."
+	self.charImportStatus = T("Retrieving character data...")
 	local realm = realmList[self.controls.accountRealm.selIndex]
 	local charSelect = self.controls.charSelect
 	local charData = charSelect.list[charSelect.selIndex].char
@@ -599,18 +599,18 @@ function ImportTabClass:DownloadCharacter(callback)
 		if errMsg then
 			if errMsg == main.api.ERROR_NO_AUTH then
 				self.charImportMode = "AUTHENTICATION"
-				self.charImportStatus = colorCodes.WARNING.."Not authenticated"
+				self.charImportStatus = colorCodes.WARNING..T("Not authenticated")
 				return
 			elseif errMsg == "Response code: 429" then
-				self.charImportStatus = function() return colorCodes.NEGATIVE.."Requests are being sent too fast, try again in " .. tostring(m_max(0, body - os.time())) .. " seconds." end
+				self.charImportStatus = function() return colorCodes.NEGATIVE..T("Requests are being sent too fast, try again in {1} seconds.", m_max(0, body - os.time())) end
 				self.charImportMode = "GETACCOUNTNAME"
 				return
 			else
-				self.charImportStatus = colorCodes.NEGATIVE.."Error importing character data, try again ("..errMsg:gsub("\n"," ")..")"
+				self.charImportStatus = colorCodes.NEGATIVE..T("Error importing character data, try again ({1})", (errMsg:gsub("\n"," ")))
 				return
 			end
 		elseif body == "false" then
-			self.charImportStatus = colorCodes.NEGATIVE.."Failed to retrieve character data, try again."
+			self.charImportStatus = colorCodes.NEGATIVE..T("Failed to retrieve character data, try again.")
 			return
 		end
 		self.lastCharacterHash = common.sha1(charData.name)
@@ -626,7 +626,7 @@ function ImportTabClass:DownloadCharacter(callback)
 		--out:close()
 
 		if errParsing then
-			self.charImportStatus = colorCodes.NEGATIVE.."Error processing character data, try again later."
+			self.charImportStatus = colorCodes.NEGATIVE..T("Error processing character data, try again later.")
 			return
 		end
 		fullCharData = fullCharData.character
@@ -747,7 +747,7 @@ end
 
 function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 	local charPassiveData = charData.passives
-	self.charImportStatus = colorCodes.POSITIVE.."Passive tree and jewels successfully imported."
+	self.charImportStatus = colorCodes.POSITIVE..T("Passive tree and jewels successfully imported.")
 	self.build.spec.jewel_data = copyTable(charPassiveData.jewel_data)
 	--ConPrintTable(charPassiveData)
 	if self.controls.charImportTreeClearJewels.state then
@@ -945,7 +945,7 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		end
 		wipeTable(self.build.skillsTab.socketGroupList)
 	end
-	self.charImportStatus = colorCodes.POSITIVE.."Items and skills successfully imported."
+	self.charImportStatus = colorCodes.POSITIVE..T("Items and skills successfully imported.")
 	--ConPrintTable(charItemData)
 	for _, itemData in ipairs(charItemData) do
 		self:ImportItem(itemData)

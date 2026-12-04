@@ -13,15 +13,15 @@ local ComparePowerReportListClass = newClass("ComparePowerReportListControl", "L
 	local width = rect[3]
 	self.impactColumn = { width = width * 0.22, label = "", sortable = true }
 	self.colList = {
-		{ width = width * 0.10, label = "Category", sortable = true },
-		{ width = width * 0.44, label = "Name" },
+		{ width = width * 0.10, label = T("Category"), sortable = true },
+		{ width = width * 0.44, label = T("Name") },
 		self.impactColumn,
-		{ width = width * 0.06, label = "Points", sortable = true },
-		{ width = width * 0.14, label = "Per Point", sortable = true },
+		{ width = width * 0.06, label = T("Points"), sortable = true },
+		{ width = width * 0.14, label = T("Per Point"), sortable = true },
 	}
 	self.colLabels = true
 	self.showRowSeparators = true
-	self.statusText = "Select a metric above to generate the power report."
+	self.statusText = T("Select a metric above to generate the power report.")
 end)
 
 function ComparePowerReportListClass:SetReport(stat, report)
@@ -32,10 +32,10 @@ function ComparePowerReportListClass:SetReport(stat, report)
 		if report and #report > 0 then
 			self.statusText = nil
 		else
-			self.statusText = "No differences found."
+			self.statusText = T("No differences found.")
 		end
 	else
-		self.statusText = "Select a metric above to generate the power report."
+		self.statusText = T("Select a metric above to generate the power report.")
 	end
 
 	self:ReList()
@@ -44,7 +44,7 @@ end
 
 function ComparePowerReportListClass:SetProgress(progress)
 	if progress < 100 then
-		self.statusText = "Calculating... " .. progress .. "%"
+		self.statusText = T("Calculating... {1}%", progress)
 		self.list = {}
 	end
 end
@@ -149,7 +149,7 @@ end
 
 function ComparePowerReportListClass:GetRowValue(column, index, entry)
 	if column == 1 then
-		return (entry.categoryColor or "^7") .. entry.category
+		return (entry.categoryColor or "^7") .. T(entry.category)
 	elseif column == 2 then
 		return (entry.nameColor or "^7") .. entry.name
 	elseif column == 3 then

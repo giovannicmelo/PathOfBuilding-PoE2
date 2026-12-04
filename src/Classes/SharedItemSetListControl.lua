@@ -46,7 +46,7 @@ end
 
 function SharedItemSetListClass:GetRowValue(column, index, sharedItemSet)
 	if column == 1 then
-		return sharedItemSet.title or "Default"
+		return DisplaySetTitle(sharedItemSet.title)
 	end
 end
 

@@ -14,20 +14,20 @@ local PowerReportListClass = newClass("PowerReportListControl", "ListControl", f
 	local width = rect[3]
 	self.powerColumn = { width = width * 0.16, label = "", sortable = true }
 	self.colList = {
-		{ width = width * 0.15, label = "Type", sortable = true },
-		{ width = width * 0.45, label = "Node Name" },
+		{ width = width * 0.15, label = T("Type"), sortable = true },
+		{ width = width * 0.45, label = T("Node Name") },
 		self.powerColumn,
-		{ width = width * 0.05, label = "Points", sortable = true },
-		{ width = width * 0.16, label = "Per Point", sortable = true },
+		{ width = width * 0.05, label = T("Points"), sortable = true },
+		{ width = width * 0.16, label = T("Per Point"), sortable = true },
 	}
 	self.colLabels = true
 	self.nodeSelectCallback = nodeSelectCallback
 	self.showClusters = false
 	self.allocated = false
-	self.label = "Building Tree..."
+	self.label = T("Building Tree...")
 	
 	self.controls.filterSelect = new("DropDownControl", {"BOTTOMRIGHT", self, "TOPRIGHT"}, {0, -2, 200, 20},
-		{ "Show Unallocated", "Show Unallocated & Clusters", "Show Allocated" },
+		{ T("Show Unallocated"), T("Show Unallocated & Clusters"), T("Show Allocated") },
 		function(index, value)
 			self.showClusters = index == 2
 			self.allocated = index == 3
@@ -41,9 +41,9 @@ function PowerReportListClass:SetReport(stat, report)
 	self.originalList = report or {}
 
 	if stat and stat.stat then
-		self.label = report and "Click to focus node on tree" or "Building Tree..."
+		self.label = report and T("Click to focus node on tree") or T("Building Tree...")
 	else
-		self.label = "^7\""..self.powerColumn.label.."\" not supported.  Select a specific stat from the dropdown."
+		self.label = "^7"..T("\"{1}\" not supported.  Select a specific stat from the dropdown.", self.powerColumn.label)
 	end
 
 	self:ReList()
@@ -117,10 +117,10 @@ function PowerReportListClass:OnSelClick(index, report, doubleClick)
 end
 
 function PowerReportListClass:GetRowValue(column, index, report)
-	return column == 1 and report.type
+	return column == 1 and T(report.type)
 		or column == 2 and report.name
 		or column == 3 and report.powerStr
-		or column == 4 and (report.pathDist == 1000 and "Anoint" or report.pathDist)
+		or column == 4 and (report.pathDist == 1000 and T("Anoint") or type(report.pathDist) == "string" and T(report.pathDist) or report.pathDist)
 		or column == 5 and report.pathPowerStr
 		or ""
 end

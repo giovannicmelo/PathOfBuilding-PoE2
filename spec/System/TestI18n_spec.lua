@@ -1,0 +1,70 @@
+describe("I18n", function()
+	after_each(function()
+		i18n.SetLanguage("en-US")
+	end)
+
+	describe("T", function()
+		it("returns the English text when there is no translation", function()
+			i18n.SetLanguage("en-US")
+			assert.are.equals("Options", T("Options"))
+		end)
+
+		it("fills placeholders in order", function()
+			assert.are.equals("Version 1.2 (today)", T("Version {1} ({2})", "1.2", "today"))
+		end)
+
+		it("fills placeholders in the order the translation uses", function()
+			i18n.strings = { ["{1} to {2}"] = "{2} de {1}" }
+			assert.are.equals("b de a", T("{1} to {2}", "a", "b"))
+		end)
+
+		it("keeps percent signs in arguments", function()
+			assert.are.equals("Error: 50% done", T("Error: {1}", "50% done"))
+		end)
+	end)
+
+	describe("SetLanguage", function()
+		it("loads the pt-BR translations", function()
+			i18n.SetLanguage("pt-BR")
+			assert.are.equals("pt-BR", i18n.language)
+			assert.are.equals("Opcoes", T("Options"))
+		end)
+
+		it("falls back to English for an unknown language", function()
+			i18n.SetLanguage("xx-XX")
+			assert.are.equals("en-US", i18n.language)
+			assert.are.equals("Options", T("Options"))
+		end)
+	end)
+
+	describe("locale files", function()
+		local function sortedMatches(text, pattern)
+			local found = { }
+			for match in text:gmatch(pattern) do
+				table.insert(found, match)
+			end
+			table.sort(found)
+			return table.concat(found, " ")
+		end
+
+		for _, language in ipairs(i18n.languages) do
+			if language.code ~= "en-US" then
+				local strings = LoadModule("Locales/"..language.code)
+
+				it(language.code.." keeps placeholders and color codes of every key", function()
+					for key, translation in pairs(strings) do
+						assert.are.equals(sortedMatches(key, "{%d+}"), sortedMatches(translation, "{%d+}"), key)
+						assert.are.equals(sortedMatches(key, "%^x%x%x%x%x%x%x"), sortedMatches(translation, "%^x%x%x%x%x%x%x"), key)
+						assert.are.equals(sortedMatches(key, "%^%d"), sortedMatches(translation, "%^%d"), key)
+					end
+				end)
+
+				it(language.code.." uses only characters the fonts can draw", function()
+					for key, translation in pairs(strings) do
+						assert.is_nil(translation:find("[\128-\255]"), key)
+					end
+				end)
+			end
+		end
+	end)
+end)
