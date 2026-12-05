@@ -335,16 +335,16 @@ end
 --- @param cItem table
 function M.getSlotDiffLabel(pItem, cItem)
 	if not pItem and not cItem then
-		return "^8(both empty)"
+		return "^8"..T("(both empty)")
 	end
 	if pItem and cItem and pItem.name == cItem.name then
-		return colorCodes.POSITIVE .. "(match)"
+		return colorCodes.POSITIVE .. T("(match)")
 	elseif not pItem then
-		return colorCodes.NEGATIVE .. "(missing)"
+		return colorCodes.NEGATIVE .. T("(missing)")
 	elseif not cItem then
-		return colorCodes.TIP .. "(extra)"
+		return colorCodes.TIP .. T("(extra)")
 	else
-		return colorCodes.WARNING .. "(different)"
+		return colorCodes.WARNING .. T("(different)")
 	end
 end
 
@@ -387,24 +387,24 @@ function M.drawCopyButtons(cursorX, cursorY, btnStartX, btnY, slotMissing, copyB
 	-- "Buy" button
 	local b3Hover = cursorX >= btn3X and cursorX < btn3X + buyW
 		and cursorY >= btnY and cursorY < btnY + btnH
-	drawBtn(btn3X, buyW, b3Hover, "^7Buy")
+	drawBtn(btn3X, buyW, b3Hover, "^7"..T("Buy"))
 
 	-- "Copy" button
 	local b1Hover = cursorX >= btn1X and cursorX < btn1X + btnW
 		and cursorY >= btnY and cursorY < btnY + btnH
-	drawBtn(btn1X, btnW, b1Hover, "^7Copy")
+	drawBtn(btn1X, btnW, b1Hover, "^7"..T("Copy"))
 
 	local b2Hover
 	if slotMissing then
 		-- Show "Missing slot" label instead of Equip button
 		SetDrawColor(1, 1, 1)
-		DrawString(btn2X + equipW / 2, btnY + 1, "CENTER_X", 14, "VAR", "^xBBBBBBMissing slot")
+		DrawString(btn2X + equipW / 2, btnY + 1, "CENTER_X", 14, "VAR", "^xBBBBBB"..T("Missing slot"))
 		b2Hover = false
 	else
 		-- "Equip" button
 		b2Hover = cursorX >= btn2X and cursorX < btn2X + equipW
 			and cursorY >= btnY and cursorY < btnY + btnH
-		drawBtn(btn2X, equipW, b2Hover, "^7Equip")
+		drawBtn(btn2X, equipW, b2Hover, "^7"..T("Equip"))
 	end
 
 	return b1Hover, b2Hover, b3Hover, btn2X, btnY, equipW, btnH
@@ -440,8 +440,8 @@ function M.drawCompactSlotRow(drawY, slotLabel, pItem, cItem,
 	copyBtnW, copyBtnH, buyBtnW, equipBtnW, xOffset, shouldUnderlineLabel)
 
 	xOffset = xOffset or 0
-	local pName = pItem and pItem.name or "(empty)"
-	local cName = cItem and cItem.name or "(empty)"
+	local pName = pItem and pItem.name or T("(empty)")
+	local cName = cItem and cItem.name or T("(empty)")
 	if pWarn and pWarn ~= "" then pName = pName .. pWarn end
 	if cWarn and cWarn ~= "" then cName = cName .. cWarn end
 	local pColor = M.getRarityColor(pItem)
@@ -467,7 +467,7 @@ function M.drawCompactSlotRow(drawY, slotLabel, pItem, cItem,
 
 	-- Draw slot label
 	SetDrawColor(1, 1, 1)
-	local labelText = "^7" .. slotLabel .. ":"
+	local labelText = "^7" .. T(slotLabel) .. ":"
 	DrawString(labelX, drawY + 2, "LEFT", 16, "VAR", labelText)
 
 	if shouldUnderlineLabel then

@@ -1043,35 +1043,35 @@ function CompareTabClass:InitControls()
 	end
 
 	-- Category checkboxes
-	self.controls.comparePowerTreeCheck = new("CheckBoxControl", nil, {0, 0, 18}, "Tree:", function(state)
+	self.controls.comparePowerTreeCheck = new("CheckBoxControl", nil, {0, 0, 18}, T("Tree:"), function(state)
 		self.comparePowerCategories.treeNodes = state
 		self.comparePowerDirty = true
 	end, T("Include passive tree nodes from compared build"))
 	self.controls.comparePowerTreeCheck.shown = powerReportShown
 	self.controls.comparePowerTreeCheck.state = true
 
-	self.controls.comparePowerItemsCheck = new("CheckBoxControl", nil, {0, 0, 18}, "Items:", function(state)
+	self.controls.comparePowerItemsCheck = new("CheckBoxControl", nil, {0, 0, 18}, T("Items:"), function(state)
 		self.comparePowerCategories.items = state
 		self.comparePowerDirty = true
 	end, T("Include items from compared build"))
 	self.controls.comparePowerItemsCheck.shown = powerReportShown
 	self.controls.comparePowerItemsCheck.state = true
 
-	self.controls.comparePowerGemsCheck = new("CheckBoxControl", nil, {0, 0, 18}, "Skill gems:", function(state)
+	self.controls.comparePowerGemsCheck = new("CheckBoxControl", nil, {0, 0, 18}, T("Skill gems:"), function(state)
 		self.comparePowerCategories.skillGems = state
 		self.comparePowerDirty = true
 	end, T("Include skill gem groups unique to compared build"))
 	self.controls.comparePowerGemsCheck.shown = powerReportShown
 	self.controls.comparePowerGemsCheck.state = true
 
-	self.controls.comparePowerSupportGemsCheck = new("CheckBoxControl", nil, {0, 0, 18}, "Support gems:", function(state)
+	self.controls.comparePowerSupportGemsCheck = new("CheckBoxControl", nil, {0, 0, 18}, T("Support gems:"), function(state)
 		self.comparePowerCategories.supportGems = state
 		self.comparePowerDirty = true
 	end, T("Include support gems from compared build's active skill"))
 	self.controls.comparePowerSupportGemsCheck.shown = powerReportShown
 	self.controls.comparePowerSupportGemsCheck.state = true
 
-	self.controls.comparePowerConfigCheck = new("CheckBoxControl", nil, {0, 0, 18}, "Config:", function(state)
+	self.controls.comparePowerConfigCheck = new("CheckBoxControl", nil, {0, 0, 18}, T("Config:"), function(state)
 		self.comparePowerCategories.config = state
 		self.comparePowerDirty = true
 	end, T("Include config option differences from compared build"))
@@ -1154,7 +1154,7 @@ function CompareTabClass:FormatConfigValue(varData, val)
 	elseif varData.type == "list" and varData.list then
 		for _, item in ipairs(varData.list) do
 			if item.val == val then
-				return item.label or tostring(val)
+				return item.label and T(item.label) or tostring(val)
 			end
 		end
 		return tostring(val)
@@ -1199,14 +1199,19 @@ local function makeConfigControl(varData, inputTable, configTab, buildObj, sourc
 				buildObj.buildFlag = true
 			end)
 	elseif varData.type == "list" and varData.list then
+		local list = { }
+		for i, entry in ipairs(varData.list) do
+			list[i] = copyTable(entry, true)
+			list[i].label = entry.label and T(entry.label)
+		end
 		control = new("DropDownControl", nil, {0, 0, 150, 18},
-			varData.list, function(index, value)
+			list, function(index, value)
 				inputTable[varData.var] = value.val
 				configTab:UpdateControls()
 				configTab:BuildModList()
 				buildObj.buildFlag = true
 			end)
-		control:SelByValue(pVal or (varData.list[1] and varData.list[1].val), "val")
+		control:SelByValue(pVal or (list[1] and list[1].val), "val")
 	end
 	if control then
 		control.shown = function() return false end
@@ -2154,7 +2159,7 @@ function CompareTabClass:LayoutConfigView(contentVP, compareEntry)
 	local hasSearch = searchStr and searchStr:match("%S")
 	local function searchMatch(varData)
 		if not hasSearch then return true end
-		local err, match = PCall(string.matchOrPattern, (varData.label or ""):lower(), searchStr)
+		local err, match = PCall(string.matchOrPattern, StripEscapes(T(varData.label or "")):lower(), searchStr)
 		return not err and match
 	end
 
@@ -3075,7 +3080,7 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 						-- Only include configs with non-zero impact
 						if not impactIsZero then
 							-- Build display name with value change description
-							local displayName = varData.label or varData.var
+							local displayName = varData.label and T(varData.label) or varData.var
 							displayName = displayName:gsub(":$", "")
 
 							local pDisplay = stripColors(self:FormatConfigValue(varData, pVal))
@@ -3358,7 +3363,7 @@ function CompareTabClass:DrawStatList(drawY, displayStats, primaryOutput, compar
 
 				-- Draw stat row
 				local labelColor = statData.color or "^7"
-				DrawString(col1, drawY, "LEFT", lineHeight, "VAR", labelColor .. (statData.label or statData.stat))
+				DrawString(col1, drawY, "LEFT", lineHeight, "VAR", labelColor .. (statData.label and T(statData.label) or statData.stat))
 				DrawString(col2R, drawY, "RIGHT_X", lineHeight, "VAR", "^7" .. primaryStr)
 				DrawString(col3R, drawY, "RIGHT_X", lineHeight, "VAR", colorCodes.SPLITPERSONALITY .. compareStr)
 				if diffStr ~= "" then
@@ -3373,7 +3378,7 @@ function CompareTabClass:DrawStatList(drawY, displayStats, primaryOutput, compar
 				local valStr = statData.val or ""
 				local primaryShown = statData.condFunc(primaryOutput)
 				local compareShown = statData.condFunc(compareOutput)
-				DrawString(col1, drawY, "LEFT", lineHeight, "VAR", labelColor .. statData.label)
+				DrawString(col1, drawY, "LEFT", lineHeight, "VAR", labelColor .. T(statData.label))
 				DrawString(col2R, drawY, "RIGHT_X", lineHeight, "VAR", "^7" .. (primaryShown and valStr or "-"))
 				DrawString(col3R, drawY, "RIGHT_X", lineHeight, "VAR", colorCodes.WARNING .. (compareShown and valStr or "-"))
 				drawY = drawY + lineHeight + 1
@@ -3668,7 +3673,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	-- move when jewel names or modifier detail state changes.
 	local maxBaseLabelW = 0
 	for _, sn in ipairs(baseSlots) do
-		local w = DrawStringWidth(16, "VAR", "^7" .. sn .. ":")
+		local w = DrawStringWidth(16, "VAR", "^7" .. T(sn) .. ":")
 		if w > maxBaseLabelW then maxBaseLabelW = w end
 	end
 	maxBaseLabelW = maxBaseLabelW + 2
@@ -3688,10 +3693,10 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	local maxDiffW = 0
 	for _, diffLabel in ipairs({
 		"^8"..T("(both empty)"),
-		colorCodes.POSITIVE .. "(match)",
-		colorCodes.NEGATIVE .. "(missing)",
-		colorCodes.TIP .. "(extra)",
-		colorCodes.WARNING .. "(different)",
+		colorCodes.POSITIVE .. T("(match)"),
+		colorCodes.NEGATIVE .. T("(missing)"),
+		colorCodes.TIP .. T("(extra)"),
+		colorCodes.WARNING .. T("(different)"),
 	}) do
 		maxDiffW = m_max(maxDiffW, DrawStringWidth(14, "VAR", diffLabel))
 	end
@@ -3776,8 +3781,8 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 		if self.itemsExpandedMode then
 			-- === EXPANDED MODE ===
 			SetDrawColor(1, 1, 1)
-			DrawString(scrollOffsetX + 10, drawY, "LEFT", 16, "VAR", "^7" .. label .. ":" .. (pWarn or ""))
-			local labelEndW = DrawStringWidth(16, "VAR", "^7" .. label .. ":" .. (pWarn or ""))
+			DrawString(scrollOffsetX + 10, drawY, "LEFT", 16, "VAR", "^7" .. T(label) .. ":" .. (pWarn or ""))
+			local labelEndW = DrawStringWidth(16, "VAR", "^7" .. T(label) .. ":" .. (pWarn or ""))
 			DrawString(scrollOffsetX + 10 + labelEndW + 8, drawY + 2, "LEFT", 14, "VAR", tradeHelpers.getSlotDiffLabel(pItem, cItem))
 
 			if cItem then
@@ -4713,10 +4718,10 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 				SetDrawColor(sec.colour)
 				DrawImage(nil, x + 2, lineY, cardWidth - 4, 2)
 				-- Header text
-				DrawString(x + 3, lineY + 3, "LEFT", 16, "VAR BOLD", "^7" .. subSec.label .. ":")
+				DrawString(x + 3, lineY + 3, "LEFT", 16, "VAR BOLD", "^7" .. T(subSec.label) .. ":")
 				-- Show extra info (e.g. "4521/5000 | 3800/4200")
 				if subSec.data and subSec.data.extra then
-					local extraTextW = DrawStringWidth(16, "VAR BOLD", subSec.label .. ":")
+					local extraTextW = DrawStringWidth(16, "VAR BOLD", T(subSec.label) .. ":")
 					local extraX = x + 3 + extraTextW + 8
 					local primaryExtraOk, primaryExtraText = pcall(formatCalcStr, subSec.data.extra, primaryActor)
 					local compareExtraOk, compareExtraText = pcall(formatCalcStr, subSec.data.extra, compareActor)
@@ -4761,7 +4766,7 @@ function CompareTabClass:DrawCalcs(vp, compareEntry)
 						DrawImage(nil, x + 2, lineY, labelWidth - 2, 18)
 					end
 					local textColor = rowData.color or "^7"
-					DrawString(x + labelWidth, lineY + 1, "RIGHT_X", 16, "VAR", textColor .. rowData.label .. "^7:")
+					DrawString(x + labelWidth, lineY + 1, "RIGHT_X", 16, "VAR", textColor .. T(rowData.label) .. "^7:")
 
 					-- Primary value column
 					if not rowHovered then
@@ -4872,9 +4877,9 @@ function CompareTabClass:DrawConfig(vp, compareEntry, headerOnly)
 			SetDrawLayer(nil, 0)
 
 			-- Draw section label badge
-			local labelText = sec.name
+			local labelText = T(sec.name)
 			if sec.diffCount > 0 then
-				labelText = labelText .. "  (" .. sec.diffCount .. " diff)"
+				labelText = labelText .. "  (" .. T("{1} diff", sec.diffCount) .. ")"
 			end
 			local labelWidth = DrawStringWidth(14, "VAR", labelText)
 			SetDrawColor(0.66, 0.66, 0.66)
@@ -4897,7 +4902,7 @@ function CompareTabClass:DrawConfig(vp, compareEntry, headerOnly)
 						SetDrawLayer(nil, 0)
 					end
 					-- Label (reduce font size for long labels, matching ConfigTab behavior)
-					local labelStr = varData.label or varData.var
+					local labelStr = varData.label and T(varData.label) or varData.var
 					local labelSize = DrawStringWidth(14, "VAR", labelStr) > 228 and 12 or 14
 					SetDrawColor(1, 1, 1)
 					DrawString(boxX + labelOffset, rowY + 2, "LEFT", labelSize, "VAR",

@@ -179,10 +179,10 @@ function M.DrawCalcsTooltip(tooltip, primaryBuild, primaryLabel, colData, rowLab
 			return
 		end
 
-		local compareLabel = compareEntry.label or "Compare Build"
+		local compareLabel = compareEntry.label or T("Compare Build")
 
 		-- Tooltip header
-		tooltip:AddLine(16, "^7" .. (rowLabel or ""))
+		tooltip:AddLine(16, "^7" .. T(rowLabel or ""))
 		tooltip:AddSeparator(10)
 
 		-- Process each sectionData entry in colData
@@ -246,7 +246,7 @@ function M.DrawCalcsTooltip(tooltip, primaryBuild, primaryLabel, colData, rowLab
 					end
 
 					-- Sub-section header (e.g., "Sources", "Increased Life Regeneration Rate")
-					local sectionLabel = sectionData.label or "Player modifiers"
+					local sectionLabel = sectionData.label and T(sectionData.label) or T("Player modifiers")
 					tooltip:AddLine(14, "^7" .. sectionLabel .. ":")
 
 					-- Common modifiers
@@ -258,7 +258,7 @@ function M.DrawCalcsTooltip(tooltip, primaryBuild, primaryLabel, colData, rowLab
 							end
 							return false
 						end)
-						tooltip:AddLine(12, "^x808080  Common:")
+						tooltip:AddLine(12, "^x808080  "..T("Common:"))
 						for _, pair in ipairs(common) do
 							local pVal, sourceType, sourceName, modName = M.FormatModRow(pair[1], sectionData, primaryBuild)
 							local cVal = M.FormatModRow(pair[2], sectionData, compareEntry)
@@ -281,7 +281,7 @@ function M.DrawCalcsTooltip(tooltip, primaryBuild, primaryLabel, colData, rowLab
 							end
 							return false
 						end)
-						tooltip:AddLine(12, colorCodes.POSITIVE .. "  " .. primaryLabel .. " only:")
+						tooltip:AddLine(12, colorCodes.POSITIVE .. "  " .. T("{1} only:", primaryLabel))
 						for _, row in ipairs(pOnly) do
 							local displayValue, sourceType, sourceName, modName = M.FormatModRow(row, sectionData, primaryBuild)
 							local line = s_format("    ^7%-10s ^7%-6s ^7%s%s", displayValue, sourceType, sourceName, modName)
@@ -297,7 +297,7 @@ function M.DrawCalcsTooltip(tooltip, primaryBuild, primaryLabel, colData, rowLab
 							end
 							return false
 						end)
-						tooltip:AddLine(12, colorCodes.WARNING .. "  " .. compareLabel .. " only:")
+						tooltip:AddLine(12, colorCodes.WARNING .. "  " .. T("{1} only:", compareLabel))
 						for _, row in ipairs(cOnly) do
 							local displayValue, sourceType, sourceName, modName = M.FormatModRow(row, sectionData, compareEntry)
 							local line = s_format("    ^7%-10s ^7%-6s ^7%s%s", displayValue, sourceType, sourceName, modName)

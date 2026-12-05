@@ -2887,4 +2887,38 @@ return {
 	["Faridun City"] = "Cidade Faridun",
 	["Ezomyte City"] = "Cidade Ezomyte",
 	["Vaal City"] = "Cidade Vaal",
+
+	-- Compare tab (leftovers)
+	["Tree:"] = "Arvore:",
+	["Items:"] = "Itens:",
+	["Skill gems:"] = "Gemas de habilidade:",
+	["Support gems:"] = "Gemas de suporte:",
+	["Config:"] = "Config.:",
+	["Common:"] = "Em comum:",
+	["{1} only:"] = "So em {1}:",
+	["Buy Similar"] = "Comprar similar",
+	["Listed:"] = "Anunciado:",
+	["Instant Buyout"] = "Compra instantanea",
+	["Instant Buyout & In Person"] = "Compra instantanea e em pessoa",
+	["In Person (Online)"] = "Em pessoa (online)",
+	["Item Level:"] = "Nivel do item:",
+	["Use specific base: {1}"] = "Usar a base especifica: {1}",
+	["Unknown"] = "Desconhecida",
+	["Ward"] = "Ward",
+	["Open URL"] = "Abrir URL",
+	["The URL is also copied to the clipboard."] = "A URL tambem e copiada para a area de transferencia.",
+
+	-- Compare tab: items and config sub-tabs
+	["(match)"] = "(igual)",
+	["(missing)"] = "(falta)",
+	["(extra)"] = "(a mais)",
+	["(different)"] = "(diferente)",
+	["Buy"] = "Comprar",
+	["Equip"] = "Equipar",
+	["Missing slot"] = "Sem espaco",
+	["{1} diff"] = "{1} dif.",
+
+	-- Compare tab: swap slots
+	["Weapon 1 Swap"] = "Arma 1 (troca)",
+	["Weapon 2 Swap"] = "Arma 2 (troca)",
 }
