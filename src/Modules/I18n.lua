@@ -104,6 +104,14 @@ function DisplayBuildName(name)
 	return name
 end
 
+--- Returns the type of a modifier source ("Tree", "Skill", "Quest") for the Source column of a
+--- breakdown. Its keys are prefixed, since words such as "Skill" are already tab names in the locale.
+---@param sourceType string
+---@return string
+function DisplaySourceType(sourceType)
+	return i18n.strings["Mod source: "..sourceType] or sourceType
+end
+
 -- Breakdown lines of the Calcs tab are built in English by the Calc modules (a spec reads them),
 -- so they are translated only when shown. A key holding printf specifiers (%d, %.2f, %s) matches
 -- the text with any value in their place; its translation keeps the specifiers in the same order.

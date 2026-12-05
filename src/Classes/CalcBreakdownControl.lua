@@ -387,11 +387,11 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 			row.name = self:FormatModName(row.mod.name)
 		end
 		local sourceType = row.mod.source:match("[^:]+") or ""
-		row.source = sourceType
+		row.source = DisplaySourceType(sourceType)
 		if not modList and not sectionData.modSource then
 			-- No modifier source specified, add the source type to the table
 			row.sourceTooltip = function(tooltip)
-				tooltip:AddLine(16, T("Total from {1}:", sourceType))
+				tooltip:AddLine(16, T("Total from {1}:", DisplaySourceType(sourceType)))
 				for _, line in ipairs(sourceTotals[sourceType]) do
 					tooltip:AddLine(14, line)
 				end
