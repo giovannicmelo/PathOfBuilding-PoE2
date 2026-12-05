@@ -151,7 +151,7 @@
 	<File name="Classes/PartyTab.lua" part="program" sha1="29ad458557520dfc3f2db2fcecc785771393a60d" />
 	<File name="Classes/PassiveMasteryControl.lua" part="program" sha1="af5ea96ae6c7d856c7058f840a63ae632d02db7b" />
 	<File name="Classes/PassiveSpec.lua" part="program" sha1="454ba7ac73e451c20c4e061f717353ee86d804d2" />
-	<File name="Classes/PassiveSpecListControl.lua" part="program" sha1="46b37bf6da8589da78d7321a67611f3f12258713" />
+	<File name="Classes/PassiveSpecListControl.lua" part="program" sha1="cf5e0022f21a9ad943de3a9a3c6cf55ba81fe47c" />
 	<File name="Classes/PassiveTree.lua" part="program" sha1="e911b616b5aa367c0f4cc1a59824c683eefd0855" />
 	<File name="Classes/PassiveTreeView.lua" part="program" sha1="ea0b5364e578345d0ea2e49b857b6ce74b0a7e8a" />
 	<File name="Classes/PathControl.lua" part="program" sha1="2107211dc604f4382da52ba757114665ab5862ba" />
@@ -1061,7 +1061,7 @@
 	<File name="GameVersions.lua" part="program" sha1="5c28a199dbe6eb2066394ff795befdf6679d7342" />
 	<File name="Launch.lua" part="program" sha1="c5e6afecd3d09c7910e77058fbc5ad9f0084b0c1" />
 	<File name="LaunchServer.lua" part="program" sha1="3c9c4c6f14d18d331e34ac32b4716774cc11ac34" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="b9423844ca59eb5de3925382d7b6c4f8bbe23cd7" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="c0c89be5be02204493fcf9ab9914ee8a9ca3c741" />
 	<File name="Modules/Build.lua" part="program" sha1="d57052e643a3f7fb7f7469baecac50d08426c02f" />
 	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="5dda63f5406054dd01d8e6520f54e9f79001ba93" />
 	<File name="Modules/BuildList.lua" part="program" sha1="d4ad3ff8e13558339f0c6d2f92157645618e0d65" />

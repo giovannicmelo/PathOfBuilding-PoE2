@@ -2650,7 +2650,7 @@ return {
 	["Rename Loadout"] = "Renomear loadout",
 	["Copy Loadout"] = "Copiar loadout",
 	["New Loadout"] = "Novo loadout",
-	["Delete Loadout"] = "Apagar loadout",
+	["Delete Loadout"] = "Excluir loadout",
 	["Create Custom Loadout"] = "Criar loadout personalizado",
 	["Enter name for this loadout:"] = "Nome deste loadout:",
 	["Copy from Tree:"] = "Copiar da arvore:",
@@ -2658,6 +2658,12 @@ return {
 	["Copy from Item Set:"] = "Copiar do conjunto de itens:",
 	["Copy from Config Set:"] = "Copiar do conjunto de configuracao:",
 	["{1} points"] = "{1} pontos",
-	["Are you sure you want to delete '{1}' from the shared item set list?"] = "Tem certeza de que quer apagar '{1}' da lista de conjuntos compartilhados?",
+	["Are you sure you want to delete '{1}' from the shared item set list?"] = "Tem certeza de que quer excluir '{1}' da lista de conjuntos compartilhados?",
 	["This is a list of item sets that will be shared\nbetween all of your builds.\nYou can add sets to this list by dragging them\nfrom the build's set list."] = "Conjuntos de itens compartilhados\nentre todas as suas builds.\nAdicione conjuntos arrastando-os\nda lista de conjuntos da build.",
+
+	-- Manage Passive Trees popup
+	["Copy Tree"] = "Copiar arvore",
+	["Rename Tree"] = "Renomear arvore",
+	["New Tree"] = "Nova arvore",
+	["Delete Tree"] = "Excluir arvore",
 }
