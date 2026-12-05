@@ -237,7 +237,7 @@ function NotableDBClass:ListBuilder()
 	end)
 
 	self.list = list
-	self.defaultText = "^7No notables found that match those filters."
+	self.defaultText = "^7"..T("No notables found that match those filters.")
 end
 
 ---@param viewPort table<string, number>

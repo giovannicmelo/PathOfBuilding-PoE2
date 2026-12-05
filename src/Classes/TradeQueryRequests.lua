@@ -56,7 +56,7 @@ function TradeQueryRequestsClass:ProcessQueue(onRateLimit)
 							return
 						end
 						if errMsg == "Response code: 401" and response.body:find("invalid_token") then
-							errMsg = errMsg .. "\nAuthorization is invalid. Please Re-Log and reset"
+							errMsg = errMsg .. "\n" .. T("Authorization is invalid. Please Re-Log and reset")
 							main.api:ResetDetails()
 						end
 						request.callback(response.body, errMsg, unpack(request.callbackParams or {}))
@@ -213,18 +213,18 @@ function TradeQueryRequestsClass:PerformSearch(realm, league, query, callback)
 			end
 			local response = dkjson.decode(response)
 			if not response then
-				errMsg = "Failed to Get Trade response"
+				errMsg = T("Failed to Get Trade response")
 				return callback(nil, errMsg)
 			end
 			if not response.result or #response.result == 0 then
 				if response.error then
 					if not (response.error.code and response.error.message) then
-						errMsg = "Encountered unknown error, check console for details."
+						errMsg = T("Encountered unknown error, check console for details.")
 						ConPrintf("Unknown error: %s", utils.stringify(response.error))
 						callback(response, errMsg)
 					end
 					if response.error.message:find("Logging in will increase this limit") then
-						errMsg = "Authorization is invalid. Please Re-Log and reset"
+						errMsg = T("Authorization is invalid. Please Re-Log and reset")
 					else
 						-- Report unhandled error
 						errMsg = "[ " .. response.error.code .. ": " .. response.error.message .. " ]"
@@ -282,7 +282,7 @@ function TradeQueryRequestsClass:FetchResultBlock(url, callback)
 				if response_err then
 					errMsg = "JSON Parse Error: " .. (errMsg or "")
 				else
-					errMsg = "Failed to Get Trade Items: " .. (errMsg or "")
+					errMsg = T("Failed to Get Trade Items: {1}", errMsg or "")
 				end
 				return callback(nil, errMsg)
 			end
@@ -457,7 +457,7 @@ function TradeQueryRequestsClass:SearchWithURL(url, callback)
 		table.insert(paths, path)
 	end
 	if #paths < 2 or #paths > 3 then
-		return callback(nil, "Invalid URL", nil)
+		return callback(nil, T("Invalid URL"), nil)
 	end
 	local realm, league, queryId
 	if #paths == 3 then
@@ -473,7 +473,7 @@ function TradeQueryRequestsClass:SearchWithURL(url, callback)
 		-- update sorting on provided url to sort by weights.
 		local json_data = dkjson.decode(query)
 		if not json_data or json_data.error then
-			errMsg = json_data and json_data.error or "Failed to parse search query JSON"
+			errMsg = json_data and json_data.error or T("Failed to parse search query JSON")
 		end
 		if json_data.query.stats and json_data.query.stats[1] and json_data.query.stats[1].type == "weight" then
 			json_data.sort = {}
@@ -503,7 +503,7 @@ function TradeQueryRequestsClass:FetchSearchQuery(realm, league, queryId, callba
 			end
 			local json_data = dkjson.decode(response)
 			if not json_data or json_data.error then
-				errMsg = json_data and json_data.error or "Failed to get search query"
+				errMsg = json_data and json_data.error or T("Failed to get search query")
 			end
 			callback(response, errMsg)
 		end
@@ -523,7 +523,7 @@ function TradeQueryRequestsClass:FetchLeagues(realm, callback)
 				end
 				local json_data = dkjson.decode(response.body)
 				if not json_data or json_data.error then
-					errMsg = json_data and json_data.error or "Failed to parse trade leagues JSON"
+					errMsg = json_data and json_data.error or T("Failed to parse trade leagues JSON")
 				end
 				local leagues = {}
 				for _, value in pairs(json_data.result) do

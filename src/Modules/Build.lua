@@ -2178,7 +2178,7 @@ function buildMode:AddDisplayStatList(statList, actor)
 	end
 	for pool, warningFlag in pairs({["Life"] = "LifeCostWarningList", ["Mana"] = "ManaCostWarningList", ["Rage"] = "RageCostWarningList", ["Energy Shield"] = "ESCostWarningList"}) do
 		if actor.output[warningFlag] then
-			local line = "You do not have enough "..(actor.output.EnergyShieldProtectsMana and pool == "Mana" and "Energy Shield and Mana" or pool).." to use: "
+			local line = T("You do not have enough {1} to use: ", T(actor.output.EnergyShieldProtectsMana and pool == "Mana" and "Energy Shield and Mana" or pool))
 			for _, skill in ipairs(actor.output[warningFlag]) do
 				line = line..skill..", "
 			end
@@ -2188,7 +2188,7 @@ function buildMode:AddDisplayStatList(statList, actor)
 	end
 	for pool, warningFlag in pairs({["Unreserved life"] = "LifePercentCostPercentCostWarningList", ["Unreserved Mana"] = "ManaPercentCostPercentCostWarningList"}) do
 		if actor.output[warningFlag] then
-			local line = "You do not have enough ".. pool .."% to use: "
+			local line = T("You do not have enough {1}% to use: ", T(pool))
 			for _, skill in ipairs(actor.output[warningFlag]) do
 				line = line..skill..", "
 			end
@@ -2197,35 +2197,35 @@ function buildMode:AddDisplayStatList(statList, actor)
 		end
 	end
 	if actor.output.EternalLifeWarning then
-		InsertIfNew(self.controls.warnings.lines, "You cannot pay Life costs of skills while You have Energy Shield and have Eternal Life allocated")
+		InsertIfNew(self.controls.warnings.lines, T("You cannot pay Life costs of skills while You have Energy Shield and have Eternal Life allocated"))
 	end
 	if actor.output.VixensTooMuchCastSpeedWarn then
-		InsertIfNew(self.controls.warnings.lines, "You may have too much cast speed or too little cooldown reduction to effectively use Vixen's Curse replacement")
+		InsertIfNew(self.controls.warnings.lines, T("You may have too much cast speed or too little cooldown reduction to effectively use Vixen's Curse replacement"))
 	end
 	if actor.output.VixenModeNoVixenGlovesWarn then
-		InsertIfNew(self.controls.warnings.lines, "Vixen's calculation mode for Doom Blast is selected but you do not have Vixen's Entrapment Embroidered Gloves equipped")
+		InsertIfNew(self.controls.warnings.lines, T("Vixen's calculation mode for Doom Blast is selected but you do not have Vixen's Entrapment Embroidered Gloves equipped"))
 	end
 end
 
 function buildMode:InsertItemWarnings()
 	if self.calcsTab.mainEnv.itemWarnings.jewelLimitWarning then
 		for _, warning in ipairs(self.calcsTab.mainEnv.itemWarnings.jewelLimitWarning) do
-			InsertIfNew(self.controls.warnings.lines, "You are exceeding jewel limit with the jewel "..warning)
+			InsertIfNew(self.controls.warnings.lines, T("You are exceeding jewel limit with the jewel {1}", warning))
 		end
 	end
 	if self.calcsTab.mainEnv.itemWarnings.socketLimitWarning then
 		for _, warning in ipairs(self.calcsTab.mainEnv.itemWarnings.socketLimitWarning) do
-			InsertIfNew(self.controls.warnings.lines, "You have too many gems in your "..warning.." socket group")
+			InsertIfNew(self.controls.warnings.lines, T("You have too many gems in your {1} socket group", warning))
 		end
 	end
 	if self.calcsTab.mainEnv.itemWarnings.lineageSupportGemLimitWarning then
 		for _, warning in ipairs(self.calcsTab.mainEnv.itemWarnings.lineageSupportGemLimitWarning) do
-			InsertIfNew(self.controls.warnings.lines, "You have too many "..warning[1].." lineage support gems allocated. Max allowed is "..warning[2].."."..(warning[3] and " Locations: "..table.concat(warning[3], ", ") or ""))
+			InsertIfNew(self.controls.warnings.lines, T("You have too many {1} lineage support gems allocated. Max allowed is {2}.", warning[1], warning[2])..(warning[3] and " "..T("Locations: {1}", table.concat(warning[3], ", ")) or ""))
 		end
 	end
 	if self.calcsTab.mainEnv.itemWarnings.gemGroupCountWarning then
 		for _, warning in ipairs(self.calcsTab.mainEnv.itemWarnings.gemGroupCountWarning) do
-			InsertIfNew(self.controls.warnings.lines, "You have too many gem groups allocated. Max allowed is "..warning[1]..". You have "..warning[2].." non-item/non-granted gem groups allocated.")
+			InsertIfNew(self.controls.warnings.lines, T("You have too many gem groups allocated. Max allowed is {1}. You have {2} non-item/non-granted gem groups allocated.", warning[1], warning[2]))
 		end
 	end
 end
@@ -2247,7 +2247,7 @@ function buildMode:RefreshStatList()
 		end
 	end
 	if self.calcsTab.mainEnv.minion then
-		t_insert(statBoxList, { height = 18, "^7Minion:" })
+		t_insert(statBoxList, { height = 18, "^7"..T("Minion:") })
 		if self.calcsTab.mainEnv.minion.mainSkill.infoMessage then
 			-- Split the line if too long
 			if #self.calcsTab.mainEnv.minion.mainSkill.infoMessage > 40 then
@@ -2263,10 +2263,10 @@ function buildMode:RefreshStatList()
 		end
 		self:AddDisplayStatList(self.minionDisplayStats, self.calcsTab.mainEnv.minion)
 		t_insert(statBoxList, { height = 10 })
-		t_insert(statBoxList, { height = 18, "^7Player:" })
+		t_insert(statBoxList, { height = 18, "^7"..T("Player:") })
 	end
 	if self.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.skillFlags.disable then
-		t_insert(statBoxList, { height = 16, "^7Skill disabled:" })
+		t_insert(statBoxList, { height = 16, "^7"..T("Skill disabled:") })
 		t_insert(statBoxList, { height = 14, align = "CENTER_X", x = 140, self.calcsTab.mainEnv.player.mainSkill.disableReason })
 	end
 	self:AddDisplayStatList(self.displayStats, self.calcsTab.mainEnv.player)

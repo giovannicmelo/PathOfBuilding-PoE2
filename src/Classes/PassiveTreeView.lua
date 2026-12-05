@@ -503,7 +503,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 										spec:AddUndoState()
 										spec:SetWindowTitleWithBuildClass()
 										build.buildFlag = true
-									end, "Connect Path", function()
+									end, T("Connect Path"), function()
 										if spec:ConnectToClass(targetBaseClassId) then
 											spec:SelectClass(targetBaseClassId)
 											spec:SelectAscendClass(targetAscendClassId)

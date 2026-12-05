@@ -107,7 +107,7 @@ function buildSites.DownloadBuild(link, websiteInfo, callback)
 			end
 		end)
 	else
-		callback(false, "Download information not found", siteCodeURL)
+		callback(false, T("Download information not found"), siteCodeURL)
 	end
 end
 

@@ -696,7 +696,7 @@ function TreeTabClass:OpenImportPopup()
 		local newTreeVersion_or_errMsg = tmpSpec:DecodePoePlannerURL(treeLink, true)
 		-- Check for an error message
 		if string.find(newTreeVersion_or_errMsg, "Invalid") then
-			controls.msg.label = "^1"..newTreeVersion_or_errMsg
+			controls.msg.label = "^1"..T(newTreeVersion_or_errMsg)
 			return
 		end
 

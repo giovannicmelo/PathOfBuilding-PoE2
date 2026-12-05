@@ -525,18 +525,18 @@ end
 function PassiveSpecClass:DecodeURL(url)
 	local b = common.base64.decode(url:gsub("^.+/",""):gsub("-","+"):gsub("_","/"))
 	if not b or #b < 6 then
-		return "Invalid tree link (unrecognised format)"
+		return T("Invalid tree link (unrecognised format)")
 	end
 	local ver = b:byte(1) * 16777216 + b:byte(2) * 65536 + b:byte(3) * 256 + b:byte(4)
 	if ver > 6 then
-		return "Invalid tree link (unknown version number '"..ver.."')"
+		return T("Invalid tree link (unknown version number '{1}')", ver)
 	end
 	local classId = b:byte(5)
 	local ascendancyIds = (ver >= 4) and b:byte(6) or 0
 	local ascendClassId = band(ascendancyIds, 3)
 	local secondaryAscendClassId = b_rshift(band(ascendancyIds, 12), 2)
 	if not self.tree.classes[classId] then
-		return "Invalid tree link (bad class ID '"..classId.."')"
+		return T("Invalid tree link (bad class ID '{1}')", classId)
 	end
 	self:ResetNodes()
 	self:SelectClass(classId)

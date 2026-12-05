@@ -771,7 +771,7 @@ end
 -- Method to set the notice message in upper right of PoB Trader pane
 function TradeQueryClass:SetNotice(notice_control, msg)
 	if msg:find("No Matching Results") then
-		msg = colorCodes.WARNING .. msg
+		msg = colorCodes.WARNING .. msg:gsub("No Matching Results Found", T("No Matching Results Found"))
 	elseif msg:find("Error") or msg:find(T("Error")) then
 		msg = colorCodes.NEGATIVE .. msg
 	end
