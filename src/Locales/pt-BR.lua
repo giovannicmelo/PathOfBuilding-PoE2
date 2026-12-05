@@ -482,7 +482,7 @@ return {
 	["Non-Lineage"] = "Sem linhagem",
 	["Not Corrupted"] = "Nao corrompida",
 	["+1 to Gem Level"] = "+1 no nivel da gema",
-	["Corrupted"] = "Corrompida",
+	["Corrupted"] = "Corrompido",
 	["-1 to Gem Level"] = "-1 no nivel da gema",
 
 	-- Skills tab
@@ -2627,4 +2627,19 @@ return {
 	["{1} {2} was successfully added to your build."] = "{1} {2} foi adicionada a build.",
 	["Node List:"] = "Lista de nos:",
 	["Combined Node Weight:"] = "Peso combinado dos nos:",
+
+	-- Item tooltip
+	["Quality"] = "Qualidade",
+
+	-- Config tooltips built from game values
+	["Bosses' damage is monster damage scaled to an average damage of their attacks\nThis is divided by 4.40 to represent 4 damage types + some (40% as much) ^xD02090chaos\n^7Fill in the exact damage numbers if more precision is needed\n\nBosses' armour and evasion multiplier are calculated using the average of the boss type\n\nStandard Boss adds the following modifiers:\n	+30% to enemy Elemental Resistances\n	^7{1}% of monster Damage of each type\n	{2}% of monster Damage total\n\nGuardian / Pinnacle Boss adds the following modifiers:\n	+50% to enemy Elemental Resistances\n	^7{3}% of monster Armour\n	{4}% of monster ^x33FF77Evasion\n	^7{5}% of monster Damage of each type\n	{6}% of monster Damage total\n	{7}% penetration\n\nUber Pinnacle Boss adds the following modifiers:\n	+50% to enemy Elemental Resistances\n	^7{8}% of monster Armour\n	{9}% of monster ^x33FF77Evasion\n	^770% less to enemy Damage taken\n	{10}% of monster Damage of each type\n	{11}% of monster Damage total\n	{12}% penetration"] = "Dano de chefes e o dano de monstro escalado para a media do dano dos ataques deles\nIsso e dividido por 4,40 para representar 4 tipos de dano + um pouco (40%) de ^xD02090caos\n^7Preencha os valores exatos de dano se precisar de mais precisao\n\nO multiplicador de armadura e evasao dos chefes usa a media do tipo de chefe\n\nChefe comum adiciona os seguintes modificadores:\n	+30% nas resistencias elementais do inimigo\n	^7{1}% do dano de monstro de cada tipo\n	{2}% do dano de monstro no total\n\nChefe Guardiao / Pinaculo adiciona os seguintes modificadores:\n	+50% nas resistencias elementais do inimigo\n	^7{3}% da armadura de monstro\n	{4}% da ^x33FF77evasao^7 de monstro\n	^7{5}% do dano de monstro de cada tipo\n	{6}% do dano de monstro no total\n	{7}% de penetracao\n\nChefe Pinaculo Uber adiciona os seguintes modificadores:\n	+50% nas resistencias elementais do inimigo\n	^7{8}% da armadura de monstro\n	{9}% da ^x33FF77evasao^7 de monstro\n	^770% menos dano recebido pelo inimigo\n	{10}% do dano de monstro de cada tipo\n	{11}% do dano de monstro no total\n	{12}% de penetracao",
+	["Sets the maximum ^xE05030life ^7of the target corpse for Detonate Dead and similar skills.\nFor reference, a level 70 monster has {1} base ^xE05030life^7, and a level 80 monster has {2}."] = "Define a ^xE05030vida ^7maxima do cadaver alvo de Detonate Dead e habilidades parecidas.\nComo referencia, um monstro nivel 70 tem {1} de ^xE05030vida^7 base, e um nivel 80 tem {2}.",
+	["One of the following:"] = "Um dos seguintes:",
+
+	-- Words between placeholders in Calcs cells (CalcFormat.formatCalcStr)
+	["to"] = "a",
+	["Avg Combined Impact  |"] = "Impacto combinado medio  |",
+	["Max Combined Impact"] = "Impacto combinado maximo",
+	["total DoT"] = "DoT total",
+	["Fuses"] = "pavios",
 }

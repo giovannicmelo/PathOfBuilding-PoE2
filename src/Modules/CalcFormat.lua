@@ -23,6 +23,13 @@ function formatCalcStr(str, actor, colData)
 		end
 		return colour and colour..T(text) or T(str)
 	end
+	-- Words between placeholders ("{0:output:Min} to {0:output:Max}") are translated; unit suffixes are not
+	str = ("}"..str.."{"):gsub("}([^{}]*){", function(seg)
+		local lead, word, trail = seg:match("^(%s*)(.-)(%s*)$")
+		if word:find("%a%a") and word ~= "ms" then
+			return "}"..lead..T(word)..trail.."{"
+		end
+	end):sub(2, -2)
 	str = str:gsub("{output:([%a%.:]+)}", function(c)
 		local ns, var = c:match("^(%a+)%.(%a+)$")
 		if ns then
