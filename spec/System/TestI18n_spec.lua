@@ -55,7 +55,8 @@ describe("I18n", function()
 					for key, translation in pairs(strings) do
 						assert.are.equals(sortedMatches(key, "{%d+}"), sortedMatches(translation, "{%d+}"), key)
 						assert.are.equals(sortedMatches(key, "%^x%x%x%x%x%x%x"), sortedMatches(translation, "%^x%x%x%x%x%x%x"), key)
-						assert.are.equals(sortedMatches(key, "%^%d"), sortedMatches(translation, "%^%d"), key)
+						-- ^7 only resets to the default colour; a translation may need extra ones after reordering words
+						assert.are.equals(sortedMatches(key, "%^[0-689]"), sortedMatches(translation, "%^[0-689]"), key)
 					end
 				end)
 
