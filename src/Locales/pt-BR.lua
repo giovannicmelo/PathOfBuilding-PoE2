@@ -3887,4 +3887,48 @@ return {
 
 	-- Sidebar: label-only stat values (BuildDisplayStats val)
 	["Immune"] = "Imune",
+
+	-- Calcs breakdown: multiChain labels
+	["Recharge rate:"] = "Taxa de recarga:",
+	["Effective Recharge rate:"] = "Taxa de recarga efetiva:",
+	["Gain frequency:"] = "Frequência de ganho:",
+	["Throwing rate:"] = "Taxa de arremesso:",
+	["Throwing time:"] = "Tempo de arremesso:",
+	["Placement speed:"] = "Velocidade de posicionamento:",
+	["Effective Accuracy vs Enemy"] = "Precisão efetiva contra o inimigo",
+	["Effective DPS modifier:"] = "Modificador de DPS efetivo:",
+	["DoT Multiplier:"] = "Multiplicador de dano degenerativo:",
+	["Trauma"] = "Trauma",
+	["Attack Speed before increased Attack Speed"] = "Velocidade de ataque antes do aumento de velocidade de ataque",
+	["Trauma per second before increased Attack Speed"] = "Trauma por segundo antes do aumento de velocidade de ataque",
+
+	-- Calcs breakdown: table labels
+	["Inputs"] = "Entradas",
+	["Total damage from the enemy"] = "Dano total do inimigo",
+	["Taken"] = "Sofrido",
+	["Total damage taken from the enemy after taken as"] = "Dano total sofrido do inimigo após conversão do dano sofrido",
+	["Total damage taken after mitigation"] = "Dano total sofrido após mitigação",
+	["Total Life Degen"] = "Degeneração total de vida",
+	["Total Mana Degen"] = "Degeneração total de mana",
+	["Total Energy Shield Degen"] = "Degeneração total de escudo de energia",
+	["Resulting ailment effect ^8(with a ^7%s%% ^8Shock on the enemy)^7"] = "Efeito de aflição resultante ^8(com ^7%s%% ^8de eletrificação no inimigo)^7",
+
+	-- Calcs breakdown: column headers
+	["Mult"] = "Mult.",
+	["Crit"] = "Crít.",
+	["Final"] = "Final",
+	["Incoming"] = "Recebido",
+	["Pool"] = "Pool",
+	["Multi"] = "Mult.",
+	["Degen"] = "Degeneração",
+	["Base Type"] = "Tipo base",
+	["Final Type"] = "Tipo final",
+	["Taken As Percent"] = "% sofrido como",
+	["Multiplier"] = "Multiplicador",
+	["Variable"] = "Variável",
+	["Description"] = "Descrição",
+	["Rate"] = "Taxa",
+	["Skill Name"] = "Habilidade",
+	["Slot Name"] = "Espaço",
+	["Gem Index"] = "Índice da gema",
 }

@@ -43,6 +43,8 @@ describe("I18n", function()
 			assert.are.equals("3 cargas de poder", TranslateBreakdownLine("3 Power Charges"))
 			assert.are.equals("Acionador de Frostbolt: Spark", TranslateBreakdownLine("Frostbolt's Trigger: Spark"))
 			assert.are.equals("\t120 ^xE05030Vida ^7(30 restante)", TranslateBreakdownLine("\t120 ^xE05030Life ^7(30 remaining)"))
+			-- a table label with a value appended by the Calc modules
+			assert.are.equals("Efeito de afli\15\4o resultante ^8(com ^720% ^8de eletrifica\15\4o no inimigo)^7", TranslateBreakdownLine("Resulting ailment effect ^8(with a ^720% ^8Shock on the enemy)^7"))
 			i18n.SetLanguage("en-US")
 			assert.are.equals("129.00 ^8(base mana cost)", TranslateBreakdownLine("129.00 ^8(base mana cost)"))
 		end)

@@ -98,7 +98,7 @@ function CalcBreakdownClass:SetBreakdownData(displayData, pinned)
 			end
 			section.height = #section.rowList * 14 + 20
 			if section.label then
-				self.contentWidth = m_max(self.contentWidth, 6 + DrawStringWidth(16, "VAR", T(section.label)..":"))
+				self.contentWidth = m_max(self.contentWidth, 6 + DrawStringWidth(16, "VAR", TranslateBreakdownLine(section.label)..":"))
 				section.height = section.height + 16
 			end
 			if section.footer then
@@ -558,7 +558,7 @@ function CalcBreakdownClass:DrawBreakdownTable(viewPort, x, y, section)
 	local cursorX, cursorY = GetCursorPos()
 	if section.label then
 		-- Draw table label if able
-		DrawString(x + 2, y, "LEFT", 16, "VAR", "^7"..T(section.label)..":")
+		DrawString(x + 2, y, "LEFT", 16, "VAR", "^7"..TranslateBreakdownLine(section.label)..":")
 		y = y + 16
 	end
 	local colX = x + 4
