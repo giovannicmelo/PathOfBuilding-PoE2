@@ -36,7 +36,7 @@ local SkillListClass = newClass("SkillListControl", "ListControl", function(self
 	self.controls.delete.enabled = function()
 		return self.selValue ~= nil and self.selValue.source == nil
 	end
-	self.controls.deleteAll = new("ButtonControl", {"RIGHT",self.controls.delete,"LEFT"}, {-4, 0, 70, 18}, T("Delete All"), function()
+	self.controls.deleteAll = new("ButtonControl", {"RIGHT",self.controls.delete,"LEFT"}, {-4, 0, 80, 18}, T("Delete All"), function()
 		main:OpenConfirmPopup(T("Delete All"), T("Are you sure you want to delete all socket groups in this build?"), T("Delete"), function()
 			wipeTable(self.list)
 			skillsTab:SetDisplayGroup()
