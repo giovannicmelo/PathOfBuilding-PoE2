@@ -635,8 +635,10 @@ function TradeQueryClass:SetStatWeights(previousSelectionList)
 
 	for _, stat in ipairs(data.powerStatList) do
 		if not stat.ignoreForItems and stat.label ~= "Name" then
+			local displayLabel = data.powerStatList.GetLabel(stat)
 			t_insert(statList, {
-				label = "0      :  "..stat.label,
+				label = "0      :  "..displayLabel,
+				displayLabel = displayLabel,
 				stat = {
 					label = stat.label,
 					stat = stat.stat,
@@ -647,19 +649,19 @@ function TradeQueryClass:SetStatWeights(previousSelectionList)
 		end
 	end
 
-	controls.SliderLabel = new("LabelControl", { "TOPLEFT", nil, "TOPRIGHT" }, {-410, 20, 0, 16}, "^7"..statList[1].stat.label..":")
+	controls.SliderLabel = new("LabelControl", { "TOPLEFT", nil, "TOPRIGHT" }, {-410, 20, 0, 16}, "^7"..statList[1].displayLabel..":")
 	controls.Slider = new("SliderControl", { "TOPLEFT", controls.SliderLabel, "TOPRIGHT" }, {20, 0, 150, 16}, function(value)
 		if value == 0 then
-			controls.SliderValue.label = "^7Disabled"
+			controls.SliderValue.label = "^7"..T("Disabled")
 			statList[sliderController.index].stat.weightMult = 0
-			statList[sliderController.index].label = s_format("%d      :  ", 0)..statList[sliderController.index].stat.label
+			statList[sliderController.index].label = s_format("%d      :  ", 0)..statList[sliderController.index].displayLabel
 		else
 			controls.SliderValue.label = s_format("^7%.2f", 0.01 + value * 0.99)
 			statList[sliderController.index].stat.weightMult = 0.01 + value * 0.99
-			statList[sliderController.index].label = s_format("%.2f :  ", 0.01 + value * 0.99)..statList[sliderController.index].stat.label
+			statList[sliderController.index].label = s_format("%.2f :  ", 0.01 + value * 0.99)..statList[sliderController.index].displayLabel
 		end
 	end)
-	controls.SliderValue = new("LabelControl", { "TOPLEFT", controls.Slider, "TOPRIGHT" }, {20, 0, 0, 16}, "^7Disabled")
+	controls.SliderValue = new("LabelControl", { "TOPLEFT", controls.Slider, "TOPRIGHT" }, {20, 0, 0, 16}, "^7"..T("Disabled"))
 	controls.Slider.tooltip.realDraw = controls.Slider.tooltip.Draw
 	controls.Slider.tooltip.Draw = function(self, x, y, width, height, viewPort)
 		local sliderOffsetX = round(184 * (1 - controls.Slider.val))
@@ -677,7 +679,7 @@ function TradeQueryClass:SetStatWeights(previousSelectionList)
 		for _, stat in ipairs(statList) do
 			if stat.stat.stat == statBase.stat then
 				stat.stat.weightMult = statBase.weightMult
-				stat.label = s_format("%.2f :  ", statBase.weightMult)..statBase.label
+				stat.label = s_format("%.2f :  ", statBase.weightMult)..stat.displayLabel
 				if statList[sliderController.index].stat.stat == statBase.stat then
 					controls.Slider:SetVal(statBase.weightMult == 1 and 1 or statBase.weightMult - 0.01)
 				end
@@ -685,7 +687,7 @@ function TradeQueryClass:SetStatWeights(previousSelectionList)
 		end
 	end
 
-	controls.finalise = new("ButtonControl", { "BOTTOM", nil, "BOTTOM" }, {-90, -10, 80, 20}, "Save", function()
+	controls.finalise = new("ButtonControl", { "BOTTOM", nil, "BOTTOM" }, {-90, -10, 80, 20}, T("Save"), function()
 		main:ClosePopup()
 
 		-- used in ItemsTab to save to xml under TradeSearchWeights node
@@ -703,13 +705,13 @@ function TradeQueryClass:SetStatWeights(previousSelectionList)
 			self:UpdateControlsWithItems(row_idx)
 		end
     end)
-	controls.cancel = new("ButtonControl", { "BOTTOM", nil, "BOTTOM" }, { 0, -10, 80, 20 }, "Cancel", function()
+	controls.cancel = new("ButtonControl", { "BOTTOM", nil, "BOTTOM" }, { 0, -10, 80, 20 }, T("Cancel"), function()
 		if previousSelectionList and #previousSelectionList > 0 then
 			self.statSortSelectionList = copyTable(previousSelectionList, true)
 		end
 		main:ClosePopup()
 	end)
-	controls.reset = new("ButtonControl", { "BOTTOM", nil, "BOTTOM" }, { 90, -10, 80, 20 }, "Reset", function()
+	controls.reset = new("ButtonControl", { "BOTTOM", nil, "BOTTOM" }, { 90, -10, 80, 20 }, T("Reset"), function()
 		local previousSelection = { }
 		if isSameAsDefaultList(self.statSortSelectionList) then
 			previousSelection = copyTable(previousSelectionList, true)
@@ -721,7 +723,7 @@ function TradeQueryClass:SetStatWeights(previousSelectionList)
 		main:ClosePopup()
 		self:SetStatWeights(previousSelection)
 	end)
-	main:OpenPopup(420, popupHeight, "Stat Weight Multipliers", controls)
+	main:OpenPopup(420, popupHeight, T("Stat Weight Multipliers"), controls)
 end
 
 -- Method to update the Currency Conversion button label

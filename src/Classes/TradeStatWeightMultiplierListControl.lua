@@ -25,14 +25,14 @@ end
 function TradeStatWeightMultiplierListControlClass:AddValueTooltip(tooltip, index, data)
 	tooltip:Clear()
 	if not self.noTooltip then
-		tooltip:AddLine(16, "^7Click to modify this stats weight multiplier.")
+		tooltip:AddLine(16, "^7"..T("Click to modify this stats weight multiplier."))
 	end
 end
 
 function TradeStatWeightMultiplierListControlClass:OnSelClick(index, data, doubleClick)
 	if self.indexController.index ~= index then
 		self.indexController.index = index
-		self.indexController.SliderLabel.label = self.list[index].stat.label
+		self.indexController.SliderLabel.label = self.list[index].displayLabel
 		self.indexController.Slider:SetVal(self.list[index].stat.weightMult == 1 and 1 or self.list[index].stat.weightMult - 0.01)
 	end
 end

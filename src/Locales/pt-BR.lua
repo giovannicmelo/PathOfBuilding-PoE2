@@ -2666,4 +2666,9 @@ return {
 	["Rename Tree"] = "Renomear arvore",
 	["New Tree"] = "Nova arvore",
 	["Delete Tree"] = "Excluir arvore",
+
+	-- Trade stat weights popup
+	["Stat Weight Multipliers"] = "Multiplicadores de peso dos atributos",
+	["Disabled"] = "Desativado",
+	["Click to modify this stats weight multiplier."] = "Clique para alterar o multiplicador de peso deste atributo.",
 }
