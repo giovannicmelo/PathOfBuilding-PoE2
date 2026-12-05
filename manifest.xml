@@ -117,7 +117,7 @@
 	<File name="Classes/CompareCalcsHelpers.lua" part="program" sha1="5015fa4f690082e403e5fa5244cf29eb6277e093" />
 	<File name="Classes/CompareEntry.lua" part="program" sha1="c037011c6400a10462f2e8f77df57c51e6a2d70b" />
 	<File name="Classes/ComparePowerReportListControl.lua" part="program" sha1="d93cd466b44449035e319d0f0827856d57d524e1" />
-	<File name="Classes/CompareTab.lua" part="program" sha1="f5071ff482866cbfa5af68b315bd54df3936a96f" />
+	<File name="Classes/CompareTab.lua" part="program" sha1="43ae2f74032c6f06e2e256c894aedb9b4b36f67a" />
 	<File name="Classes/ConfigSetListControl.lua" part="program" sha1="5ad47ff66bf8ffbd3fd79ef6910f18d538e60956" />
 	<File name="Classes/ConfigSetService.lua" part="program" sha1="6bd4dedb8f7bf10be1a101e55078aedcb50b35d9" />
 	<File name="Classes/ConfigTab.lua" part="program" sha1="caa228366260fc88352244fb1c1f2df83560d832" />
@@ -1061,8 +1061,8 @@
 	<File name="GameVersions.lua" part="program" sha1="5c28a199dbe6eb2066394ff795befdf6679d7342" />
 	<File name="Launch.lua" part="program" sha1="c5e6afecd3d09c7910e77058fbc5ad9f0084b0c1" />
 	<File name="LaunchServer.lua" part="program" sha1="3c9c4c6f14d18d331e34ac32b4716774cc11ac34" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="3a39dd8dfdb0c8530f58bcf6a764ac6adf43cde4" />
-	<File name="Modules/Build.lua" part="program" sha1="77dffbef0de11169068f0d707aadf4d9984412fe" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="2e584d8494cf16eff5a58bf45a0d55aa7e7962a1" />
+	<File name="Modules/Build.lua" part="program" sha1="10856891750afef2588c86e8e2c0e2ce274128b0" />
 	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="5dda63f5406054dd01d8e6520f54e9f79001ba93" />
 	<File name="Modules/BuildList.lua" part="program" sha1="0ce2bfb2d1c58f4a38f09df0c52d961a826ab3bf" />
 	<File name="Modules/BuildListHelpers.lua" part="program" sha1="0128b04ed9dc66289cbc5c6a1f64eb2584f069a1" />

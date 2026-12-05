@@ -3884,4 +3884,7 @@ return {
 	["Class: Marauder"] = "Espoliador",
 	["Class: Duelist"] = "Duelista",
 	["Class: Templar"] = "Templário",
+
+	-- Sidebar: label-only stat values (BuildDisplayStats val)
+	["Immune"] = "Imune",
 }

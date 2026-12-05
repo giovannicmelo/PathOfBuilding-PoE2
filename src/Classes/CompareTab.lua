@@ -3375,7 +3375,7 @@ function CompareTabClass:DrawStatList(drawY, displayStats, primaryOutput, compar
 			-- Label-only stat (e.g. "Chaos Resistance: Immune")
 			local labelColor = statData.color or "^7"
 			if statData.condFunc(primaryOutput) or statData.condFunc(compareOutput) then
-				local valStr = statData.val or ""
+				local valStr = statData.val and T(statData.val) or ""
 				local primaryShown = statData.condFunc(primaryOutput)
 				local compareShown = statData.condFunc(compareOutput)
 				DrawString(col1, drawY, "LEFT", lineHeight, "VAR", labelColor .. T(statData.label))

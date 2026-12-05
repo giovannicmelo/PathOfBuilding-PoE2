@@ -2170,7 +2170,7 @@ function buildMode:AddDisplayStatList(statList, actor)
 			elseif statData.label and statData.condFunc and statData.condFunc(actor.output) then
 				t_insert(statBoxList, {
 					height = 16, labelColor..T(statData.label)..":",
-					"^7"..actor.output[statData.labelStat].."%^x808080" .. " (" .. statData.val  .. ")",})
+					"^7"..actor.output[statData.labelStat].."%^x808080" .. " (" .. T(statData.val)  .. ")",})
 			elseif not statBoxList[#statBoxList] or statBoxList[#statBoxList][1] then
 				t_insert(statBoxList, { height = 6 })
 			end
