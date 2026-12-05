@@ -20,7 +20,7 @@ local ConfigSetListClass = newClass("ConfigSetListControl", "ListControl", funct
 	self.controls.delete.enabled = function()
 		return self.selValue ~= nil and #self.list > 1
 	end
-	self.controls.rename = new("ButtonControl", { "BOTTOMRIGHT", self, "TOP" }, { -2, -4, 60, 18 }, T("Rename"), function()
+	self.controls.rename = new("ButtonControl", { "BOTTOMRIGHT", self, "TOP" }, { -2, -4, 70, 18 }, T("Rename"), function()
 		self:RenameConfigSet(self.selValue)
 	end)
 	self.controls.rename.enabled = function()

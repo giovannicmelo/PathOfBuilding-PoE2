@@ -10,11 +10,11 @@ local BuildSetListClass = newClass("BuildSetListControl", "ListControl", functio
 	self.ListControl(anchor, rect, 16, "VERTICAL", true, buildMode.loadoutsList)
 	self.buildMode = buildMode
 	self.buildSetService = new("BuildSetService", buildMode)
-	self.controls.new = new("ButtonControl", { "BOTTOMLEFT", self, "TOP" }, { -190, -4, 60, 18 }, T("New"),
+	self.controls.new = new("ButtonControl", { "BOTTOMLEFT", self, "TOP" }, { -190, -4, 50, 18 }, T("New"),
 		function()
 			self:NewLoadout()
 		end)
-	self.controls.rename = new("ButtonControl", { "LEFT", self.controls.new, "RIGHT" }, { 5, 0, 60, 18 }, T("Rename"),
+	self.controls.rename = new("ButtonControl", { "LEFT", self.controls.new, "RIGHT" }, { 5, 0, 70, 18 }, T("Rename"),
 		function()
 			self:RenameLoadout(self.selValue.title)
 		end)

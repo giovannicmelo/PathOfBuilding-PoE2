@@ -18,7 +18,7 @@ local SharedItemSetListClass = newClass("SharedItemSetListControl", "ListControl
 	self.controls.delete.enabled = function()
 		return self.selValue ~= nil
 	end
-	self.controls.rename = new("ButtonControl", {"BOTTOMRIGHT",self,"TOP"}, {-2, -4, 60, 18}, T("Rename"), function()
+	self.controls.rename = new("ButtonControl", {"BOTTOMRIGHT",self,"TOP"}, {-2, -4, 70, 18}, T("Rename"), function()
 		self:RenameSet(self.selValue)
 	end)
 	self.controls.rename.enabled = function()
