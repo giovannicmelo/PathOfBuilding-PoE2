@@ -177,7 +177,7 @@
 	<File name="Classes/Tooltip.lua" part="program" sha1="a01d3f3dd9fc2d1d0147b975fb87a630ca48458c" />
 	<File name="Classes/TooltipHost.lua" part="program" sha1="c9854fd295d8305b0d2b1a31ac28b44a53ec791d" />
 	<File name="Classes/TradeHelpers.lua" part="program" sha1="5e1d44374eb47082985edcadbfe772a7d92ef25b" />
-	<File name="Classes/TradeQuery.lua" part="program" sha1="a302592d02ec95309071e3ba5c19d1bb6d535e82" />
+	<File name="Classes/TradeQuery.lua" part="program" sha1="91a2e58376d6262b9d30e7d52a67f958b03deb7e" />
 	<File name="Classes/TradeQueryGenerator.lua" part="program" sha1="28e6d76d7e807925e0ecfa94a34040ef1ab6ead2" />
 	<File name="Classes/TradeQueryRateLimiter.lua" part="program" sha1="b257a2fe2d2bb5e27b00cec11ceb162224e1f666" />
 	<File name="Classes/TradeQueryRequests.lua" part="program" sha1="709b2b888206435325a7d42df4768c88f5817a5c" />

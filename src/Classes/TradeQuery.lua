@@ -1030,7 +1030,7 @@ function TradeQueryClass:PriceItemRowDisplay(row_idx, top_pane_alignment_ref, ro
 				function(items, errMsg)
 					if errMsg then
 						self:SetNotice(context.controls.pbNotice, colorCodes.NEGATIVE .. errMsg)
-						context.controls["priceButton"..context.row_idx].label =  "Price Item"
+						context.controls["priceButton"..context.row_idx].label =  T("Price Item")
 						return
 					else
 						self:SetNotice(context.controls.pbNotice, "")
@@ -1071,7 +1071,7 @@ function TradeQueryClass:PriceItemRowDisplay(row_idx, top_pane_alignment_ref, ro
 
 					self.resultTbl[context.row_idx] = itemsSafe
 					self:UpdateControlsWithItems(context.row_idx)
-					context.controls["priceButton"..context.row_idx].label =  "Price Item"
+					context.controls["priceButton"..context.row_idx].label =  T("Price Item")
 				end,
 				{
 					callbackQueryId = function(queryId)
