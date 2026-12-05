@@ -2473,14 +2473,25 @@ function ItemsTabClass:CraftItem()
 	controls.title.shown = function()
 		return controls.rarity.selIndex >= 3
 	end
+	-- type keys index itemBaseLists, so they stay English; show them translated and sorted by the translated label
+	local typeList = { }
+	for _, typeKey in ipairs(self.build.data.itemBaseTypeList) do
+		local baseType, subType = typeKey:match("^(.-): (.+)$")
+		local label = T(baseType or typeKey)
+		if subType then
+			label = label .. ": " .. (subType:gsub("[^/]+", T))
+		end
+		t_insert(typeList, { label = label, typeKey = typeKey })
+	end
+	table.sort(typeList, function(a, b) return a.label < b.label end)
 	controls.typeLabel = new("LabelControl", {"TOPRIGHT",nil,"TOPLEFT"}, {50, 45, 0, 16}, "^7"..T("Type:"))
-	controls.type = new("DropDownControl", {"TOPLEFT",nil,"TOPLEFT"}, {55, 45, 295, 18}, self.build.data.itemBaseTypeList, function(index, value)
-		controls.base.list = self.build.data.itemBaseLists[self.build.data.itemBaseTypeList[index]]
+	controls.type = new("DropDownControl", {"TOPLEFT",nil,"TOPLEFT"}, {55, 45, 295, 18}, typeList, function(index, value)
+		controls.base.list = self.build.data.itemBaseLists[value.typeKey]
 		controls.base.selIndex = 1
 	end)
 	controls.type.selIndex = self.lastCraftTypeSel or 1
 	controls.baseLabel = new("LabelControl", {"TOPRIGHT",nil,"TOPLEFT"}, {50, 70, 0, 16}, T("Base:"))
-	controls.base = new("DropDownControl", {"TOPLEFT",nil,"TOPLEFT"}, {55, 70, 200, 18}, self.build.data.itemBaseLists[self.build.data.itemBaseTypeList[controls.type.selIndex]])
+	controls.base = new("DropDownControl", {"TOPLEFT",nil,"TOPLEFT"}, {55, 70, 200, 18}, self.build.data.itemBaseLists[typeList[controls.type.selIndex].typeKey])
 	controls.base.selIndex = self.lastCraftBaseSel or 1
 	controls.base.tooltipFunc = function(tooltip, mode, index, value)
 		tooltip:Clear()

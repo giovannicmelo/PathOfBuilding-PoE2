@@ -2760,4 +2760,11 @@ return {
 	["+ Add Required Stat"] = "+ Adicionar atributo obrigatorio",
 	["Implicit"] = "Implicito",
 	["Min"] = "Min",
+
+	-- Craft Item type list
+	["Warstaff"] = "Bastao",
+	["Transcendent Limb"] = "Membro Transcendente",
+	["Transcendent Arm"] = "Braco Transcendente",
+	["Transcendent Leg"] = "Perna Transcendente",
+	["TrapTool"] = "Ferramenta de armadilha",
 }
