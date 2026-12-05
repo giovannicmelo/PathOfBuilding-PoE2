@@ -116,7 +116,7 @@ local ImportTabClass = newClass("ImportTab", "ControlHost", "Control", function(
 		return self.charImportMode == "SELECTCHAR"
 	end
 	self.controls.charImportTreeClearJewels = new("CheckBoxControl", {"LEFT",self.controls.charImportTree,"RIGHT"}, {90, 0, 18}, T("Delete jewels:"), nil, T("Delete all existing jewels when importing."), true)
-	self.controls.charImportItems = new("ButtonControl", {"LEFT",self.controls.charImportTree, "LEFT"}, {0, 36, 110, 20}, T("Items and Skills"), function()
+	self.controls.charImportItems = new("ButtonControl", {"LEFT",self.controls.charImportTree, "LEFT"}, {0, 36, 125, 20}, T("Items and Skills"), function()
 		self:DownloadItems()
 	end)
 	self.controls.charImportItems.enabled = function()
@@ -821,7 +821,7 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 	end
 	self.build.configTab.varControls["resistancePenalty"]:SetSel(resistancePenaltyIndex)
 	self.build.buildFlag = true
-	main:SetWindowTitleSubtext(string.format("%s (%s, %s, %s)", self.build.buildName, charData.name, charData.class, charData.league))
+	main:SetWindowTitleSubtext(string.format("%s (%s, %s, %s)", DisplayBuildName(self.build.buildName), charData.name, charData.class, charData.league))
 end
 
 local SOCKET_GROUP_REIMPORT_KEY_SEPARATOR = "\31"

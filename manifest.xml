@@ -131,7 +131,7 @@
 	<File name="Classes/FolderListControl.lua" part="program" sha1="c14cacdb3690f282d10873d115e7b4d4f1d73b82" />
 	<File name="Classes/GemSelectControl.lua" part="program" sha1="54ca142460cbfaf916729643df020afe4e18716d" />
 	<File name="Classes/GemTooltip.lua" part="program" sha1="b901e6d6ec282be6256514af79c106b4bdfe9ef1" />
-	<File name="Classes/ImportTab.lua" part="program" sha1="db1d4b25e837d5ba4afa68b0041e7f7643d8f172" />
+	<File name="Classes/ImportTab.lua" part="program" sha1="04145d7ab07bc97fb58d6cacc3ed681506b3a8ae" />
 	<File name="Classes/Item.lua" part="program" sha1="04d99f90d3563552d57ee38073b97fa336adfb70" />
 	<File name="Classes/ItemDBControl.lua" part="program" sha1="41947c3f556f8ec86c23184ebecffae5e511cfe2" />
 	<File name="Classes/ItemListControl.lua" part="program" sha1="e2b78adb52fa41a10e7e5a082e9d6848240dbe4e" />
@@ -1061,7 +1061,7 @@
 	<File name="GameVersions.lua" part="program" sha1="5c28a199dbe6eb2066394ff795befdf6679d7342" />
 	<File name="Launch.lua" part="program" sha1="c5e6afecd3d09c7910e77058fbc5ad9f0084b0c1" />
 	<File name="LaunchServer.lua" part="program" sha1="3c9c4c6f14d18d331e34ac32b4716774cc11ac34" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="59cb38c66297afd0421b247b15e83acab6d4855e" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="b5295e588416270b8f6e521f5721b89611e19db6" />
 	<File name="Modules/Build.lua" part="program" sha1="6e11add95d5290cb6ba1a8a05b557617c84e97d8" />
 	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="5dda63f5406054dd01d8e6520f54e9f79001ba93" />
 	<File name="Modules/BuildList.lua" part="program" sha1="0ce2bfb2d1c58f4a38f09df0c52d961a826ab3bf" />
