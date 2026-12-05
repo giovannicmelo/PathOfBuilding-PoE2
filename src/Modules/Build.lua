@@ -1671,12 +1671,11 @@ function buildMode:OpenSpectreLibrary(library)
 		controls.movementSpeedLabel.movementSpeedValue = movementSpeed
 	end
 
-	local label = (library == "beast" and "Beasts" or "Spectres")
-	controls.list = new("MinionListControl", nil, {-230, 40, 210, 270}, self.data, destList, nil, label.." in Build:", library == "beast")
+	controls.list = new("MinionListControl", nil, {-230, 40, 210, 270}, self.data, destList, nil, library == "beast" and T("Beasts in Build:") or T("Spectres in Build:"), library == "beast")
 	controls.list.OnSelect = function()
 			UpdateMinionDisplay(controls.list.selValue)
 	end
-	controls.source = new("MinionSearchListControl", nil, {0, 80, 210, 230}, self.data, sourceList, controls.list, "^7Available "..label..":", library == "beast")
+	controls.source = new("MinionSearchListControl", nil, {0, 80, 210, 230}, self.data, sourceList, controls.list, "^7"..(library == "beast" and T("Available Beasts:") or T("Available Spectres:")), library == "beast")
 	controls.source.OnSelect = function()
 			UpdateMinionDisplay(controls.source.selValue)
 	end
@@ -1721,14 +1720,14 @@ function buildMode:OpenSpectreLibrary(library)
 	}
 	for _, monsterType in ipairs(monsterTypeCheckbox) do
 		local controlName = "sortMonsterCheckbox" .. monsterType.name
-		local checkbox = new("CheckBoxControl", {"TOPLEFT", controls.source, "BOTTOMLEFT"}, {monsterType.x, 30, 26, 26}, "", monsterTypeCheckboxChange(monsterType.name), monsterType.name, true)
+		local checkbox = new("CheckBoxControl", {"TOPLEFT", controls.source, "BOTTOMLEFT"}, {monsterType.x, 30, 26, 26}, "", monsterTypeCheckboxChange(monsterType.name), T(monsterType.name), true)
 		checkbox:SetCheckImage(self.monsterImages[monsterType.name])
 		checkbox.shown = library ~= "beast"
 		controls[controlName] = checkbox
 	end
-	controls.sortMonsterCheckboxShowAll = new("CheckBoxControl", {"TOPLEFT", controls.source, "BOTTOMLEFT"}, {153, 2, 26, 26}, "", monsterTypeCheckboxChange("recommendedList"), "^7Show All " .. firstToUpper(library) .. "s", false)
-	controls.showAllLabel = new("LabelControl", {"RIGHT",controls.sortMonsterCheckboxShowAll,"LEFT"}, {-5, 0, 0, 16}, "^7Show All " .. firstToUpper(library) .. "s:")
-	controls.save = new("ButtonControl", nil, {-45, 420, 80, 20}, "Save", function()
+	controls.sortMonsterCheckboxShowAll = new("CheckBoxControl", {"TOPLEFT", controls.source, "BOTTOMLEFT"}, {153, 2, 26, 26}, "", monsterTypeCheckboxChange("recommendedList"), "^7"..(library == "beast" and T("Show All Beasts") or T("Show All Spectres")), false)
+	controls.showAllLabel = new("LabelControl", {"RIGHT",controls.sortMonsterCheckboxShowAll,"LEFT"}, {-5, 0, 0, 16}, "^7"..(library == "beast" and T("Show All Beasts:") or T("Show All Spectres:")))
+	controls.save = new("ButtonControl", nil, {-45, 420, 80, 20}, T("Save"), function()
 		if library == "beast" then
 			self.beastList = destList
 		else
@@ -1738,22 +1737,22 @@ function buildMode:OpenSpectreLibrary(library)
 		self.buildFlag = true
 		main:ClosePopup()
 	end)
-	controls.cancel = new("ButtonControl", nil, {45, 420, 80, 20}, "Cancel", function()
+	controls.cancel = new("ButtonControl", nil, {45, 420, 80, 20}, T("Cancel"), function()
 		main:ClosePopup()
 	end)
 	local spectrePopup
 	if library == "beast" then
-		spectrePopup = main:OpenPopup(720, 450, "Beast Library", controls)
-		controls.noteLine1 = new("LabelControl", {"TOP",controls.save,"BOTTOM"}, {45, -60, 0, 16}, "^7Beasts in your Library must be assigned to an active")
-		controls.noteLine2 = new("LabelControl", {"TOP",controls.save,"BOTTOM"}, {45, -42, 0, 16}, "Companion gem for their buffs and curses to activate")
+		spectrePopup = main:OpenPopup(720, 450, T("Beast Library"), controls)
+		controls.noteLine1 = new("LabelControl", {"TOP",controls.save,"BOTTOM"}, {45, -60, 0, 16}, "^7"..T("Beasts in your Library must be assigned to an active"))
+		controls.noteLine2 = new("LabelControl", {"TOP",controls.save,"BOTTOM"}, {45, -42, 0, 16}, T("Companion gem for their buffs and curses to activate"))
 	else
-		spectrePopup = main:OpenPopup(720, 450, "Spectre Library", controls)
-		controls.noteLine1 = new("LabelControl", {"TOP",controls.save,"BOTTOM"}, {45, -60, 0, 16}, "^7Spectres in your Library must be assigned to an active")
-		controls.noteLine2 = new("LabelControl", {"TOP",controls.save,"BOTTOM"}, {45, -42, 0, 16}, "Raise Spectre gem for their buffs and curses to activate")
+		spectrePopup = main:OpenPopup(720, 450, T("Spectre Library"), controls)
+		controls.noteLine1 = new("LabelControl", {"TOP",controls.save,"BOTTOM"}, {45, -60, 0, 16}, "^7"..T("Spectres in your Library must be assigned to an active"))
+		controls.noteLine2 = new("LabelControl", {"TOP",controls.save,"BOTTOM"}, {45, -42, 0, 16}, T("Raise Spectre gem for their buffs and curses to activate"))
 	end
 	spectrePopup:SelectControl(spectrePopup.controls.source.controls.searchText)
 
-	controls.minionNameLabel = new("LabelControl", {"TOP",controls.source,"TOP"}, {230, -50, 0, 18}, "Minion Stats")
+	controls.minionNameLabel = new("LabelControl", {"TOP",controls.source,"TOP"}, {230, -50, 0, 18}, T("Minion Stats"))
 	controls.minionNameLabel.Draw = function(self, view)
 		local xPos, yPos = self:GetPos()
 		SetDrawColor(colorCodes.RELIC)
@@ -1761,19 +1760,19 @@ function buildMode:OpenSpectreLibrary(library)
 		SetDrawColor(0,0,0,1)
 		DrawImage(nil, xPos-76, yPos-8, 241, 34)
 		SetDrawColor(1, 1, 1)
-		DrawString(xPos + 45, yPos, "CENTER_X", 18, "VAR BOLD", self.labelText or "Monster Stats")
+		DrawString(xPos + 45, yPos, "CENTER_X", 18, "VAR BOLD", self.labelText or T("Monster Stats"))
 	end
-	controls.minionGemLevelLabel = new("LabelControl", {"BOTTOM", controls.minionNameLabel, "TOP"}, {24, 271, 0, 16}, "Gem Level:")
+	controls.minionGemLevelLabel = new("LabelControl", {"BOTTOM", controls.minionNameLabel, "TOP"}, {24, 271, 0, 16}, T("Gem Level:"))
 	controls.minionGemLevel = new("EditControl", {"LEFT", controls.minionGemLevelLabel, "RIGHT"}, {4, 0, 60, 20}, 20, nil, "%D", 3, function()
 		if self.lastSelectedMinion then
 			UpdateMinionDisplay(self.lastSelectedMinion)
 		end
 	end)
-	controls.lifeLabel = new("LabelControl", {"TOP", controls.source, "TOP"}, {170, -9, 0, 16}, colorCodes.LIFE.."LIFE")
+	controls.lifeLabel = new("LabelControl", {"TOP", controls.source, "TOP"}, {170, -9, 0, 16}, colorCodes.LIFE..T("LIFE"))
 	controls.lifeLabel.Draw = function(self, view)
 		local xPos, yPos = self:GetPos()
 		local boxWidth, boxHeight = 120, 50
-		local labelWidth = DrawStringWidth(16, "VAR BOLD", "LIFE")
+		local labelWidth = DrawStringWidth(16, "VAR BOLD", T("LIFE"))
 		SetDrawColor(colorCodes.LIFE)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos - 3, boxWidth, boxHeight)
 		SetDrawColor(0, 0, 0, 1)
@@ -1781,16 +1780,16 @@ function buildMode:OpenSpectreLibrary(library)
 		SetDrawColor(colorCodes.LIFE)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos + 16, boxWidth, 2)
 		SetDrawColor(1, 1, 1)
-		DrawString(xPos + (labelWidth / 2), yPos, "CENTER_X", 16, "VAR BOLD", "LIFE")
+		DrawString(xPos + (labelWidth / 2), yPos, "CENTER_X", 16, "VAR BOLD", T("LIFE"))
 		if self.lifeValue then
 			DrawString(xPos + (labelWidth / 2), yPos + 24, "CENTER_X", 16, "VAR", self.lifeValue)
 		end
 	end
-	controls.energyshieldLabel = new("LabelControl", {"TOP",controls.source,"TOP"}, {293, -9, 0, 16}, colorCodes.ES.."ENERGY SHIELD")
+	controls.energyshieldLabel = new("LabelControl", {"TOP",controls.source,"TOP"}, {293, -9, 0, 16}, colorCodes.ES..T("ENERGY SHIELD"))
 	controls.energyshieldLabel.Draw = function(self, view)
 		local xPos, yPos = self:GetPos()
 		local boxWidth, boxHeight = 120, 50
-		local labelWidth = DrawStringWidth(16, "VAR BOLD", "ENERGY SHIELD")
+		local labelWidth = DrawStringWidth(16, "VAR BOLD", T("ENERGY SHIELD"))
 		SetDrawColor(colorCodes.ES)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos - 3, boxWidth, boxHeight)
 		SetDrawColor(0, 0, 0, 1)
@@ -1798,16 +1797,16 @@ function buildMode:OpenSpectreLibrary(library)
 		SetDrawColor(colorCodes.ES)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos + 16, boxWidth, 2)
 		SetDrawColor(1, 1, 1)
-		DrawString(xPos + (labelWidth / 2), yPos, "CENTER_X", 16, "VAR BOLD", "ENERGY SHIELD")
+		DrawString(xPos + (labelWidth / 2), yPos, "CENTER_X", 16, "VAR BOLD", T("ENERGY SHIELD"))
 		if self.energyShieldValue then
 			DrawString(xPos + (labelWidth / 2), yPos + 24, "CENTER_X", 16, "VAR", self.energyShieldValue)
 		end
 	end
-	controls.armourLabel = new("LabelControl", {"TOP",controls.lifeLabel,"TOP"}, {0, 54, 0, 16}, colorCodes.ARMOUR.."ARMOUR")
+	controls.armourLabel = new("LabelControl", {"TOP",controls.lifeLabel,"TOP"}, {0, 54, 0, 16}, colorCodes.ARMOUR..T("ARMOUR"))
 	controls.armourLabel.Draw = function(self, view)
 		local xPos, yPos = self:GetPos()
 		local boxWidth, boxHeight = 120, 50
-		local labelWidth = DrawStringWidth(16, "VAR BOLD", "ARMOUR")
+		local labelWidth = DrawStringWidth(16, "VAR BOLD", T("ARMOUR"))
 		SetDrawColor(colorCodes.NORMAL)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos - 3, boxWidth, boxHeight)
 		SetDrawColor(0, 0, 0, 1)
@@ -1815,16 +1814,16 @@ function buildMode:OpenSpectreLibrary(library)
 		SetDrawColor(colorCodes.NORMAL)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos + 16, boxWidth, 2)
 		SetDrawColor(1, 1, 1)
-		DrawString(xPos + (labelWidth / 2), yPos, "CENTER_X", 16, "VAR BOLD", "ARMOUR")
+		DrawString(xPos + (labelWidth / 2), yPos, "CENTER_X", 16, "VAR BOLD", T("ARMOUR"))
 		if self.armourValue then
 			DrawString(xPos + (labelWidth / 2), yPos + 24, "CENTER_X", 16, "VAR", self.armourValue)
 		end
 	end
-	controls.evasionLabel = new("LabelControl", {"TOP",controls.energyshieldLabel,"TOP"}, {1, 54, 0, 16}, colorCodes.EVASION.."EVASION")
+	controls.evasionLabel = new("LabelControl", {"TOP",controls.energyshieldLabel,"TOP"}, {1, 54, 0, 16}, colorCodes.EVASION..T("EVASION"))
 	controls.evasionLabel.Draw = function(self, view)
 		local xPos, yPos = self:GetPos()
 		local boxWidth, boxHeight = 120, 50
-		local labelWidth = DrawStringWidth(16, "VAR BOLD", "EVASION")
+		local labelWidth = DrawStringWidth(16, "VAR BOLD", T("EVASION"))
 		SetDrawColor(colorCodes.EVASION)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos - 3, boxWidth, boxHeight)
 		SetDrawColor(0, 0, 0, 1)
@@ -1832,16 +1831,16 @@ function buildMode:OpenSpectreLibrary(library)
 		SetDrawColor(colorCodes.EVASION)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos + 16, boxWidth, 2)
 		SetDrawColor(1, 1, 1)
-		DrawString(xPos + (labelWidth / 2), yPos, "CENTER_X", 16, "VAR BOLD", "EVASION")
+		DrawString(xPos + (labelWidth / 2), yPos, "CENTER_X", 16, "VAR BOLD", T("EVASION"))
 		if self.evasionValue then
 			DrawString(xPos + (labelWidth / 2), yPos + 24, "CENTER_X", 16, "VAR", self.evasionValue)
 		end
 	end
-	controls.blockLabel = new("LabelControl", {"TOP",controls.armourLabel,"TOP"}, {1, 54, 0, 16}, colorCodes.NORMAL.."BLOCK")
+	controls.blockLabel = new("LabelControl", {"TOP",controls.armourLabel,"TOP"}, {1, 54, 0, 16}, colorCodes.NORMAL..T("BLOCK"))
 	controls.blockLabel.Draw = function(self, view)
 		local xPos, yPos = self:GetPos()
 		local boxWidth, boxHeight = 120, 50
-		local labelWidth = DrawStringWidth(16, "VAR BOLD", "BLOCK")
+		local labelWidth = DrawStringWidth(16, "VAR BOLD", T("BLOCK"))
 		SetDrawColor(colorCodes.NORMAL)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos - 3, boxWidth, boxHeight)
 		SetDrawColor(0, 0, 0, 1)
@@ -1849,16 +1848,16 @@ function buildMode:OpenSpectreLibrary(library)
 		SetDrawColor(colorCodes.NORMAL)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos + 16, boxWidth, 2)
 		SetDrawColor(1, 1, 1)
-		DrawString(xPos + labelWidth / 2, yPos, "CENTER_X", 16, "VAR BOLD", "BLOCK")
+		DrawString(xPos + labelWidth / 2, yPos, "CENTER_X", 16, "VAR BOLD", T("BLOCK"))
 		if self.blockValue then
 			DrawString(xPos + (labelWidth / 2), yPos + 24, "CENTER_X", 16, "VAR", self.blockValue)
 		end
 	end
-	controls.resistsLabel = new("LabelControl", {"TOP",controls.evasionLabel,"TOP"}, {1, 54, 0, 16}, "RESISTS")
+	controls.resistsLabel = new("LabelControl", {"TOP",controls.evasionLabel,"TOP"}, {1, 54, 0, 16}, T("RESISTS"))
 	controls.resistsLabel.Draw = function(self, view)
 		local xPos, yPos = self:GetPos()
 		local boxWidth, boxHeight = 120, 50
-		local labelWidth = DrawStringWidth(16, "VAR BOLD", "RESISTS")
+		local labelWidth = DrawStringWidth(16, "VAR BOLD", T("RESISTS"))
 		SetDrawColor(colorCodes.DEFENCE)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos - 3, boxWidth, boxHeight)
 		SetDrawColor(0, 0, 0, 1)
@@ -1866,16 +1865,16 @@ function buildMode:OpenSpectreLibrary(library)
 		SetDrawColor(colorCodes.DEFENCE)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos + 16, boxWidth, 2)
 		SetDrawColor(1, 1, 1)
-		DrawString(xPos + labelWidth / 2, yPos, "CENTER_X", 16, "VAR BOLD", "RESISTS")
+		DrawString(xPos + labelWidth / 2, yPos, "CENTER_X", 16, "VAR BOLD", T("RESISTS"))
 		if self.resistsValue then
 			DrawString(xPos + (labelWidth / 2), yPos + 24, "CENTER_X", 16, "VAR", self.resistsValue)
 		end
 	end
-	controls.movementSpeedLabel = new("LabelControl", {"TOP",controls.blockLabel,"TOP"}, {61, 54, 0, 16}, "MOVEMENT SPEED")
+	controls.movementSpeedLabel = new("LabelControl", {"TOP",controls.blockLabel,"TOP"}, {61, 54, 0, 16}, T("MOVEMENT SPEED"))
 	controls.movementSpeedLabel.Draw = function(self, view)
 		local xPos, yPos = self:GetPos()
 		local boxWidth, boxHeight = 244, 50
-		local labelWidth = DrawStringWidth(16, "VAR BOLD", "MOVEMENT SPEED")
+		local labelWidth = DrawStringWidth(16, "VAR BOLD", T("MOVEMENT SPEED"))
 		SetDrawColor(colorCodes.DEFENCE)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos - 3, boxWidth, boxHeight)
 		SetDrawColor(0, 0, 0, 1)
@@ -1883,12 +1882,12 @@ function buildMode:OpenSpectreLibrary(library)
 		SetDrawColor(colorCodes.DEFENCE)
 		DrawImage(nil, xPos + (labelWidth / 2) - (boxWidth / 2), yPos + 16, boxWidth, 2)
 		SetDrawColor(1, 1, 1)
-		DrawString(xPos + labelWidth / 2, yPos, "CENTER_X", 16, "VAR BOLD", "MOVEMENT SPEED")
+		DrawString(xPos + labelWidth / 2, yPos, "CENTER_X", 16, "VAR BOLD", T("MOVEMENT SPEED"))
 		if self.movementSpeedValue then
 			DrawString(xPos + (labelWidth / 2), yPos + 24, "CENTER_X", 16, "VAR", self.movementSpeedValue)
 		end
 	end
-	controls.spawnLocations = new("SpawnListControl", {"TOP", controls.movementSpeedLabel, "TOP"}, {2, 73, 244, 68}, self.data, nil, "Spawns:")
+	controls.spawnLocations = new("SpawnListControl", {"TOP", controls.movementSpeedLabel, "TOP"}, {2, 73, 244, 68}, self.data, nil, T("Spawns:"))
 end
 
 function buildMode:OpenSimilarPopup()

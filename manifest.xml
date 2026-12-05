@@ -141,8 +141,8 @@
 	<File name="Classes/ItemsTab.lua" part="program" sha1="9d3b36ba44f7f66ec33542eae9373aea215559c8" />
 	<File name="Classes/LabelControl.lua" part="program" sha1="b6c56903b054e14c302a5e4e60ed8e91764bc6a0" />
 	<File name="Classes/ListControl.lua" part="program" sha1="ba5079fe6a1a38bc8c1cf758d42a62a4a7209e84" />
-	<File name="Classes/MinionListControl.lua" part="program" sha1="24ecf06447b7bb1f00653944b4522e738be79d32" />
-	<File name="Classes/MinionSearchListControl.lua" part="program" sha1="4c78ff9aa8ae03038f3756f23338a5c185acd0e9" />
+	<File name="Classes/MinionListControl.lua" part="program" sha1="274ee8212646cac14ad3e8ccde172cb5c50478a1" />
+	<File name="Classes/MinionSearchListControl.lua" part="program" sha1="e65a8b318fed3a46035a79346f1c56caf0f9ec28" />
 	<File name="Classes/ModDB.lua" part="program" sha1="546cbc15dda253c7c4291c1c05e3e26465618c41" />
 	<File name="Classes/ModList.lua" part="program" sha1="b4b440ae8875c18e9465d97e9835f601993b0472" />
 	<File name="Classes/ModStore.lua" part="program" sha1="7ddc0decb8f754cf6704fb1e7ae06d7edd96c0ca" />
@@ -1061,8 +1061,8 @@
 	<File name="GameVersions.lua" part="program" sha1="5c28a199dbe6eb2066394ff795befdf6679d7342" />
 	<File name="Launch.lua" part="program" sha1="c5e6afecd3d09c7910e77058fbc5ad9f0084b0c1" />
 	<File name="LaunchServer.lua" part="program" sha1="3c9c4c6f14d18d331e34ac32b4716774cc11ac34" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="5299817d60957d214bddbb44a48c4b0a2661e51e" />
-	<File name="Modules/Build.lua" part="program" sha1="d57052e643a3f7fb7f7469baecac50d08426c02f" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="e72208119fbc02ad190a5c4dde39602e3dfd43ea" />
+	<File name="Modules/Build.lua" part="program" sha1="00ae0cff8e57d07c351f16e99a6814ef191e1f1b" />
 	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="5dda63f5406054dd01d8e6520f54e9f79001ba93" />
 	<File name="Modules/BuildList.lua" part="program" sha1="0ce2bfb2d1c58f4a38f09df0c52d961a826ab3bf" />
 	<File name="Modules/BuildListHelpers.lua" part="program" sha1="0128b04ed9dc66289cbc5c6a1f64eb2584f069a1" />

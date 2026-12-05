@@ -14,30 +14,30 @@ local MinionSearchListClass = newClass("MinionSearchListControl", "MinionListCon
 	self.unfilteredList = copyTable(list)
 	self.isMutable = false
 
-	self.controls.searchText = new("EditControl", {"BOTTOMLEFT",self,"TOPLEFT"}, {0, -2, 148, 18}, "", "Search", "%c", 100, function(buf)
+	self.controls.searchText = new("EditControl", {"BOTTOMLEFT",self,"TOPLEFT"}, {0, -2, 148, 18}, "", T("Search"), "%c", 100, function(buf)
 		self:ListFilterChanged(buf, self.controls.searchModeDropDown.selIndex)
 		self:sortSourceList()
 	end, nil, nil, true)	
 	
-	self.controls.searchModeDropDown = new("DropDownControl", {"LEFT",self.controls.searchText,"RIGHT"}, {2, 0, 60, 18}, { "Names", "Skills", "Both"}, function(index, value)
+	self.controls.searchModeDropDown = new("DropDownControl", {"LEFT",self.controls.searchText,"RIGHT"}, {2, 0, 60, 18}, { T("Names"), T("Skills"), T("Both")}, function(index, value)
 		self:ListFilterChanged(self.controls.searchText.buf, index)
 		self:sortSourceList()
 	end)
 	self.controls.sortModeDropDown = new("DropDownControl", {"BOTTOMRIGHT", self.controls.searchModeDropDown, "TOPRIGHT"}, {0, -2, self.width, 18}, {
-		"Sort by Names",
-		"Sort by Life + ES",
-		"Sort by Life",
-		"Sort by Energy Shield",
-		"Sort by Attack Speed",
-		"Sort by Base Damage",
-		"Sort by Companion Reservation",
-		"Sort by Spectre Reservation",
-		"Sort by Fire Resistance",
-		"Sort by Cold Resistance",
-		"Sort by Lightning Resistance",
-		"Sort by Chaos Resistance",
-		"Sort by Total Resistance",
-		"Sort by Movement Speed",
+		T("Sort by Names"),
+		T("Sort by Life + ES"),
+		T("Sort by Life"),
+		T("Sort by Energy Shield"),
+		T("Sort by Attack Speed"),
+		T("Sort by Base Damage"),
+		T("Sort by Companion Reservation"),
+		T("Sort by Spectre Reservation"),
+		T("Sort by Fire Resistance"),
+		T("Sort by Cold Resistance"),
+		T("Sort by Lightning Resistance"),
+		T("Sort by Chaos Resistance"),
+		T("Sort by Total Resistance"),
+		T("Sort by Movement Speed"),
 	}, function(index, value)
 			self:sortSourceList()
 	end)
