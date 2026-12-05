@@ -105,7 +105,7 @@
 	<File name="Assets/small_ring.png" part="program" sha1="03e2039559d686a7df2d66bd6f92938e7e02da76" />
 	<File name="Assets/vaalitemicon.png" part="program" sha1="cc035f75af865fc111f9e5b632ab3760248e1ce9" />
 	<File name="Assets/veileditemsymbol.png" part="program" sha1="4a2c99043eece6b53048bed0b4ae179f1c1082ec" />
-	<File name="Classes/BuildListControl.lua" part="program" sha1="dd5b90a9f901096ed9d88783398ca5060b2419bf" />
+	<File name="Classes/BuildListControl.lua" part="program" sha1="f8586852b0cc75e89116f04f62d3342c531c3d93" />
 	<File name="Classes/BuildSetListControl.lua" part="program" sha1="91a3730dae0aac0bc31edfd3b7208c11f6597fb7" />
 	<File name="Classes/BuildSetService.lua" part="program" sha1="bed58c366cdb2c4b1906629390c2108310f91a17" />
 	<File name="Classes/ButtonControl.lua" part="program" sha1="697870f9f43eee2c804be087849b46849c83153a" />
@@ -117,7 +117,7 @@
 	<File name="Classes/CompareCalcsHelpers.lua" part="program" sha1="c924001ae0a8fcb750d4d3092d0ed2b9efb70d8c" />
 	<File name="Classes/CompareEntry.lua" part="program" sha1="91a311d09d7884f9bdfeb11d2acc6dc52130aefa" />
 	<File name="Classes/ComparePowerReportListControl.lua" part="program" sha1="d93cd466b44449035e319d0f0827856d57d524e1" />
-	<File name="Classes/CompareTab.lua" part="program" sha1="1428e56e7423a6afb2ebe1096ff4ec5b327956c1" />
+	<File name="Classes/CompareTab.lua" part="program" sha1="5c6ee6bbcaefda25e7447a5909e340ea0536d0f8" />
 	<File name="Classes/ConfigSetListControl.lua" part="program" sha1="5ad47ff66bf8ffbd3fd79ef6910f18d538e60956" />
 	<File name="Classes/ConfigSetService.lua" part="program" sha1="6bd4dedb8f7bf10be1a101e55078aedcb50b35d9" />
 	<File name="Classes/ConfigTab.lua" part="program" sha1="caa228366260fc88352244fb1c1f2df83560d832" />
@@ -128,7 +128,7 @@
 	<File name="Classes/EditControl.lua" part="program" sha1="6e6dbf1056076bbffcb2c12f22a733fdcfcb0a3f" />
 	<File name="Classes/ExtBuildListControl.lua" part="program" sha1="4d1dedc752e5c979ae0ad3928faaec8b8ea052be" />
 	<File name="Classes/ExtBuildListProvider.lua" part="program" sha1="79d6bab71c0e0194e7c5b48e6cfb348d85e20263" />
-	<File name="Classes/FolderListControl.lua" part="program" sha1="b1ac8024c4eb927edd69220bf66c082778de25e6" />
+	<File name="Classes/FolderListControl.lua" part="program" sha1="c14cacdb3690f282d10873d115e7b4d4f1d73b82" />
 	<File name="Classes/GemSelectControl.lua" part="program" sha1="7f8192e5f047d83a0adf8fbab50192b5d3b6fffd" />
 	<File name="Classes/GemTooltip.lua" part="program" sha1="c1f483b86c0810db761d50da0429a453ff82d477" />
 	<File name="Classes/ImportTab.lua" part="program" sha1="db1d4b25e837d5ba4afa68b0041e7f7643d8f172" />
@@ -1061,11 +1061,11 @@
 	<File name="GameVersions.lua" part="program" sha1="5c28a199dbe6eb2066394ff795befdf6679d7342" />
 	<File name="Launch.lua" part="program" sha1="c5e6afecd3d09c7910e77058fbc5ad9f0084b0c1" />
 	<File name="LaunchServer.lua" part="program" sha1="3c9c4c6f14d18d331e34ac32b4716774cc11ac34" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="2f0aa4687222587a35fa77ee84821f3a29aeea97" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="3b307b703feb7a946af139737ef656a05a3e28f9" />
 	<File name="Modules/Build.lua" part="program" sha1="d57052e643a3f7fb7f7469baecac50d08426c02f" />
 	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="5dda63f5406054dd01d8e6520f54e9f79001ba93" />
-	<File name="Modules/BuildList.lua" part="program" sha1="d4ad3ff8e13558339f0c6d2f92157645618e0d65" />
-	<File name="Modules/BuildListHelpers.lua" part="program" sha1="e8e954bdc12c4c0899915d71f04f9f6cf39c1647" />
+	<File name="Modules/BuildList.lua" part="program" sha1="0ce2bfb2d1c58f4a38f09df0c52d961a826ab3bf" />
+	<File name="Modules/BuildListHelpers.lua" part="program" sha1="0128b04ed9dc66289cbc5c6a1f64eb2584f069a1" />
 	<File name="Modules/BuildSiteTools.lua" part="program" sha1="0b1dd6ba6f087d2a91a90cd7e4361b54079d0d45" />
 	<File name="Modules/CalcActiveSkill.lua" part="program" sha1="44d488b1e2949f35987399d5f92ea29cb1466d1d" />
 	<File name="Modules/CalcBreakdown.lua" part="program" sha1="6a376c5d4044b389b656568c61e020433bd1f0e1" />

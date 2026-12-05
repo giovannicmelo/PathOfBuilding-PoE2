@@ -133,8 +133,18 @@ local function SortList(list, sortMode)
 	end)
 end
 
+-- Sort dropdown entries with translated labels; call when building the control,
+-- after the language is set
+local function GetSortDropList()
+	local list = { }
+	for _, entry in ipairs(buildSortDropList) do
+		t_insert(list, { label = T(entry.label), sortMode = entry.sortMode })
+	end
+	return list
+end
+
 return {
-	buildSortDropList = buildSortDropList,
+	GetSortDropList = GetSortDropList,
 	ScanFolder = ScanFolder,
 	SortList = SortList,
 }

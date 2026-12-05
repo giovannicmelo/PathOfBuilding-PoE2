@@ -1627,7 +1627,7 @@ function CompareTabClass:OpenImportFolderPopup()
 		searchText = buf
 		listHost:BuildList()
 	end, nil, nil, true)
-	controls.sort = new("DropDownControl", {"TOPLEFT", nil, "TOPLEFT"}, {475, 25, 210, 20}, buildListHelpers.buildSortDropList, function(index, value)
+	controls.sort = new("DropDownControl", {"TOPLEFT", nil, "TOPLEFT"}, {475, 25, 210, 20}, buildListHelpers.GetSortDropList(), function(index, value)
 		sortMode = value.sortMode
 		main.buildSortMode = value.sortMode
 		buildListHelpers.SortList(listHost.list, sortMode)
