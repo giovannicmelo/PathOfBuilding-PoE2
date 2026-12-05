@@ -280,7 +280,7 @@ function ExtBuildListControlClass:Draw(viewPort, noTooltip)
 
 	-- remove import/export buttons.
 	for i, control in ipairs(self.controls) do
-		if control.label == "Import" or control.label == "Preview" then
+		if control.label == T("Import") or control.label == T("Preview") then
 			self.controls[i] = nil
 		end
 	end
@@ -355,7 +355,7 @@ function ExtBuildListControlClass:Draw(viewPort, noTooltip)
 
 			-- stats
 			local dpsText = "DPS: 0"
-			local lifeText = "Life: 0"
+			local lifeText = T("Life")..": 0"
 			local ehpText = "EHP: 0"
 			if build.dps then
 				-- SetDrawColor(1, 0, 0)
@@ -363,7 +363,7 @@ function ExtBuildListControlClass:Draw(viewPort, noTooltip)
 			end
 			if build.life or build.es then
 				-- SetDrawColor(0, 1, 0)
-				lifeText = formatNumSep(s_format('%s^7: %0.f', (build.life or 0) > (build.es or 0) and "^xFFAAAALife" or "^x667BC6ES", math.max(build.life or 0, build.es or 0)))
+				lifeText = formatNumSep(s_format('%s^7: %0.f', (build.life or 0) > (build.es or 0) and "^xFFAAAA"..T("Life") or "^x667BC6ES", math.max(build.life or 0, build.es or 0)))
 			end
 			if build.ehp then
 				-- SetDrawColor(0, 0, 1)
@@ -407,14 +407,14 @@ function ExtBuildListControlClass:Draw(viewPort, noTooltip)
 			local relativeHeight = currentHeight + 10 - self.controls.scrollBarV.offset
 			if relativeHeight > y and relativeHeight < self.height() + y - 10 then
 				if build.buildLink then
-					local importButton = new("ButtonControl", nil, { x, currentHeight - self.controls.scrollBarV.offset, 45, 20 }, "Import", function()
+					local importButton = new("ButtonControl", nil, { x, currentHeight - self.controls.scrollBarV.offset, 45, 20 }, T("Import"), function()
 						self:importBuild(build)
 					end)
 					t_insert(self.controls, importButton)
 				end
 
 				if build.previewLink then
-					local previewButton = new("ButtonControl", nil, { x + 50, currentHeight - self.controls.scrollBarV.offset, 60, 20 }, "Preview", function()
+					local previewButton = new("ButtonControl", nil, { x + 50, currentHeight - self.controls.scrollBarV.offset, 60, 20 }, T("Preview"), function()
 							OpenURL(build.previewLink)
 					end)
 					t_insert(self.controls, previewButton)

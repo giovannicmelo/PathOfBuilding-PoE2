@@ -2960,4 +2960,8 @@ return {
 
 	-- Stat compare per point
 	["{1} per point"] = "{1} por ponto",
+
+	-- Similar builds list and breakdown
+	["Preview"] = "Ver",
+	["Total from {1}:"] = "Total de {1}:",
 }
