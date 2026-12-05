@@ -183,7 +183,7 @@ function BuildListClass:GetRowValue(column, index, build)
 	elseif column == 2 then
 		if build.buildName then
 			return (build.className and colorCodes[build.className:upper()] or "^7")
-				..T("Level {1} {2}", build.level or 1, (build.ascendClassName ~= "None" and build.ascendClassName) or build.className or "?")
+				..T("Level {1} {2}", build.level or 1, DisplayClassName((build.ascendClassName ~= "None" and build.ascendClassName) or build.className or "?"))
 		else
 			return ""
 		end

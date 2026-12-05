@@ -1409,12 +1409,12 @@ function buildMode:UpdateClassDropdowns(treeVersion)
 		for i = 0, #class.classes do
 			local ascendClass = class.classes[i]
 			t_insert(ascendancies, {
-				label = ascendClass.name,
+				label = DisplayClassName(ascendClass.name),
 				ascendClassId = i,
 			})
 		end
 		t_insert(self.controls.classDrop.list, {
-			label = class.name,
+			label = DisplayClassName(class.name),
 			classId = classId,
 			ascendancies = ascendancies,
 		})

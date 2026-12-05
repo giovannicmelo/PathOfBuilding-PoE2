@@ -75,7 +75,7 @@ function PassiveSpecListClass:GetRowValue(column, index, spec)
 		local used = spec:CountAllocNodes()
 		return (spec.treeVersion ~= latestTreeVersion and ("["..treeVersions[spec.treeVersion].display.."] ") or "")
 			.. DisplaySetTitle(spec.title) 
-			.. " (" .. (spec.curAscendClassName ~= "None" and spec.curAscendClassName or spec.curClassName) .. ", " .. T("{1} points", used) .. ")" 
+			.. " (" .. DisplayClassName(spec.curAscendClassName ~= "None" and spec.curAscendClassName or spec.curClassName) .. ", " .. T("{1} points", used) .. ")" 
 			.. (index == self.treeTab.activeSpec and "  ^9"..T("(Current)") or "")
 	end
 end

@@ -172,7 +172,7 @@ function BuildSetListClass:GetRowValue(column, index, spec)
 			.. (spec.title or "Default")
 			..
 			" (" ..
-			(spec.curAscendClassName ~= "None" and spec.curAscendClassName or spec.curClassName) ..
+			DisplayClassName(spec.curAscendClassName ~= "None" and spec.curAscendClassName or spec.curClassName) ..
 			", " .. T("{1} points", used) .. ")"
 			.. (index == self.buildMode.activeLoadout and "  ^9"..T("(Current)") or "")
 	end

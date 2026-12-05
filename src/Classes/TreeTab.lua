@@ -66,8 +66,8 @@ local TreeTabClass = newClass("TreeTab", "ControlHost", function(self, build)
 			local spec = self.specList[selIndex]
 			if spec then
 				local used, ascUsed, secondaryAscUsed, sockets = spec:CountAllocNodes()
-				tooltip:AddLine(16, T("Class:").." "..spec.curClassName)
-				tooltip:AddLine(16, T("Ascendancy:").." "..spec.curAscendClassName)
+				tooltip:AddLine(16, T("Class:").." "..DisplayClassName(spec.curClassName))
+				tooltip:AddLine(16, T("Ascendancy:").." "..DisplayClassName(spec.curAscendClassName))
 				tooltip:AddLine(16, T("Points used:").." "..used)
 				if sockets > 0 then
 					tooltip:AddLine(16, T("Jewel sockets:").." "..sockets)

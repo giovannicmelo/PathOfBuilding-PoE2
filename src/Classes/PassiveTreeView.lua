@@ -496,7 +496,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 									build.buildFlag = true
 								else
 									-- Tree has points but isn't connected to target class
-									main:OpenConfirmPopup(T("Class Change"), T("Changing class to {1} will reset your passive tree.\nThis can be avoided by connecting one of the {1} starting nodes to your tree.", targetBaseClass.name), T("Continue"), function()
+									main:OpenConfirmPopup(T("Class Change"), T("Changing class to {1} will reset your passive tree.\nThis can be avoided by connecting one of the {1} starting nodes to your tree.", DisplayClassName(targetBaseClass.name)), T("Continue"), function()
 										spec:SelectClass(targetBaseClassId)
 										spec:SelectAscendClass(targetAscendClassId)
 										allocateClickedAscendancy()

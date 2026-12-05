@@ -559,9 +559,9 @@ function ImportTabClass:BuildCharacterList(league)
 
 			local detail
 			if league == nil then
-				detail = string.format("%s%s ^x808080lvl %d in %s", classColor, charClass, charLvl, charLeague)
+				detail = string.format("%s%s ^x808080lvl %d in %s", classColor, DisplayClassName(charClass), charLvl, charLeague)
 			else
-				detail = string.format("%s%s ^x808080lvl %d", classColor, charClass, charLvl)
+				detail = string.format("%s%s ^x808080lvl %d", classColor, DisplayClassName(charClass), charLvl)
 			end
 			t_insert(self.controls.charSelect.list, {
 				label = charName,
@@ -821,7 +821,7 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 	end
 	self.build.configTab.varControls["resistancePenalty"]:SetSel(resistancePenaltyIndex)
 	self.build.buildFlag = true
-	main:SetWindowTitleSubtext(string.format("%s (%s, %s, %s)", DisplayBuildName(self.build.buildName), charData.name, charData.class, charData.league))
+	main:SetWindowTitleSubtext(string.format("%s (%s, %s, %s)", DisplayBuildName(self.build.buildName), charData.name, DisplayClassName(charData.class), charData.league))
 end
 
 local SOCKET_GROUP_REIMPORT_KEY_SEPARATOR = "\31"

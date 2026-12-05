@@ -112,6 +112,14 @@ function DisplaySourceType(sourceType)
 	return i18n.strings["Mod source: "..sourceType] or sourceType
 end
 
+--- Returns a class or ascendancy name for display. The English name is what builds save and the code
+--- looks up, so only the shown text is translated; keys are prefixed with "Class: ".
+---@param name string
+---@return string
+function DisplayClassName(name)
+	return i18n.strings["Class: "..tostring(name)] or name
+end
+
 -- Breakdown lines of the Calcs tab are built in English by the Calc modules (a spec reads them),
 -- so they are translated only when shown. A key holding printf specifiers (%d, %.2f, %s) matches
 -- the text with any value in their place; its translation keeps the specifiers in the same order.
