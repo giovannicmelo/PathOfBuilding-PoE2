@@ -178,7 +178,7 @@
 	<File name="Classes/TooltipHost.lua" part="program" sha1="c9854fd295d8305b0d2b1a31ac28b44a53ec791d" />
 	<File name="Classes/TradeHelpers.lua" part="program" sha1="5e1d44374eb47082985edcadbfe772a7d92ef25b" />
 	<File name="Classes/TradeQuery.lua" part="program" sha1="a302592d02ec95309071e3ba5c19d1bb6d535e82" />
-	<File name="Classes/TradeQueryGenerator.lua" part="program" sha1="d03e5a8d1b4c4ac336f53591fef3736700c513ca" />
+	<File name="Classes/TradeQueryGenerator.lua" part="program" sha1="28e6d76d7e807925e0ecfa94a34040ef1ab6ead2" />
 	<File name="Classes/TradeQueryRateLimiter.lua" part="program" sha1="b257a2fe2d2bb5e27b00cec11ceb162224e1f666" />
 	<File name="Classes/TradeQueryRequests.lua" part="program" sha1="709b2b888206435325a7d42df4768c88f5817a5c" />
 	<File name="Classes/TradeStatWeightMultiplierListControl.lua" part="program" sha1="07c43272bc46a45b3127099aab533fce69910118" />
@@ -1061,7 +1061,7 @@
 	<File name="GameVersions.lua" part="program" sha1="5c28a199dbe6eb2066394ff795befdf6679d7342" />
 	<File name="Launch.lua" part="program" sha1="c5e6afecd3d09c7910e77058fbc5ad9f0084b0c1" />
 	<File name="LaunchServer.lua" part="program" sha1="3c9c4c6f14d18d331e34ac32b4716774cc11ac34" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="48b84062aec41742072cd36be5b1b58d2bb57ee7" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="10c7e414593295c433f25567792c057828900802" />
 	<File name="Modules/Build.lua" part="program" sha1="d57052e643a3f7fb7f7469baecac50d08426c02f" />
 	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="5dda63f5406054dd01d8e6520f54e9f79001ba93" />
 	<File name="Modules/BuildList.lua" part="program" sha1="d4ad3ff8e13558339f0c6d2f92157645618e0d65" />

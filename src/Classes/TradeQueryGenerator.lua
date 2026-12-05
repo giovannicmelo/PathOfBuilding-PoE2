@@ -868,8 +868,8 @@ Implicits: 0]]
 
 	-- Open progress tracking blocker popup
 	local controls = { }
-	controls.progressText = new("LabelControl", {"TOP",nil,"TOP"}, {0, 30, 0, 16}, string.format("Calculating Mod Weights..."))
-	self.calcContext.popup = main:OpenPopup(280, 65, "Please Wait", controls)
+	controls.progressText = new("LabelControl", {"TOP",nil,"TOP"}, {0, 30, 0, 16}, T("Calculating Mod Weights..."))
+	self.calcContext.popup = main:OpenPopup(280, 65, T("Please Wait"), controls)
 end
 
 function TradeQueryGeneratorClass:ExecuteQuery()
@@ -1083,7 +1083,7 @@ function TradeQueryGeneratorClass:FinishQuery()
 	local errMsg = nil
 	if #queryTable.query.stats[1].filters == 0 then
 		-- No mods to filter
-		errMsg = "Could not generate search, found no mods to search for"
+		errMsg = T("Could not generate search, found no mods to search for")
 	end
 
 	local queryJson = dkjson.encode(queryTable)
@@ -1103,6 +1103,10 @@ function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callb
 	local popupWidth = 400
 
 	local isJewelSlot = slot and slot.slotName:find("Jewel") ~= nil
+	-- compared by the code, so read by index; only the displayed lists are translated
+	local behaviourValues = { "Copy Current", "Keep", "Remove" }
+	local behaviourLabels = { T("Copy Current"), T("Keep"), T("Remove") }
+	local jewelTypeValues = { "Base", "Radius" }
 
 	local lastItemAnchor
 	local function updateLastAnchor(anchor, height)
@@ -1110,7 +1114,7 @@ function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callb
 		popupHeight = popupHeight + (height or 23)
 	end
 
-	controls.includeCorrupted = new("CheckBoxControl", {"TOP",nil,"TOP"}, {-40, 30, 18}, "Corrupted Mods:", function(state) end, "Includes corruption implicit modifiers in the weighted sum.\nNote that there is a maximum search filter count which means this might cause other weights to not be included.")
+	controls.includeCorrupted = new("CheckBoxControl", {"TOP",nil,"TOP"}, {-40, 30, 18}, T("Corrupted Mods:"), function(state) end, T("Includes corruption implicit modifiers in the weighted sum.\nNote that there is a maximum search filter count which means this might cause other weights to not be included."))
 	controls.includeCorrupted.state = not context.slotTbl.alreadyCorrupted and (self.lastIncludeCorrupted == nil or self.lastIncludeCorrupted == true)
 	controls.includeCorrupted.enabled = not context.slotTbl.alreadyCorrupted
 	updateLastAnchor(controls.includeCorrupted)
@@ -1118,14 +1122,14 @@ function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callb
 
 
 
-	controls.includeMirrored = new("CheckBoxControl", {"TOPRIGHT",lastItemAnchor,"BOTTOMRIGHT"}, {0, 5, 18}, "Mirrored Items:", function(state) end)
+	controls.includeMirrored = new("CheckBoxControl", {"TOPRIGHT",lastItemAnchor,"BOTTOMRIGHT"}, {0, 5, 18}, T("Mirrored Items:"), function(state) end)
 	controls.includeMirrored.state = (self.lastIncludeMirrored == nil or self.lastIncludeMirrored == true)
 	updateLastAnchor(controls.includeMirrored)
 
 	-- there are also some exceptions like the darkness enthroned belt, but runes on these are not yet working pob
 	local isAugmentableSlot = slot and (slot.slotName:find("Weapon 1") or slot.slotName:find("Weapon 2") or slot.slotName:find("Helmet") or slot.slotName:find("Body Armour") or slot.slotName:find("Gloves") or slot.slotName:find("Boots"))
 	if isAugmentableSlot then
-		local augmentTooltip = [[Controls how augments are used in the search.
+		local augmentTooltip = T[[Controls how augments are used in the search.
 
 Copy Current: augments in weights are skipped and augments are replaced with the current augments when possible.
 Usually the best opinion as this ensures the augments makes sense for your build.
@@ -1134,16 +1138,16 @@ Keep: augments will be included in weights and will not be changed on items.
 Best used when you value an augment greatly, and cannot add it yourself.
 
 Remove: augments are completely ignored, and removed from items.]]
-		controls.augmentBehaviour = new("DropDownControl", {"TOPLEFT", lastItemAnchor, "BOTTOMLEFT"}, {0, 5, 110, 18}, {"Copy Current", "Keep", "Remove"}, function(state) end, augmentTooltip)
+		controls.augmentBehaviour = new("DropDownControl", {"TOPLEFT", lastItemAnchor, "BOTTOMLEFT"}, {0, 5, 110, 18}, behaviourLabels, function(state) end, augmentTooltip)
 		controls.augmentBehaviour:SetSel(self.lastAugmentBehaviourIdx or 1)
 		controls.augmentBehaviourLabel = new("LabelControl", { "RIGHT", controls.augmentBehaviour, "LEFT" },
-			{ -4, 0, 80, 16 }, "Rune Behaviour:")
+			{ -4, 0, 80, 16 }, T("Rune Behaviour:"))
 		updateLastAnchor(controls.augmentBehaviour)
 	end
 
 	local isAmulet = slot and (slot.slotName:find("Amulet"))
 	if isAmulet then
-		local augmentTooltip = [[Controls how anoints are used in the search.
+		local augmentTooltip = T[[Controls how anoints are used in the search.
 
 Copy Current: anoints are replaced with the current anoint when possible.
 Usually the best opinion as this ensures the anoint makes sense for your build.
@@ -1152,10 +1156,10 @@ Keep: anoints will not be changed on items.
 Best used when you cannot add one yourself. Note that weights cannot be generated for anoints.
 
 Remove: anoints are completely ignored, and removed from items.]]
-		controls.anointBehaviour = new("DropDownControl", {"TOPLEFT", lastItemAnchor, "BOTTOMLEFT"}, {0, 5, 110, 18}, {"Copy Current", "Keep", "Remove"}, function(state) end, augmentTooltip)
+		controls.anointBehaviour = new("DropDownControl", {"TOPLEFT", lastItemAnchor, "BOTTOMLEFT"}, {0, 5, 110, 18}, behaviourLabels, function(state) end, augmentTooltip)
 		controls.anointBehaviour:SetSel(self.lastAnointBehaviourIdx or 1)
 		controls.anointBehaviourLabel = new("LabelControl", { "RIGHT", controls.anointBehaviour, "LEFT" },
-			{ -4, 0, 80, 16 }, "Anoint Behaviour:")
+			{ -4, 0, 80, 16 }, T("Anoint Behaviour:"))
 		updateLastAnchor(controls.anointBehaviour)
 	end
 
@@ -1174,7 +1178,7 @@ Remove: anoints are completely ignored, and removed from items.]]
 			return a.label < b.label
 		end)
 		controls.jewelSlot = new("DropDownControl", {"TOPLEFT", lastItemAnchor, "BOTTOMLEFT"}, {0, 5, 100, 18}, activeSocketList, function(idx, value) end)
-		controls.jewelSlotLabel = new("LabelControl", {"RIGHT",controls.jewelSlot,"LEFT"}, {-5, 0, 0, 16}, "Jewel Slot:")
+		controls.jewelSlotLabel = new("LabelControl", {"RIGHT",controls.jewelSlot,"LEFT"}, {-5, 0, 0, 16}, T("Jewel Slot:"))
 		for index, jewelSlot in ipairs(activeSocketList) do
 			if jewelSlot.nodeId == context.slotTbl.selectedJewelNodeId then
 				controls.jewelSlot.selIndex = index
@@ -1190,55 +1194,55 @@ Remove: anoints are completely ignored, and removed from items.]]
 	local setModSelectors
 	-- jewel type selector
 	if isJewelSlot and not context.slotTbl.unique then
-		controls.jewelType = new("DropDownControl", { "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, { "Base", "Radius" }, function(index, value)
+		controls.jewelType = new("DropDownControl", { "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, { T("Base"), T("Radius") }, function(index, value)
 			-- update mod list for selectors
 			local mods = getModList()
 			setModSelectors(controls, mods)
 		end)
 		controls.jewelType.selIndex = self.lastJewelType or 1
-		controls.jewelTypeLabel = new("LabelControl", { "RIGHT", controls.jewelType, "LEFT" }, { -5, 0, 0, 16 }, "Jewel Type:")
+		controls.jewelTypeLabel = new("LabelControl", { "RIGHT", controls.jewelType, "LEFT" }, { -5, 0, 0, 16 }, T("Jewel Type:"))
 		updateLastAnchor(controls.jewelType)
 	end
 	-- Add max price limit selection dropbox
 	local currencyDropdownNames = { }
 	for _, currency in ipairs(currencyTable) do
-		t_insert(currencyDropdownNames, currency.name)
+		t_insert(currencyDropdownNames, T(currency.name))
 	end
 	controls.maxPrice = new("EditControl", {"TOPLEFT",lastItemAnchor,"BOTTOMLEFT"}, {0, 5, 70, 18}, nil, nil, "%D")
 	controls.maxPrice.buf = self.lastMaxPrice and tostring(self.lastMaxPrice) or ""
-	controls.maxPriceType = new("DropDownControl", {"LEFT",controls.maxPrice,"RIGHT"}, {5, 0, 150, 18}, currencyDropdownNames, nil, "The trade site will filter out listings with other currencies,\nif anything other than \"Exalted Orb Equivalent\" is chosen and a maximum is specified.")
+	controls.maxPriceType = new("DropDownControl", {"LEFT",controls.maxPrice,"RIGHT"}, {5, 0, 150, 18}, currencyDropdownNames, nil, T("The trade site will filter out listings with other currencies,\nif anything other than \"Exalted Orb Equivalent\" is chosen and a maximum is specified."))
 	controls.maxPriceType.selIndex = self.lastMaxPriceTypeIndex or 1
-	controls.maxPriceLabel = new("LabelControl", {"RIGHT",controls.maxPrice,"LEFT"}, {-5, 0, 0, 16}, "^7Max Price:")
+	controls.maxPriceLabel = new("LabelControl", {"RIGHT",controls.maxPrice,"LEFT"}, {-5, 0, 0, 16}, "^7"..T("Max Price:"))
 	updateLastAnchor(controls.maxPrice)
 
 	controls.maxLevel = new("EditControl", {"TOPLEFT",lastItemAnchor,"BOTTOMLEFT"}, {0, 5, 100, 18}, nil, nil, "%D")
 	controls.maxLevel.buf = self.lastMaxLevel and tostring(self.lastMaxLevel) or ""
-	controls.maxLevelLabel = new("LabelControl", {"RIGHT",controls.maxLevel,"LEFT"}, {-5, 0, 0, 16}, "Max Level:")
+	controls.maxLevelLabel = new("LabelControl", {"RIGHT",controls.maxLevel,"LEFT"}, {-5, 0, 0, 16}, T("Max Level:"))
 	updateLastAnchor(controls.maxLevel)
 
 	-- basic filtering by slot for sockets Megalomaniac does not have slot and Sockets use "Jewel nodeId"
 	if slot and not isJewelSlot and not slot.slotName:find("Flask") and not slot.slotName:find("Belt") and not slot.slotName:find("Ring") and not slot.slotName:find("Amulet") and not slot.slotName:find("Charm") then
 		controls.sockets = new("EditControl", {"TOPLEFT",lastItemAnchor,"BOTTOMLEFT"}, {0, 5, 70, 18}, nil, nil, "%D")
 		controls.sockets.buf = self.lastSockets and tostring(self.lastSockets) or ""
-		controls.socketsLabel = new("LabelControl", {"RIGHT",controls.sockets,"LEFT"}, {-5, 0, 0, 16}, "^7# of Empty Sockets:")
+		controls.socketsLabel = new("LabelControl", {"RIGHT",controls.sockets,"LEFT"}, {-5, 0, 0, 16}, "^7"..T("# of Empty Sockets:"))
 		updateLastAnchor(controls.sockets)
 	end
 
 	for i, stat in ipairs(statWeights) do
-		controls["sortStatType"..tostring(i)] = new("LabelControl", {"TOPLEFT",lastItemAnchor,"BOTTOMLEFT"}, {0, i == 1 and 5 or 3, 70, 16}, i < (#statWeights < 6 and 10 or 5) and s_format("^7%.2f: %s", stat.weightMult, stat.label) or ("+ "..tostring(#statWeights - 4).." Additional Stats"))
+		controls["sortStatType"..tostring(i)] = new("LabelControl", {"TOPLEFT",lastItemAnchor,"BOTTOMLEFT"}, {0, i == 1 and 5 or 3, 70, 16}, i < (#statWeights < 6 and 10 or 5) and s_format("^7%.2f: %s", stat.weightMult, data.powerStatList.GetLabel(stat)) or T("+ {1} Additional Stats", tostring(#statWeights - 4)))
 		lastItemAnchor = controls["sortStatType"..tostring(i)]
 		popupHeight = popupHeight + 19
 		if i == 1 then
-			controls.sortStatLabel = new("LabelControl", {"RIGHT",lastItemAnchor,"LEFT"}, {-5, 0, 0, 16}, "^7Stat to Sort By:")
+			controls.sortStatLabel = new("LabelControl", {"RIGHT",lastItemAnchor,"LEFT"}, {-5, 0, 0, 16}, "^7"..T("Stat to Sort By:"))
 		elseif i == 5 then
 			-- tooltips do not actually work for labels
 			lastItemAnchor.tooltipFunc = function(tooltip)
 				tooltip:Clear()
-				tooltip:AddLine(16, "Sorts the weights by the stats selected multiplied by a value")
-				tooltip:AddLine(16, "Currently sorting by:")
+				tooltip:AddLine(16, T("Sorts the weights by the stats selected multiplied by a value"))
+				tooltip:AddLine(16, T("Currently sorting by:"))
 				for i, stat in ipairs(statWeights) do
 					if i > 4 then
-						tooltip:AddLine(16, s_format("%s: %.2f", stat.label, stat.weightMult))
+						tooltip:AddLine(16, s_format("%s: %.2f", data.powerStatList.GetLabel(stat), stat.weightMult))
 					end
 				end
 			end
@@ -1248,7 +1252,7 @@ Remove: anoints are completely ignored, and removed from items.]]
 	popupHeight = popupHeight + 4
 
 	local selectedMods = {}
-	controls.generateQuery = new("ButtonControl", { "BOTTOM", nil, "BOTTOM" }, {-45, -10, 80, 20}, "Execute", function()
+	controls.generateQuery = new("ButtonControl", { "BOTTOM", nil, "BOTTOM" }, {-45, -10, 80, 20}, T("Execute"), function()
 		local selectedJewelSlot = controls.jewelSlot and controls.jewelSlot:GetSelValue()
 		if controls.jewelSlot and not selectedJewelSlot then
 			return
@@ -1267,19 +1271,19 @@ Remove: anoints are completely ignored, and removed from items.]]
 			-- remember setting
 			self.lastAugmentBehaviourIdx = controls.augmentBehaviour.selIndex
 			-- used by TradeQuery to change augments accordingly
-			self.lastAugmentBehaviour = controls.augmentBehaviour:GetSelValue()
+			self.lastAugmentBehaviour = behaviourValues[controls.augmentBehaviour.selIndex]
 			-- whether weights should be generated
-			options.includeRunes = controls.augmentBehaviour:GetSelValue() == "Keep"
+			options.includeRunes = self.lastAugmentBehaviour == "Keep"
 		end
 		if controls.anointBehaviour then
 			-- remember setting
 			self.lastAnointBehaviourIdx = controls.anointBehaviour.selIndex
 			-- used by TradeQuery to change anoints accordingly
-			self.lastAnointBehaviour = controls.anointBehaviour:GetSelValue()
+			self.lastAnointBehaviour = behaviourValues[controls.anointBehaviour.selIndex]
 		end
 		if controls.jewelType then
 			self.lastJewelType = controls.jewelType.selIndex
-			options.jewelType = controls.jewelType:GetSelValue()
+			options.jewelType = jewelTypeValues[controls.jewelType.selIndex]
 		end
 		if controls.jewelSlot then
 			slot = selectedJewelSlot
@@ -1309,13 +1313,13 @@ Remove: anoints are completely ignored, and removed from items.]]
 	controls.generateQuery.enabled = function()
 		return not controls.jewelSlot or controls.jewelSlot:GetSelValue() ~= nil
 	end
-	controls.generateQuery.tooltipText = controls.jewelSlot and "Requires an active Jewel Socket." or nil
-	controls.cancel = new("ButtonControl", { "BOTTOM", nil, "BOTTOM" }, {45, -10, 80, 20}, "Cancel", function()
+	controls.generateQuery.tooltipText = controls.jewelSlot and T("Requires an active Jewel Socket.") or nil
+	controls.cancel = new("ButtonControl", { "BOTTOM", nil, "BOTTOM" }, {45, -10, 80, 20}, T("Cancel"), function()
 		main:ClosePopup()
 	end)
 
 	if context.slotTbl.unique then
-		main:OpenPopup(popupWidth, popupHeight, "Query Options", controls)
+		main:OpenPopup(popupWidth, popupHeight, T("Query Options"), controls)
 		return
 	end
 
@@ -1342,9 +1346,9 @@ Remove: anoints are completely ignored, and removed from items.]]
 		_, itemCategory = tradeHelpers.getTradeCategory(slot.slotName, slot and self.itemsTab.items[slot.selItemId])
 		-- add radius/base as they have different mods
 		if controls.jewelType then
-			itemCategory = controls.jewelType:GetSelValue() .. itemCategory
+			itemCategory = jewelTypeValues[controls.jewelType.selIndex] .. itemCategory
 		end
-		local mods = { { label = "^7+ Add Required Stat" } }
+		local mods = { { label = "^7"..T("+ Add Required Stat") } }
 		for _, modType in ipairs({ "Explicit", "Implicit", "Corrupted" }) do
 			for idStr, modData in pairs(self.modData[modType]) do
 				if modData[itemCategory] ~= nil then
@@ -1352,7 +1356,7 @@ Remove: anoints are completely ignored, and removed from items.]]
 					if modType ~= "Explicit" then
 						-- dim-ish red or the greenish yellow trade site uses for implicits slightly brightened
 						local colour = modType == "Corrupted" and "^x9E3E38" or "^x989654"
-						text = text .. string.format(" %s(%s)", colour, modType)
+						text = text .. string.format(" %s(%s)", colour, T(modType))
 					end
 					t_insert(mods, { label = text, tradeId = modData.tradeMod.id })
 				end
@@ -1409,7 +1413,7 @@ Remove: anoints are completely ignored, and removed from items.]]
 
 		-- box that sets minimum value for filter
 		local minimumBox = tradeHelpers.newPlainNumericEdit({ "LEFT", lastItemAnchor, "RIGHT" },
-			{ xSpacing, 0, fieldWidth, buttonSize }, "", "Min", 6, false, function(val)
+			{ xSpacing, 0, fieldWidth, buttonSize }, "", T("Min"), 6, false, function(val)
 				selectedMods[i].value = tonumber(val)
 			end)
 		minimumBox.shown = function()
@@ -1430,5 +1434,5 @@ Remove: anoints are completely ignored, and removed from items.]]
 	end
 	setModSelectors(controls, getModList())
 
-	main:OpenPopup(popupWidth, popupHeight, "Query Options", controls)
+	main:OpenPopup(popupWidth, popupHeight, T("Query Options"), controls)
 end
