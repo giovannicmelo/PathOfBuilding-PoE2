@@ -62,9 +62,9 @@ function TimelessJewelListControlClass:AddValueTooltip(tooltip, index, data)
 	tooltip:Clear()
 	if not self.noTooltip then
 		if self.list[index].label:match("B2B2B2") == nil then
-			tooltip:AddLine(16, "^7Double click to add this jewel to your build.")
+			tooltip:AddLine(16, "^7"..T("Double click to add this jewel to your build."))
 		else
-			tooltip:AddLine(16, "^7" .. self.sharedList.type.label .. " " .. data.seed .. " was successfully added to your build.")
+			tooltip:AddLine(16, "^7" .. T("{1} {2} was successfully added to your build.", self.sharedList.type.label, data.seed))
 		end
 		local treeData = self.build.spec.tree
 		local sortedNodeLists = { }
@@ -73,18 +73,18 @@ function TimelessJewelListControlClass:AddValueTooltip(tooltip, index, data)
 				if self.list[index][legionId].targetNodeNames and #self.list[index][legionId].targetNodeNames > 0 then
 					sortedNodeLists[desiredNode.desiredIdx] = "^7        " .. desiredNode.displayName .. ":\n^8                " .. t_concat(self.list[index][legionId].targetNodeNames, "\n                ")
 				else
-					sortedNodeLists[desiredNode.desiredIdx] = "^7        " .. desiredNode.displayName .. ":\n^8                None"
+					sortedNodeLists[desiredNode.desiredIdx] = "^7        " .. desiredNode.displayName .. ":\n^8                " .. T("None")
 				end
 			end
 		end
 		if next(sortedNodeLists) then
-			tooltip:AddLine(16, "^7Node List:")
+			tooltip:AddLine(16, "^7"..T("Node List:"))
 			for _, sortedNodeList in pairs(sortedNodeLists) do
 				tooltip:AddLine(16, sortedNodeList)
 			end
 		end
 		if data.total > 0 then
-			tooltip:AddLine(16, "^7Combined Node Weight: " .. data.total)
+			tooltip:AddLine(16, "^7"..T("Combined Node Weight:").." " .. data.total)
 		end
 	end
 end

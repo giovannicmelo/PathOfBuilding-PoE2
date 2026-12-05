@@ -1087,31 +1087,31 @@ function TreeTabClass:FindTimelessJewel()
 	end
 	local conquerorTypes = {
 		[1] = {
-			{ label = "Any", id = 1 },
+			{ label = T("Any"), id = 1 },
 			{ label = "Doryani (Corrupted Soul)", id = 2 },
 			{ label = "Xibaqua (Divine Flesh)", id = 3 },
 			{ label = "Ahuana (Immortal Ambition)", id = 4 }
 		},
 		[2] = {
-			{ label = "Any", id = 1 },
+			{ label = T("Any"), id = 1 },
 			{ label = "Kaom (Strength of Blood)", id = 2 },
 			{ label = "Rakiata (Tempered by War)", id = 3 },
 			{ label = "Akoya (Chainbreaker)", id = 4 }
 		},
 		[3] = {
-			{ label = "Any", id = 1 },
+			{ label = T("Any"), id = 1 },
 			{ label = "Asenath (Dance with Death)", id = 2 },
 			{ label = "Nasima (Second Sight)", id = 3 },
 			{ label = "Balbala (The Traitor)", id = 4 }
 		},
 		[4] = {
-			{ label = "Any", id = 1 },
+			{ label = T("Any"), id = 1 },
 			{ label = "Avarius (Power of Purpose)", id = 2 },
 			{ label = "Dominus (Inner Conviction)", id = 3 },
 			{ label = "Maxarius (Transcendence)", id = 4 }
 		},
 		[5] = {
-			{ label = "Any", id = 1 },
+			{ label = T("Any"), id = 1 },
 			{ label = "Cadiro (Supreme Decadence)", id = 2 },
 			{ label = "Victario (Supreme Grandstanding)", id = 3 },
 			{ label = "Caspiro (Supreme Ostentation)", id = 4 }
@@ -1129,7 +1129,7 @@ function TreeTabClass:FindTimelessJewel()
 		timelessData.conquerorType = conquerorTypes[timelessData.jewelType.id][1]
 	end
 	local devotionVariants = {
-		{ id = 1 , label = "Any" },
+		{ id = 1 , label = T("Any") },
 		{ id = 2 , label = "Totem Damage" },
 		{ id = 3 , label = "Brand Damage" },
 		{ id = 4 , label = "Channelling Damage" },
@@ -1232,8 +1232,8 @@ function TreeTabClass:FindTimelessJewel()
 		t_sort(smallModData, function (a, b) return a.label < b.label end)
 		if totalMods[timelessData.jewelType.id] then
 			t_insert(modData, 1, {
-				label = "Total " .. totalMods[timelessData.jewelType.id],
-				descriptions = { "This is a hybrid node containing all additions to " .. totalMods[timelessData.jewelType.id] },
+				label = T("Total {1}", T(totalMods[timelessData.jewelType.id])),
+				descriptions = { T("This is a hybrid node containing all additions to {1}", T(totalMods[timelessData.jewelType.id])) },
 				type = timelessData.jewelType.name,
 				id = "total_" .. totalMods[timelessData.jewelType.id]:lower(),
 				totalMod = true
@@ -1249,7 +1249,7 @@ function TreeTabClass:FindTimelessJewel()
 		local nodeWeights = {
 			[1] = controls.nodeSliderValue.label:sub(3):lower(),
 			[2] = controls.nodeSlider2Value.label:sub(3):lower(),
-			[3] = controls.nodeSlider3Value.label:sub(3):lower()
+			[3] = controls.nodeSlider3.val == 1 and "required" or controls.nodeSlider3Value.label:sub(3):lower()
 		}
 		for i, nodeWeight in ipairs(nodeWeights) do
 			if tonumber(nodeWeight) ~= nil then
@@ -1348,7 +1348,7 @@ function TreeTabClass:FindTimelessJewel()
 		self.build.modFlag = true
 	end
 
-	controls.devotionSelectLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {820, 25, 0, 16}, "^7Devotion modifiers:")
+	controls.devotionSelectLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {820, 25, 0, 16}, "^7"..T("Devotion modifiers:"))
 	controls.devotionSelectLabel.shown = timelessData.jewelType.id == 4
 	controls.devotionSelect1 = new("DropDownControl", {"TOP", controls.devotionSelectLabel, "BOTTOM"}, {0, 8, 200, 18}, devotionVariants, function(index, value)
 		timelessData.devotionVariant1 = index
@@ -1359,7 +1359,7 @@ function TreeTabClass:FindTimelessJewel()
 	end)
 	controls.devotionSelect2.selIndex = timelessData.devotionVariant2
 
-	controls.jewelSelectLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 25, 0, 16}, "^7Jewel Type:")
+	controls.jewelSelectLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 25, 0, 16}, "^7"..T("Jewel Type:"))
 	controls.jewelSelect = new("DropDownControl", {"LEFT", controls.jewelSelectLabel, "RIGHT"}, {10, 0, 200, 18}, jewelTypes, function(index, value)
 		timelessData.jewelType = value
 		controls.devotionSelectLabel.shown = value.id == 4 -- Militant Faith
@@ -1374,7 +1374,7 @@ function TreeTabClass:FindTimelessJewel()
 	end)
 	controls.jewelSelect.selIndex = timelessData.jewelType.id
 
-	controls.conquerorSelectLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 50, 0, 16}, "^7Conqueror:")
+	controls.conquerorSelectLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 50, 0, 16}, "^7"..T("Conqueror:"))
 	controls.conquerorSelect = new("DropDownControl", {"LEFT", controls.conquerorSelectLabel, "RIGHT"}, {10, 0, 200, 18}, conquerorTypes[timelessData.jewelType.id], function(index, value)
 		timelessData.conquerorType = value
 		self.build.modFlag = true
@@ -1400,7 +1400,7 @@ function TreeTabClass:FindTimelessJewel()
 		self.allocatedNodesInRadiusCount = #nodeNames
 	end
 
-	controls.socketSelectLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 75, 0, 16}, "^7Jewel Socket:")
+	controls.socketSelectLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 75, 0, 16}, "^7"..T("Jewel Socket:"))
 	controls.socketSelect = new("TimelessJewelSocketControl", {"LEFT", controls.socketSelectLabel, "RIGHT"}, {10, 0, 200, 18}, jewelSockets, function(index, value)
 		timelessData.jewelSocket = value
 		setAllocatedNodes() -- reset list when changing sockets
@@ -1423,7 +1423,7 @@ function TreeTabClass:FindTimelessJewel()
 			end
 		end
 	end
-	controls.socketFilterLabel = new("LabelControl", { "TOPRIGHT", nil, "TOPLEFT" }, { 405, 100, 0, 16 }, "^7Filter Nodes:")
+	controls.socketFilterLabel = new("LabelControl", { "TOPRIGHT", nil, "TOPLEFT" }, { 405, 100, 0, 16 }, "^7"..T("Filter Nodes:"))
 	controls.socketFilter = new("CheckBoxControl", { "LEFT", controls.socketFilterLabel, "RIGHT" }, { 10, 0, 18 }, nil, function(value)
 		timelessData.socketFilter = value
 		self.build.modFlag = true
@@ -1440,15 +1440,15 @@ function TreeTabClass:FindTimelessJewel()
 	end)
 	controls.socketFilter.tooltipFunc = function(tooltip, mode, index, value)
 		tooltip:Clear()
-		tooltip:AddLine(16, "^7Enable this option to exclude nodes that you do not have allocated on your active passive skill tree.")
-		tooltip:AddLine(16, "^7This can be useful if you're never going to path towards those excluded nodes and don't care what happens to them.")
+		tooltip:AddLine(16, "^7"..T("Enable this option to exclude nodes that you do not have allocated on your active passive skill tree."))
+		tooltip:AddLine(16, "^7"..T("This can be useful if you're never going to path towards those excluded nodes and don't care what happens to them."))
 	end
 	controls.socketFilter.state = timelessData.socketFilter
 
 	-- Militant Faith protect notables controls
-	controls.protectAllocatedLabel = new("LabelControl", { "TOPLEFT", nil, "TOPLEFT" }, { 15, 25, 0, 16 }, "^7Protect allocated nodes from changing:")
+	controls.protectAllocatedLabel = new("LabelControl", { "TOPLEFT", nil, "TOPLEFT" }, { 15, 25, 0, 16 }, "^7"..T("Protect allocated nodes from changing:"))
 	controls.protectAllocatedSelect = new("DropDownControl", { "TOPLEFT", controls.protectAllocatedLabel, "BOTTOMLEFT" }, { 0, 8, 200, 18 }, nil, nil)
-	controls.protectAllocatedButtonAdd = new("ButtonControl", { "LEFT", controls.protectAllocatedSelect, "RIGHT" }, { 5, 0, 44, 18 }, "Add", function()
+	controls.protectAllocatedButtonAdd = new("ButtonControl", { "LEFT", controls.protectAllocatedSelect, "RIGHT" }, { 5, 0, 44, 18 }, T("Add"), function()
 		local selValue = controls.protectAllocatedSelect:GetSelValue()
 		if selValue and not controls["protected:"..selValue] then
 			protectedNodesCount = protectedNodesCount + 1
@@ -1456,7 +1456,7 @@ function TreeTabClass:FindTimelessJewel()
 			controls["protected:"..selValue] = new("LabelControl", { "TOPLEFT", controls.protectAllocatedSelect, "BOTTOMLEFT" }, { 0, 16 * protectedNodesCount - 10, 0, 16 }, "^7"..selValue)
 		end
 	end)
-	controls.protectAllocatedButtonClear = new("ButtonControl", { "LEFT", controls.protectAllocatedButtonAdd, "RIGHT" }, { 5, 0, 44, 18 }, "Clear", function()
+	controls.protectAllocatedButtonClear = new("ButtonControl", { "LEFT", controls.protectAllocatedButtonAdd, "RIGHT" }, { 5, 0, 44, 18 }, T("Clear"), function()
 		clearProtected()
 	end)
 	-- set shown and list on load
@@ -1467,12 +1467,12 @@ function TreeTabClass:FindTimelessJewel()
 
 	controls.protectAllocatedButtonAdd.tooltipFunc = function(tooltip, mode, index, value)
 		tooltip:Clear()
-		tooltip:AddLine(16, "^7Protect allocated nodes during search.")
-		tooltip:AddLine(16, "^7This can be useful if transforming certain notables would break your build.")
+		tooltip:AddLine(16, "^7"..T("Protect allocated nodes during search."))
+		tooltip:AddLine(16, "^7"..T("This can be useful if transforming certain notables would break your build."))
 	end
 
 	local socketFilterAdditionalDistanceMAX = 10
-	controls.socketFilterAdditionalDistanceLabel = new("LabelControl", {"LEFT", controls.socketFilter, "RIGHT"}, {10, 0, 0, 16}, "^7Node Distance:")
+	controls.socketFilterAdditionalDistanceLabel = new("LabelControl", {"LEFT", controls.socketFilter, "RIGHT"}, {10, 0, 0, 16}, "^7"..T("Node Distance:"))
 	controls.socketFilterAdditionalDistance = new("SliderControl", {"LEFT", controls.socketFilterAdditionalDistanceLabel, "RIGHT"}, {10, 0, 66, 18}, function(value)
 		timelessData.socketFilterDistance = m_floor(value * socketFilterAdditionalDistanceMAX + 0.01)
 		controls.socketFilterAdditionalDistanceValue.label = s_format("^7%d", timelessData.socketFilterDistance)
@@ -1480,7 +1480,7 @@ function TreeTabClass:FindTimelessJewel()
 	controls.socketFilterAdditionalDistance.tooltipFunc = function(tooltip, mode, index, value)
 		tooltip:Clear()
 		if not controls.socketFilterAdditionalDistance.dragging then
-			tooltip:AddLine(16, "^7This controls the maximum amount of points that need to be spent to grab a node before its filtered out")
+			tooltip:AddLine(16, "^7"..T("This controls the maximum amount of points that need to be spent to grab a node before its filtered out"))
 		end
 	end
 	controls.socketFilterAdditionalDistance.tooltip.realDraw = controls.socketFilterAdditionalDistance.tooltip.Draw
@@ -1502,7 +1502,7 @@ function TreeTabClass:FindTimelessJewel()
 	local scrollWheelSpeedTbl2 = { ["SHIFT"] = 0.2, ["CTRL"] = 0.002, ["DEFAULT"] = 0.02 }
 
 	local nodeSliderStatLabel = "None"
-	controls.nodeSliderLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 125, 0, 16}, "^7Primary Node Weight:")
+	controls.nodeSliderLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 125, 0, 16}, "^7"..T("Primary Node Weight:"))
 	controls.nodeSlider = new("SliderControl", {"LEFT", controls.nodeSliderLabel, "RIGHT"}, {10, 0, 200, 16}, function(value)
 		controls.nodeSliderValue.label = s_format("^7%.3f", value * 10)
 		parseSearchList(1, controls.searchListFallback and controls.searchListFallback.shown or false)
@@ -1511,9 +1511,9 @@ function TreeTabClass:FindTimelessJewel()
 		tooltip:Clear()
 		if not controls.nodeSlider.dragging then
 			if nodeSliderStatLabel == "None" then
-				tooltip:AddLine(16, "^7For nodes with multiple stats this slider controls the weight of the first stat listed.")
+				tooltip:AddLine(16, "^7"..T("For nodes with multiple stats this slider controls the weight of the first stat listed."))
 			else
-				tooltip:AddLine(16, "^7This slider controls the weight of the following stat:")
+				tooltip:AddLine(16, "^7"..T("This slider controls the weight of the following stat:"))
 				tooltip:AddLine(16, "^7        " .. nodeSliderStatLabel)
 			end
 		end
@@ -1531,7 +1531,7 @@ function TreeTabClass:FindTimelessJewel()
 	controls.nodeSlider:SetVal(0.1)
 
 	local nodeSlider2StatLabel = "None"
-	controls.nodeSlider2Label = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 150, 0, 16}, "^7Secondary Node Weight:")
+	controls.nodeSlider2Label = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 150, 0, 16}, "^7"..T("Secondary Node Weight:"))
 	controls.nodeSlider2 = new("SliderControl", {"LEFT", controls.nodeSlider2Label, "RIGHT"}, {10, 0, 200, 16}, function(value)
 		controls.nodeSlider2Value.label = s_format("^7%.3f", value * 10)
 		parseSearchList(1, controls.searchListFallback and controls.searchListFallback.shown or false)
@@ -1540,9 +1540,9 @@ function TreeTabClass:FindTimelessJewel()
 		tooltip:Clear()
 		if not controls.nodeSlider2.dragging then
 			if nodeSlider2StatLabel == "None" then
-				tooltip:AddLine(16, "^7For nodes with multiple stats this slider controls the weight of the second stat listed.")
+				tooltip:AddLine(16, "^7"..T("For nodes with multiple stats this slider controls the weight of the second stat listed."))
 			else
-				tooltip:AddLine(16, "^7This slider controls the weight of the following stat:")
+				tooltip:AddLine(16, "^7"..T("This slider controls the weight of the following stat:"))
 				tooltip:AddLine(16, "^7        " .. nodeSlider2StatLabel)
 			end
 		end
@@ -1559,10 +1559,10 @@ function TreeTabClass:FindTimelessJewel()
 	end
 	controls.nodeSlider2:SetVal(0.1)
 
-	controls.nodeSlider3Label = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 175, 0, 16}, "^7Minimum Node Weight:")
+	controls.nodeSlider3Label = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 175, 0, 16}, "^7"..T("Minimum Node Weight:"))
 	controls.nodeSlider3 = new("SliderControl", {"LEFT", controls.nodeSlider3Label, "RIGHT"}, {10, 0, 200, 16}, function(value)
 		if value == 1 then
-			controls.nodeSlider3Value.label = "^7Required"
+			controls.nodeSlider3Value.label = "^7"..T("Required")
 		else
 			controls.nodeSlider3Value.label = s_format("^7%.f", value * 500)
 		end
@@ -1571,7 +1571,7 @@ function TreeTabClass:FindTimelessJewel()
 	controls.nodeSlider3.tooltipFunc = function(tooltip, mode, index, value)
 		tooltip:Clear()
 		if not controls.nodeSlider3.dragging then
-			tooltip:AddLine(16, "^7Seeds that do not meet the minimum weight threshold for a desired node are excluded from the search results.")
+			tooltip:AddLine(16, "^7"..T("Seeds that do not meet the minimum weight threshold for a desired node are excluded from the search results."))
 		end
 	end
 	controls.nodeSlider3Value = new("LabelControl", {"LEFT", controls.nodeSlider3, "RIGHT"}, {5, 0, 0, 16}, "^70")
@@ -1605,7 +1605,7 @@ function TreeTabClass:FindTimelessJewel()
 		end
 		if sliderData[4] == "required" then
 			controls.nodeSlider3.val = 1
-			controls.nodeSlider3Value.label = "^7Required"
+			controls.nodeSlider3Value.label = "^7"..T("Required")
 		else
 			controls.nodeSlider3.val = m_min(m_max((tonumber(sliderData[4]) or 0) / 500, 0), 1)
 			controls.nodeSlider3Value.label = s_format("^7%.f", controls.nodeSlider3.val * 500)
@@ -1613,7 +1613,7 @@ function TreeTabClass:FindTimelessJewel()
 	end
 
 	buildMods()
-	controls.nodeSelectLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 200, 0, 16}, "^7Search for Node:")
+	controls.nodeSelectLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 200, 0, 16}, "^7"..T("Search for Node:"))
 	controls.nodeSelect = new("DropDownControl", {"LEFT", controls.nodeSelectLabel, "RIGHT"}, {10, 0, 200, 18}, modData, function(index, value)
 		nodeSliderStatLabel = "None"
 		nodeSlider2StatLabel = "None"
@@ -1638,11 +1638,11 @@ function TreeTabClass:FindTimelessJewel()
 				end
 			end
 			if statCount <= 1 then
-				controls.nodeSlider2Label.label = "^9Secondary Node Weight:"
+				controls.nodeSlider2Label.label = "^9"..T("Secondary Node Weight:")
 				controls.nodeSlider2.val = 0
 				controls.nodeSlider2Value.label = s_format("^9%.3f", 0)
 			else
-				controls.nodeSlider2Label.label = "^7Secondary Node Weight:"
+				controls.nodeSlider2Label.label = "^7"..T("Secondary Node Weight:")
 				controls.nodeSlider2Value.label = s_format("^7%.3f", controls.nodeSlider2.val * 10)
 			end
 			controls.nodeSlider2.enabled = statCount > 1
@@ -1847,7 +1847,7 @@ function TreeTabClass:FindTimelessJewel()
 		updateSearchList(newList, true)
 	end
 
-	controls.fallbackWeightsLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 225, 0, 16}, "^7Fallback Weight Mode:")
+	controls.fallbackWeightsLabel = new("LabelControl", {"TOPRIGHT", nil, "TOPLEFT"}, {405, 225, 0, 16}, "^7"..T("Fallback Weight Mode:"))
 	local fallbackWeightsList = { }
 	for _, stat in ipairs(data.powerStatList) do
 		if not stat.ignoreForItems and stat.label ~= "Name" then
@@ -1862,16 +1862,16 @@ function TreeTabClass:FindTimelessJewel()
 		timelessData.fallbackWeightMode.idx = index
 	end)
 	controls.fallbackWeightsList.selIndex = timelessData.fallbackWeightMode.idx or 1
-	controls.fallbackWeightsButton = new("ButtonControl", {"LEFT", controls.fallbackWeightsList, "RIGHT"}, {5, 0, 66, 18}, "Generate", function()
+	controls.fallbackWeightsButton = new("ButtonControl", {"LEFT", controls.fallbackWeightsList, "RIGHT"}, {5, 0, 66, 18}, T("Generate"), function()
 		setupFallbackWeights()
-		controls.searchListFallbackButton.label = "^4Fallback Nodes"
+		controls.searchListFallbackButton.label = "^4"..T("Fallback Nodes")
 	end)
 	controls.fallbackWeightsButton.tooltipFunc = function(tooltip, mode, index, value)
 		tooltip:Clear()
-		tooltip:AddLine(16, "^7Click this button to generate new fallback node weights, replacing your old ones.")
+		tooltip:AddLine(16, "^7"..T("Click this button to generate new fallback node weights, replacing your old ones."))
 	end
 
-	controls.searchListButton = new("ButtonControl", {"TOPLEFT", nil, "TOPLEFT"}, {12, 250, 106, 20}, "^7Desired Nodes", function()
+	controls.searchListButton = new("ButtonControl", {"TOPLEFT", nil, "TOPLEFT"}, {12, 250, 106, 20}, "^7"..T("Desired Nodes"), function()
 		if controls.searchListFallback.shown then
 			controls.searchListFallback.shown = false
 			controls.searchListFallback.enabled = false
@@ -1881,24 +1881,24 @@ function TreeTabClass:FindTimelessJewel()
 	end)
 	controls.searchListButton.tooltipFunc = function(tooltip, mode, index, value)
 		tooltip:Clear()
-		tooltip:AddLine(16, "^7This contains a list of your desired nodes along with their primary, secondary, and minimum weights.")
-		tooltip:AddLine(16, "^7This list can be updated manually or by selecting the node you want to update via the search dropdown list and then moving the node weight sliders.")
+		tooltip:AddLine(16, "^7"..T("This contains a list of your desired nodes along with their primary, secondary, and minimum weights."))
+		tooltip:AddLine(16, "^7"..T("This list can be updated manually or by selecting the node you want to update via the search dropdown list and then moving the node weight sliders."))
 	end
 	controls.searchListButton.locked = function() return controls.searchList.shown end
-	controls.searchListFallbackButton = new("ButtonControl", {"LEFT", controls.searchListButton, "RIGHT"}, {5, 0, 110, 20}, "^7Fallback Nodes", function()
+	controls.searchListFallbackButton = new("ButtonControl", {"LEFT", controls.searchListButton, "RIGHT"}, {5, 0, 110, 20}, "^7"..T("Fallback Nodes"), function()
 		controls.searchList.shown = false
 		controls.searchList.enabled = false
 		controls.searchListFallback.shown = true
 		controls.searchListFallback.enabled = true
-		controls.searchListFallbackButton.label = "^7Fallback Nodes"
+		controls.searchListFallbackButton.label = "^7"..T("Fallback Nodes")
 	end)
 	controls.searchListFallbackButton.tooltipFunc = function(tooltip, mode, index, value)
 		tooltip:Clear()
-		tooltip:AddLine(16, "^7This contains a list of your fallback nodes along with their primary, secondary, and minimum weights.")
-		tooltip:AddLine(16, "^7This list can be updated manually or by selecting the node you want to update via the search dropdown list and then moving the node weight sliders.")
-		tooltip:AddLine(16, "^7Fallback node weights are only used when no matching entry exists in the desired nodes list, allowing you to override or disable specific automatic weights.")
-		tooltip:AddLine(16, "^7Fallback node weights typically contain automatically generated stat weights based on your current build.")
-		tooltip:AddLine(16, "^7Any manual changes made to your fallback nodes are lost when you click the generate button, as it completely replaces them.")
+		tooltip:AddLine(16, "^7"..T("This contains a list of your fallback nodes along with their primary, secondary, and minimum weights."))
+		tooltip:AddLine(16, "^7"..T("This list can be updated manually or by selecting the node you want to update via the search dropdown list and then moving the node weight sliders."))
+		tooltip:AddLine(16, "^7"..T("Fallback node weights are only used when no matching entry exists in the desired nodes list, allowing you to override or disable specific automatic weights."))
+		tooltip:AddLine(16, "^7"..T("Fallback node weights typically contain automatically generated stat weights based on your current build."))
+		tooltip:AddLine(16, "^7"..T("Any manual changes made to your fallback nodes are lost when you click the generate button, as it completely replaces them."))
 	end
 	controls.searchListFallbackButton.locked = function() return controls.searchListFallback.shown end
 	controls.searchList = new("EditControl", {"TOPLEFT", nil, "TOPLEFT"}, {12, 275, 438, 200}, timelessData.searchList, nil, "^%C\t\n", nil, function(value)
@@ -1918,7 +1918,7 @@ function TreeTabClass:FindTimelessJewel()
 	controls.searchListFallback.enabled = false
 	controls.searchListFallback:SetText(timelessData.searchListFallback and timelessData.searchListFallback or "")
 
-	controls.searchResultsLabel = new("LabelControl", { "TOPLEFT", nil, "TOPRIGHT" }, { -450, 250, 0, 16 }, "^7Search Results:")
+	controls.searchResultsLabel = new("LabelControl", { "TOPLEFT", nil, "TOPRIGHT" }, { -450, 250, 0, 16 }, "^7"..T("Search Results:"))
 	controls.searchResults = new("TimelessJewelListControl", { "TOPLEFT", nil, "TOPRIGHT" }, { -450, 275, 438, 200 }, self.build)
 	controls.searchTradeLeagueSelect = new("DropDownControl", { "BOTTOMRIGHT", controls.searchResults, "TOPRIGHT" }, { -175, -5, 140, 20 }, nil, function(_, value)
 		self.timelessJewelLeagueSelect = value
@@ -1937,7 +1937,7 @@ function TreeTabClass:FindTimelessJewel()
 	else
 		self.tradeQueryRequests:FetchLeagues("poe2", function(leagues, errMsg)
 			if errMsg then
-				controls.msg.label = "^1Error fetching league list, default league will be used\n"..errMsg.."^7"
+				controls.msg.label = "^1"..T("Error fetching league list, default league will be used").."\n"..errMsg.."^7"
 				return
 			end
 			local tempLeagueTable = { }
@@ -1960,7 +1960,7 @@ function TreeTabClass:FindTimelessJewel()
 			controls.searchTradeLeagueSelect:SetList(self.tradeLeaguesList)
 		end)
 	end
-	controls.searchTradeButton = new("ButtonControl", { "BOTTOMRIGHT", controls.searchResults, "TOPRIGHT" }, { 0, -5, 170, 20 }, "Copy Trade URL", function()
+	controls.searchTradeButton = new("ButtonControl", { "BOTTOMRIGHT", controls.searchResults, "TOPRIGHT" }, { 0, -5, 170, 20 }, T("Copy Trade URL"), function()
 		local seedTrades = {}
 		local startRow = controls.searchResults.selIndex or 1
 		local endRow = startRow + m_floor(10 / ((timelessData.sharedResults.conqueror.id == 1) and 3 or 1))
@@ -2049,16 +2049,16 @@ function TreeTabClass:FindTimelessJewel()
 			return s_format("%%%02X", s_byte(a))
 		end)))
 
-		controls.searchTradeButton.label = "Copy Next Trade URL"
+		controls.searchTradeButton.label = T("Copy Next Trade URL")
 	end)
 	controls.searchTradeButton.enabled = timelessData.searchResults and #timelessData.searchResults > 0
 	controls.searchTradeButton.tooltipFunc = function(tooltip, mode, index, value)
 		tooltip:Clear()
-		tooltip:AddLine(16, "^7Click to generate and copy a trade URL for searching for jewels in this list.")
-		tooltip:AddLine(16, "^7Paste the URL in a web browser to search.")
+		tooltip:AddLine(16, "^7"..T("Click to generate and copy a trade URL for searching for jewels in this list."))
+		tooltip:AddLine(16, "^7"..T("Paste the URL in a web browser to search."))
 		tooltip:AddLine(16, "")
-		tooltip:AddLine(16, "^7You can click to select a row so that search begins from there.")
-		tooltip:AddLine(16, "^7After selecting a row You can also shift+click on another row to select a range of rows to search.")
+		tooltip:AddLine(16, "^7"..T("You can click to select a row so that search begins from there."))
+		tooltip:AddLine(16, "^7"..T("After selecting a row You can also shift+click on another row to select a range of rows to search."))
 	end
 
 	local width = 80
@@ -2067,7 +2067,7 @@ function TreeTabClass:FindTimelessJewel()
 	local totalWidth = m_floor(width * buttons + divider * (buttons - 1))
 	local buttonX = -totalWidth / 2 + width / 2
 
-	controls.searchButton = new("ButtonControl", nil, {buttonX, 485, width, 20}, "Search", function()
+	controls.searchButton = new("ButtonControl", nil, {buttonX, 485, width, 20}, T("Search"), function()
 		if treeData.nodes[timelessData.jewelSocket.id] and treeData.nodes[timelessData.jewelSocket.id].isJewelSocket then
 			local radiusNodes = treeData.nodes[timelessData.jewelSocket.id].nodesInRadius[3] -- large radius around timelessData.jewelSocket.id
 			local allocatedNodes = { }
@@ -2354,21 +2354,21 @@ function TreeTabClass:FindTimelessJewel()
 			t_sort(timelessData.searchResults, function(a, b) return a.total > b.total end)
 			controls.searchTradeButton.enabled = timelessData.searchResults and #timelessData.searchResults > 0
 			controls.searchTradeButton.lastSearch = nil
-			controls.searchTradeButton.label = "Copy Trade URL"
+			controls.searchTradeButton.label = T("Copy Trade URL")
 			controls.searchResults.highlightIndex = nil
 			controls.searchResults.selIndex = 1
 		end
 	end)
-	controls.resetButton = new("ButtonControl", nil, {buttonX + (width + divider), 485, width, 20}, "Reset", function()
+	controls.resetButton = new("ButtonControl", nil, {buttonX + (width + divider), 485, width, 20}, T("Reset"), function()
 		updateSearchList("", true)
 		updateSearchList("", false)
 		wipeTable(timelessData.searchResults)
 		controls.searchTradeButton.enabled = false
 		clearProtected()
 	end)
-	controls.closeButton = new("ButtonControl", nil, {buttonX + (width + divider) * 2, 485, width, 20}, "Cancel", function()
+	controls.closeButton = new("ButtonControl", nil, {buttonX + (width + divider) * 2, 485, width, 20}, T("Cancel"), function()
 		main:ClosePopup()
 	end)
 
-	main:OpenPopup(910, 517, "Find a Timeless Jewel", controls)
+	main:OpenPopup(910, 517, T("Find a Timeless Jewel"), controls)
 end
