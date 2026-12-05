@@ -31,6 +31,18 @@ describe("I18n", function()
 			assert.are.equals("Op\15\12es", T("Options"))
 		end)
 
+		it("translates breakdown lines by label, format and captured value", function()
+			i18n.SetLanguage("pt-BR")
+			-- a label in parentheses built by concatenation, matched by the key "base %s cost"
+			assert.are.equals("129.00 ^8(custo base de mana)", TranslateBreakdownLine("129.00 ^8(base mana cost)"))
+			-- a whole line with a value
+			assert.are.equals("Chance combinada:", TranslateBreakdownLine("Combined chance:"))
+			-- text the locale does not have stays as it is
+			assert.are.equals("x 2 ^8(not a known label)", TranslateBreakdownLine("x 2 ^8(not a known label)"))
+			i18n.SetLanguage("en-US")
+			assert.are.equals("129.00 ^8(base mana cost)", TranslateBreakdownLine("129.00 ^8(base mana cost)"))
+		end)
+
 		it("falls back to English for an unknown language", function()
 			i18n.SetLanguage("xx-XX")
 			assert.are.equals("en-US", i18n.language)
@@ -58,6 +70,20 @@ describe("I18n", function()
 						assert.are.equals(sortedMatches(key, "%^x%x%x%x%x%x%x"), sortedMatches(translation, "%^x%x%x%x%x%x%x"), key)
 						-- ^7 only resets to the default colour; a translation may need extra ones after reordering words
 						assert.are.equals(sortedMatches(key, "%^[0-689]"), sortedMatches(translation, "%^[0-689]"), key)
+					end
+				end)
+
+				it(language.code.." keeps printf specifiers of every key in order", function()
+					-- breakdown keys are matched against formatted text and refilled in this order
+					local function specifiers(text)
+						local found = { }
+						for spec in text:gmatch("%%[-+%d.]*[%%dfgs]") do
+							table.insert(found, spec)
+						end
+						return table.concat(found, " ")
+					end
+					for key, translation in pairs(strings) do
+						assert.are.equals(specifiers(key), specifiers(translation), key)
 					end
 				end)
 

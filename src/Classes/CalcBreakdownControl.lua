@@ -130,9 +130,13 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 
 	if #breakdown > 0 then
 		-- Text lines
+		local lines = { }
+		for i, line in ipairs(breakdown) do
+			lines[i] = TranslateBreakdownLine(line)
+		end
 		t_insert(self.sectionList, {
 			type = "TEXT",
-			lines = breakdown,
+			lines = lines,
 			textSize = 16
 		})
 	end

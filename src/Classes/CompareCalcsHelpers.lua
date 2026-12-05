@@ -156,7 +156,7 @@ function M.GetBreakdownLines(sectionData, build)
 	local lines = {}
 	for _, line in ipairs(breakdown) do
 		if type(line) == "string" then
-			t_insert(lines, line)
+			t_insert(lines, TranslateBreakdownLine(line))
 		end
 	end
 	return #lines > 0 and lines or nil

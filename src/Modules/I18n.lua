@@ -43,6 +43,8 @@ i18n = {
 function i18n.SetLanguage(code)
 	i18n.language = "en-US"
 	i18n.strings = { }
+	i18n.formats = nil
+	i18n.breakdownCache = { }
 	if not code or code == "en-US" then
 		return
 	end
@@ -100,4 +102,74 @@ function DisplayBuildName(name)
 		return T("Unnamed build")
 	end
 	return name
+end
+
+-- Breakdown lines of the Calcs tab are built in English by the Calc modules (a spec reads them),
+-- so they are translated only when shown. A key holding printf specifiers (%d, %.2f, %s) matches
+-- the text with any value in their place; its translation keeps the specifiers in the same order.
+local formatSpec = "%%[-+%d.]*[%%dfgs]"
+
+local function formatToPattern(key)
+	local parts = { "^" }
+	local pos = 1
+	for first, spec, after in key:gmatch("()("..formatSpec..")()") do
+		parts[#parts + 1] = (key:sub(pos, first - 1):gsub("%W", "%%%0"))
+		parts[#parts + 1] = spec == "%%" and "%%" or "(.-)"
+		pos = after
+	end
+	parts[#parts + 1] = (key:sub(pos):gsub("%W", "%%%0"))
+	parts[#parts + 1] = "$"
+	return table.concat(parts)
+end
+
+local function translateFormatted(text)
+	if not i18n.formats then
+		i18n.formats = { }
+		for key, value in pairs(i18n.strings) do
+			if key:find(formatSpec) then
+				table.insert(i18n.formats, { key = key, pattern = formatToPattern(key), value = value })
+			end
+		end
+		-- the longest key is the most specific one
+		table.sort(i18n.formats, function(a, b)
+			return #a.key > #b.key
+		end)
+	end
+	for _, format in ipairs(i18n.formats) do
+		local captures = { text:match(format.pattern) }
+		if captures[1] then
+			local index = 0
+			return (format.value:gsub(formatSpec, function(spec)
+				if spec == "%%" then
+					return "%"
+				end
+				index = index + 1
+				-- a value may be English text chosen by the Calc modules, such as "overridden from"
+				return i18n.strings[captures[index]] or captures[index]
+			end))
+		end
+	end
+end
+
+local function translateBreakdownText(text)
+	return i18n.strings[text] or translateFormatted(text)
+end
+
+--- Returns a breakdown line of the Calcs tab for display: the whole line if the locale has it,
+--- otherwise each part in parentheses, such as "^8(base mana cost)".
+---@param line string
+---@return string
+function TranslateBreakdownLine(line)
+	if i18n.language == "en-US" or type(line) ~= "string" then
+		return line
+	end
+	local out = i18n.breakdownCache[line]
+	if not out then
+		out = translateBreakdownText(line) or line:gsub("%(([^()]*)%)", function(inner)
+			local translated = translateBreakdownText(inner)
+			return translated and "("..translated..")"
+		end)
+		i18n.breakdownCache[line] = out
+	end
+	return out
 end
