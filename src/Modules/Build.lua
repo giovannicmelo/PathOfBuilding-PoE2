@@ -2490,9 +2490,9 @@ end
 
 -- Opens the build set manager
 function buildMode:OpenBuildSetManagePopup()
-	main:OpenPopup(400, 290, "Manage Loadouts", {
+	main:OpenPopup(400, 290, T("Manage Loadouts"), {
 		new("BuildSetListControl", nil, { 0, 50, 380, 200 }, self),
-		new("ButtonControl", nil, { 0, 260, 90, 20 }, "Done", function()
+		new("ButtonControl", nil, { 0, 260, 90, 20 }, T("Done"), function()
 			main:ClosePopup()
 			if self.activeLoadout and self.activeLoadout > 0 then
 				self.controls.buildLoadouts:SetSel(self.activeLoadout + 1)
