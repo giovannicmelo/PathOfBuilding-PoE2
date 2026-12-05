@@ -2298,7 +2298,7 @@ function buildMode:CompareStatList(tooltip, statList, actor, baseOutput, compare
 					end
 				end
 				if nodeCount then
-					line = line .. s_format(" ^8[%+"..statData.fmt.."%s per point]", diff * ((statData.pc or statData.mod) and 100 or 1) / nodeCount, pcPerPt)
+					line = line .. " ^8[" .. T("{1} per point", s_format("%+"..statData.fmt.."%s", diff * ((statData.pc or statData.mod) and 100 or 1) / nodeCount, pcPerPt)) .. "]"
 				end
 				tooltip:AddLine(14, line)
 				count = count + 1

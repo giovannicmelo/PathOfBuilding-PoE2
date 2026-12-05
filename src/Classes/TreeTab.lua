@@ -826,7 +826,7 @@ function TreeTabClass:OpenExportPopup()
 		launch:DownloadPage("http://poeurl.com/shrink.php?url="..treeLink, function(response, errMsg)
 			controls.shrink.label = T("Done")
 			if errMsg or not response.body:match("%S") then
-				main:OpenMessagePopup("PoEURL Shortener", T("Failed to get PoEURL link. Try again later."))
+				main:OpenMessagePopup(T("PoEURL Shortener"), T("Failed to get PoEURL link. Try again later."))
 			else
 				treeLink = "http://poeurl.com/"..response.body
 				controls.edit:SetText(treeLink)

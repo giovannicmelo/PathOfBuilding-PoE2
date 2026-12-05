@@ -496,7 +496,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 									build.buildFlag = true
 								else
 									-- Tree has points but isn't connected to target class
-									main:OpenConfirmPopup("Class Change", "Changing class to "..targetBaseClass.name.." will reset your passive tree.\nThis can be avoided by connecting one of the "..targetBaseClass.name.." starting nodes to your tree.", "Continue", function()
+									main:OpenConfirmPopup(T("Class Change"), T("Changing class to {1} will reset your passive tree.\nThis can be avoided by connecting one of the {1} starting nodes to your tree.", targetBaseClass.name), T("Continue"), function()
 										spec:SelectClass(targetBaseClassId)
 										spec:SelectAscendClass(targetAscendClassId)
 										allocateClickedAscendancy()
@@ -1576,13 +1576,13 @@ function PassiveTreeViewClass:AddNodeName(tooltip, node, build)
 			end
 		end
 		if attribTotals["Str"] >= 40 then
-			tooltip:AddLine(fontSizeBig, "^7Can support "..colorCodes.STRENGTH.."Strength ^7threshold jewels", "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, "^7"..T("Can support {1} threshold jewels", colorCodes.STRENGTH..T("Strength").."^7"), "FONTIN SC")
 		end
 		if attribTotals["Dex"] >= 40 then
-			tooltip:AddLine(fontSizeBig, "^7Can support "..colorCodes.DEXTERITY.."Dexterity ^7threshold jewels", "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, "^7"..T("Can support {1} threshold jewels", colorCodes.DEXTERITY..T("Dexterity").."^7"), "FONTIN SC")
 		end
 		if attribTotals["Int"] >= 40 then
-			tooltip:AddLine(fontSizeBig, "^7Can support "..colorCodes.INTELLIGENCE.."Intelligence ^7threshold jewels", "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, "^7"..T("Can support {1} threshold jewels", colorCodes.INTELLIGENCE..T("Intelligence").."^7"), "FONTIN SC")
 		end
 	end
 	if node.type == "Socket" and node.alloc then
@@ -1604,7 +1604,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		if not cJewel or not cAllocated then return false end
 		if withLabel then
 			tooltip:AddSeparator(14)
-			tooltip:AddLine(14, colorCodes.DEXTERITY .. "Compared build:")
+			tooltip:AddLine(14, colorCodes.DEXTERITY .. T("Compared build:"))
 		end
 		self.compareSpec.build.itemsTab:AddItemTooltip(tooltip, cJewel, socket)
 		return true
@@ -1628,12 +1628,12 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		end
 		tooltip:AddSeparator(14)
 		if socket ~= nil and socket:IsEnabled() then
-			tooltip:AddLine(14, colorCodes.TIP.."Tip: Right click this socket to go to the items page and choose the jewel for this socket.")
+			tooltip:AddLine(14, colorCodes.TIP..T("Tip: Right click this socket to go to the items page and choose the jewel for this socket."))
 		end
 
 		self:AddGlobalNodeWarningsToTooltip(tooltip, node, build)
 
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Shift or Ctrl to hide this tooltip.")
+		tooltip:AddLine(14, colorCodes.TIP..T("Tip: Hold Shift or Ctrl to hide this tooltip."))
 		return
 	end
 
@@ -1641,7 +1641,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	if node.type == "Socket" and not node.alloc then
 		local socket = build.itemsTab:GetSocketAndJewelForNodeID(node.id)
 		if addCompareJewelSection(socket, false) then
-			tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Shift or Ctrl to hide this tooltip.")
+			tooltip:AddLine(14, colorCodes.TIP..T("Tip: Hold Shift or Ctrl to hide this tooltip."))
 			return
 		end
 	end
@@ -1854,7 +1854,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		end
 
 		if socket ~= nil and socket:IsEnabled() then
-			tooltip:AddLine(14, colorCodes.TIP.."Tip: Right click this socket to go to the items page and choose the jewel for this socket.")
+			tooltip:AddLine(14, colorCodes.TIP..T("Tip: Right click this socket to go to the items page and choose the jewel for this socket."))
 		end
 	end
 
@@ -1900,35 +1900,36 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 				pathOutput = calcFunc({ addNodes = pathNodes })
 			end
 		end
-		local count = build:AddStatComparesToTooltip(tooltip, calcBase, nodeOutput, realloc and "^7Reallocating this node will give you:" or node.alloc and "^7Unallocating this node will give you:" or isGranted and "^7This node is granted by an item. Removing it will give you:" or "^7Allocating this node will give you:")
+		local count = build:AddStatComparesToTooltip(tooltip, calcBase, nodeOutput, realloc and "^7"..T("Reallocating this node will give you:") or node.alloc and "^7"..T("Unallocating this node will give you:") or isGranted and "^7"..T("This node is granted by an item. Removing it will give you:") or "^7"..T("Allocating this node will give you:"))
 		if pathLength > 1 and not isGranted and (#node.intuitiveLeapLikesAffecting == 0 or node.alloc) then
-			count = count + build:AddStatComparesToTooltip(tooltip, calcBase, pathOutput, node.alloc and "^7Unallocating this node and all nodes depending on it will give you:" or "^7Allocating this node and all nodes leading to it will give you:", pathLength)
+			count = count + build:AddStatComparesToTooltip(tooltip, calcBase, pathOutput, node.alloc and "^7"..T("Unallocating this node and all nodes depending on it will give you:") or "^7"..T("Allocating this node and all nodes leading to it will give you:"), pathLength)
 		end
 		if count == 0 then
 			if isGranted then
-				tooltip:AddLine(14, string.format("^7This node is granted by an item. Removing it will cause no changes"))
+				tooltip:AddLine(14, "^7"..T("This node is granted by an item. Removing it will cause no changes"))
 			else
-				tooltip:AddLine(14, string.format("^7No changes from %s this node%s.", node.alloc and "unallocating" or "allocating", node.intuitiveLeapLikesAffecting == 0 and pathLength > 1 and " or the nodes leading to it" or ""))
+				local orPath = node.intuitiveLeapLikesAffecting == 0 and pathLength > 1 and T(" or the nodes leading to it") or ""
+				tooltip:AddLine(14, "^7"..(node.alloc and T("No changes from unallocating this node{1}.", orPath) or T("No changes from allocating this node{1}.", orPath)))
 			end
 		end
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+D to disable the display of stat differences.")
+		tooltip:AddLine(14, colorCodes.TIP..T("Tip: Press Ctrl+D to disable the display of stat differences."))
 	else
 		tooltip:AddSeparator(14)
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+D to enable the display of stat differences.")
+		tooltip:AddLine(14, colorCodes.TIP..T("Tip: Press Ctrl+D to enable the display of stat differences."))
 	end
 
 	-- Pathing distance
 	tooltip:AddSeparator(14)
 	if node.path and #node.path > 0 then
 		if self.traceMode and isValueInArray(self.tracePath, node) then
-			tooltip:AddLine(14, "^7"..#self.tracePath .. " nodes in trace path")
+			tooltip:AddLine(14, "^7"..T("{1} nodes in trace path", #self.tracePath))
 			tooltip:AddLine(14, colorCodes.TIP)
 		else
-			tooltip:AddLine(14, "^7"..node.pathDist .. " points to node" .. (#node.intuitiveLeapLikesAffecting > 0 and " ^8(Can be allocated without pathing to it)" or ""))
+			tooltip:AddLine(14, "^7"..T("{1} points to node", node.pathDist) .. (#node.intuitiveLeapLikesAffecting > 0 and " ^8"..T("(Can be allocated without pathing to it)") or ""))
 			tooltip:AddLine(14, colorCodes.TIP)
 			if #node.path > 1 then
 				-- Handy hint!
-				tooltip:AddLine(14, "Tip: To reach this node by a different path, hold Shift, then trace the path and click this node")
+				tooltip:AddLine(14, T("Tip: To reach this node by a different path, hold Shift, then trace the path and click this node"))
 			end
 		end
 	end
@@ -1956,12 +1957,12 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		end
 		if dependCount > 0 then
 			tooltip:AddSeparator(14)
-			tooltip:AddLine(14, "^7"..dependCount .. " points gained from unallocating these nodes")
-			tooltip:AddLine(14, "^xFFD700"..formatNumSep(dependCount * goldCost) .. " Gold ^7required to unallocate these nodes")
+			tooltip:AddLine(14, "^7"..T("{1} points gained from unallocating these nodes", dependCount))
+			tooltip:AddLine(14, "^xFFD700"..T("{1} Gold ^7required to unallocate these nodes", formatNumSep(dependCount * goldCost)))
 			tooltip:AddLine(14, colorCodes.TIP)
 		end
 	elseif node.alloc then
-		tooltip:AddLine(14, "^xFFD700"..formatNumSep(#node.depends * goldCost) .. " Gold ^7required to unallocate this node")
+		tooltip:AddLine(14, "^xFFD700"..T("{1} Gold ^7required to unallocate this node", formatNumSep(#node.depends * goldCost)))
 		tooltip:AddLine(14, colorCodes.TIP)
 	end
 
@@ -1976,7 +1977,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 					addedSeparator = true
 					tooltip:AddSeparator(14)
 				end
-				tooltip:AddLine(14, colorCodes.WARNING.."Requires allocation of node: "..reqNode.dn)
+				tooltip:AddLine(14, colorCodes.WARNING..T("Requires allocation of node: {1}", reqNode.dn))
 			end
 		end
 
@@ -1986,10 +1987,10 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	end
 
 	if node.type == "Socket" then
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Shift or Ctrl to hide this tooltip.")
+		tooltip:AddLine(14, colorCodes.TIP..T("Tip: Hold Shift or Ctrl to hide this tooltip."))
 	else
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Ctrl to hide this tooltip.")
-		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+C to copy this node's text.")
+		tooltip:AddLine(14, colorCodes.TIP..T("Tip: Hold Ctrl to hide this tooltip."))
+		tooltip:AddLine(14, colorCodes.TIP..T("Tip: Press Ctrl+C to copy this node's text."))
 	end
 end
 
@@ -2027,23 +2028,23 @@ function PassiveTreeViewClass:AddGlobalNodeWarningsToTooltip(tooltip, node, buil
 		return -- No warning needed for non-global nodes
 	end
 
-	local nodeTypeText = node.type == "Keystone" and "keystones" or "jewel sockets"
+	local nodeTypeText = node.type == "Keystone" and T("keystones") or T("jewel sockets")
 	local warningText = ""
 	local tipText = ""
 
 	if not node.alloc and node.path then
 		-- Unallocated global node - check allocation conditions
 		if build.spec.allocMode > 0 then
-			warningText = "Cannot allocate " .. nodeTypeText .. " while weapon set " .. build.spec.allocMode .. " is selected"
-			tipText = "Tip: Switch to main tree (Alt+scroll) to allocate " .. nodeTypeText
+			warningText = T("Cannot allocate {1} while weapon set {2} is selected", nodeTypeText, build.spec.allocMode)
+			tipText = T("Tip: Switch to main tree (Alt+scroll) to allocate {1}", nodeTypeText)
 		elseif self:IsConnectedToWeaponSetNodes(node) then
-			warningText = "Cannot allocate " .. nodeTypeText .. " - connected to weapon set nodes"
-			tipText = "Tip: Deallocate weapon set nodes in the connection path to allow allocation"
+			warningText = T("Cannot allocate {1} - connected to weapon set nodes", nodeTypeText)
+			tipText = T("Tip: Deallocate weapon set nodes in the connection path to allow allocation")
 		end
 	elseif node.alloc and node.allocMode == 0 and build.spec.allocMode > 0 then
 		-- Allocated main-tree global node viewed from weapon set
-		warningText = "Cannot deallocate global " .. nodeTypeText .. " from weapon set " .. build.spec.allocMode
-		tipText = "Tip: Switch to main tree (Alt+scroll) to deallocate " .. nodeTypeText
+		warningText = T("Cannot deallocate global {1} from weapon set {2}", nodeTypeText, build.spec.allocMode)
+		tipText = T("Tip: Switch to main tree (Alt+scroll) to deallocate {1}", nodeTypeText)
 	end
 
 	if warningText ~= "" then
@@ -2068,7 +2069,7 @@ function PassiveTreeViewClass:DrawAllocMode(allocMode, viewPort)
 	DrawImage(nil, viewPort.x, viewPort.y + viewPort.height - 20 , viewPort.width, 20)
 
 	SetDrawColor(1, 1, 1, 1)
-	DrawString(viewPort.x + 2, viewPort.y + viewPort.height - 20 + 2, "LEFT", 16, "VAR", string.format("^7Allocating Weapon set %d Mode", allocMode))
+	DrawString(viewPort.x + 2, viewPort.y + viewPort.height - 20 + 2, "LEFT", 16, "VAR", "^7"..T("Allocating Weapon set {1} Mode", allocMode))
 
 	SetDrawColor(1, 1, 1, 1)
 
