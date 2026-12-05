@@ -115,7 +115,7 @@
 	<File name="Classes/CheckBoxControl.lua" part="program" sha1="578b7ad2b1311cd9c09591e61ecfe8b04d5a729d" />
 	<File name="Classes/CompareBuySimilar.lua" part="program" sha1="0dd3476c7288fe3331808d9fb25735d1609a599f" />
 	<File name="Classes/CompareCalcsHelpers.lua" part="program" sha1="bb251270b43d1a5d2520ba4b0204cb999fb19e4f" />
-	<File name="Classes/CompareEntry.lua" part="program" sha1="3ed9142b592228fd84d0a0f6df45b26df783f0ed" />
+	<File name="Classes/CompareEntry.lua" part="program" sha1="c037011c6400a10462f2e8f77df57c51e6a2d70b" />
 	<File name="Classes/ComparePowerReportListControl.lua" part="program" sha1="d93cd466b44449035e319d0f0827856d57d524e1" />
 	<File name="Classes/CompareTab.lua" part="program" sha1="f5071ff482866cbfa5af68b315bd54df3936a96f" />
 	<File name="Classes/ConfigSetListControl.lua" part="program" sha1="5ad47ff66bf8ffbd3fd79ef6910f18d538e60956" />
