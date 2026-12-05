@@ -573,6 +573,7 @@ function main:LoadSettings(ignoreBuild)
 			elseif node.elem == "Misc" then
 				self.language = node.attrib.language or "en-US"
 				i18n.SetLanguage(self.language)
+				self.notSupportedTooltipText = " ^8"..T("(Not supported in PoB yet)")
 				if node.attrib.buildSortMode then
 					self.buildSortMode = node.attrib.buildSortMode
 				end

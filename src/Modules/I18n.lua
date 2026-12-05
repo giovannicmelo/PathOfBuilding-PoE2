@@ -8,12 +8,32 @@
 -- reorder them: T("Couldn't move '{1}' to '{2}'", src, dst)
 --
 
+-- The bitmap fonts only have glyphs 0-127 and the renderer draws text byte by byte, so
+-- accented letters are drawn from glyphs stored in the unused control-byte slots.
+-- Keep in sync with ACCENT_SLOTS in pob-i18n-tools/fonts/make_accents.py.
+local ACCENT_BYTES = {
+	["á"] = 1, ["à"] = 2, ["â"] = 3, ["ã"] = 4, ["é"] = 5, ["ê"] = 6, ["í"] = 7, ["ó"] = 8,
+	["ô"] = 11, ["õ"] = 12, ["ú"] = 14, ["ç"] = 15,
+	["Á"] = 16, ["À"] = 17, ["Â"] = 18, ["Ã"] = 19, ["É"] = 20, ["Ê"] = 21, ["Í"] = 22, ["Ó"] = 23,
+	["Ô"] = 24, ["Õ"] = 25, ["Ú"] = 26, ["Ç"] = 27,
+}
+for letter, byte in pairs(ACCENT_BYTES) do
+	ACCENT_BYTES[letter] = string.char(byte)
+end
+
+--- Converts the accented letters of a UTF-8 text to the bytes the fonts draw them with.
+--- Other non-ASCII characters are left as they are.
+---@param text string
+---@return string
+local function toFontText(text)
+	return (text:gsub("\195[\128-\191]", ACCENT_BYTES))
+end
+
 i18n = {
 	language = "en-US",
-	-- Labels stay ASCII until the bundled fonts gain glyphs beyond it
 	languages = {
 		{ code = "en-US", label = "English" },
-		{ code = "pt-BR", label = "Portugues (Brasil)" },
+		{ code = "pt-BR", label = toFontText("Português (Brasil)") },
 	},
 	strings = { },
 }
@@ -33,7 +53,10 @@ function i18n.SetLanguage(code)
 				ConPrintf("Failed to load language '%s': %s", code, errMsg)
 			elseif type(strings) == "table" then
 				i18n.language = code
-				i18n.strings = strings
+				i18n.strings = { }
+				for key, value in pairs(strings) do
+					i18n.strings[key] = toFontText(value)
+				end
 			end
 			return
 		end

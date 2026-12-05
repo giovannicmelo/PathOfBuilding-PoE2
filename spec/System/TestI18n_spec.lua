@@ -27,7 +27,8 @@ describe("I18n", function()
 		it("loads the pt-BR translations", function()
 			i18n.SetLanguage("pt-BR")
 			assert.are.equals("pt-BR", i18n.language)
-			assert.are.equals("Opcoes", T("Options"))
+			-- "Opções", with ç and õ converted to their font bytes
+			assert.are.equals("Op\15\12es", T("Options"))
 		end)
 
 		it("falls back to English for an unknown language", function()
@@ -61,7 +62,12 @@ describe("I18n", function()
 				end)
 
 				it(language.code.." uses only characters the fonts can draw", function()
-					for key, translation in pairs(strings) do
+					-- accented letters become control bytes when the language is loaded; nothing else may stay beyond ASCII
+					i18n.SetLanguage(language.code)
+					local converted = i18n.strings
+					i18n.SetLanguage("en-US")
+					assert.are.equals(language.code, converted["Options"] and language.code)
+					for key, translation in pairs(converted) do
 						assert.is_nil(translation:find("[\128-\255]"), key)
 					end
 				end)
