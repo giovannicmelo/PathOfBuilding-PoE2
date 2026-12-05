@@ -120,7 +120,7 @@ function ExtBuildListControlClass:Init(providerName)
 	end
 
 	if self.activeListProvider:GetPageUrl() then
-		self.controls.all = new("ButtonControl", { "BOTTOM", self, "BOTTOM" }, { 0, 1, self.width, 20 }, "See All",
+		self.controls.all = new("ButtonControl", { "BOTTOM", self, "BOTTOM" }, { 0, 1, self.width, 20 }, T("See All"),
 			function()
 				local url = self.activeListProvider:GetPageUrl()
 				if url then

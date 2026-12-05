@@ -2467,7 +2467,7 @@ function buildMode:SaveDBFile()
 	end
 	local file = io.open(self.dbFileName, "w+")
 	if not file then
-		main:OpenMessagePopup("Error", "Couldn't save the build file:\n"..self.dbFileName.."\nMake sure the save folder exists and is writable.")
+		main:OpenMessagePopup(T("Error"), T("Couldn't save the build file:\n{1}\nMake sure the save folder exists and is writable.", self.dbFileName))
 		return true
 	end
 	file:write(xmlText)

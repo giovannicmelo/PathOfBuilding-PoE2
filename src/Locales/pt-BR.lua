@@ -2964,4 +2964,11 @@ return {
 	-- Similar builds list and breakdown
 	["Preview"] = "Ver",
 	["Total from {1}:"] = "Total de {1}:",
+
+	-- Last leftovers
+	["Couldn't save the build file:\n{1}\nMake sure the save folder exists and is writable."] = "Nao foi possivel salvar o arquivo da build:\n{1}\nVerifique se a pasta existe e permite gravacao.",
+	["See All"] = "Ver todas",
+
+	-- Custom modifier label
+	["Custom:"] = "Manual:",
 }
