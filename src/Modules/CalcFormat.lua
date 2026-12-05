@@ -32,11 +32,20 @@ function formatCalcStr(str, actor, colData)
 	end):sub(2, -2)
 	str = str:gsub("{output:([%a%.:]+)}", function(c)
 		local ns, var = c:match("^(%a+)%.(%a+)$")
+		local value
 		if ns then
-			return actor.output[ns] and actor.output[ns][var] or ""
+			value = actor.output[ns] and actor.output[ns][var] or ""
 		else
-			return actor.output[c] or ""
+			value = actor.output[c] or ""
 		end
+		-- the combat buff list stays English in the output (it is saved with the build); translate each entry here
+		if (var or c) == "CombatList" and value ~= "" then
+			value = value:gsub("[^,]+", function(entry)
+				local lead, text = entry:match("^(%s*)(.*)$")
+				return lead..TranslateBreakdownLine(text)
+			end)
+		end
+		return value
 	end)
 	str = str:gsub("{(%d+):output:([%a%.:]+)}", function(p, c)
 		local ns, var = c:match("^(%a+)%.(%a+)$")

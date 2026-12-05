@@ -1061,8 +1061,8 @@
 	<File name="GameVersions.lua" part="program" sha1="5c28a199dbe6eb2066394ff795befdf6679d7342" />
 	<File name="Launch.lua" part="program" sha1="c5e6afecd3d09c7910e77058fbc5ad9f0084b0c1" />
 	<File name="LaunchServer.lua" part="program" sha1="3c9c4c6f14d18d331e34ac32b4716774cc11ac34" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="b5295e588416270b8f6e521f5721b89611e19db6" />
-	<File name="Modules/Build.lua" part="program" sha1="6e11add95d5290cb6ba1a8a05b557617c84e97d8" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="89ff760a8ebc711c9851f647b1ffd367ee523e73" />
+	<File name="Modules/Build.lua" part="program" sha1="22d179c9896929f5c9fcf3925f1145719c4d8551" />
 	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="5dda63f5406054dd01d8e6520f54e9f79001ba93" />
 	<File name="Modules/BuildList.lua" part="program" sha1="0ce2bfb2d1c58f4a38f09df0c52d961a826ab3bf" />
 	<File name="Modules/BuildListHelpers.lua" part="program" sha1="0128b04ed9dc66289cbc5c6a1f64eb2584f069a1" />
@@ -1070,7 +1070,7 @@
 	<File name="Modules/CalcActiveSkill.lua" part="program" sha1="44d488b1e2949f35987399d5f92ea29cb1466d1d" />
 	<File name="Modules/CalcBreakdown.lua" part="program" sha1="6a376c5d4044b389b656568c61e020433bd1f0e1" />
 	<File name="Modules/CalcDefence.lua" part="program" sha1="824908719daa0eef420071963ef66cd4115b2aae" />
-	<File name="Modules/CalcFormat.lua" part="program" sha1="72b8103025706dc8b303579a55ff063163f6433a" />
+	<File name="Modules/CalcFormat.lua" part="program" sha1="080eba1db08d56edf203bc3a3ba15601cd373da7" />
 	<File name="Modules/CalcMirages.lua" part="program" sha1="64dfcbb7530fc7a69c483348cce0833912e2416f" />
 	<File name="Modules/CalcOffence.lua" part="program" sha1="6c8af362342fcd21afe801bbc650c96482f187e9" />
 	<File name="Modules/CalcPerform.lua" part="program" sha1="fbda151f19ad278c3079040854911dd113d3f8f2" />

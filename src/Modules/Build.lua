@@ -2235,30 +2235,30 @@ function buildMode:RefreshStatList()
 	self.controls.warnings.lines = {}
 	local statBoxList = wipeTable(self.controls.statBox.list)
 	if self.calcsTab.mainEnv.player.mainSkill.infoMessage then
-			if #self.calcsTab.mainEnv.player.mainSkill.infoMessage > 40 then
-				for line in string.gmatch(self.calcsTab.mainEnv.player.mainSkill.infoMessage, "([^:]+)") do
+			if #TranslateBreakdownLine(self.calcsTab.mainEnv.player.mainSkill.infoMessage) > 40 then
+				for line in string.gmatch(TranslateBreakdownLine(self.calcsTab.mainEnv.player.mainSkill.infoMessage), "([^:]+)") do
 					t_insert(statBoxList, { height = 14, align = "CENTER_X", x = 140, colorCodes.CUSTOM .. line})
 				end
 			else
-				t_insert(statBoxList, { height = 14, align = "CENTER_X", x = 140, colorCodes.CUSTOM .. self.calcsTab.mainEnv.player.mainSkill.infoMessage})
+				t_insert(statBoxList, { height = 14, align = "CENTER_X", x = 140, colorCodes.CUSTOM .. TranslateBreakdownLine(self.calcsTab.mainEnv.player.mainSkill.infoMessage)})
 			end
 		if self.calcsTab.mainEnv.player.mainSkill.infoMessage2 then
-			t_insert(statBoxList, { height = 14, align = "CENTER_X", x = 140, "^8" .. self.calcsTab.mainEnv.player.mainSkill.infoMessage2})
+			t_insert(statBoxList, { height = 14, align = "CENTER_X", x = 140, "^8" .. TranslateBreakdownLine(self.calcsTab.mainEnv.player.mainSkill.infoMessage2)})
 		end
 	end
 	if self.calcsTab.mainEnv.minion then
 		t_insert(statBoxList, { height = 18, "^7"..T("Minion:") })
 		if self.calcsTab.mainEnv.minion.mainSkill.infoMessage then
 			-- Split the line if too long
-			if #self.calcsTab.mainEnv.minion.mainSkill.infoMessage > 40 then
-				for line in string.gmatch(self.calcsTab.mainEnv.minion.mainSkill.infoMessage, "([^:]+)") do
+			if #TranslateBreakdownLine(self.calcsTab.mainEnv.minion.mainSkill.infoMessage) > 40 then
+				for line in string.gmatch(TranslateBreakdownLine(self.calcsTab.mainEnv.minion.mainSkill.infoMessage), "([^:]+)") do
 					t_insert(statBoxList, { height = 14, align = "CENTER_X", x = 140, colorCodes.CUSTOM .. line})
 				end
 			else
-				t_insert(statBoxList, { height = 14, align = "CENTER_X", x = 140, colorCodes.CUSTOM .. self.calcsTab.mainEnv.minion.mainSkill.infoMessage})
+				t_insert(statBoxList, { height = 14, align = "CENTER_X", x = 140, colorCodes.CUSTOM .. TranslateBreakdownLine(self.calcsTab.mainEnv.minion.mainSkill.infoMessage)})
 			end
 			if self.calcsTab.mainEnv.minion.mainSkill.infoMessage2 then
-				t_insert(statBoxList, { height = 14, align = "CENTER_X", x = 140, "^8" .. self.calcsTab.mainEnv.minion.mainSkill.infoMessage2})
+				t_insert(statBoxList, { height = 14, align = "CENTER_X", x = 140, "^8" .. TranslateBreakdownLine(self.calcsTab.mainEnv.minion.mainSkill.infoMessage2)})
 			end
 		end
 		self:AddDisplayStatList(self.minionDisplayStats, self.calcsTab.mainEnv.minion)

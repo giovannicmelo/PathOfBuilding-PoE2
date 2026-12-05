@@ -39,6 +39,10 @@ describe("I18n", function()
 			assert.are.equals("Chance combinada:", TranslateBreakdownLine("Combined chance:"))
 			-- text the locale does not have stays as it is
 			assert.are.equals("x 2 ^8(not a known label)", TranslateBreakdownLine("x 2 ^8(not a known label)"))
+			-- a combat buff list item, a trigger message and a drained resource line with its colour code
+			assert.are.equals("3 cargas de poder", TranslateBreakdownLine("3 Power Charges"))
+			assert.are.equals("Acionador de Frostbolt: Spark", TranslateBreakdownLine("Frostbolt's Trigger: Spark"))
+			assert.are.equals("\t120 ^xE05030Vida ^7(30 restante)", TranslateBreakdownLine("\t120 ^xE05030Life ^7(30 remaining)"))
 			i18n.SetLanguage("en-US")
 			assert.are.equals("129.00 ^8(base mana cost)", TranslateBreakdownLine("129.00 ^8(base mana cost)"))
 		end)
