@@ -67,3 +67,14 @@ function DisplaySetTitle(title)
 	end
 	return title
 end
+
+--- Returns the name of a build for display. A new build is named "Unnamed build", which is
+--- also the file name "Save As" offers, so only the displayed text is translated.
+---@param name string
+---@return string
+function DisplayBuildName(name)
+	if name == "Unnamed build" then
+		return T("Unnamed build")
+	end
+	return name
+end

@@ -737,6 +737,7 @@ return {
 	["Each file holds one passive tree, one skill set and one item set."] = "Cada arquivo guarda uma arvore, um conjunto de habilidades e um conjunto de itens.",
 	["Build name"] = "Nome da build",
 	["Unnamed Build"] = "Build sem nome",
+	["Unnamed build"] = "Build sem nome",
 	["Author name"] = "Autor",
 	["Author"] = "Autor",
 	["Skill"] = "Habilidades",

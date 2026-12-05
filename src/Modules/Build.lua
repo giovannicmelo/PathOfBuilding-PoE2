@@ -128,26 +128,32 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		return self.anchorTopBarRight:GetPos() < 900
 	end
 	self.controls.buildName = new("Control", {"LEFT",self.controls.saveAs,"RIGHT"}, {4, 36, 0, 20})
+	-- the name box starts after the translated label, so measure it instead of assuming the English width
+	local function buildNameOffset()
+		return DrawStringWidth(16, "VAR", T("Current build:")) + 10
+	end
 	self.controls.buildName.width = function(control)
 		local limit = buildNameConditional() and 203 or
-			(self.anchorTopBarRight:GetPos() - 98 - 58
+			(self.anchorTopBarRight:GetPos() - buildNameOffset() - 4 - 58
 			- self.controls.pointDisplay:GetSize() - self.controls.levelScalingButton:GetSize() - self.controls.characterLevel:GetSize()
 			- self.controls.back:GetSize() - self.controls.save:GetSize() - self.controls.saveAs:GetSize())
-		local bnw = DrawStringWidth(16, "VAR", self.buildName)
+		local bnw = DrawStringWidth(16, "VAR", DisplayBuildName(self.buildName))
 		self.strWidth = m_min(bnw, limit)
 		self.strLimited = bnw > limit
-		return self.strWidth + 98
+		return self.strWidth + buildNameOffset() + 4
 	end
 	self.controls.buildName.Draw = function(control)
 		local x, y = control:GetPos()
 		local width, height = control:GetSize()
+		local nameX = buildNameOffset()
 		SetDrawColor(0.5, 0.5, 0.5)
-		DrawImage(nil, x + 91, y, self.strWidth + 6, 20)
+		DrawImage(nil, x + nameX - 3, y, self.strWidth + 6, 20)
 		SetDrawColor(0, 0, 0)
-		DrawImage(nil, x + 92, y + 1, self.strWidth + 4, 18)
+		DrawImage(nil, x + nameX - 2, y + 1, self.strWidth + 4, 18)
 		SetDrawColor(1, 1, 1)
-		SetViewport(x, y + 2, self.strWidth + 94, 16)
-		DrawString(0, 0, "LEFT", 16, "VAR", T("Current build:").."  "..self.buildName)
+		SetViewport(x, y + 2, self.strWidth + nameX, 16)
+		DrawString(0, 0, "LEFT", 16, "VAR", T("Current build:"))
+		DrawString(nameX, 0, "LEFT", 16, "VAR", DisplayBuildName(self.buildName))
 		SetViewport()
 		if control:IsMouseInBounds() then
 			SetDrawLayer(nil, 10)
@@ -155,7 +161,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 			if self.dbFileSubPath and self.dbFileSubPath ~= "" then
 				miscTooltip:AddLine(16, self.dbFileSubPath..self.buildName)
 			elseif self.strLimited then
-				miscTooltip:AddLine(16, self.buildName)
+				miscTooltip:AddLine(16, DisplayBuildName(self.buildName))
 			end
 			miscTooltip:Draw(x, y, width, height, main.viewPort)
 			SetDrawLayer(nil, 0)
