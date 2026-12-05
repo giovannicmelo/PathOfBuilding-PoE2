@@ -894,7 +894,7 @@ holding Shift will put it in the second.]])
 					local clusterInfo = self.build.data.clusterJewelInfoForNotable[notableName]
 					if clusterInfo then
 						tooltip:AddSeparator(14)
-						tooltip:AddLine(20, "^7"..notableName.." can appear on:")
+						tooltip:AddLine(20, "^7"..T("{1} can appear on:", notableName))
 						local isFirstSize = true
 						for size, v in pairs(clusterInfo.size) do
 							tooltip:AddLine(18, colorCodes.MAGIC..size..":")
@@ -2238,7 +2238,7 @@ function ItemsTabClass:AddModComparisonTooltip(tooltip, mod)
 	local calcFunc = self.build.calcsTab:GetMiscCalculator()
 	local outputBase = calcFunc({ repSlotName = slotName, repItem = self.displayItem })
 	local outputNew = calcFunc({ repSlotName = slotName, repItem = newItem })
-	self.build:AddStatComparesToTooltip(tooltip, outputBase, outputNew, "\nAdding this mod will give: ")
+	self.build:AddStatComparesToTooltip(tooltip, outputBase, outputNew, "\n"..T("Adding this mod will give: "))
 end
 
 -- Returns the first slot in which the given item is equipped
@@ -4027,9 +4027,9 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		local output = calcFunc({ toggleCharm = item })
 		local header
 		if self.build.calcsTab.mainEnv.charms[item] then
-			header = "^7Deactivating this charm will give you:"
+			header = "^7"..T("Deactivating this charm will give you:")
 		else
-			header = "^7Activating this charm will give you:"
+			header = "^7"..T("Activating this charm will give you:")
 		end
 		self.build:AddStatComparesToTooltip(tooltip, calcBase, output, header)
 	else

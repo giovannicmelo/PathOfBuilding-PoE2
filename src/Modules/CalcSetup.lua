@@ -2027,7 +2027,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 							end
 						end
 					end
-					group.displayLabel = group.displayLabel or "<No active skills>"
+					group.displayLabel = group.displayLabel or T("<No active skills>")
 				end
 
 				-- Save the active skill list for display in the socket group tooltip

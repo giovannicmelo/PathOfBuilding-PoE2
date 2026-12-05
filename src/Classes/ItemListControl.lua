@@ -9,7 +9,7 @@ local t_insert = table.insert
 local ItemListClass = newClass("ItemListControl", "ListControl", function(self, anchor, rect, itemsTab, forceTooltip)
 	self.ListControl(anchor, rect, 16, "VERTICAL", true, itemsTab.itemOrderList, forceTooltip)
 	self.itemsTab = itemsTab
-	self.label = "^7All items:"
+	self.label = "^7"..T("All items:")
 	self.defaultText = "^x7F7F7F"..T("This is the list of items that have been added to this build.\nYou can add items to this list by dragging them from\none of the other lists, or by clicking 'Add to build' when\nviewing an item.")
 	self.dragTargetList = { }
 	self.controls.delete = new("ButtonControl", {"BOTTOMRIGHT",self,"TOPRIGHT"}, {0, -2, 60, 18}, T("Delete"), function()
@@ -40,7 +40,7 @@ local ItemListClass = newClass("ItemListControl", "ListControl", function(self, 
 	self.controls.deleteAll.enabled = function()
 		return #self.list > 0
 	end
-	self.controls.deleteUnused = new("ButtonControl", {"RIGHT",self.controls.deleteAll,"LEFT"}, {-4, 0, 100, 18}, "Delete Unused", function()
+	self.controls.deleteUnused = new("ButtonControl", {"RIGHT",self.controls.deleteAll,"LEFT"}, {-4, 0, 100, 18}, T("Delete Unused"), function()
 		local delList = {}
 		for _, itemId in pairs(self.list) do
 			if not itemsTab:GetEquippedSlotForItem(itemsTab.items[itemId]) and not self:FindEquippedItemSocket(itemId, false) and not self:FindSocketedJewel(itemId, false) then
@@ -118,12 +118,12 @@ function ItemListClass:GetRowValue(column, index, itemId)
 		if used == "" then
 			local slot, itemSet = self.itemsTab:GetEquippedSlotForItem(item)
 			if not slot then
-				used = "  ^9(Unused)"
+				used = "  ^9"..T("(Unused)")
 			elseif itemSet then
-				used = "  ^9(Used in '" .. (itemSet.title or "Default") .. "')"
+				used = "  ^9"..T("(Used in '{1}')", DisplaySetTitle(itemSet.title))
 			end
 		else
-			used = "  ^9(Used in '" .. used .. "')"
+			used = "  ^9"..T("(Used in '{1}')", used)
 		end
 		return colorCodes[item.rarity] .. item.name .. used
 	end
@@ -199,8 +199,8 @@ function ItemListClass:OnSelDelete(index, itemId)
 	local item = self.itemsTab.items[itemId]
 	local equipSlot, equipSet = self.itemsTab:GetEquippedSlotForItem(item)
 	if equipSlot then
-		local inSet = equipSet and (" in set '"..(equipSet.title or "Default").."'") or ""
-		main:OpenConfirmPopup("Delete Item", item.name.." is currently equipped in "..equipSlot.label..inSet..".\nAre you sure you want to delete it?", "Delete", function()
+		local inSet = equipSet and T(" in set '{1}'", DisplaySetTitle(equipSet.title)) or ""
+		main:OpenConfirmPopup(T("Delete Item"), T("{1} is currently equipped in {2}{3}.\nAre you sure you want to delete it?", item.name, equipSlot.label, inSet), T("Delete"), function()
 			self.itemsTab:DeleteItem(item)
 			self.selIndex = nil
 			self.selValue = nil
@@ -208,8 +208,8 @@ function ItemListClass:OnSelDelete(index, itemId)
 	else
 		local equipSet = self:FindEquippedItemSocket(itemId, true)
 		if equipSet then
-			local inSet = equipSet and (" in set '"..(equipSet.title or "Default").."'") or ""
-			main:OpenConfirmPopup("Delete Item", item.name.." is currently equipped in a Socket"..inSet..".\nAre you sure you want to delete it?", "Delete", function()
+			local inSet = equipSet and T(" in set '{1}'", DisplaySetTitle(equipSet.title)) or ""
+			main:OpenConfirmPopup(T("Delete Item"), T("{1} is currently equipped in a Socket{2}.\nAre you sure you want to delete it?", item.name, inSet), T("Delete"), function()
 				self.itemsTab:DeleteItem(item)
 				self.selIndex = nil
 				self.selValue = nil
@@ -217,7 +217,7 @@ function ItemListClass:OnSelDelete(index, itemId)
 		else
 			local equipTree = self:FindSocketedJewel(itemId, true)
 			if equipTree then
-				main:OpenConfirmPopup("Delete Item", item.name.." is currently equipped in passive tree '"..equipTree.."'.\nAre you sure you want to delete it?", "Delete", function()
+				main:OpenConfirmPopup(T("Delete Item"), T("{1} is currently equipped in passive tree '{2}'.\nAre you sure you want to delete it?", item.name, equipTree), T("Delete"), function()
 					self.itemsTab:DeleteItem(item)
 					self.selIndex = nil
 					self.selValue = nil

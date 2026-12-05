@@ -491,7 +491,7 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 						}
 					self:AddGemTooltip(gemInstance)
 					self.tooltip:AddSeparator(10)
-					self.skillsTab.build:AddStatComparesToTooltip(self.tooltip, calcBase, output, "^7Selecting this gem will give you:")
+					self.skillsTab.build:AddStatComparesToTooltip(self.tooltip, calcBase, output, "^7"..T("Selecting this gem will give you:"))
 				end
 				self.tooltip:Draw(x, y + height + 2 + (self.hoverSel - 1) * (height - 4) - scrollBar.offset, width, height - 4, viewPort)
 			end
@@ -523,7 +523,7 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 			if gemInstance and gemInstance.gemData then
 				self:AddGemTooltip(gemInstance)
 			else
-				self.tooltip:AddLine(16, toolTipText)
+				self.tooltip:AddLine(16, T(toolTipText))
 			end
 
 			colorS = 0.5
@@ -531,11 +531,11 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 			if cursorX > (x + width - 18) then
 				colorS = 1
 				self.tooltip:Clear()
-				self.tooltip:AddLine(16, "Only show Support gems")
+				self.tooltip:AddLine(16, T("Only show Support gems"))
 			elseif (cursorX > (x + width - 40) and cursorX < (cursorX + width - 20)) then
 				colorA = 1
 				self.tooltip:Clear()
-				self.tooltip:AddLine(16, "Only show Active gems")
+				self.tooltip:AddLine(16, T("Only show Active gems"))
 			end
 
 			-- support shortcut

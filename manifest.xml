@@ -129,16 +129,16 @@
 	<File name="Classes/ExtBuildListControl.lua" part="program" sha1="4d1dedc752e5c979ae0ad3928faaec8b8ea052be" />
 	<File name="Classes/ExtBuildListProvider.lua" part="program" sha1="79d6bab71c0e0194e7c5b48e6cfb348d85e20263" />
 	<File name="Classes/FolderListControl.lua" part="program" sha1="c14cacdb3690f282d10873d115e7b4d4f1d73b82" />
-	<File name="Classes/GemSelectControl.lua" part="program" sha1="7f8192e5f047d83a0adf8fbab50192b5d3b6fffd" />
+	<File name="Classes/GemSelectControl.lua" part="program" sha1="54ca142460cbfaf916729643df020afe4e18716d" />
 	<File name="Classes/GemTooltip.lua" part="program" sha1="c1f483b86c0810db761d50da0429a453ff82d477" />
 	<File name="Classes/ImportTab.lua" part="program" sha1="db1d4b25e837d5ba4afa68b0041e7f7643d8f172" />
 	<File name="Classes/Item.lua" part="program" sha1="04d99f90d3563552d57ee38073b97fa336adfb70" />
 	<File name="Classes/ItemDBControl.lua" part="program" sha1="41947c3f556f8ec86c23184ebecffae5e511cfe2" />
-	<File name="Classes/ItemListControl.lua" part="program" sha1="e45f2b2217df2f2523e345cbbe019462c3261006" />
+	<File name="Classes/ItemListControl.lua" part="program" sha1="10f9dd2889ce9ecccfa18373d2ff59bd6a7f1d49" />
 	<File name="Classes/ItemSetListControl.lua" part="program" sha1="39972b5424f6431fae7797bd2b0398bce11866d2" />
 	<File name="Classes/ItemSetService.lua" part="program" sha1="aee19148ff264e1963bd8ee0a947ee9d4e1092ff" />
 	<File name="Classes/ItemSlotControl.lua" part="program" sha1="a99c5a2abf45b9c3b7b6f2c15d72f419868dea06" />
-	<File name="Classes/ItemsTab.lua" part="program" sha1="50e502c80ee28c228b6b25f48355323b88d54f33" />
+	<File name="Classes/ItemsTab.lua" part="program" sha1="9d3b36ba44f7f66ec33542eae9373aea215559c8" />
 	<File name="Classes/LabelControl.lua" part="program" sha1="b6c56903b054e14c302a5e4e60ed8e91764bc6a0" />
 	<File name="Classes/ListControl.lua" part="program" sha1="ba5079fe6a1a38bc8c1cf758d42a62a4a7209e84" />
 	<File name="Classes/MinionListControl.lua" part="program" sha1="24ecf06447b7bb1f00653944b4522e738be79d32" />
@@ -169,7 +169,7 @@
 	<File name="Classes/SkillListControl.lua" part="program" sha1="5cf41134613af594be18232d66fd1d3471182739" />
 	<File name="Classes/SkillSetListControl.lua" part="program" sha1="3f7f43f841fbe64f5da0b8cd0bd4d4dc4354b573" />
 	<File name="Classes/SkillsSetService.lua" part="program" sha1="5b4c3626c8bfbf5617e1c933f7355d306a38af70" />
-	<File name="Classes/SkillsTab.lua" part="program" sha1="28699afca6701aac85c3b179be6da69ac9ad41ae" />
+	<File name="Classes/SkillsTab.lua" part="program" sha1="e88f0eda218f6cc3c4539a3fea4be6f24a701650" />
 	<File name="Classes/SliderControl.lua" part="program" sha1="a668ed8ac5bcc6d12277bd8c406d9d754032861e" />
 	<File name="Classes/TextListControl.lua" part="program" sha1="08444ee7a89fac97d6727541b0e94b4997c1c7af" />
 	<File name="Classes/TimelessJewelListControl.lua" part="program" sha1="867ad81ec0abadba289bfb3aaf92aed0b8a2f8c3" />
@@ -1061,7 +1061,7 @@
 	<File name="GameVersions.lua" part="program" sha1="5c28a199dbe6eb2066394ff795befdf6679d7342" />
 	<File name="Launch.lua" part="program" sha1="c5e6afecd3d09c7910e77058fbc5ad9f0084b0c1" />
 	<File name="LaunchServer.lua" part="program" sha1="3c9c4c6f14d18d331e34ac32b4716774cc11ac34" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="3b307b703feb7a946af139737ef656a05a3e28f9" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="5299817d60957d214bddbb44a48c4b0a2661e51e" />
 	<File name="Modules/Build.lua" part="program" sha1="d57052e643a3f7fb7f7469baecac50d08426c02f" />
 	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="5dda63f5406054dd01d8e6520f54e9f79001ba93" />
 	<File name="Modules/BuildList.lua" part="program" sha1="0ce2bfb2d1c58f4a38f09df0c52d961a826ab3bf" />
@@ -1076,7 +1076,7 @@
 	<File name="Modules/CalcPerform.lua" part="program" sha1="fbda151f19ad278c3079040854911dd113d3f8f2" />
 	<File name="Modules/Calcs.lua" part="program" sha1="4048427c6edf08b7881b2a148d1f4910b79c7944" />
 	<File name="Modules/CalcSections.lua" part="program" sha1="745f871f67b018f038bc9f757feb4f0114de157b" />
-	<File name="Modules/CalcSetup.lua" part="program" sha1="e476f1fe369e48247722986112b9a3ea450f010e" />
+	<File name="Modules/CalcSetup.lua" part="program" sha1="08b333f904d3fe49abaf871e3d5cfa743a52ac75" />
 	<File name="Modules/CalcTools.lua" part="program" sha1="40dae22b492c5cea060c08da9f116f4a6b11fa42" />
 	<File name="Modules/CalcTriggers.lua" part="program" sha1="3ce6bdc214fac115546b6784954f855fac23866b" />
 	<File name="Modules/Common.lua" part="program" sha1="c49cebbb4219d93b0d0d95d323394926e56ff4d2" />

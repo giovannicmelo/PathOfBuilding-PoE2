@@ -2789,4 +2789,30 @@ return {
 	["Level {1} {2}"] = "Nivel {1} {2}",
 	["Delete Folder"] = "Excluir pasta",
 	["The folder is not empty."] = "A pasta nao esta vazia.",
+
+	-- Items and Skills tabs (leftovers)
+	["All items:"] = "Itens:",
+	["(Unused)"] = "(Sem uso)",
+	["(Used in '{1}')"] = "(Usado em '{1}')",
+	[" in set '{1}'"] = " no conjunto '{1}'",
+	["{1} is currently equipped in {2}{3}.\nAre you sure you want to delete it?"] = "{1} esta equipado em {2}{3}.\nTem certeza de que quer exclui-lo?",
+	["{1} is currently equipped in a Socket{2}.\nAre you sure you want to delete it?"] = "{1} esta equipado num encaixe{2}.\nTem certeza de que quer exclui-lo?",
+	["{1} is currently equipped in passive tree '{2}'.\nAre you sure you want to delete it?"] = "{1} esta equipado na arvore de passivas '{2}'.\nTem certeza de que quer exclui-lo?",
+	["{1} can appear on:"] = "{1} pode aparecer em:",
+	["Adding this mod will give: "] = "Adicionar este mod vai lhe dar: ",
+	["Deactivating this charm will give you:"] = "Desativar este patua vai lhe dar:",
+	["Activating this charm will give you:"] = "Ativar este patua vai lhe dar:",
+	["Socketed in:"] = "Encaixado em:",
+	["Select the item in which this skill is socketed."] = "Escolha o item em que esta habilidade esta encaixada.",
+	["This will allow the skill to benefit from modifiers on the item that affect socketed gems."] = "Assim a habilidade aproveita os modificadores do item que afetam gemas encaixadas.",
+	["No item is equipped in this slot."] = "Nenhum item equipado neste espaco.",
+	["Note: this group is disabled because it is socketed in the inactive weapon set."] = "Nota: este grupo esta desativado porque esta encaixado no conjunto de armas inativo.",
+	["Prefix tag searches with a colon and exclude tags with a dash. e.g. :fire:lightning:-cold:area"] = "Busque tags com dois-pontos na frente e exclua tags com hifen. ex.: :fire:lightning:-cold:area",
+	["Selecting this gem will give you:"] = "Escolher esta gema vai lhe dar:",
+	["Only show Support gems"] = "Mostrar so gemas de suporte",
+	["Only show Active gems"] = "Mostrar so gemas ativas",
+
+	-- Items and Skills tabs (leftovers 2)
+	["Delete Unused"] = "Excluir sem uso",
+	["<No active skills>"] = "<Nenhuma habilidade ativa>",
 }
