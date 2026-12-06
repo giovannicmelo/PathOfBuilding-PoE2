@@ -45,6 +45,14 @@ function formatCalcStr(str, actor, colData)
 				return lead..TranslateBreakdownLine(text)
 			end)
 		end
+		-- aura/buff and curse lists hold skill names (also saved in English); translate each entry
+		if (var or c) == "BuffList" or (var or c) == "CurseList" then
+			value = value:gsub("[^,]+", function(entry)
+				local lead, text = entry:match("^(%s*)(.*)$")
+				local name, rest = text:match("^(.-)( %(%d+ stacks?%))$")
+				return lead..DisplaySkillName(name or text)..(rest or "")
+			end)
+		end
 		return value
 	end)
 	str = str:gsub("{(%d+):output:([%a%.:]+)}", function(p, c)

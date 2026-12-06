@@ -5,6 +5,18 @@
 --
 local t_insert = table.insert
 
+-- Row labels may start with a colour code (e.g. colorCodes.FIRE.."Fire Dmg. Reduct"); translate only the text
+local function translateRowLabel(label)
+	local prefix, text = label:match("^(%^x%x%x%x%x%x%x)(.+)$")
+	if not prefix then
+		prefix, text = label:match("^(%^%d)(.+)$")
+	end
+	if prefix then
+		return prefix..T(text)
+	end
+	return T(label)
+end
+
 local CalcSectionClass = newClass("CalcSectionControl", "Control", "ControlHost", function(self, calcsTab, width, id, group, colour, subSection, updateFunc)
 	self.Control(calcsTab, {0, 0, width, 0})
 	self.ControlHost()
@@ -277,10 +289,10 @@ function CalcSectionClass:Draw(viewPort, noTooltip)
 					if rowData.label then
 						SetDrawColor(rowData.bgCol or "^0")
 						DrawImage(nil, x + 2, lineY + 2, 130, 18)
-						if self.calcsTab:SearchMatch(T(rowData.label)) then
+						if self.calcsTab:SearchMatch(translateRowLabel(rowData.label)) then
 							textColor = colorCodes.HIGHLIGHT
 						end
-						DrawString(x + 132, lineY + 2, "RIGHT_X", 16, "VAR", textColor..T(rowData.label)..":")
+						DrawString(x + 132, lineY + 2, "RIGHT_X", 16, "VAR", textColor..translateRowLabel(rowData.label)..":")
 					end
 					for colour, colData in ipairs(rowData) do
 						-- Draw column separator at the left end of the cell
