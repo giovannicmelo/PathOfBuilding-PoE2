@@ -334,8 +334,8 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 	tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. iconTagIndent .. DisplayGemTags(gemInstance.gemData.gemType), "FONTIN SC")
 	tooltip:AddSeparator(8)
 	if grantedEffect.legacy then
-		tooltip:AddLine(fontSizeBig, colorCodes.WARNING .. "   Legacy Gem", "FONTIN SC")
-		tooltip:AddLine(fontSizeBig, colorCodes.WARNING .. "   Gem only exists in Standard League", "FONTIN SC")
+		tooltip:AddLine(fontSizeBig, colorCodes.WARNING .. "   " .. T("Legacy Gem"), "FONTIN SC")
+		tooltip:AddLine(fontSizeBig, colorCodes.WARNING .. "   " .. T("Gem only exists in Standard League"), "FONTIN SC")
 	end
 	if gemInstance.gemData.tagString ~= "" then
 		tooltip:AddLine(fontSizeBig, "   ^x7F7F7F" .. DisplayGemTags(gemInstance.gemData.tagString), "FONTIN")

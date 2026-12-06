@@ -2853,7 +2853,7 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 						local impact = self.primaryBuild.calcsTab:CalculatePowerStat(powerStat, output, calcBase)
 						if bestImpactVal == nil or impact > bestImpactVal then
 							bestImpactVal = impact
-							bestSlotLabel = jEntry.label .. " (best socket)"
+							bestSlotLabel = jEntry.label .. " " .. T("(best socket)")
 						end
 					end
 				end

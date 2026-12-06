@@ -117,7 +117,7 @@
 	<File name="Classes/CompareCalcsHelpers.lua" part="program" sha1="5015fa4f690082e403e5fa5244cf29eb6277e093" />
 	<File name="Classes/CompareEntry.lua" part="program" sha1="8a2f4f2a45398061ce591ffbd404c55736e0f0f0" />
 	<File name="Classes/ComparePowerReportListControl.lua" part="program" sha1="d93cd466b44449035e319d0f0827856d57d524e1" />
-	<File name="Classes/CompareTab.lua" part="program" sha1="e5fce5790fb35082e69ed389c4a5bab811bd8c17" />
+	<File name="Classes/CompareTab.lua" part="program" sha1="0d4a01acbf3e38d5e88b829eb65d08772280bb40" />
 	<File name="Classes/ConfigSetListControl.lua" part="program" sha1="5ad47ff66bf8ffbd3fd79ef6910f18d538e60956" />
 	<File name="Classes/ConfigSetService.lua" part="program" sha1="6bd4dedb8f7bf10be1a101e55078aedcb50b35d9" />
 	<File name="Classes/ConfigTab.lua" part="program" sha1="caa228366260fc88352244fb1c1f2df83560d832" />
@@ -130,7 +130,7 @@
 	<File name="Classes/ExtBuildListProvider.lua" part="program" sha1="79d6bab71c0e0194e7c5b48e6cfb348d85e20263" />
 	<File name="Classes/FolderListControl.lua" part="program" sha1="c14cacdb3690f282d10873d115e7b4d4f1d73b82" />
 	<File name="Classes/GemSelectControl.lua" part="program" sha1="166f79cf642e2982b0b6fd7798f7a2176ad50102" />
-	<File name="Classes/GemTooltip.lua" part="program" sha1="f9d50cb67585d9b0f4c49de5fcca7ece16e3faa6" />
+	<File name="Classes/GemTooltip.lua" part="program" sha1="b803d2fce3d7ea907080d47d0b174cc551ffab19" />
 	<File name="Classes/ImportTab.lua" part="program" sha1="69ad01412b9dc25d8fe278028524bae6d139e97e" />
 	<File name="Classes/Item.lua" part="program" sha1="04d99f90d3563552d57ee38073b97fa336adfb70" />
 	<File name="Classes/ItemDBControl.lua" part="program" sha1="da731857b7d313d649523ab0cdfe5db784c7a2b8" />
@@ -1061,7 +1061,7 @@
 	<File name="GameVersions.lua" part="program" sha1="5c28a199dbe6eb2066394ff795befdf6679d7342" />
 	<File name="Launch.lua" part="program" sha1="c5e6afecd3d09c7910e77058fbc5ad9f0084b0c1" />
 	<File name="LaunchServer.lua" part="program" sha1="3c9c4c6f14d18d331e34ac32b4716774cc11ac34" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="43b88ad1167d45b4ab437266996ba5467e3c53fb" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="682d3995e552a4ddffab1496769662233d743f0b" />
 	<File name="Locales/pt-BR/StatDescriptions/active_skill_gem_stat_descriptions.lua" part="program" sha1="92661752bf3174ae5f48e0691abed636165109e9" />
 	<File name="Locales/pt-BR/StatDescriptions/gem_stat_descriptions.lua" part="program" sha1="784ad0c4c938406a2ddf5bf86aced817aeba0602" />
 	<File name="Locales/pt-BR/StatDescriptions/meta_gem_stat_descriptions.lua" part="program" sha1="9c7f0ad44b0e409aba2e3064ce8f859617a5720f" />
