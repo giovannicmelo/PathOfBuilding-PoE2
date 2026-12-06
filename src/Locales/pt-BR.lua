@@ -21396,7 +21396,7 @@ return {
 	["Quest name: Blood Sacrifice"] = "Sacrifício de Sangue",
 	["Quest name: Clearing The Way"] = "Liberando o Caminho",
 	["Quest name: Goddess of Justice"] = "Deusa da Justiça",
-	["Quest name: King In The Mists"] = "Rei das Brumas",
+	["Quest name: King In The Mists"] = "O Rei nas Brumas",
 	["Quest name: Medallion"] = "Medalhão",
 	["Quest name: Mighty Silverfist"] = "Poderoso Punho de Prata",
 	["Quest name: Molten Shrine"] = "Santuário Derretido",
