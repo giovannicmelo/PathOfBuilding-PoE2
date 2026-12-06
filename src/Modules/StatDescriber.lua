@@ -10,8 +10,29 @@ local s_format = string.format
 
 local scopes = { }
 
+-- The text of a scope in the current language: Locales/<language>/StatDescriptions holds, for each scope file,
+-- the translated variants of its descriptions keyed by their stats ("stat_a stat_b").
+local function loadTranslation(path)
+	if i18n.language == "en-US" then
+		return nil
+	end
+	local file = io.open("Locales/"..i18n.language.."/StatDescriptions/"..path..".lua", "rb")
+	if not file then
+		return nil
+	end
+	file:close()
+	local translation = LoadModule("Locales/"..i18n.language.."/StatDescriptions/"..path)
+	for _, variants in pairs(translation) do
+		for _, desc in ipairs(variants) do
+			desc.text = i18n.ToFontText(desc.text)
+		end
+	end
+	return translation
+end
+
 local function getScope(scopeName)
-	if not scopes[scopeName] then
+	local cacheKey = i18n.language..":"..scopeName
+	if not scopes[cacheKey] then
 		local scope = nil
 		-- Allow lowercase "specific_skill_stat_descriptions/<name>" by stripping the prefix (Linux is case-sensitive).
 		local normalizedScopeName = scopeName:gsub("^specific_skill_stat_descriptions/", "")
@@ -20,8 +41,10 @@ local function getScope(scopeName)
 		if file then
 			file:close()
 			scope = LoadModule("Data/StatDescriptions/Specific_Skill_Stat_Descriptions/"..normalizedScopeName)
+			scope.translation = loadTranslation("Specific_Skill_Stat_Descriptions/"..normalizedScopeName)
 		else
 			scope = LoadModule("Data/StatDescriptions/"..normalizedScopeName)
+			scope.translation = loadTranslation(normalizedScopeName)
 		end 
 		scope.name = scopeName
 		if scope.parent then
@@ -31,10 +54,10 @@ local function getScope(scopeName)
 			scope.scopeList = { }
 		end
 		t_insert(scope.scopeList, 1, scope)
-		scopes[scopeName] = scope
+		scopes[cacheKey] = scope
 		return scope
 	else
-		return scopes[scopeName]
+		return scopes[cacheKey]
 	end
 end
 
@@ -239,7 +262,8 @@ return function(stats, scopeName, quality)
 				if scope[s] then
 					local descriptor = scope[scope[s]]
 					if descriptor[1] then
-						describeStats[descriptor.stats[1]] = { depth = depth, order = scope[s], description = scope[scope[s]] }
+						local translated = scope.translation and scope.translation[table.concat(descriptor.stats, " ")]
+						describeStats[descriptor.stats[1]] = { depth = depth, order = scope[s], description = scope[scope[s]], lang = translated or descriptor[1] }
 					end
 					break
 				end
@@ -273,7 +297,7 @@ return function(stats, scopeName, quality)
 			end
 			val[i].fmt = "d"
 		end
-		local desc = matchLimit(descriptor.description[1], val, quality)
+		local desc = matchLimit(descriptor.lang, val, quality)
 		if desc then
 			for _, spec in ipairs(desc) do
 				applySpecial(val, spec)

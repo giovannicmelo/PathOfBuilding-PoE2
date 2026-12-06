@@ -4091,7 +4091,7 @@ function CompareTabClass:DrawSkills(vp, compareEntry)
 		if entry.status == "missing" then
 			return colorCodes.NEGATIVE .. "- " .. entry.name .. "^7"
 		elseif entry.gem then
-			local gemName = entry.gem.grantedEffect and entry.gem.grantedEffect.name or entry.gem.nameSpec or "?"
+			local gemName = DisplaySkillName(entry.gem.grantedEffect and entry.gem.grantedEffect.name or entry.gem.nameSpec or "?")
 			local gemColor = entry.gem.color or colorCodes.GEM
 			local prefix = ""
 			if entry.status == "additional" then
@@ -4200,7 +4200,7 @@ function CompareTabClass:DrawSkills(vp, compareEntry)
 					SetDrawColor(0.33, 1, 0.33, 0.25)
 					DrawImage(nil, xOffset, y, gemTextWidth, gemLineHeight)
 				end
-				local gemName = entry.gem.grantedEffect and entry.gem.grantedEffect.name or entry.gem.nameSpec or "?"
+				local gemName = DisplaySkillName(entry.gem.grantedEffect and entry.gem.grantedEffect.name or entry.gem.nameSpec or "?")
 				local gemColor = entry.gem.color or colorCodes.GEM
 				local prefix = ""
 				if entry.status == "additional" then

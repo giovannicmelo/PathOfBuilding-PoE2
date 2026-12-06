@@ -13,6 +13,11 @@ local m_floor = math.floor
 
 local gemTooltip = LoadModule("Classes/GemTooltip")
 
+-- the name shown for a gem; builds keep the English one (gemData.name)
+local function displayName(gemData)
+	return DisplaySkillName(gemData.name)
+end
+
 local toolTipText = "Prefix tag searches with a colon and exclude tags with a dash. e.g. :fire:lightning:-cold:area"
 
 local GemSelectClass = newClass("GemSelectControl", "EditControl", function(self, anchor, rect, skillsTab, index, changeFunc, forceTooltip)
@@ -148,7 +153,7 @@ function GemSelectClass:BuildList(buf)
 		for i, pattern in ipairs(patternList) do
 			local matchList = { }
 			for gemId, gemData in pairs(self.gems) do
-				if self:FilterSupport(gemId, gemData) and not added[gemId] and ((" "..gemData.name:lower()):match(pattern)) then
+				if self:FilterSupport(gemId, gemData) and not added[gemId] and ((" "..gemData.name:lower()):match(pattern) or (" "..StripAccents(displayName(gemData)):lower()):match(pattern)) then
 					addThisGem = true
 					if #tagsList > 0 then
 						for _, tag in ipairs(tagsList) do
@@ -345,8 +350,8 @@ function GemSelectClass:SortGemList(gemList)
 			if self.skillsTab.sortGemsByDPS and sortCache.dps[a] ~= sortCache.dps[b] then
 				return sortCache.dps[a] > sortCache.dps[b]
 			else
-				local nameA = (self.gems[a] and self.gems[a].name) or a
-				local nameB = (self.gems[b] and self.gems[b].name) or b
+				local nameA = (self.gems[a] and displayName(self.gems[a])) or a
+				local nameB = (self.gems[b] and displayName(self.gems[b])) or b
 				return nameA < nameB
 			end
 		else
@@ -359,14 +364,14 @@ function GemSelectClass:UpdateGem(setText, addUndo, focusLost)
 	local gemId = self.list[m_max(self.selIndex, 1)]
 	-- don't process unless the buffer equals an actual gem, whether typed, clicked, or navigated with arrows
 	-- we don't nil the gemId here if it doesn't match because the imbuedGemSelect and slotGemSelect have different paths
-	local bufMatchesGem = (self.gems[gemId] and self.buf:lower() == self.gems[gemId].name:lower())
+	local bufMatchesGem = (self.gems[gemId] and (self.buf:lower() == self.gems[gemId].name:lower() or self.buf:lower() == displayName(self.gems[gemId]):lower()))
 
 	if self.buf:match("%S") and self.gems[gemId] then
 		self.gemId = gemId
 	else
 		self.gemId = nil
 	end
-	self.gemName = bufMatchesGem and (self.gemId and self.gems[self.gemId].name) or ""
+	self.gemName = bufMatchesGem and (self.gemId and displayName(self.gems[self.gemId])) or ""
 	if setText then
 		self:SetText(self.gemName)
 	end
@@ -449,7 +454,7 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 					SetDrawColor(colorCodes.INTELLIGENCE)
 				end
 			end
-			local gemText = gemData and gemData.name or "<No matches>"
+			local gemText = gemData and displayName(gemData) or "<No matches>"
 			DrawString(0, y, "LEFT", height - 4, "VAR", gemText)
 			if gemData then
 				if gemData.grantedEffect.support and self.sortCache.canSupport[gemId] then
@@ -578,7 +583,7 @@ function GemSelectClass:OnFocusGained()
 	self:UpdateSortCache()
 	self:BuildList("")
 	for index, gemId in pairs(self.list) do
-		if self.gems[gemId].name == self.buf then
+		if displayName(self.gems[gemId]) == self.buf then
 			self.selIndex = index
 			self:ScrollSelIntoView()
 			break
@@ -634,7 +639,7 @@ function GemSelectClass:OnKeyDown(key, doubleClick)
 			if self.hoverSel and self.gems[self.list[self.hoverSel]] then
 				self.dropped = false
 				self.selIndex = self.hoverSel
-				self:SetText(self.gems[self.list[self.selIndex]].name)
+				self:SetText(displayName(self.gems[self.list[self.selIndex]]))
 				self:UpdateGem(false, true)
 				return
 			end
@@ -645,7 +650,7 @@ function GemSelectClass:OnKeyDown(key, doubleClick)
 			end
 			self.selIndex = m_max(self.selIndex, 1)
 			if self.gems[self.list[self.selIndex]] then
-				self:SetText(self.gems[self.list[self.selIndex]].name)
+				self:SetText(displayName(self.gems[self.list[self.selIndex]]))
 			end
 			self:UpdateGem(true, true, true)
 			return
@@ -663,7 +668,7 @@ function GemSelectClass:OnKeyDown(key, doubleClick)
 		elseif key == "DOWN" then
 			if self.selIndex < #self.list and not self.noMatches then
 				self.selIndex = self.selIndex + 1
-				self:SetText(self.gems[self.list[self.selIndex]].name)
+				self:SetText(displayName(self.gems[self.list[self.selIndex]]))
 				self:UpdateGem()
 				self:ScrollSelIntoView()
 			end
@@ -673,7 +678,7 @@ function GemSelectClass:OnKeyDown(key, doubleClick)
 				if self.selIndex == 0 then
 					self:SetText(self.searchStr)
 				else
-					self:SetText(self.gems[self.list[self.selIndex]].name)
+					self:SetText(displayName(self.gems[self.list[self.selIndex]]))
 				end
 				self:UpdateGem()
 				self:ScrollSelIntoView()

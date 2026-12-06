@@ -29,6 +29,22 @@ local function toFontText(text)
 	return (text:gsub("\195[\128-\191]", ACCENT_BYTES))
 end
 
+-- the plain letter of each accent byte in ACCENT_BYTES
+local PLAIN_LETTERS = {
+	["\1"] = "a", ["\2"] = "a", ["\3"] = "a", ["\4"] = "a", ["\5"] = "e", ["\6"] = "e", ["\7"] = "i", ["\8"] = "o",
+	["\11"] = "o", ["\12"] = "o", ["\14"] = "u", ["\15"] = "c",
+	["\16"] = "A", ["\17"] = "A", ["\18"] = "A", ["\19"] = "A", ["\20"] = "E", ["\21"] = "E", ["\22"] = "I", ["\23"] = "O",
+	["\24"] = "O", ["\25"] = "O", ["\26"] = "U", ["\27"] = "C",
+}
+
+--- Replaces the accented letters of a displayed text (font bytes) with plain ones, for searches
+--- typed without accents.
+---@param text string
+---@return string
+function StripAccents(text)
+	return (text:gsub("[\1-\31]", PLAIN_LETTERS))
+end
+
 i18n = {
 	language = "en-US",
 	languages = {
@@ -37,6 +53,8 @@ i18n = {
 	},
 	strings = { },
 }
+
+i18n.ToFontText = toFontText
 
 --- Switches the active language. Unknown codes and locale files that fail to load fall back to English.
 ---@param code string|nil
@@ -118,6 +136,47 @@ end
 ---@return string
 function DisplayClassName(name)
 	return i18n.strings["Class: "..tostring(name)] or name
+end
+
+--- Returns a gem or skill name for display. Builds save the English name and the code looks gems up
+--- by it, so only the shown text is translated; keys are prefixed with "Skill: ".
+---@param name string
+---@return string
+function DisplaySkillName(name)
+	name = tostring(name)
+	local out = i18n.strings["Skill: "..name]
+	if not out then
+		-- "Spectre: Monster" and "Companion: Monster" keep the monster name
+		local prefix, rest = name:match("^(%a+): (.+)$")
+		local format = prefix and i18n.strings["Skill: "..prefix..": {0}"]
+		out = format and format:gsub("{0}", function() return rest end)
+	end
+	return out or name
+end
+
+--- Returns the description of a gem for its tooltip, from the game client's translation.
+---@param description string
+---@return string
+function DisplaySkillDescription(description)
+	return i18n.strings["Skill description: "..description] or description
+end
+
+--- Returns the tag list of a gem ("AoE, Projectile, Fire") or its type ("Attack") for display.
+---@param tags string
+---@return string
+function DisplayGemTags(tags)
+	return (tags:gsub("[^,%s][^,]*", function(tag)
+		return i18n.strings["Gem tag: "..tag]
+	end))
+end
+
+--- Returns the family list of a support gem ("Seal, Increased Area of Effect") for display.
+---@param families string
+---@return string
+function DisplayGemFamily(families)
+	return (families:gsub("[^,%s][^,]*", function(family)
+		return i18n.strings["Gem family: "..family]
+	end))
 end
 
 -- Breakdown lines of the Calcs tab are built in English by the Calc modules (a spec reads them),

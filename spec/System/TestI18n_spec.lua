@@ -68,6 +68,33 @@ describe("I18n", function()
 			assert.are.equals("Tactician", DisplayClassName("Tactician"))
 		end)
 
+		it("translates gem and skill names for display only", function()
+			i18n.SetLanguage("pt-BR")
+			assert.are.equals("Arco Voltaico", DisplaySkillName("Arc"))
+			-- a spectre keeps the monster name
+			assert.are.equals("Espectro: Some Monster", DisplaySkillName("Spectre: Some Monster"))
+			assert.are.equals("Not A Gem", DisplaySkillName("Not A Gem"))
+			-- searches typed without accents match the displayed name
+			assert.are.equals("Investida com Escudo", StripAccents(DisplaySkillName("Shield Charge")))
+			assert.are.equals("Nova Glacial", StripAccents(DisplaySkillName("Ice Nova")))
+			assert.are.equals("cancao", StripAccents("can\15\4o"))
+			assert.are.equals("Area, Projetil, Fogo", StripAccents(DisplayGemTags("AoE, Projectile, Fire")))
+			assert.are.equals("Ataque", DisplayGemTags("Attack"))
+			assert.are.equals("Selo, Area de Efeito Aumentada", StripAccents(DisplayGemFamily("Seal, Increased Area of Effect")))
+			i18n.SetLanguage("en-US")
+			assert.are.equals("Arc", DisplaySkillName("Arc"))
+		end)
+
+		it("describes gem stats with the game client's text", function()
+			local stats = { ["%_chance_to_gain_frenzy_charge_on_mine_detonated_targeting_an_enemy"] = 50 }
+			i18n.SetLanguage("pt-BR")
+			local lines = data.describeStats(stats, "gem_stat_descriptions")
+			assert.are.equals("50% de chance de ganhar 1 carga de frenesi quando uma mina de habilidade\nreforcada e detonada contra um inimigo", StripAccents(lines[1]))
+			i18n.SetLanguage("en-US")
+			lines = data.describeStats(stats, "gem_stat_descriptions")
+			assert.are.equals("50% chance to gain a Frenzy Charge when a Mine from Supported\nSkills is Detonated targeting an Enemy", lines[1])
+		end)
+
 		it("falls back to English for an unknown language", function()
 			i18n.SetLanguage("xx-XX")
 			assert.are.equals("en-US", i18n.language)
