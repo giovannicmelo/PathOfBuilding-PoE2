@@ -138,7 +138,7 @@
 	<File name="Classes/ItemSetListControl.lua" part="program" sha1="39972b5424f6431fae7797bd2b0398bce11866d2" />
 	<File name="Classes/ItemSetService.lua" part="program" sha1="aee19148ff264e1963bd8ee0a947ee9d4e1092ff" />
 	<File name="Classes/ItemSlotControl.lua" part="program" sha1="1172e008d7db9544797e8c0733323761175a73be" />
-	<File name="Classes/ItemsTab.lua" part="program" sha1="a80e59241fff66199521e212756126701be4d67c" />
+	<File name="Classes/ItemsTab.lua" part="program" sha1="e3d341499185f2662adc460c3f15b2cd60a5518a" />
 	<File name="Classes/LabelControl.lua" part="program" sha1="b6c56903b054e14c302a5e4e60ed8e91764bc6a0" />
 	<File name="Classes/ListControl.lua" part="program" sha1="ba5079fe6a1a38bc8c1cf758d42a62a4a7209e84" />
 	<File name="Classes/MinionListControl.lua" part="program" sha1="274ee8212646cac14ad3e8ccde172cb5c50478a1" />
@@ -146,7 +146,7 @@
 	<File name="Classes/ModDB.lua" part="program" sha1="546cbc15dda253c7c4291c1c05e3e26465618c41" />
 	<File name="Classes/ModList.lua" part="program" sha1="b4b440ae8875c18e9465d97e9835f601993b0472" />
 	<File name="Classes/ModStore.lua" part="program" sha1="7ddc0decb8f754cf6704fb1e7ae06d7edd96c0ca" />
-	<File name="Classes/NotableDBControl.lua" part="program" sha1="5d36a9b6055b0c1407c26a1a4bd47d09363abe75" />
+	<File name="Classes/NotableDBControl.lua" part="program" sha1="2f163d6813f846c12ce71bf8b20c535db82bf64b" />
 	<File name="Classes/NotesTab.lua" part="program" sha1="ba784502d878a1264e107ace98d36fef91e65a57" />
 	<File name="Classes/PartyTab.lua" part="program" sha1="29ad458557520dfc3f2db2fcecc785771393a60d" />
 	<File name="Classes/PassiveMasteryControl.lua" part="program" sha1="af5ea96ae6c7d856c7058f840a63ae632d02db7b" />
@@ -1061,7 +1061,7 @@
 	<File name="GameVersions.lua" part="program" sha1="5c28a199dbe6eb2066394ff795befdf6679d7342" />
 	<File name="Launch.lua" part="program" sha1="c5e6afecd3d09c7910e77058fbc5ad9f0084b0c1" />
 	<File name="LaunchServer.lua" part="program" sha1="3c9c4c6f14d18d331e34ac32b4716774cc11ac34" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="7965f19880639ed7db5684cafcf09ae0af904efc" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="ac108b562d7176e091c00c7ca2e21ab93581a5cc" />
 	<File name="Locales/pt-BR/StatDescriptions/active_skill_gem_stat_descriptions.lua" part="program" sha1="92661752bf3174ae5f48e0691abed636165109e9" />
 	<File name="Locales/pt-BR/StatDescriptions/gem_stat_descriptions.lua" part="program" sha1="784ad0c4c938406a2ddf5bf86aced817aeba0602" />
 	<File name="Locales/pt-BR/StatDescriptions/meta_gem_stat_descriptions.lua" part="program" sha1="9c7f0ad44b0e409aba2e3064ce8f859617a5720f" />

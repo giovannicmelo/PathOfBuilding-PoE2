@@ -70,7 +70,7 @@ local NotableDBClass = newClass("NotableDBControl", "ListControl", function(self
 	local function emoCheck(name, relTo)
 		local anchor = {"LEFT", relTo, "RIGHT"}
 		local rect = {2, 0, 26, 26}
-		local ctl = new("CheckBoxControl", anchor, rect, "", emoCheckOnChange(name), "Distilled "..name, true)
+		local ctl = new("CheckBoxControl", anchor, rect, "", emoCheckOnChange(name), T("Distilled {1}", DisplayEmotionName(name)), true)
 		if self.emotionImages then ctl:SetCheckImage(self.emotionImages[name]) end
 		return ctl
 	end
@@ -79,7 +79,7 @@ local NotableDBClass = newClass("NotableDBControl", "ListControl", function(self
 	for i,emo in ipairs(emotionList) do
 		local emoCtl
 		if i == 11 then
-			local ctl = new("CheckBoxControl", {"TOPLEFT", emotionCheckBoxes[1], "BOTTOMLEFT"}, {0, 2, 26, 26}, "", emoCheckOnChange(emo), "Distilled "..emo, true)
+			local ctl = new("CheckBoxControl", {"TOPLEFT", emotionCheckBoxes[1], "BOTTOMLEFT"}, {0, 2, 26, 26}, "", emoCheckOnChange(emo), T("Distilled {1}", DisplayEmotionName(emo)), true)
 			if self.emotionImages then ctl:SetCheckImage(self.emotionImages[emo]) end
 			emoCtl = ctl
 		else
@@ -107,19 +107,19 @@ function NotableDBClass:DoesNotableMatchFilters(node)
 		end
 	end
 
-	local searchStr = self.controls.search.buf:lower():gsub("[%-%.%+%[%]%$%^%%%?%*]", "%%%0")
+	local searchStr = StripAccents(self.controls.search.buf):lower():gsub("[%-%.%+%[%]%$%^%%%?%*]", "%%%0")
 	if searchStr:match("%S") then
 		local found = false
 		local mode = self.controls.searchMode.selIndex
 		if mode == 1 or mode == 2 then
-			local err, match = PCall(string.matchOrPattern, node.dn:lower(), searchStr)
+			local err, match = PCall(string.matchOrPattern, StripAccents(DisplayPassiveName(node.dn)):lower(), searchStr)
 			if not err and match then
 				found = true
 			end
 		end
 		if mode == 1 or mode == 3 then
 			for _, line in ipairs(node.sd) do
-				local err, match = PCall(string.matchOrPattern, line:lower(), searchStr)
+				local err, match = PCall(string.matchOrPattern, StripAccents(TranslateStatLine(line)):lower(), searchStr)
 				if not err and match then
 					found = true
 					break
@@ -274,12 +274,12 @@ function NotableDBClass:GetRowValue(column, index, node)
 				local scaledPower = node.measuredPower / self.sortMaxPower
 				local powerRed = scaledPower * (0xFF - 0x80) + 0x80
 				local powerColor = s_format("^x%X8080", powerRed)
-				return powerColor..node.dn
+				return powerColor..DisplayPassiveName(node.dn)
 			else
-				return "^x808080"..node.dn
+				return "^x808080"..DisplayPassiveName(node.dn)
 			end
 		else
-			return colorCodes.ENCHANTED..node.dn
+			return colorCodes.ENCHANTED..DisplayPassiveName(node.dn)
 		end
 	end
 end
@@ -302,11 +302,11 @@ function NotableDBClass:AddValueTooltip(tooltip, index, node)
 			tooltip:AddLine(16, "")
 			for i, line in ipairs(node.sd) do
 				if line ~= " " and (node.mods[i].extra or not node.mods[i].list) then
-					local line = colorCodes.UNSUPPORTED..line
+					local line = colorCodes.UNSUPPORTED..TranslateStatLine(line)
 					line = main.notSupportedModTooltips and (line .. main.notSupportedTooltipText) or line
 					tooltip:AddLine(16, line)
 				else
-					tooltip:AddLine(16, colorCodes.MAGIC..line)
+					tooltip:AddLine(16, colorCodes.MAGIC..TranslateStatLine(line))
 				end
 			end
 		end

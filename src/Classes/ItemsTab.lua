@@ -2656,7 +2656,7 @@ function ItemsTabClass:AppendAnointTooltip(tooltip, node, actionText)
 	local header
 	if node then
 		if self.build.spec.allocNodes[node.id] then
-			tooltip:AddLine(14, "^7"..T("{1} {2} changes nothing because this node is already allocated on the tree.", actionText, node.dn))
+			tooltip:AddLine(14, "^7"..T("{1} {2} changes nothing because this node is already allocated on the tree.", actionText, DisplayPassiveName(node.dn)))
 			return
 		end
 
@@ -2664,13 +2664,13 @@ function ItemsTabClass:AppendAnointTooltip(tooltip, node, actionText)
 		if curAnoints and #curAnoints > 0 then
 			for _, curAnoint in ipairs(curAnoints) do
 				if curAnoint == node.dn then
-					tooltip:AddLine(14, "^7"..T("{1} {2} changes nothing because this node is already anointed.", actionText, node.dn))
+					tooltip:AddLine(14, "^7"..T("{1} {2} changes nothing because this node is already anointed.", actionText, DisplayPassiveName(node.dn)))
 					return
 				end
 			end
 		end
 
-		header = "^7"..T("{1} {2} will give you: ", actionText, node.dn)
+		header = "^7"..T("{1} {2} will give you: ", actionText, DisplayPassiveName(node.dn))
 	else
 		header = "^7"..T("{1} nothing will give you: ", actionText)
 	end
@@ -2680,7 +2680,7 @@ function ItemsTabClass:AppendAnointTooltip(tooltip, node, actionText)
 	local outputNew = calcFunc({ repSlotName = repSlotName, repItem = self:anointItem(node) })
 	local numChanges = self.build:AddStatComparesToTooltip(tooltip, outputBase, outputNew, header)
 	if node and numChanges == 0 then
-		tooltip:AddLine(14, "^7"..T("{1} {2} changes nothing.", actionText, node.dn))
+		tooltip:AddLine(14, "^7"..T("{1} {2} changes nothing.", actionText, DisplayPassiveName(node.dn)))
 	end
 end
 
@@ -2690,9 +2690,9 @@ end
 function ItemsTabClass:AppendAddedNotableTooltip(tooltip, node)
 	local calcFunc, calcBase = self.build.calcsTab:GetMiscCalculator()
 	local outputNew = calcFunc({ addNodes = { [node] = true } })
-	local numChanges = self.build:AddStatComparesToTooltip(tooltip, calcBase, outputNew, "^7"..T("Allocating {1} will give you: ", node.dn))
+	local numChanges = self.build:AddStatComparesToTooltip(tooltip, calcBase, outputNew, "^7"..T("Allocating {1} will give you: ", DisplayPassiveName(node.dn)))
 	if numChanges == 0 then
-		tooltip:AddLine(14, "^7"..T("Allocating {1} changes nothing.", node.dn))
+		tooltip:AddLine(14, "^7"..T("Allocating {1} changes nothing.", DisplayPassiveName(node.dn)))
 	end
 end
 
@@ -2706,11 +2706,11 @@ function ItemsTabClass:AnointDisplayItem(enchantSlot)
 	local function saveLabel()
 		local node = controls.notableDB.selValue
 		if node then
-			return T("Anoint {1}", node.dn)
+			return T("Anoint {1}", DisplayPassiveName(node.dn))
 		end
 		local curAnoints = self:getAnoint(self.displayItem)
 		if curAnoints and #curAnoints >= self.anointEnchantSlot then
-			return T("Remove {1}", curAnoints[self.anointEnchantSlot])
+			return T("Remove {1}", DisplayPassiveName(curAnoints[self.anointEnchantSlot]))
 		end
 		return T("No Anoint")
 	end

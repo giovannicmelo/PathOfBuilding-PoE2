@@ -22114,4 +22114,7 @@ return {
 	["Variant: Spirit"] = "Espírito",
 	["Variant: Stun Threshold"] = "Resistência-limite a atordoamento",
 	["Variant: Skill Gems"] = "Gemas de Habilidade",
+
+	-- Popup Ungir: caixas de emoção
+	["Distilled {1}"] = "Emoção: {1}",
 }
