@@ -1483,6 +1483,12 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
 	if #needMatches == 0 then
 		return true
 	end
+	-- the displayed name, typed with or without accents
+	err, needMatches = PCall(search, StripAccents(DisplayPassiveName(node.dn)):lower(), needMatches)
+	if err then return false end
+	if #needMatches == 0 then
+		return true
+	end
 
 	-- Check node description
 	if not node.sd then
@@ -1491,6 +1497,11 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
 		for index, line in ipairs(node.sd) do
 			-- Check display text first
 			err, needMatches = PCall(search, line:lower(), needMatches)
+			if err then return false end
+			if #needMatches == 0 then
+				return true
+			end
+			err, needMatches = PCall(search, StripAccents(TranslateStatLine(line)):lower(), needMatches)
 			if err then return false end
 			if #needMatches == 0 then
 				return true
@@ -1552,9 +1563,9 @@ function PassiveTreeViewClass:AddNodeName(tooltip, node, build)
 	if node.unlockConstraint then
 		tooltip.tooltipHeader = "ORACLE_" .. tooltip.tooltipHeader
 	end
-	local nodeName = node.dn
+	local nodeName = DisplayPassiveName(node.dn)
 	if main.showFlavourText then
-		nodeName = "^xF8E6CA" .. node.dn
+		nodeName = "^xF8E6CA" .. nodeName
 	end
 	tooltip.center = true
 	tooltip:AddLine(24, nodeName..(launch.devModeAlt and " ["..node.id.."]" or ""), "FONTIN")
@@ -1716,6 +1727,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 				-- line = line .. "  ^8(Effect increased by "..incSmallPassiveSkillEffect.."%)"
 			end
 
+			line = TranslateStatLine(line)
 			if line ~= " " and (node.mods[i].extra or not node.mods[i].list) then
 				local line = colorCodes.UNSUPPORTED..line
 				line = main.notSupportedModTooltips and (line .. main.notSupportedTooltipText) or line
@@ -1869,7 +1881,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	-- Flavour text
 	if node.flavourText and main.showFlavourText then
 		tooltip:AddSeparator(14)
-		tooltip:AddLine(fontSizeBig, colorCodes.UNIQUE..node.flavourText, "FONTIN ITALIC")
+		tooltip:AddLine(fontSizeBig, colorCodes.UNIQUE..DisplayPassiveFlavour(node.flavourText), "FONTIN ITALIC")
 	end
 
 	-- Mod differences

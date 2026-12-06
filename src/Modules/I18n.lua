@@ -179,6 +179,48 @@ function DisplayGemFamily(families)
 	end))
 end
 
+--- Returns the name of a passive tree node for display; ascendancy start nodes are named after their ascendancy.
+---@param name string
+---@return string
+function DisplayPassiveName(name)
+	return i18n.strings["Passive: "..tostring(name)] or DisplayClassName(name)
+end
+
+--- Returns the flavour text of a passive tree node for display.
+---@param text string
+---@return string
+function DisplayPassiveFlavour(text)
+	return i18n.strings["Passive flavour: "..text] or text
+end
+
+--- Returns a stat line ("15% increased chance to Shock") for display, from the game client's text.
+--- The key is the line with each number replaced by {1}, {2}... in order, so scaled or summed values
+--- still match; the translation puts them back where its language needs them.
+---@param line string
+---@return string
+function TranslateStatLine(line)
+	if i18n.language == "en-US" or type(line) ~= "string" then
+		return line
+	end
+	local values = { }
+	local key = line:gsub("(%d+)(%.?%d*)", function(whole, fraction)
+		if fraction == "." then
+			-- a full stop after a number ends the sentence
+			values[#values + 1] = whole
+			return "{"..#values.."}."
+		end
+		values[#values + 1] = whole..fraction
+		return "{"..#values.."}"
+	end)
+	local out = i18n.strings["Stat: "..key]
+	if not out then
+		return line
+	end
+	return (out:gsub("{(%d+)}", function(index)
+		return values[tonumber(index)]
+	end))
+end
+
 -- Breakdown lines of the Calcs tab are built in English by the Calc modules (a spec reads them),
 -- so they are translated only when shown. A key holding printf specifiers (%d, %.2f, %s) matches
 -- the text with any value in their place; its translation keeps the specifiers in the same order.

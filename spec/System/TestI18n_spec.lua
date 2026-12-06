@@ -95,6 +95,19 @@ describe("I18n", function()
 			assert.are.equals("50% chance to gain a Frenzy Charge when a Mine from Supported\nSkills is Detonated targeting an Enemy", lines[1])
 		end)
 
+		it("translates passive tree names and stat lines by template", function()
+			i18n.SetLanguage("pt-BR")
+			assert.are.equals("Imolacao", StripAccents(DisplayPassiveName("Immolation")))
+			-- an ascendancy start node is named after its ascendancy
+			assert.are.equals("Estrategista", DisplayPassiveName("Tactician"))
+			assert.are.equals("Chance de eletrificar aumentada em 15%", TranslateStatLine("15% increased chance to Shock"))
+			-- a value scaled by a jewel still matches the template
+			assert.are.equals("Dano eletrico aumentado em 12.5%", StripAccents(TranslateStatLine("12.5% increased Lightning Damage")))
+			assert.are.equals("Not a stat line 5", TranslateStatLine("Not a stat line 5"))
+			i18n.SetLanguage("en-US")
+			assert.are.equals("15% increased chance to Shock", TranslateStatLine("15% increased chance to Shock"))
+		end)
+
 		it("falls back to English for an unknown language", function()
 			i18n.SetLanguage("xx-XX")
 			assert.are.equals("en-US", i18n.language)
