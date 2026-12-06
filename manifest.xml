@@ -169,7 +169,7 @@
 	<File name="Classes/SkillListControl.lua" part="program" sha1="6b92bb78a477de8c93cc3f87963c2f4afb22dfa7" />
 	<File name="Classes/SkillSetListControl.lua" part="program" sha1="3f7f43f841fbe64f5da0b8cd0bd4d4dc4354b573" />
 	<File name="Classes/SkillsSetService.lua" part="program" sha1="5b4c3626c8bfbf5617e1c933f7355d306a38af70" />
-	<File name="Classes/SkillsTab.lua" part="program" sha1="78c90ec2b5e15efcf32b2324fcda885d1b810de9" />
+	<File name="Classes/SkillsTab.lua" part="program" sha1="f6fbb7c2bd585508df2a7b91f2279d63ea9f3706" />
 	<File name="Classes/SliderControl.lua" part="program" sha1="a668ed8ac5bcc6d12277bd8c406d9d754032861e" />
 	<File name="Classes/TextListControl.lua" part="program" sha1="08444ee7a89fac97d6727541b0e94b4997c1c7af" />
 	<File name="Classes/TimelessJewelListControl.lua" part="program" sha1="867ad81ec0abadba289bfb3aaf92aed0b8a2f8c3" />

@@ -87,6 +87,14 @@ local function translateLabels(list)
 	return out
 end
 
+-- Name of the item or passive node that provides a skill group, translated for display
+local function sourceDisplayName(source)
+	if source.baseName then
+		return source.title and DisplayUniqueName(source.title) or DisplayItemName(source)
+	end
+	return DisplayPassiveName(source.name or source.dn or "???")
+end
+
 local SkillsTabClass = newClass("SkillsTab", "UndoHandler", "ControlHost", "Control", function(self, build)
 	self.UndoHandler()
 	self.ControlHost()
@@ -252,9 +260,9 @@ which comes from the following sources:]])
 			local activeGem = self.displayGroup.gemList[1]
 			local sourceName
 			if self.displayGroup.sourceItem then
-				sourceName = "'" .. colorCodes[self.displayGroup.sourceItem.rarity] .. self.displayGroup.sourceItem.name
+				sourceName = "'" .. colorCodes[self.displayGroup.sourceItem.rarity] .. sourceDisplayName(self.displayGroup.sourceItem)
 			elseif self.displayGroup.sourceNode then
-				sourceName = "'" .. colorCodes["NORMAL"] .. self.displayGroup.sourceNode.name
+				sourceName = "'" .. colorCodes["NORMAL"] .. sourceDisplayName(self.displayGroup.sourceNode)
 			else
 				sourceName = "'" .. colorCodes["NORMAL"] .. "?"
 			end
@@ -1351,7 +1359,7 @@ end
 function SkillsTabClass:AddSocketGroupTooltip(tooltip, socketGroup)
 	if socketGroup.explodeSources then
 		for _, source in ipairs(socketGroup.explodeSources) do
-			tooltip:AddLine(18, "^7"..T("Source:").." " .. colorCodes[source.rarity or "NORMAL"] .. (source.name or source.dn or "???"))
+			tooltip:AddLine(18, "^7"..T("Source:").." " .. colorCodes[source.rarity or "NORMAL"] .. sourceDisplayName(source))
 		end
 		return
 	end
@@ -1360,7 +1368,7 @@ function SkillsTabClass:AddSocketGroupTooltip(tooltip, socketGroup)
 	end
 	local sourceSingle = socketGroup.sourceItem or socketGroup.sourceNode
 	if sourceSingle then
-		tooltip:AddLine(18, "^7"..T("Source:").." " .. colorCodes[sourceSingle.rarity or "NORMAL"] .. sourceSingle.name)
+		tooltip:AddLine(18, "^7"..T("Source:").." " .. colorCodes[sourceSingle.rarity or "NORMAL"] .. sourceDisplayName(sourceSingle))
 		tooltip:AddSeparator(10)
 	end
 	local gemShown = { }
