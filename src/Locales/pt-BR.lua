@@ -22160,4 +22160,8 @@ return {
 	["Group: {1}"] = "Grupo: {1}",
 	["AllocMode: {1}"] = "Modo de alocação: {1}",
 	["Connection: {1}, Orbit: {2}"] = "Conexão: {1}, órbita: {2}",
+
+	-- Skills tab: socketed-in dropdown
+	["Weapon 1 (Swap)"] = "Arma 1 (troca)",
+	["Weapon 2 (Swap)"] = "Arma 2 (troca)",
 }
