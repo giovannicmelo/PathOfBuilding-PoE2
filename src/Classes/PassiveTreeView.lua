@@ -1599,7 +1599,7 @@ function PassiveTreeViewClass:AddNodeName(tooltip, node, build)
 	if node.type == "Socket" and node.alloc then
 		if node.distanceToClassStart and node.distanceToClassStart > 0 then
 			tooltip:AddSeparator(14)
-			tooltip:AddLine(16, string.format("^7Distance to start: %d", node.distanceToClassStart))
+			tooltip:AddLine(16, "^7"..T("Distance to start: {1}", node.distanceToClassStart))
 		end
 	end
 end
@@ -1632,7 +1632,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			end
 			if node.distanceToClassStart and node.distanceToClassStart > 0 then
 				tooltip:AddSeparator(14)
-				tooltip:AddLine(16, string.format("^7Distance to start: %d", node.distanceToClassStart))
+				tooltip:AddLine(16, "^7"..T("Distance to start: {1}", node.distanceToClassStart))
 			end
 		elseif not addCompareJewelSection(socket, false) then
 			self:AddNodeName(tooltip, node, build)

@@ -22144,4 +22144,7 @@ return {
 
 	-- Level of all <skill> Skills (Prism of Belief)
 	["{1} to Level of all {2} Skills"] = "{1} ao nível de todas as habilidades {2}",
+
+	-- Passive tree: socket tooltip
+	["Distance to start: {1}"] = "Distância até o início: {1}",
 }
