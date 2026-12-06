@@ -1120,9 +1120,9 @@ function CompareTabClass:GetShortBuildName(fullName)
 	if not fullName then return T("Your Build") end
 	local dashPos = fullName:find(" %- ")
 	if dashPos then
-		return fullName:sub(dashPos + 3)
+		return DisplayBuildName(fullName:sub(dashPos + 3))
 	end
-	return fullName
+	return DisplayBuildName(fullName)
 end
 
 -- Populate a set-selector dropdown from a tab's ordered set list.
@@ -1369,7 +1369,7 @@ end
 function CompareTabClass:UpdateBuildSelector()
 	local list = {}
 	for i, entry in ipairs(self.compareEntries) do
-		t_insert(list, entry.label or T("Build {1}", i))
+		t_insert(list, DisplayBuildName(entry.label or T("Build {1}", i)))
 	end
 	self.controls.compareBuildSelect.list = list
 	if self.activeCompareIndex > 0 and self.activeCompareIndex <= #list then
@@ -1816,7 +1816,7 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 		DrawString(self.controls.leftSpecSelect.x, contentVP.y + 4, "LEFT", 18, "VAR",
 			colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
 		DrawString(self.controls.rightSpecSelect.x, contentVP.y + 4, "LEFT", 18, "VAR",
-			colorCodes.WARNING .. (compareEntry.label or T("Compare Build")))
+			colorCodes.WARNING .. DisplayBuildName(compareEntry.label or T("Compare Build")))
 	end
 
 	if not compareEntry then
@@ -1859,7 +1859,7 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 			DrawString(self.controls.primaryItemSetLabel.x, buildLabelY, "LEFT", 18, "VAR",
 				colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
 			DrawString(self.controls.compareItemSetLabel2.x, buildLabelY, "LEFT", 18, "VAR",
-				colorCodes.WARNING .. (compareEntry.label or T("Compare Build")))
+				colorCodes.WARNING .. DisplayBuildName(compareEntry.label or T("Compare Build")))
 			SetDrawColor(0.5, 0.5, 0.5)
 			DrawImage(nil, contentVP.x + 4, contentVP.y + LAYOUT.itemsCheckboxOffset - 2, contentVP.width - 8, 2)
 
@@ -3180,7 +3180,7 @@ function CompareTabClass:DrawSummary(vp, compareEntry)
 	local col2R = LAYOUT.summaryCol2Right
 
 	local primaryName = self:GetShortBuildName(self.primaryBuild.buildName)
-	local compareName = compareEntry.label or T("Compare Build")
+	local compareName = DisplayBuildName(compareEntry.label or T("Compare Build"))
 	local primaryNameW = DrawStringWidth(headerHeight, "VAR", primaryName)
 	local compareNameW = DrawStringWidth(headerHeight, "VAR", compareName)
 
@@ -3744,7 +3744,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	-- Headers
 	SetDrawColor(1, 1, 1)
 	DrawString(scrollOffsetX + 10, drawY, "LEFT", 18, "VAR", colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
-	DrawString(scrollOffsetX + colWidth + 10, drawY, "LEFT", 18, "VAR", colorCodes.WARNING .. (compareEntry.label or T("Compare Build")))
+	DrawString(scrollOffsetX + colWidth + 10, drawY, "LEFT", 18, "VAR", colorCodes.WARNING .. DisplayBuildName(compareEntry.label or T("Compare Build")))
 	drawY = drawY + 24
 
 	-- Helper: process copy/buy button hover state and click events for a slot.
@@ -4275,7 +4275,7 @@ function CompareTabClass:DrawSkills(vp, compareEntry)
 
 	SetDrawColor(1, 1, 1)
 	DrawString(vp.x + scrollOffsetX + 10, vp.y + 4, "LEFT", 18, "VAR", colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
-	DrawString(vp.x + scrollOffsetX + colWidth + 10, vp.y + 4, "LEFT", 18, "VAR", colorCodes.WARNING .. (compareEntry.label or T("Compare Build")))
+	DrawString(vp.x + scrollOffsetX + colWidth + 10, vp.y + 4, "LEFT", 18, "VAR", colorCodes.WARNING .. DisplayBuildName(compareEntry.label or T("Compare Build")))
 	SetDrawColor(0.5, 0.5, 0.5)
 	DrawImage(nil, vp.x + 4, vp.y + headerReserve, vp.width - 8, 2)
 
@@ -4401,7 +4401,7 @@ function CompareTabClass:DrawCalcsSkillHeader(vp, compareEntry, headerHeight, pr
 	DrawString(leftX, y + 2, "LEFT", 18, "VAR",
 		colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
 	DrawString(rightX, y + 2, "LEFT", 18, "VAR",
-		colorCodes.WARNING .. (compareEntry.label or T("Compare Build")))
+		colorCodes.WARNING .. DisplayBuildName(compareEntry.label or T("Compare Build")))
 	y = y + rowH
 
 	-- Draw labels next to each control row
@@ -4844,7 +4844,7 @@ function CompareTabClass:DrawConfig(vp, compareEntry, headerOnly)
 	DrawString(headerBaseX + LAYOUT.configCol3 - 8, colHeaderY, "RIGHT_X", columnHeaderHeight, "VAR",
 		colorCodes.POSITIVE .. self:GetShortBuildName(self.primaryBuild.buildName))
 	DrawString(headerBaseX + LAYOUT.configCol3, colHeaderY, "LEFT", columnHeaderHeight, "VAR",
-		colorCodes.WARNING .. (compareEntry.label or T("Compare Build")))
+		colorCodes.WARNING .. DisplayBuildName(compareEntry.label or T("Compare Build")))
 	SetDrawColor(0.5, 0.5, 0.5)
 	DrawImage(nil, 4, colHeaderY + columnHeaderHeight + 4, vp.width - 8, 2)
 	if headerOnly then

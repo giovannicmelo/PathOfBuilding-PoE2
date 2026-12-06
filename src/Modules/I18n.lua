@@ -117,8 +117,8 @@ end
 ---@param name string
 ---@return string
 function DisplayBuildName(name)
-	if name == "Unnamed build" then
-		return T("Unnamed build")
+	if name == "Unnamed build" or name == "Imported build" then
+		return T(name)
 	end
 	return name
 end

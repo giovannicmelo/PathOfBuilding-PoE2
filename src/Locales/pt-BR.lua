@@ -742,6 +742,7 @@ return {
 	["Build name"] = "Nome da build",
 	["Unnamed Build"] = "Build sem nome",
 	["Unnamed build"] = "Build sem nome",
+	["Imported build"] = "Build importada",
 	["Author name"] = "Autor",
 	["Author"] = "Autor",
 	["Skill"] = "Habilidades",
