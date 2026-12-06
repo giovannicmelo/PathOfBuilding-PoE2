@@ -259,13 +259,11 @@ which comes from the following sources:]])
 				sourceName = "'" .. colorCodes["NORMAL"] .. "?"
 			end
 			sourceName = sourceName .. "^7'"
-			label = [[^7This is a special group created for the ']] .. activeGem.color .. (activeGem.grantedEffect and activeGem.grantedEffect.name or activeGem.nameSpec) .. [[^7' skill,
-which is being provided by ]] .. sourceName .. [[.
-You cannot delete this group, but it will disappear if you ]] .. (self.displayGroup.sourceNode and [[un-allocate the node.]] or [[un-equip the item.]])
+			local skillName = DisplaySkillName(activeGem.grantedEffect and activeGem.grantedEffect.name or activeGem.nameSpec)
+			label = "^7" .. T("This is a special group created for the '{1}^7' skill,\nwhich is being provided by {2}.", activeGem.color .. skillName, sourceName)
+				.. "\n" .. (self.displayGroup.sourceNode and T("You cannot delete this group, but it will disappear if you un-allocate the node.") or T("You cannot delete this group, but it will disappear if you un-equip the item."))
 			if not self.displayGroup.noSupports then
-				label = label .. "\n\n" .. [[You cannot add support gems to this group, but support gems in
-any other group socketed into ]] .. sourceName .. [[
-will automatically apply to the skill.]]
+				label = label .. "\n\n" .. T("You cannot add support gems to this group, but support gems in\nany other group socketed into {1} will automatically apply to the skill.", sourceName)
 			end
 		end
 		return label

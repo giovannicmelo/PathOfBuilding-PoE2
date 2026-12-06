@@ -169,7 +169,7 @@
 	<File name="Classes/SkillListControl.lua" part="program" sha1="6b92bb78a477de8c93cc3f87963c2f4afb22dfa7" />
 	<File name="Classes/SkillSetListControl.lua" part="program" sha1="3f7f43f841fbe64f5da0b8cd0bd4d4dc4354b573" />
 	<File name="Classes/SkillsSetService.lua" part="program" sha1="5b4c3626c8bfbf5617e1c933f7355d306a38af70" />
-	<File name="Classes/SkillsTab.lua" part="program" sha1="7b7e5ead8b967771b1933b37c473d9ce5d237a88" />
+	<File name="Classes/SkillsTab.lua" part="program" sha1="78c90ec2b5e15efcf32b2324fcda885d1b810de9" />
 	<File name="Classes/SliderControl.lua" part="program" sha1="a668ed8ac5bcc6d12277bd8c406d9d754032861e" />
 	<File name="Classes/TextListControl.lua" part="program" sha1="08444ee7a89fac97d6727541b0e94b4997c1c7af" />
 	<File name="Classes/TimelessJewelListControl.lua" part="program" sha1="867ad81ec0abadba289bfb3aaf92aed0b8a2f8c3" />
@@ -1061,7 +1061,7 @@
 	<File name="GameVersions.lua" part="program" sha1="5c28a199dbe6eb2066394ff795befdf6679d7342" />
 	<File name="Launch.lua" part="program" sha1="c5e6afecd3d09c7910e77058fbc5ad9f0084b0c1" />
 	<File name="LaunchServer.lua" part="program" sha1="3c9c4c6f14d18d331e34ac32b4716774cc11ac34" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="b012689e5365990649fb2ea3b7eba7bd9c2ff772" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="43b88ad1167d45b4ab437266996ba5467e3c53fb" />
 	<File name="Locales/pt-BR/StatDescriptions/active_skill_gem_stat_descriptions.lua" part="program" sha1="92661752bf3174ae5f48e0691abed636165109e9" />
 	<File name="Locales/pt-BR/StatDescriptions/gem_stat_descriptions.lua" part="program" sha1="784ad0c4c938406a2ddf5bf86aced817aeba0602" />
 	<File name="Locales/pt-BR/StatDescriptions/meta_gem_stat_descriptions.lua" part="program" sha1="9c7f0ad44b0e409aba2e3064ce8f859617a5720f" />
