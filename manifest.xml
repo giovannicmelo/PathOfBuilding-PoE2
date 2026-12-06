@@ -1587,7 +1587,7 @@
 	<File name="Locales/pt-BR/StatDescriptions/Specific_Skill_Stat_Descriptions/wyvern_devour.lua" part="program" sha1="a41a681dcbd0bd661801c649f95160c44a299128" />
 	<File name="Locales/pt-BR/StatDescriptions/Specific_Skill_Stat_Descriptions/wyvern_flame_breath.lua" part="program" sha1="40650d76d0294eada55a6bee4e74686ff8df3627" />
 	<File name="Locales/pt-BR/StatDescriptions/stat_descriptions.lua" part="program" sha1="e37f41c19f448f46c2f84f1683836431bbfeb309" />
-	<File name="Modules/Build.lua" part="program" sha1="1bff768ab24fa4bad9f75fd4a5ac5cf0b333ea0d" />
+	<File name="Modules/Build.lua" part="program" sha1="a7b97fbe4eec28f015d8ef10b11e865142cca449" />
 	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="5dda63f5406054dd01d8e6520f54e9f79001ba93" />
 	<File name="Modules/BuildList.lua" part="program" sha1="0ce2bfb2d1c58f4a38f09df0c52d961a826ab3bf" />
 	<File name="Modules/BuildListHelpers.lua" part="program" sha1="0128b04ed9dc66289cbc5c6a1f64eb2584f069a1" />

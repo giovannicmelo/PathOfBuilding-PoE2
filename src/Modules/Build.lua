@@ -2137,9 +2137,9 @@ function buildMode:AddDisplayStatList(statList, actor)
 								triggerStr = colorCodes.WARNING.." ("..skillData.trigger..")"..labelColor
 							end
 							local skillCount = skillData.count or 1
-							local lhsString = labelColor..skillData.name..triggerStr..":"
+							local lhsString = labelColor..DisplaySkillName(skillData.name)..triggerStr..":"
 							if skillCount ~= 1 then
-								lhsString = labelColor..s_format("%g", skillCount).."x "..skillData.name..triggerStr..":"
+								lhsString = labelColor..s_format("%g", skillCount).."x "..DisplaySkillName(skillData.name)..triggerStr..":"
 							end
 							t_insert(statBoxList, {
 								height = 16,
