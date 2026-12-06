@@ -272,7 +272,7 @@ end
 -- Lines the game composes from a prefix and another stat line ("Bonded: +10 to Armour",
 -- "Notable Passive Skills in Radius also grant ...") or from a skill name ("Grants Skill: Level 5 Blink").
 function translateComposedStatLine(line)
-	local level, skill = line:match("^Grants Skill: Level (%d+) (.+)$")
+	local level, skill = line:match("^Grants Skill: Level (%S+) (.+)$")
 	if level then
 		return T("Grants Skill: Level {1} {2}", level, DisplaySkillName(skill))
 	end
@@ -298,6 +298,13 @@ function translateComposedStatLine(line)
 			end
 		end
 	end
+end
+
+--- Returns the short name of an emotion ("Ire") shown beside the title of a notable passive for display.
+---@param name string
+---@return string
+function DisplayEmotionName(name)
+	return i18n.strings["Emotion: "..tostring(name)] or name
 end
 
 --- Returns a text of the quest rewards ("act", "area" or "name") for display.

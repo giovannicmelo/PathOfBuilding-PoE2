@@ -149,6 +149,15 @@ local function sortModList(modList, stat, getSortValue)
 	end
 end
 
+-- Variants of some bases are skill names ("Cast on Critical"); shown translated, picked by index
+local function translateVariants(variantList)
+	local list = { }
+	for i, name in ipairs(variantList or { }) do
+		list[i] = DisplaySkillName(name)
+	end
+	return list
+end
+
 local ItemsTabClass = newClass("ItemsTab", "UndoHandler", "ControlHost", "Control", function(self, build)
 	self.UndoHandler()
 	self.ControlHost()
@@ -607,22 +616,16 @@ holding Shift will put it in the second.]])
 	self.controls.displayItemSectionCatalyst = new("Control", {"TOPLEFT",self.controls.displayItemSectionQuality,"BOTTOMLEFT"}, {0, 0, 0, function()
 		return (self.controls.displayItemCatalyst:IsShown() or self.controls.displayItemCatalystQualityEdit:IsShown()) and 28 or 0
 	end})
+	-- entries are picked by index (the item stores the catalyst number); labels are shown translated
+	local catalystTypes = { { "Flesh", "Life" }, { "Neural", "Mana" }, { "Carapace", "Defence" }, { "Uul-Netol's", "Physical" },
+		{ "Xoph's", "Fire" }, { "Tul's", "Cold" }, { "Esh's", "Lightning" }, { "Chayula's", "Chaos" }, { "Reaver", "Attack" },
+		{ "Sibilant", "Caster" }, { "Skittering", "Speed" }, { "Adaptive", "Attribute" }, { "Necrotic", "Minion" } }
+	local catalystList = { T("Catalyst") }
+	for _, catalyst in ipairs(catalystTypes) do
+		t_insert(catalystList, DisplayItemBase(catalyst[1].." Catalyst").." ("..(i18n.strings["Catalyst tag: "..catalyst[2]] or catalyst[2])..")")
+	end
 	self.controls.displayItemCatalyst = new("DropDownControl", {"TOPLEFT",self.controls.displayItemSectionCatalyst,"TOPRIGHT"}, {0, 0, 250, 20},
-		{"Catalyst",
-		"Flesh (Life)",
-		"Neural (Mana)",
-		"Carapace (Defense)",
-		"Uul-Netol's (Physical)",
-		"Xoph's (Fire)",
-		"Tul's (Cold)",
-		"Esh's (Lightning)",
-		"Chayula's (Chaos)",
-		"Reaver (Attack)",
-		"Sibilant (Caster)",
-		"Skittering (Speed)",
-		"Adaptive (Attribute)",
-		"Necrotic (Minion)",
-		},
+		catalystList,
 		function(index, value)
 			self.displayItem.catalyst = index - 1
 			if not self.displayItem.catalystQuality then
@@ -1827,31 +1830,31 @@ function ItemsTabClass:SetDisplayItem(item)
 		self:UpdateDisplayItemTooltip()
 		self.snapHScroll = "RIGHT"
 
-		self.controls.displayItemVariant.list = item.variantList
+		self.controls.displayItemVariant.list = translateVariants(item.variantList)
 		self.controls.displayItemVariant.selIndex = item.variant
 		self.controls.displayItemVariant:CheckDroppedWidth(true)
 		if item.hasAltVariant then
-			self.controls.displayItemAltVariant.list = item.variantList
+			self.controls.displayItemAltVariant.list = translateVariants(item.variantList)
 			self.controls.displayItemAltVariant.selIndex = item.variantAlt
 			self.controls.displayItemAltVariant:CheckDroppedWidth(true)
 		end
 		if item.hasAltVariant2 then
-			self.controls.displayItemAltVariant2.list = item.variantList
+			self.controls.displayItemAltVariant2.list = translateVariants(item.variantList)
 			self.controls.displayItemAltVariant2.selIndex = item.variantAlt2
 			self.controls.displayItemAltVariant2:CheckDroppedWidth(true)
 		end
 		if item.hasAltVariant3 then
-			self.controls.displayItemAltVariant3.list = item.variantList
+			self.controls.displayItemAltVariant3.list = translateVariants(item.variantList)
 			self.controls.displayItemAltVariant3.selIndex = item.variantAlt3
 			self.controls.displayItemAltVariant3:CheckDroppedWidth(true)
 		end
 		if item.hasAltVariant4 then
-			self.controls.displayItemAltVariant4.list = item.variantList
+			self.controls.displayItemAltVariant4.list = translateVariants(item.variantList)
 			self.controls.displayItemAltVariant4.selIndex = item.variantAlt4
 			self.controls.displayItemAltVariant4:CheckDroppedWidth(true)
 		end
 		if item.hasAltVariant5 then
-			self.controls.displayItemAltVariant5.list = item.variantList
+			self.controls.displayItemAltVariant5.list = translateVariants(item.variantList)
 			self.controls.displayItemAltVariant5.selIndex = item.variantAlt5
 			self.controls.displayItemAltVariant5:CheckDroppedWidth(true)
 		end
@@ -2221,7 +2224,14 @@ function ItemsTabClass:UpdateDisplayItemRangeLines()
 				self.controls["displayItemStackedRangeSlider"..i].val = modLine.range
 			end
 			-- primarily for Against the Darkness // a way to cut down on really long modLines, gsub could be updated for others
-			t_insert(self.controls.displayItemRangeLine.list, (modLine.line:gsub(" Passive Skills in Radius also grant", ":")))
+			local label = TranslateStatLine(modLine.line):gsub(" Passive Skills in Radius also grant", ":")
+			for _, size in ipairs({ "Notable", "Small" }) do
+				local translated = i18n.strings["Stat prefix: "..size.." Passive Skills in Radius also grant "]
+				if translated then
+					label = label:gsub(translated:gsub("%p", "%%%0"):gsub("%s+$", ""), ":")
+				end
+			end
+			t_insert(self.controls.displayItemRangeLine.list, label)
 		end
 		self.controls.displayItemRangeLine.selIndex = 1
 		self.controls.displayItemRangeSlider.val = self.displayItem.rangeLineList[1].range
@@ -3384,9 +3394,9 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 	if dbMode then
 		if item.variantList then
 			if #item.variantList == 1 then
-				tooltip:AddLine(fontSizeBig, "^xFFFF30"..T("Variant:").." "..item.variantList[1], "FONTIN SC")
+				tooltip:AddLine(fontSizeBig, "^xFFFF30"..T("Variant:").." "..DisplaySkillName(item.variantList[1]), "FONTIN SC")
 			else
-				tooltip:AddLine(fontSizeBig, "^xFFFF30"..T("Variant:").." "..item.variantList[item.variant].." "..T("({1} variants)", #item.variantList), "FONTIN SC")
+				tooltip:AddLine(fontSizeBig, "^xFFFF30"..T("Variant:").." "..DisplaySkillName(item.variantList[item.variant]).." "..T("({1} variants)", #item.variantList), "FONTIN SC")
 			end
 		end
 		if item.league then
