@@ -62,6 +62,7 @@ function i18n.SetLanguage(code)
 	i18n.language = "en-US"
 	i18n.strings = { }
 	i18n.formats = nil
+	i18n.statPrefixes = nil
 	i18n.breakdownCache = { }
 	if not code or code == "en-US" then
 		return
@@ -193,6 +194,8 @@ function DisplayPassiveFlavour(text)
 	return i18n.strings["Passive flavour: "..text] or text
 end
 
+local translateComposedStatLine
+
 --- Returns a stat line ("15% increased chance to Shock") for display, from the game client's text.
 --- The key is the line with each number replaced by {1}, {2}... in order, so scaled or summed values
 --- still match; the translation puts them back where its language needs them.
@@ -202,23 +205,94 @@ function TranslateStatLine(line)
 	if i18n.language == "en-US" or type(line) ~= "string" then
 		return line
 	end
-	local values = { }
-	local key = line:gsub("(%d+)(%.?%d*)", function(whole, fraction)
-		if fraction == "." then
+	-- a range "(10-20)" of an item mod counts as one value
+	local values, parts, pos = { }, { }, 1
+	while true do
+		local first, last, whole, fraction = line:find("(%d+)(%.?%d*)", pos)
+		if not first then
+			break
+		end
+		local open = line:sub(first - 1, first - 1) == "-" and first - 2 or first - 1
+		local rangeFirst, rangeLast = line:find("^%(%-?%d+%.?%d*%-%-?%d+%.?%d*%)", math.max(open, 1))
+		if rangeFirst then
+			first, last, whole, fraction = rangeFirst, rangeLast, line:sub(rangeFirst, rangeLast), ""
+		elseif fraction == "." then
 			-- a full stop after a number ends the sentence
-			values[#values + 1] = whole
-			return "{"..#values.."}."
+			last, fraction = last - 1, ""
 		end
 		values[#values + 1] = whole..fraction
-		return "{"..#values.."}"
-	end)
+		parts[#parts + 1] = line:sub(pos, first - 1).."{"..#values.."}"
+		pos = last + 1
+	end
+	parts[#parts + 1] = line:sub(pos)
+	local key = table.concat(parts)
 	local out = i18n.strings["Stat: "..key]
 	if not out then
-		return line
+		return translateComposedStatLine(line) or line
 	end
 	return (out:gsub("{(%d+)}", function(index)
 		return values[tonumber(index)]
 	end))
+end
+
+-- Lines the game composes from a prefix and another stat line ("Bonded: +10 to Armour",
+-- "Notable Passive Skills in Radius also grant ...") or from a skill name ("Grants Skill: Level 5 Blink").
+function translateComposedStatLine(line)
+	local level, skill = line:match("^Grants Skill: Level (%d+) (.+)$")
+	if level then
+		return T("Grants Skill: Level {1} {2}", level, DisplaySkillName(skill))
+	end
+	skill = line:match("^Grants Skill: (.+)$")
+	if skill then
+		return T("Grants Skill: {1}", DisplaySkillName(skill))
+	end
+	if not i18n.statPrefixes then
+		i18n.statPrefixes = { }
+		for key, value in pairs(i18n.strings) do
+			local prefix = key:match("^Stat prefix: (.+)$")
+			if prefix then
+				table.insert(i18n.statPrefixes, { prefix = prefix, value = value })
+			end
+		end
+	end
+	for _, entry in ipairs(i18n.statPrefixes) do
+		if line:sub(1, #entry.prefix) == entry.prefix then
+			local rest = line:sub(#entry.prefix + 1)
+			local translated = TranslateStatLine(rest)
+			if translated ~= rest then
+				return entry.value..translated
+			end
+		end
+	end
+end
+
+--- Returns the name of an item base type ("Expert Iron Cuirass") for display.
+---@param name string
+---@return string
+function DisplayItemBase(name)
+	return i18n.strings["Item base: "..tostring(name)] or name
+end
+
+--- Returns the flavour text lines of a unique item for display; the translation may break lines elsewhere.
+---@param lines string[]
+---@return string[]
+function DisplayUniqueFlavour(lines)
+	local translated = i18n.strings["Unique flavour: "..table.concat(lines, "\n")]
+	if not translated then
+		return lines
+	end
+	local out = { }
+	for line in translated:gmatch("[^\n]+") do
+		table.insert(out, line)
+	end
+	return out
+end
+
+--- Returns the name of a unique item for display.
+---@param name string
+---@return string
+function DisplayUniqueName(name)
+	return i18n.strings["Unique: "..tostring(name)] or name
 end
 
 -- Breakdown lines of the Calcs tab are built in English by the Calc modules (a spec reads them),

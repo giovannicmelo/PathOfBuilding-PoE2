@@ -3350,8 +3350,8 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 	end
 	-- Item name
 	if item.title then
-		tooltip:AddLine(fontSizeTitle, rarityCode..item.title, "FONTIN SC")
-		tooltip:AddLine(fontSizeTitle, rarityCode..item.baseName:gsub(" %(.+%)",""), "FONTIN SC")
+		tooltip:AddLine(fontSizeTitle, rarityCode..DisplayUniqueName(item.title), "FONTIN SC")
+		tooltip:AddLine(fontSizeTitle, rarityCode..DisplayItemBase((item.baseName:gsub(" %(.+%)",""))), "FONTIN SC")
 	else
 		tooltip:AddLine(fontSizeTitle, rarityCode..item.namePrefix..item.baseName:gsub(" %(.+%)","")..item.nameSuffix, "FONTIN SC")
 	end
@@ -3754,7 +3754,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 
 	-- Show flavour text:
 	if flavourText then
-		for _, line in ipairs(flavourText) do
+		for _, line in ipairs(DisplayUniqueFlavour(flavourText)) do
 			tooltip:AddLine(fontSizeBig, colorCodes.UNIQUE .. line, "FONTIN SC ITALIC")
 		end
 		tooltip:AddSeparator(14)

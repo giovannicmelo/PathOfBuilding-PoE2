@@ -331,6 +331,7 @@ function itemLib.formatModLine(modLine, dbMode)
 	if itemLib.isZeroValueLine(line) then -- Hack to hide 0-value modifiers
 		return
 	end
+	line = TranslateStatLine(line)
 	local colorCode
 	if modLine.extra then
 		colorCode = colorCodes.UNSUPPORTED

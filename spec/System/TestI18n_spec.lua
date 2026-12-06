@@ -108,6 +108,22 @@ describe("I18n", function()
 			assert.are.equals("15% increased chance to Shock", TranslateStatLine("15% increased chance to Shock"))
 		end)
 
+		it("translates item names and mod lines", function()
+			i18n.SetLanguage("pt-BR")
+			assert.are.equals("A Bigorna", DisplayUniqueName("The Anvil"))
+			assert.are.equals("Couraca Abissal", StripAccents(DisplayItemBase("Abyssal Cuirass")))
+			assert.are.equals("+37 de vida maxima", StripAccents(TranslateStatLine("+37 to maximum Life")))
+			-- a range of the unique database counts as one value
+			assert.are.equals("+(30-40) de vida maxima", StripAccents(TranslateStatLine("+(30-40) to maximum Life")))
+			-- lines the game composes from a prefix or a skill name
+			assert.are.equals("Vinculado: +37 de vida maxima", StripAccents(TranslateStatLine("Bonded: +37 to maximum Life")))
+			assert.are.equals("Concede a Habilidade: Nivel 5 Arco Voltaico", StripAccents(TranslateStatLine("Grants Skill: Level 5 Arc")))
+			assert.are.equals("Bonded: not a stat", TranslateStatLine("Bonded: not a stat"))
+			assert.are.same({ "Forje sua perseveran\15a na Bigorna da F\5." }, DisplayUniqueFlavour({ "Forge your Perseverance on the Anvil of Faith." }))
+			i18n.SetLanguage("en-US")
+			assert.are.equals("The Anvil", DisplayUniqueName("The Anvil"))
+		end)
+
 		it("falls back to English for an unknown language", function()
 			i18n.SetLanguage("xx-XX")
 			assert.are.equals("en-US", i18n.language)
