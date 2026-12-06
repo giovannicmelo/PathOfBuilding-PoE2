@@ -122,6 +122,8 @@ describe("I18n", function()
 			-- lines the game composes from a prefix or a skill name
 			assert.are.equals("Vinculado: +37 de vida maxima", StripAccents(TranslateStatLine("Bonded: +37 to maximum Life")))
 			assert.are.equals("Concede a Habilidade: Nivel 5 Arco Voltaico", StripAccents(TranslateStatLine("Grants Skill: Level 5 Arc")))
+			assert.are.equals("+2 ao nivel de todas as habilidades Golpe Perfeito", StripAccents(TranslateStatLine("+2 to Level of all Perfect Strike Skills")))
+			assert.are.equals("+(1-3) ao nivel de todas as habilidades Golpe Perfeito", StripAccents(TranslateStatLine("+(1-3) to Level of all Perfect Strike Skills")))
 			assert.are.equals("Bonded: not a stat", TranslateStatLine("Bonded: not a stat"))
 			-- an affix list entry shows a tier range as "#"; its lines are joined by "/"
 			assert.are.equals("+# de vida maxima", StripAccents(TranslateStatLine("+# to maximum Life")))

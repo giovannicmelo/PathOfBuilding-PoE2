@@ -22141,4 +22141,7 @@ return {
 	["Skill description: Teleport to a enemy and Strike them. Consumes Power Charges to perform additional teleporting Strikes on nearby enemies."] = "Você se teletransporta até um inimigo e o golpeia. Consome cargas de poder para te teletransportar e desferir golpes adicionais em inimigos próximos.",
 	["Skill description: While active, killing Shocked enemies with a non-Herald Attack Hit will cause subsequent Attack Hits to release lightning bolts which deals Attack damage to all surrounding enemies."] = "Durante o uso da habilidade, ao matar alvos eletrificados com um acerto de ataque (não arauto), os acertos de ataques subsequentes liberam relâmpagos que causam dano de ataque aos inimigos próximos.",
 	["Skill description: While active, summons short-lived Azmerian Swarms when you kill enemies affected by Elemental Ailments or hit Rare or Unique enemies affected by Elemental Ailments. The swarms are untargetable Minions that pursue nearby enemies to Attack them and infict Faerie Fire on Hit."] = "Durante o uso da habilidade, você invoca Enxames Azmeri de curta duração ao matar inimigos afetados por afecções elementais ou ao atingir inimigos raros ou únicos afetados por afecções elementais. Esses enxames são lacaios inatingíveis e perseguem inimigos próximos para atacá-los e infligir Fogo das Fadas ao atingi-los.",
+
+	-- Level of all <skill> Skills (Prism of Belief)
+	["{1} to Level of all {2} Skills"] = "{1} ao nível de todas as habilidades {2}",
 }

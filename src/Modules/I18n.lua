@@ -317,6 +317,11 @@ function translateComposedStatLine(line)
 	if skill then
 		return T("Grants Skill: {1}", DisplaySkillName(skill))
 	end
+	-- "+(1-3) to Level of all Perfect Strike Skills" (Prism of Belief): the client names the skill after "habilidades"
+	local amount, levelSkill = line:match("^([+-]?[%d%.%(%)%-]+) to Level of all (.+) Skills$")
+	if amount and i18n.strings["Skill: "..levelSkill] then
+		return T("{1} to Level of all {2} Skills", amount, DisplaySkillName(levelSkill))
+	end
 	if not i18n.statPrefixes then
 		i18n.statPrefixes = { }
 		for key, value in pairs(i18n.strings) do
