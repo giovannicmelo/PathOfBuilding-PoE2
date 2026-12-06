@@ -21394,7 +21394,7 @@ return {
 	["Quest name: Blackjaw"] = "Bocarra Negra",
 	["Quest name: Blind Beast"] = "Fera Cega",
 	["Quest name: Blood Sacrifice"] = "Sacrifício de Sangue",
-	["Quest name: Clearing The Way"] = "Abrindo o Caminho",
+	["Quest name: Clearing The Way"] = "Liberando o Caminho",
 	["Quest name: Goddess of Justice"] = "Deusa da Justiça",
 	["Quest name: King In The Mists"] = "Rei das Brumas",
 	["Quest name: Medallion"] = "Medalhão",
@@ -21408,7 +21408,7 @@ return {
 	["Quest name: Tasalio's Test"] = "Teste de Tasalio",
 	["Quest name: Tawhoa's Test"] = "Teste de Tawhoa",
 	["Quest name: The Final Letter"] = "Carta de Despedida",
-	["Quest name: Tribal Medicine"] = "Medicina Tribal",
+	["Quest name: Tribal Medicine"] = "Remédio Tribal",
 	["Quest name: Una's Lute"] = "Alaúde de Una",
 	["Quest name: Venom Draught"] = "Tônico Venenoso",
 
