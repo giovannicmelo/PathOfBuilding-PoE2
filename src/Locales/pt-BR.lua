@@ -2406,6 +2406,7 @@ return {
 	["(+{1}% from tree)"] = "(+{1}% da árvore)",
 	["Attributes in Radius:"] = "Atributos no raio:",
 	["Sockets:"] = "Encaixes:",
+	["S"] = "E",
 	["Talisman Tier"] = "Grau do talismã",
 	["Socketed Jewel Effect:"] = "Efeito da joia encaixada:",
 	["Jewel Socket"] = "Encaixe de joia",
@@ -21345,4 +21346,7 @@ return {
 	["Item base: Potent Liquid Contempt"] = "Desprezo Líquido Potente",
 	["Item base: Potent Liquid Ferocity"] = "Ferocidade Líquida Potente",
 	["Item base: Potent Liquid Melancholy"] = "Melancolia Líquida Potente",
+
+	-- Items: default title of a crafted item (DisplayUniqueName)
+	["Unique: New Item"] = "Novo Item",
 }

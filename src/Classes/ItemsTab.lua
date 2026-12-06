@@ -516,7 +516,7 @@ holding Shift will put it in the second.]])
 	self.controls.displayItemSectionSockets = new("Control", {"TOPLEFT",self.controls.displayItemSectionVariant,"BOTTOMLEFT"}, {0, 0, 0, function()
 		return canHaveAugmentSockets(self.displayItem) and 28 or 0
 	end})
-	self.controls.displayItemSocketRune = new("LabelControl", {"TOPLEFT",self.controls.displayItemSectionSockets,"TOPLEFT"}, {0, 0, 36, 20}, "^x7F7F7FS")
+	self.controls.displayItemSocketRune = new("LabelControl", {"TOPLEFT",self.controls.displayItemSectionSockets,"TOPLEFT"}, {0, 0, 36, 20}, "^x7F7F7F"..T("S"))
 	self.controls.displayItemSocketRune.shown = function()
 		return canHaveAugmentSockets(self.displayItem)
 	end
@@ -2499,13 +2499,21 @@ function ItemsTabClass:CraftItem()
 	end
 	table.sort(typeList, function(a, b) return a.label < b.label end)
 	controls.typeLabel = new("LabelControl", {"TOPRIGHT",nil,"TOPLEFT"}, {50, 45, 0, 16}, "^7"..T("Type:"))
+	-- the base lists keep the English names; the entries shown get the translated ones
+	local function translatedBases(typeKey)
+		local list = { }
+		for _, base in ipairs(self.build.data.itemBaseLists[typeKey]) do
+			t_insert(list, { label = (DisplayItemBase(base.name):gsub(" %(.+%)", "")), name = base.name, base = base.base })
+		end
+		return list
+	end
 	controls.type = new("DropDownControl", {"TOPLEFT",nil,"TOPLEFT"}, {55, 45, 295, 18}, typeList, function(index, value)
-		controls.base.list = self.build.data.itemBaseLists[value.typeKey]
+		controls.base.list = translatedBases(value.typeKey)
 		controls.base.selIndex = 1
 	end)
 	controls.type.selIndex = self.lastCraftTypeSel or 1
 	controls.baseLabel = new("LabelControl", {"TOPRIGHT",nil,"TOPLEFT"}, {50, 70, 0, 16}, T("Base:"))
-	controls.base = new("DropDownControl", {"TOPLEFT",nil,"TOPLEFT"}, {55, 70, 200, 18}, self.build.data.itemBaseLists[typeList[controls.type.selIndex].typeKey])
+	controls.base = new("DropDownControl", {"TOPLEFT",nil,"TOPLEFT"}, {55, 70, 200, 18}, translatedBases(typeList[controls.type.selIndex].typeKey))
 	controls.base.selIndex = self.lastCraftBaseSel or 1
 	controls.base.tooltipFunc = function(tooltip, mode, index, value)
 		tooltip:Clear()
@@ -3616,7 +3624,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 	if item.itemSocketCount > 0 then
 		local socketString = ""
 		for _ = 1, item.itemSocketCount do
-			socketString = socketString .. "S "
+			socketString = socketString .. T("S") .. " "
 		end
 		socketString = socketString:gsub(" $", "")
 		tooltip:AddLine(fontSizeBig, "^x7F7F7F"..T("Sockets:").." " .. socketString, "FONTIN SC")
@@ -4071,7 +4079,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 			if item == selItem then
 				header = "^7"..T("Removing this item from {1} will give you:", compareSlot.label)
 			else
-				header = "^7"..(selItem and T("Equipping this item in {1} will give you:\n(replacing {2}^7)", compareSlot.label or compareSlot.slotName, colorCodes[selItem.rarity] .. selItem.name)
+				header = "^7"..(selItem and T("Equipping this item in {1} will give you:\n(replacing {2}^7)", compareSlot.label or compareSlot.slotName, colorCodes[selItem.rarity] .. DisplayItemName(selItem))
 					or T("Equipping this item in {1} will give you:", compareSlot.label or compareSlot.slotName))
 			end
 			self.build:AddStatComparesToTooltip(tooltip, calcBase, output, header)
