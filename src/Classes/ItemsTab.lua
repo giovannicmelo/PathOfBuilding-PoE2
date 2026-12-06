@@ -149,11 +149,11 @@ local function sortModList(modList, stat, getSortValue)
 	end
 end
 
--- Variants of some bases are skill names ("Cast on Critical"); shown translated, picked by index
+-- Variants ("Current", skill names like "Cast on Critical") are shown translated, picked by index
 local function translateVariants(variantList)
 	local list = { }
 	for i, name in ipairs(variantList or { }) do
-		list[i] = DisplaySkillName(name)
+		list[i] = DisplayVariantName(name)
 	end
 	return list
 end
@@ -828,7 +828,7 @@ holding Shift will put it in the second.]])
 						tooltip:AddLine(16, T("Level:").." "..mod.level)
 					end
 					if mod.modTags and #mod.modTags > 0 then
-						tooltip:AddLine(16, T("Tags:").." "..table.concat(mod.modTags, ', '))
+						tooltip:AddLine(16, T("Tags:").." "..DisplayModTags(mod.modTags))
 					end
 				else
 					tooltip:AddLine(16, "^7"..T("{1} Tiers", #modList))
@@ -855,7 +855,7 @@ holding Shift will put it in the second.]])
 					tooltip:AddLine(16, T("Level: {1} to {2}", minMod.level, maxMod.level))
 					-- Assuming that all mods have the same tags
 					if maxMod.modTags and #maxMod.modTags > 0 then
-						tooltip:AddLine(16, T("Tags:").." "..table.concat(maxMod.modTags, ', '))
+						tooltip:AddLine(16, T("Tags:").." "..DisplayModTags(maxMod.modTags))
 					end
 				end
 				local mod = self.displayItem.affixes[value.modId or modList[1]]
@@ -3394,9 +3394,9 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 	if dbMode then
 		if item.variantList then
 			if #item.variantList == 1 then
-				tooltip:AddLine(fontSizeBig, "^xFFFF30"..T("Variant:").." "..DisplaySkillName(item.variantList[1]), "FONTIN SC")
+				tooltip:AddLine(fontSizeBig, "^xFFFF30"..T("Variant:").." "..DisplayVariantName(item.variantList[1]), "FONTIN SC")
 			else
-				tooltip:AddLine(fontSizeBig, "^xFFFF30"..T("Variant:").." "..DisplaySkillName(item.variantList[item.variant]).." "..T("({1} variants)", #item.variantList), "FONTIN SC")
+				tooltip:AddLine(fontSizeBig, "^xFFFF30"..T("Variant:").." "..DisplayVariantName(item.variantList[item.variant]).." "..T("({1} variants)", #item.variantList), "FONTIN SC")
 			end
 		end
 		if item.league then

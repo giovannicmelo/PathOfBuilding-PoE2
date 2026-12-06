@@ -155,6 +155,31 @@ function DisplaySkillName(name)
 	return out or name
 end
 
+--- Returns the name of an item variant ("Current", "Pre 0.4.0", "Spirit (Pre 0.4.0)", a skill or a class)
+--- for display; the variant is always picked by index, so only the shown text changes.
+---@param name string
+---@return string
+function DisplayVariantName(name)
+	name = tostring(name)
+	local out = i18n.strings["Variant: "..name]
+	if out then
+		return out
+	end
+	local version = name:match("^Pre (%d[%d%.]*)$")
+	if version and i18n.strings["Variant: Pre {1}"] then
+		return (i18n.strings["Variant: Pre {1}"]:gsub("{1}", function() return version end))
+	end
+	local base, note = name:match("^(.-) %((Pre %d[%d%.]*)%)$")
+	if base then
+		return DisplayVariantName(base).." ("..DisplayVariantName(note)..")"
+	end
+	local skill = DisplaySkillName(name)
+	if skill ~= name then
+		return skill
+	end
+	return DisplayClassName(name)
+end
+
 --- Returns the label of a skill stat set ("Normal Strikes", "Buff") for display; a stat set without
 --- its own label is named after its skill.
 ---@param label string
@@ -260,6 +285,18 @@ function DisplayModLabel(label)
 		out[#out + 1] = TranslateStatLine(line)
 	end
 	return table.concat(out, "/")
+end
+
+--- Returns the tags of a mod ("physical_damage", "damage") joined by commas, translated for display;
+--- internal tags without a translation stay as they are.
+---@param tags string[]
+---@return string
+function DisplayModTags(tags)
+	local out = { }
+	for i, tag in ipairs(tags) do
+		out[i] = i18n.strings["Mod tag: "..tag] or tag
+	end
+	return table.concat(out, ", ")
 end
 
 --- Returns the name of an affix ("of the Brute") for display.

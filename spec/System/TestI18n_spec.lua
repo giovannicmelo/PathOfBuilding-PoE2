@@ -146,6 +146,12 @@ describe("I18n", function()
 			i18n.SetLanguage("en-US")
 			assert.is_nil(DisplayMagicName(magic))
 			i18n.SetLanguage("pt-BR")
+			-- mod tags and item variants; internal tags and unknown variants stay as they are
+			assert.are.equals("dano fisico, dano, unveiled_mod", StripAccents(DisplayModTags({ "physical_damage", "damage", "unveiled_mod" })))
+			assert.are.equals("Atual", DisplayVariantName("Current"))
+			assert.are.equals("Antes da 0.4.0", DisplayVariantName("Pre 0.4.0"))
+			assert.are.equals("Espirito (Antes da 0.4.0)", StripAccents(DisplayVariantName("Spirit (Pre 0.4.0)")))
+			assert.are.equals("Weird Variant", DisplayVariantName("Weird Variant"))
 			-- the origin follows the type and agrees with it
 			assert.are.equals("Patu\1 Ezomyta", DisplayItemOrigin("Ezomyte", "Patu\1"))
 			assert.are.equals("Ma\15a Kalguurana", DisplayItemOrigin("Kalguuran", "Ma\15a"))
