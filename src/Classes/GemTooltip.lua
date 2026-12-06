@@ -281,7 +281,7 @@ local function addQualityRangeInfo(tooltip, build, grantedEffect, addedHeader, i
 			for _, line in ipairs(descriptions) do
 				local statName = lineMap[line] or stat.stat
 				if not addedHeader then
-					tooltip:AddLine(fontSizeBig, "\n^7Additional Effects From Quality:", "FONTIN SC")
+					tooltip:AddLine(fontSizeBig, "\n^7"..T("Additional Effects From Quality:"), "FONTIN SC")
 					addedHeader = true
 				end
 				-- Let StatDescriber format the real 20 quality value, then turn only the displayed value into a 0-20 quality range.

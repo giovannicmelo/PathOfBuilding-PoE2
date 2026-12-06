@@ -22147,4 +22147,7 @@ return {
 
 	-- Passive tree: socket tooltip
 	["Distance to start: {1}"] = "Distância até o início: {1}",
+
+	-- Gem tooltip
+	["Additional Effects From Quality:"] = "Efeitos adicionais da qualidade:",
 }
