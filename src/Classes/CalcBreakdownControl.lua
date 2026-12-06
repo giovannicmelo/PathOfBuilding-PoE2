@@ -439,7 +439,8 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 		elseif sourceType == "Spectre" then
 			row.sourceName = row.mod.source:match("Spectre:(.+)")
 		elseif sourceType == "Quest" then
-			row.sourceName = row.mod.source:match("Quest:(.+)")
+			local act, area = row.mod.source:match("Quest:(.-): (.+)")
+			row.sourceName = act and (DisplayQuestText("act", act)..": "..DisplayQuestText("area", area)) or row.mod.source:match("Quest:(.+)")
 		end
 
 		if row.mod.flags ~= 0 or row.mod.keywordFlags ~= 0 then
