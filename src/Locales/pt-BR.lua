@@ -22032,4 +22032,16 @@ return {
 	["Affix forms: of the Molten Core"] = "do Núcleo Derretido|do Núcleo Derretido|dos Núcleos Derretidos|dos Núcleos Derretidos",
 	["Affix forms: of the Solar Storm"] = "da Tempestade Solar|da Tempestade Solar|das Tempestades Solares|das Tempestades Solares",
 	["Affix forms: of the Tundra"] = "da Tundra|da Tundra|das Tundras|das Tundras",
+
+	-- Motivos de habilidade desativada (Build.lua)
+	["This skill requires a Shield"] = "Esta habilidade exige um escudo",
+	["Main Hand weapon is not usable with this skill"] = "Arma principal incompatível com esta habilidade",
+	["Off Hand weapon is not usable with this skill"] = "Arma secundária incompatível com esta habilidade",
+	["Weapon Types Need to be Different"] = "Os tipos de arma precisam ser diferentes",
+	["No usable weapon equipped"] = "Nenhuma arma utilizável equipada",
+	["Skills of this type are disabled"] = "Habilidades deste tipo estão desativadas",
+	["This skill is supported by more than one trigger"] = "Esta habilidade tem mais de um acionamento de suporte",
+	["No Saviour active skill found"] = "Nenhuma habilidade ativa do Saviour encontrada",
+	["No Tawhoa's Chosen active skill found"] = "Nenhuma habilidade ativa de Tawhoa's Chosen encontrada",
+	["This skill is requires you to be phasing"] = "Esta habilidade exige que você tenha Fase",
 }
