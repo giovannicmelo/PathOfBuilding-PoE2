@@ -120,8 +120,17 @@ describe("I18n", function()
 			assert.are.equals("Concede a Habilidade: Nivel 5 Arco Voltaico", StripAccents(TranslateStatLine("Grants Skill: Level 5 Arc")))
 			assert.are.equals("Bonded: not a stat", TranslateStatLine("Bonded: not a stat"))
 			assert.are.same({ "Forje sua perseveran\15a na Bigorna da F\5." }, DisplayUniqueFlavour({ "Forge your Perseverance on the Anvil of Faith." }))
+			-- list names of a unique and of a normal item; a magic name keeps its English affixes
+			assert.are.equals("A Bigorna, Couraca Abissal", StripAccents(DisplayItemName({ title = "The Anvil", baseName = "Abyssal Cuirass", name = "The Anvil, Abyssal Cuirass" })))
+			assert.are.equals("Couraca Abissal", StripAccents(DisplayItemName({ baseName = "Abyssal Cuirass", name = "Abyssal Cuirass" })))
+			assert.are.equals("Heavy Abyssal Cuirass", DisplayItemName({ baseName = "Abyssal Cuirass", name = "Heavy Abyssal Cuirass" }))
+			-- the origin follows the type and agrees with it
+			assert.are.equals("Patu\1 Ezomyta", DisplayItemOrigin("Ezomyte", "Patu\1"))
+			assert.are.equals("Ma\15a Kalguurana", DisplayItemOrigin("Kalguuran", "Ma\15a"))
+			assert.are.equals("Escudo Kalguurano", DisplayItemOrigin("Kalguuran", "Escudo"))
 			i18n.SetLanguage("en-US")
 			assert.are.equals("The Anvil", DisplayUniqueName("The Anvil"))
+			assert.are.equals("Ezomyte Charm", DisplayItemOrigin("Ezomyte", "Charm"))
 		end)
 
 		it("falls back to English for an unknown language", function()

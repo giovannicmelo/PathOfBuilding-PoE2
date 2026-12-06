@@ -125,7 +125,7 @@ function ItemListClass:GetRowValue(column, index, itemId)
 		else
 			used = "  ^9"..T("(Used in '{1}')", used)
 		end
-		return colorCodes[item.rarity] .. item.name .. used
+		return colorCodes[item.rarity] .. DisplayItemName(item) .. used
 	end
 end
 
@@ -200,7 +200,7 @@ function ItemListClass:OnSelDelete(index, itemId)
 	local equipSlot, equipSet = self.itemsTab:GetEquippedSlotForItem(item)
 	if equipSlot then
 		local inSet = equipSet and T(" in set '{1}'", DisplaySetTitle(equipSet.title)) or ""
-		main:OpenConfirmPopup(T("Delete Item"), T("{1} is currently equipped in {2}{3}.\nAre you sure you want to delete it?", item.name, equipSlot.label, inSet), T("Delete"), function()
+		main:OpenConfirmPopup(T("Delete Item"), T("{1} is currently equipped in {2}{3}.\nAre you sure you want to delete it?", DisplayItemName(item), equipSlot.label, inSet), T("Delete"), function()
 			self.itemsTab:DeleteItem(item)
 			self.selIndex = nil
 			self.selValue = nil
@@ -209,7 +209,7 @@ function ItemListClass:OnSelDelete(index, itemId)
 		local equipSet = self:FindEquippedItemSocket(itemId, true)
 		if equipSet then
 			local inSet = equipSet and T(" in set '{1}'", DisplaySetTitle(equipSet.title)) or ""
-			main:OpenConfirmPopup(T("Delete Item"), T("{1} is currently equipped in a Socket{2}.\nAre you sure you want to delete it?", item.name, inSet), T("Delete"), function()
+			main:OpenConfirmPopup(T("Delete Item"), T("{1} is currently equipped in a Socket{2}.\nAre you sure you want to delete it?", DisplayItemName(item), inSet), T("Delete"), function()
 				self.itemsTab:DeleteItem(item)
 				self.selIndex = nil
 				self.selValue = nil
@@ -217,7 +217,7 @@ function ItemListClass:OnSelDelete(index, itemId)
 		else
 			local equipTree = self:FindSocketedJewel(itemId, true)
 			if equipTree then
-				main:OpenConfirmPopup(T("Delete Item"), T("{1} is currently equipped in passive tree '{2}'.\nAre you sure you want to delete it?", item.name, equipTree), T("Delete"), function()
+				main:OpenConfirmPopup(T("Delete Item"), T("{1} is currently equipped in passive tree '{2}'.\nAre you sure you want to delete it?", DisplayItemName(item), equipTree), T("Delete"), function()
 					self.itemsTab:DeleteItem(item)
 					self.selIndex = nil
 					self.selValue = nil

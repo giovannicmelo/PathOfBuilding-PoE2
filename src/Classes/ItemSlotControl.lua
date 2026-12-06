@@ -89,12 +89,12 @@ function ItemSlotClass:Populate()
 	wipeTable(self.items)
 	wipeTable(self.list)
 	self.items[1] = 0
-	self.list[1] = "None"
+	self.list[1] = T("None")
 	self.selIndex = 1
 	for _, item in pairs(self.itemsTab.items) do
 		if self.itemsTab:IsItemValidForSlot(item, self.slotName) then
 			t_insert(self.items, item.id)
-			t_insert(self.list, colorCodes[item.rarity]..item.name)
+			t_insert(self.list, colorCodes[item.rarity]..DisplayItemName(item))
 			if item.id == self.selItemId then
 				self.selIndex = #self.list
 			end

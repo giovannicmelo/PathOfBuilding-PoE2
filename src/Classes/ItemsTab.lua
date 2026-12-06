@@ -1660,7 +1660,7 @@ function ItemsTabClass:SortItemList()
 		elseif equipSlotB then
 			return false
 		end
-		return itemA.name < itemB.name
+		return StripAccents(DisplayItemName(itemA)) < StripAccents(DisplayItemName(itemB))
 	end)
 	self:AddUndoState()
 end
@@ -3292,7 +3292,7 @@ function ItemsTabClass:AddItemSetTooltip(tooltip, itemSet)
 		if not slot.nodeId then
 			local item = self.items[itemSet[slot.slotName].selItemId]
 			if item then
-				tooltip:AddLine(16, s_format("^7%s: %s%s", slot.slotName, colorCodes[item.rarity], item.name))
+				tooltip:AddLine(16, s_format("^7%s: %s%s", slot.slotName, colorCodes[item.rarity], DisplayItemName(item)))
 			end
 		end
 	end
@@ -3436,7 +3436,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 	-- Combine base type with origin if available
 	local typeStr = T(base.weapon and self.build.data.weaponTypeInfo[base.type].label or base.type)
 	if itemOrigin then
-		typeStr = itemOrigin .. " " .. typeStr
+		typeStr = DisplayItemOrigin(itemOrigin, typeStr)
 		if itemOrigin == "Vaal" then
 			item.mutated = true
 		end
@@ -3543,11 +3543,11 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 			), "FONTIN SC")
 		for _, modLine in pairs(item.buffModLines) do
 			if modLine.extra then
-				local line = colorCodes.UNSUPPORTED..modLine.line
+				local line = colorCodes.UNSUPPORTED..TranslateStatLine(modLine.line)
 				line = main.notSupportedModTooltips and (line .. main.notSupportedTooltipText) or line
 				tooltip:AddLine(fontSizeBig, line, "FONTIN SC")
 			else
-				tooltip:AddLine(fontSizeBig, colorCodes.MAGIC..modLine.line, "FONTIN SC")
+				tooltip:AddLine(fontSizeBig, colorCodes.MAGIC..TranslateStatLine(modLine.line), "FONTIN SC")
 			end
 		end
 	elseif base.charm then
@@ -3561,11 +3561,11 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		), "FONTIN SC")
 		for _, modLine in pairs(item.buffModLines) do
 			if modLine.extra then
-				local line = colorCodes.UNSUPPORTED..modLine.line
+				local line = colorCodes.UNSUPPORTED..TranslateStatLine(modLine.line)
 				line = main.notSupportedModTooltips and (line .. main.notSupportedTooltipText) or line
 				tooltip:AddLine(fontSizeBig, line, "FONTIN SC")
 			else
-				tooltip:AddLine(fontSizeBig, colorCodes.MAGIC..modLine.line, "FONTIN SC")
+				tooltip:AddLine(fontSizeBig, colorCodes.MAGIC..TranslateStatLine(modLine.line), "FONTIN SC")
 			end
 		end
 	elseif item.type == "Jewel" then

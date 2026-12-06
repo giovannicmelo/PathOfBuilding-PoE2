@@ -17,7 +17,8 @@ local ItemDBClass = newClass("ItemDBControl", "ListControl", function(self, anch
 	self.dbType = dbType
 	self.dragTargetList = { }
 	self.sortControl = { 
-		NAME = { key = "name", dir = "ASCEND", func = function(a,b) return a:gsub("^The ","") < b:gsub("^The ","") end },
+		-- sorted by the displayed name (set in ListBuilder), so the list reads in order in any language
+		NAME = { key = "displayName", dir = "ASCEND", func = function(a,b) return a:gsub("^The ","") < b:gsub("^The ","") end },
 		STAT = { key = "measuredPower", dir = "DESCEND" },
 	}
 	self.sortDropList = { }
@@ -154,6 +155,10 @@ function ItemDBClass:DoesItemMatchFilters(item)
 		local mode = self.controls.searchMode.selIndex
 		if mode == 1 or mode == 2 then
 			local err, match = PCall(string.matchOrPattern, item.name:lower(), searchStr)
+			if not err and not match then
+				-- the displayed name, typed with or without accents
+				err, match = PCall(string.matchOrPattern, StripAccents(DisplayItemName(item)):lower(), searchStr)
+			end
 			if not err and match then
 				found = true
 			end
@@ -241,6 +246,7 @@ function ItemDBClass:ListBuilder()
 	local list = { }
 	for id, item in pairs(self.db.list) do
 		if self:DoesItemMatchFilters(item) then
+			item.displayName = StripAccents(DisplayItemName(item))
 			t_insert(list, item)
 		end
 	end
@@ -323,7 +329,7 @@ end
 
 function ItemDBClass:GetRowValue(column, index, item)
 	if column == 1 then
-		return colorCodes[item.rarity] .. item.name
+		return colorCodes[item.rarity] .. DisplayItemName(item)
 	end
 end
 

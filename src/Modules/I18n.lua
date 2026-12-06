@@ -288,6 +288,36 @@ function DisplayUniqueFlavour(lines)
 	return out
 end
 
+--- Returns the name of an item for lists ("Title, Base"): unique names and bases translated.
+--- Magic names keep their English affixes, which the base name sits between.
+---@param item table
+---@return string
+function DisplayItemName(item)
+	if item.title and item.baseName then
+		return DisplayUniqueName(item.title)..", "..DisplayItemBase((item.baseName:gsub(" %(.+%)", "")))
+	elseif item.baseName and item.name == item.baseName then
+		return DisplayItemBase(item.name)
+	end
+	return item.name
+end
+
+--- Returns the item type line with the origin of a unique ("Ezomyte Charm"); in Portuguese the
+--- origin follows the type and agrees with its first word.
+---@param origin string
+---@param typeLabel string the translated type
+---@return string
+function DisplayItemOrigin(origin, typeLabel)
+	local format = i18n.strings["Item origin: {1} {2}"]
+	if not format then
+		return origin.." "..typeLabel
+	end
+	local feminine = (typeLabel:match("^%S+") or ""):match("a$")
+	local adjective = feminine and i18n.strings["Item origin: "..origin.." (f)"] or i18n.strings["Item origin: "..origin] or origin
+	return (format:gsub("{(%d+)}", function(index)
+		return index == "1" and adjective or typeLabel
+	end))
+end
+
 --- Returns the name of a unique item for display.
 ---@param name string
 ---@return string

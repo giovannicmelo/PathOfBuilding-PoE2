@@ -23,7 +23,7 @@ end)
 
 function SharedItemListClass:GetRowValue(column, index, item)
 	if column == 1 then
-		return colorCodes[item.rarity] .. item.name
+		return colorCodes[item.rarity] .. DisplayItemName(item)
 	end
 end
 
@@ -64,7 +64,7 @@ function SharedItemListClass:OnSelCopy(index, item)
 end
 
 function SharedItemListClass:OnSelDelete(index, item)
-	main:OpenConfirmPopup(T("Delete Item"), T("Are you sure you want to remove '{1}' from the shared item list?", item.name), T("Delete"), function()
+	main:OpenConfirmPopup(T("Delete Item"), T("Are you sure you want to remove '{1}' from the shared item list?", DisplayItemName(item)), T("Delete"), function()
 		t_remove(self.list, index)
 		self.selIndex = nil
 		self.selValue = nil
