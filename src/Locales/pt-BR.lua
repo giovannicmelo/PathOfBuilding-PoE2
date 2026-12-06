@@ -3931,4 +3931,32 @@ return {
 	["Skill Name"] = "Habilidade",
 	["Slot Name"] = "Espaço",
 	["Gem Index"] = "Índice da gema",
+
+	-- Calcs table cells: ailment effect labels
+	["current"] = "atual",
+	["desired"] = "desejado",
+	["maximum"] = "máximo",
+	["minimum"] = "mínimo",
+	["current, desired"] = "atual, desejado",
+	["current, maximum"] = "atual, máximo",
+	["current, minimum"] = "atual, mínimo",
+	["desired, maximum"] = "desejado, máximo",
+	["desired, minimum"] = "desejado, mínimo",
+	["maximum, minimum"] = "máximo, mínimo",
+	["current, desired, maximum"] = "atual, desejado, máximo",
+	["current, desired, minimum"] = "atual, desejado, mínimo",
+	["current, maximum, minimum"] = "atual, máximo, mínimo",
+	["desired, maximum, minimum"] = "desejado, máximo, mínimo",
+	["current, desired, maximum, minimum"] = "atual, desejado, máximo, mínimo",
+
+	-- Calcs table cells: conversion, boss and requirement sources
+	["%d%% as %s"] = "%d%% como %s",
+	["Boss"] = "Chefe comum",
+	["Pinnacle"] = "Chefe guardião/supremo",
+	["Uber"] = "Chefe supremo Uber",
+	["Gem"] = "Gema",
+	["Support Gems"] = "Gemas de suporte",
+	["%s %sStrength Support Gems"] = "%s %sgemas de suporte de Força",
+	["%s %sDexterity Support Gems"] = "%s %sgemas de suporte de Destreza",
+	["%s %sIntelligence Support Gems"] = "%s %sgemas de suporte de Inteligência",
 }

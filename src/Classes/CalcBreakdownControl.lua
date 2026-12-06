@@ -164,6 +164,15 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 				return a[colKey] > b[colKey]
 			end)
 		end
+		-- the Calc modules fill the cells in English (damage types, "Default", notes); translate them for display
+		for i, row in ipairs(rowList) do
+			rowList[i] = copyTable(row, true)
+			for key, value in pairs(row) do
+				if type(value) == "string" then
+					rowList[i][key] = TranslateBreakdownLine(value)
+				end
+			end
+		end
 		-- Generic table
 		local section = {
 			type = "TABLE",

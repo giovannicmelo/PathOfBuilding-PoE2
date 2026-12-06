@@ -43,6 +43,9 @@ describe("I18n", function()
 			assert.are.equals("3 cargas de poder", TranslateBreakdownLine("3 Power Charges"))
 			assert.are.equals("Acionador de Frostbolt: Spark", TranslateBreakdownLine("Frostbolt's Trigger: Spark"))
 			assert.are.equals("\t120 ^xE05030Vida ^7(30 restante)", TranslateBreakdownLine("\t120 ^xE05030Life ^7(30 remaining)"))
+			-- table cells: a conversion with a damage type and the labels of an ailment effect
+			assert.are.equals("50% como Fogo", TranslateBreakdownLine("50% as Fire"))
+			assert.are.equals("20.00% ^8(atual, desejado)", TranslateBreakdownLine("20.00% ^8(current, desired)"))
 			-- a table label with a value appended by the Calc modules
 			assert.are.equals("Efeito de afli\15\4o resultante ^8(com ^720% ^8de eletrifica\15\4o no inimigo)^7", TranslateBreakdownLine("Resulting ailment effect ^8(with a ^720% ^8Shock on the enemy)^7"))
 			i18n.SetLanguage("en-US")
