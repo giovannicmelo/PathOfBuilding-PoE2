@@ -22150,4 +22150,14 @@ return {
 
 	-- Gem tooltip
 	["Additional Effects From Quality:"] = "Efeitos adicionais da qualidade:",
+
+	-- Passive tree: Alt debug tooltip
+	["Cluster node index: {1}, size: {2}, large index: {3}, medium index: {4}"] = "Índice do nó de aglomerado: {1}, tamanho: {2}, índice grande: {3}, índice médio: {4}",
+	["DPS power: {1}   Defence power: {2}"] = "Poder de DPS: {1}   Poder de defesa: {2}",
+	["Position: {1}, {2}"] = "Posição: {1}, {2}",
+	["Angle: {1}"] = "Ângulo: {1}",
+	["Orbit: {1}, Orbit Index: {2}"] = "Órbita: {1}, índice da órbita: {2}",
+	["Group: {1}"] = "Grupo: {1}",
+	["AllocMode: {1}"] = "Modo de alocação: {1}",
+	["Connection: {1}, Orbit: {2}"] = "Conexão: {1}, órbita: {2}",
 }

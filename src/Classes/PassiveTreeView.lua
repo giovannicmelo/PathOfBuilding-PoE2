@@ -1576,7 +1576,7 @@ function PassiveTreeViewClass:AddNodeName(tooltip, node, build)
 		local size = band(b_rshift(node.id, 4), 0x3)
 		local large = band(b_rshift(node.id, 6), 0x7)
 		local medium = band(b_rshift(node.id, 9), 0x3)
-		tooltip:AddLine(fontSizeBig, string.format("^7Cluster node index: %d, size: %d, large index: %d, medium index: %d", index, size, large, medium))
+		tooltip:AddLine(fontSizeBig, "^7"..T("Cluster node index: {1}, size: {2}, large index: {3}, medium index: {4}", index, size, large, medium))
 	end
 	if node.type == "Socket" and node.nodesInRadius then
 		local attribTotals = { }
@@ -1663,23 +1663,23 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	if launch.devModeAlt then
 		if node.power and node.power.offence then
 			-- Power debugging info
-			tooltip:AddLine(16, string.format("DPS power: %g   Defence power: %g", node.power.offence, node.power.defence))
+			tooltip:AddLine(16, T("DPS power: {1}   Defence power: {2}", string.format("%g", node.power.offence), string.format("%g", node.power.defence)))
 		end
 	end
 
 	-- add position dev info
 	if launch.devModeAlt then
 		tooltip:AddSeparator(14)
-		tooltip:AddLine(16, string.format("^7Position: %d, %d", node.x, node.y))
-		tooltip:AddLine(16, string.format("Angle: %f", node.angle))
-		tooltip:AddLine(16, string.format("Orbit: %d, Orbit Index: %d", node.orbit, node.orbitIndex))
-		tooltip:AddLine(16, string.format("Group: %d", node.g))
-		tooltip:AddLine(16, string.format("AllocMode: %d", node.allocMode))
+		tooltip:AddLine(16, "^7"..T("Position: {1}, {2}", string.format("%d", node.x), string.format("%d", node.y)))
+		tooltip:AddLine(16, T("Angle: {1}", string.format("%f", node.angle)))
+		tooltip:AddLine(16, T("Orbit: {1}, Orbit Index: {2}", node.orbit, node.orbitIndex))
+		tooltip:AddLine(16, T("Group: {1}", node.g))
+		tooltip:AddLine(16, T("AllocMode: {1}", node.allocMode))
 		tooltip:AddSeparator(14)
 
 		-- add connection info for debugging
 		for _, connection in ipairs(node.connections) do
-			tooltip:AddLine(16, string.format("^7Connection: %d, Orbit: %d", connection.id, connection.orbit))
+			tooltip:AddLine(16, "^7"..T("Connection: {1}, Orbit: {2}", connection.id, connection.orbit))
 		end
 
 		tooltip:AddSeparator(14)
