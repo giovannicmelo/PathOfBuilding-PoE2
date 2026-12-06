@@ -70,7 +70,7 @@ local function addQuestModsRewardsConfigOptions(configSettings)
 			goto continue
 		end
 		local key = "quest" .. quest.Description .. quest.Area .. quest.Info
-		local label = string.format("%s: %s", quest.Description, quest.Area)
+		local label = string.format("%s: %s", DisplayQuestText("act", quest.Description), DisplayQuestText("area", quest.Area))
 		local source = string.format("Quest:%s: %s", quest.Description, quest.Area)
 		if quest.Stat then
 			table.insert(configSettings, {
@@ -78,7 +78,7 @@ local function addQuestModsRewardsConfigOptions(configSettings)
 				label = label,
 				type = "check",
 				defaultState = true,
-				tooltip = "^x88FFFF" .. quest.Info .. "^7\n" .. quest.Stat,
+				tooltip = "^x88FFFF" .. DisplayQuestText("name", quest.Info) .. "^7\n" .. TranslateStatLines(quest.Stat),
 				apply = function(val, modList, enemyModList)
 					applyModsFromString(source, quest.Stat, modList)
 				end
@@ -86,7 +86,7 @@ local function addQuestModsRewardsConfigOptions(configSettings)
 		elseif quest.Options then
 			local listOptions = { { label = "^1Nothing^7", val = "None" } }
 			for _, option in ipairs(quest.Options) do
-				table.insert(listOptions, { label = option, val = option })
+				table.insert(listOptions, { label = TranslateStatLines(option), val = option })
 			end
 			table.insert(configSettings, {
 				var = key,
@@ -94,7 +94,13 @@ local function addQuestModsRewardsConfigOptions(configSettings)
 				type = "list",
 				list = listOptions,
 				defaultIndex = 1,
-				tooltip = function() return "^x88FFFF" .. quest.Info .. "^7\n" .. T("One of the following:") .. "\n" .. table.concat(quest.Options, "\n") end,
+				tooltip = function()
+					local options = { }
+					for _, option in ipairs(quest.Options) do
+						table.insert(options, TranslateStatLines(option))
+					end
+					return "^x88FFFF" .. DisplayQuestText("name", quest.Info) .. "^7\n" .. T("One of the following:") .. "\n" .. table.concat(options, "\n")
+				end,
 				apply = function(val, modList, enemyModList)
 				if val == "None" then
 					return

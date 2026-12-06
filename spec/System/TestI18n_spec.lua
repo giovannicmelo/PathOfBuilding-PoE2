@@ -127,6 +127,12 @@ describe("I18n", function()
 			assert.are.equals("+# de vida maxima", StripAccents(TranslateStatLine("+# to maximum Life")))
 			assert.are.equals("+# de vida maxima/+# de vida maxima", StripAccents(DisplayModLabel("+# to maximum Life/+# to maximum Life")))
 			assert.are.equals("do Bruto", DisplayAffixName("of the Brute"))
+			-- quest rewards of the config tab; stat lines keep their line breaks and indents
+			assert.are.equals("Ato 2", DisplayQuestText("act", "Act 2"))
+			assert.are.equals("Not a quest", DisplayQuestText("name", "Not a quest"))
+			local lines = TranslateStatLines("+5 to Strength\n\t+1 Charm Slot")
+			assert.is_truthy(lines:find("\n\t", 1, true))
+			assert.are_not.equals("+5 to Strength\n\t+1 Charm Slot", lines)
 			assert.are.same({ "Forje sua perseveran\15a na Bigorna da F\5." }, DisplayUniqueFlavour({ "Forge your Perseverance on the Anvil of Faith." }))
 			-- list names of a unique and of a normal item; a magic name keeps its English affixes
 			assert.are.equals("A Bigorna, Couraca Abissal", StripAccents(DisplayItemName({ title = "The Anvil", baseName = "Abyssal Cuirass", name = "The Anvil, Abyssal Cuirass" })))

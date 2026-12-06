@@ -300,6 +300,24 @@ function translateComposedStatLine(line)
 	end
 end
 
+--- Returns a text of the quest rewards ("act", "area" or "name") for display.
+---@param kind string
+---@param text string
+---@return string
+function DisplayQuestText(kind, text)
+	return i18n.strings["Quest "..kind..": "..tostring(text)] or text
+end
+
+--- Returns stat lines separated by line breaks, each one translated, for display.
+---@param text string
+---@return string
+function TranslateStatLines(text)
+	return (tostring(text):gsub("[^\r\n]+", function(line)
+		local indent, rest = line:match("^(%s*)(.-)%s*$")
+		return indent..TranslateStatLine(rest)
+	end))
+end
+
 --- Returns the name of an item base type ("Expert Iron Cuirass") for display.
 ---@param name string
 ---@return string
