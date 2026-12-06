@@ -279,6 +279,10 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		self.buildFlag = true
 	end)
 	self.controls.buildLoadouts = new("DropDownControl", {"LEFT",self.controls.ascendDrop,"RIGHT"}, {8, 0, 190, 20}, {}, function(index, value)
+		-- a loadout shown with a translated label keeps its saved name in `value`
+		if type(value) == "table" then
+			value = value.value
+		end
 		if value == "^7^7"..T("Loadouts:") or value == "^7^7-----" then
 			self.controls.buildLoadouts:SetSel(1)
 			return
@@ -300,7 +304,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		local loadout = self:GetLoadoutByName(value)
 		self:SetActiveLoadout(loadout)
 
-		self.controls.buildLoadouts:SelByValue(value)
+		self.controls.buildLoadouts:SelByValue(value, "value")
 	end)
 
 	if buildName == "~~temp~~" then
@@ -703,7 +707,8 @@ function buildMode:SyncLoadouts()
 			local tree = treeList[#treeList]
 			-- only exact match loadouts
 			if (oneItem or itemList[tree]) and (oneSkill or skillList[tree]) and (oneConfig or configList[tree]) then
-				t_insert(filteredList, tree)
+				local label = (filteredSpecs[id].treeVersion ~= latestTreeVersion and ("["..treeVersions[filteredSpecs[id].treeVersion].display.."] ") or "")..DisplaySetTitle(filteredSpecs[id].title)
+				t_insert(filteredList, label ~= tree and { label = label, value = tree } or tree)
 				t_insert(self.loadoutsList, filteredSpecs[id])
 			end
 		end
@@ -732,6 +737,9 @@ function buildMode:SyncLoadouts()
 		local spec = self.treeTab.specList[self.treeTab.activeSpec]
 		local treeName = spec and spec.title or "Default"
 		for i, loadout in ipairs(filteredList) do
+			if type(loadout) == "table" then
+				loadout = loadout.value
+			end
 			if loadout == treeName then
 				local linkMatch = string.match(treeName, "%{(%w+)%}") or treeName
 				if linkMatch then
@@ -915,7 +923,12 @@ function buildMode:GetLoadoutByName(loadoutName)
 	local oneItem = self.itemsTab and #self.itemsTab.itemSetOrderList == 1
 	local oneConfig = self.configTab and #self.configTab.configSetOrderList == 1
 
-	local specId = findNamedSetId(self.treeTab:GetSpecList(), loadoutName, self.treeListSpecialLinks)
+	-- saved titles, not the translated ones GetSpecList shows
+	local specTitles = { }
+	for _, spec in ipairs(self.treeTab.specList) do
+		t_insert(specTitles, (spec.treeVersion ~= latestTreeVersion and ("["..treeVersions[spec.treeVersion].display.."] ") or "")..(spec.title or "Default"))
+	end
+	local specId = findNamedSetId(specTitles, loadoutName, self.treeListSpecialLinks)
 	local itemId = oneItem and self.itemsTab.itemSetOrderList[1] or findSetId(self.itemsTab.itemSetOrderList, loadoutName, self.itemsTab.itemSets,
 		self.itemListSpecialLinks)
 	local skillId = oneSkill and self.skillsTab.skillSetOrderList[1] or findSetId(self.skillsTab.skillSetOrderList, loadoutName, self.skillsTab.skillSets,

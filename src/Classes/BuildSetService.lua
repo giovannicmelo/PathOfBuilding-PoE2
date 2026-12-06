@@ -40,5 +40,8 @@ function BuildSetServiceClass:SpecNameLookup()
 	for _, specTitle in ipairs(self.buildMode.treeTab:GetSpecList()) do
 		lookup[specTitle] = true
 	end
+	for _, spec in ipairs(self.buildMode.treeTab.specList) do
+		lookup[spec.title or "Default"] = true
+	end
 	return lookup
 end

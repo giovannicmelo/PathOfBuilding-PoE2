@@ -56,7 +56,7 @@ end)
 function BuildSetListClass:RenameLoadout(loadoutName)
 	self:BasicLoadoutPopup({
 		popupTitle = T("Rename Loadout"),
-		defaultName = loadoutName,
+		defaultName = DisplaySetTitle(loadoutName),
 		saveCallback = function(newName)
 			self.buildSetService:RenameLoadout(loadoutName or "Default", newName)
 		end,
@@ -66,7 +66,7 @@ end
 function BuildSetListClass:CopyLoadout(loadoutName)
 	self:BasicLoadoutPopup({
 		popupTitle = T("Copy Loadout"),
-		defaultName = loadoutName,
+		defaultName = DisplaySetTitle(loadoutName),
 		saveCallback = function(newName)
 			self.buildSetService:CopyLoadout(loadoutName or "Default", newName)
 		end,
@@ -88,7 +88,7 @@ function BuildSetListClass:CustomLoadout(build)
 	end
 	local controls = {}
 	local specNameLookup = self.buildSetService:SpecNameLookup()
-	local buildName = build.specId > 0 and self.buildMode.treeTab.specList[build.specId].title or "New Loadout"
+	local buildName = build.specId > 0 and self.buildMode.treeTab.specList[build.specId].title or T("New Loadout")
 	controls.label = new("LabelControl", nil, { 0, 20, 0, 16 }, "^7"..T("Enter name for this loadout:"))
 	controls.edit = new("EditControl", nil, { 0, 40, 350, 20 }, buildName, nil, nil, 100, function(buf)
 		controls.save.enabled = specNameLookup[buf] == nil and buf:match("%S")
@@ -158,7 +158,7 @@ end
 function BuildSetListClass:NewLoadout()
 	self:BasicLoadoutPopup({
 		popupTitle = T("New Loadout"),
-		defaultName = "New Loadout",
+		defaultName = T("New Loadout"),
 		saveCallback = function(newName)
 			self.buildSetService:NewLoadout(newName)
 		end,
@@ -169,7 +169,7 @@ function BuildSetListClass:GetRowValue(column, index, spec)
 	if column == 1 then
 		local used = spec:CountAllocNodes()
 		return (spec.treeVersion ~= latestTreeVersion and ("[" .. treeVersions[spec.treeVersion].display .. "] ") or "")
-			.. (spec.title or "Default")
+			.. DisplaySetTitle(spec.title)
 			..
 			" (" ..
 			DisplayClassName(spec.curAscendClassName ~= "None" and spec.curAscendClassName or spec.curClassName) ..
@@ -186,7 +186,7 @@ end
 
 function BuildSetListClass:DeleteLoadout(index, spec)
 	if #self.list > 1 then
-		main:OpenConfirmPopup(T("Delete Loadout"), T("Are you sure you want to delete '{1}'?", spec.title or "Default"),
+		main:OpenConfirmPopup(T("Delete Loadout"), T("Are you sure you want to delete '{1}'?", DisplaySetTitle(spec.title)),
 			T("Delete"), function()
 				self.buildSetService:DeleteLoadout(index, self.list, spec)
 				self.selIndex = nil

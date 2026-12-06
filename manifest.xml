@@ -106,8 +106,8 @@
 	<File name="Assets/vaalitemicon.png" part="program" sha1="cc035f75af865fc111f9e5b632ab3760248e1ce9" />
 	<File name="Assets/veileditemsymbol.png" part="program" sha1="4a2c99043eece6b53048bed0b4ae179f1c1082ec" />
 	<File name="Classes/BuildListControl.lua" part="program" sha1="948a3c30f88d502051e5e68bd0eefc2a89fa330f" />
-	<File name="Classes/BuildSetListControl.lua" part="program" sha1="1dedb4c2e49b7ad686522dac1c34d151436ab99c" />
-	<File name="Classes/BuildSetService.lua" part="program" sha1="bed58c366cdb2c4b1906629390c2108310f91a17" />
+	<File name="Classes/BuildSetListControl.lua" part="program" sha1="5c230ec77f95ce0a4fd0a22fa85d9a7b26de60d5" />
+	<File name="Classes/BuildSetService.lua" part="program" sha1="15b5a1ad43f48e159cfd3829163d532180804707" />
 	<File name="Classes/ButtonControl.lua" part="program" sha1="697870f9f43eee2c804be087849b46849c83153a" />
 	<File name="Classes/CalcBreakdownControl.lua" part="program" sha1="e52dddce9d8a7ad65981b6d9795911e68a36763e" />
 	<File name="Classes/CalcSectionControl.lua" part="program" sha1="ea07081fb03fc8328a56a536ffa83a7a1ca22c91" />
@@ -1061,7 +1061,7 @@
 	<File name="GameVersions.lua" part="program" sha1="5c28a199dbe6eb2066394ff795befdf6679d7342" />
 	<File name="Launch.lua" part="program" sha1="c5e6afecd3d09c7910e77058fbc5ad9f0084b0c1" />
 	<File name="LaunchServer.lua" part="program" sha1="3c9c4c6f14d18d331e34ac32b4716774cc11ac34" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="f30a259c7cc62c6248cd02722fa7b74fb4f2485d" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="e6698199ef82026353ff4125d6173392e95f2031" />
 	<File name="Locales/pt-BR/StatDescriptions/active_skill_gem_stat_descriptions.lua" part="program" sha1="92661752bf3174ae5f48e0691abed636165109e9" />
 	<File name="Locales/pt-BR/StatDescriptions/gem_stat_descriptions.lua" part="program" sha1="784ad0c4c938406a2ddf5bf86aced817aeba0602" />
 	<File name="Locales/pt-BR/StatDescriptions/meta_gem_stat_descriptions.lua" part="program" sha1="9c7f0ad44b0e409aba2e3064ce8f859617a5720f" />
@@ -1587,7 +1587,7 @@
 	<File name="Locales/pt-BR/StatDescriptions/Specific_Skill_Stat_Descriptions/wyvern_devour.lua" part="program" sha1="a41a681dcbd0bd661801c649f95160c44a299128" />
 	<File name="Locales/pt-BR/StatDescriptions/Specific_Skill_Stat_Descriptions/wyvern_flame_breath.lua" part="program" sha1="40650d76d0294eada55a6bee4e74686ff8df3627" />
 	<File name="Locales/pt-BR/StatDescriptions/stat_descriptions.lua" part="program" sha1="e37f41c19f448f46c2f84f1683836431bbfeb309" />
-	<File name="Modules/Build.lua" part="program" sha1="95ff7dc5b7e5a4f85f26c479da1f5ac5ef3166e7" />
+	<File name="Modules/Build.lua" part="program" sha1="76d468a84d0c30ad4822eed8237da4cbb9f38fae" />
 	<File name="Modules/BuildDisplayStats.lua" part="program" sha1="5dda63f5406054dd01d8e6520f54e9f79001ba93" />
 	<File name="Modules/BuildList.lua" part="program" sha1="0ce2bfb2d1c58f4a38f09df0c52d961a826ab3bf" />
 	<File name="Modules/BuildListHelpers.lua" part="program" sha1="0128b04ed9dc66289cbc5c6a1f64eb2584f069a1" />
