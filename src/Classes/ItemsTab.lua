@@ -3385,7 +3385,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		tooltip:AddLine(fontSizeTitle, rarityCode..DisplayUniqueName(item.title), "FONTIN SC")
 		tooltip:AddLine(fontSizeTitle, rarityCode..DisplayItemBase((item.baseName:gsub(" %(.+%)",""))), "FONTIN SC")
 	else
-		tooltip:AddLine(fontSizeTitle, rarityCode..item.namePrefix..item.baseName:gsub(" %(.+%)","")..item.nameSuffix, "FONTIN SC")
+		tooltip:AddLine(fontSizeTitle, rarityCode..(DisplayMagicName(item) or item.namePrefix..item.baseName:gsub(" %(.+%)","")..item.nameSuffix), "FONTIN SC")
 	end
 	tooltip.runicItem = item.runicItem
 	tooltip:AddSeparator(10)

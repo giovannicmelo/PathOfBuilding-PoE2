@@ -356,8 +356,66 @@ function DisplayItemName(item)
 		return DisplayUniqueName(item.title)..", "..DisplayItemBase((item.baseName:gsub(" %(.+%)", "")))
 	elseif item.baseName and item.name == item.baseName then
 		return DisplayItemBase(item.name)
+	elseif item.baseName and item.rarity == "MAGIC" then
+		return DisplayMagicName(item) or item.name
 	end
 	return item.name
+end
+
+-- Index (1 = masculine, 2 = feminine singular; 3, 4 = plurals) of the form a prefix takes to agree with a base name.
+local function baseAgreement(base)
+	local word = base:match("^%S+") or base
+	if word:match("as$") then
+		return 4
+	elseif word:match("os$") or word:match("ais$") or word:match("es$") then
+		return 3
+	elseif word:match("a$") or word:match("dade$") or word == "Corrente" or word == "Chave" or word == "Tese" or word == "Veste" then
+		return 2
+	end
+	return 1
+end
+
+--- Returns the name of a normal or magic item for display, or nil when the name cannot be translated
+--- (the English affixes are then shown as they are). The game writes the base first and the prefix agrees
+--- with it in gender and number: "Sturdy Iron Cuirass of the Brute" becomes "Peitoral de Ferro Robusto do Bruto".
+---@param item table
+---@return string?
+function DisplayMagicName(item)
+	if i18n.language == "en-US" or not item.baseName then
+		return nil
+	end
+	local base = DisplayItemBase((item.baseName:gsub(" %(.+%)", "")))
+	local prefix = (item.namePrefix or ""):match("^%s*(.-)%s*$")
+	local suffix = (item.nameSuffix or ""):match("^%s*(.-)%s*$")
+	local parts = { base }
+	if prefix ~= "" then
+		local forms = i18n.strings["Affix forms: "..prefix]
+		local word
+		if forms then
+			local index = baseAgreement(base)
+			for form in (forms.."|"):gmatch("(.-)|") do
+				index = index - 1
+				if index == 0 then
+					word = form
+					break
+				end
+			end
+		else
+			word = i18n.strings["Affix: "..prefix]
+		end
+		if not word then
+			return nil
+		end
+		parts[#parts + 1] = word
+	end
+	if suffix ~= "" then
+		local word = i18n.strings["Affix: "..suffix]
+		if not word then
+			return nil
+		end
+		parts[#parts + 1] = word
+	end
+	return table.concat(parts, " ")
 end
 
 --- Returns the item type line with the origin of a unique ("Ezomyte Charm"); in Portuguese the

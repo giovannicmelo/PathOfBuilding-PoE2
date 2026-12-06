@@ -138,6 +138,14 @@ describe("I18n", function()
 			assert.are.equals("A Bigorna, Couraca Abissal", StripAccents(DisplayItemName({ title = "The Anvil", baseName = "Abyssal Cuirass", name = "The Anvil, Abyssal Cuirass" })))
 			assert.are.equals("Couraca Abissal", StripAccents(DisplayItemName({ baseName = "Abyssal Cuirass", name = "Abyssal Cuirass" })))
 			assert.are.equals("Heavy Abyssal Cuirass", DisplayItemName({ baseName = "Abyssal Cuirass", name = "Heavy Abyssal Cuirass" }))
+			-- a magic name is base, prefix (agreeing with the base), suffix; an unknown affix keeps the English name
+			local magic = { rarity = "MAGIC", baseName = "Abyssal Cuirass", name = "Robust Abyssal Cuirass of the Brute", namePrefix = "Robust ", nameSuffix = " of the Brute" }
+			assert.are.equals("Couraca Abissal Robusta do Bruto", StripAccents(DisplayItemName(magic)))
+			assert.are.equals("Couraca Abissal do Bruto", StripAccents(DisplayMagicName({ baseName = "Abyssal Cuirass", namePrefix = "", nameSuffix = " of the Brute" })))
+			assert.is_nil(DisplayMagicName({ baseName = "Abyssal Cuirass", namePrefix = "Nonexistent ", nameSuffix = "" }))
+			i18n.SetLanguage("en-US")
+			assert.is_nil(DisplayMagicName(magic))
+			i18n.SetLanguage("pt-BR")
 			-- the origin follows the type and agrees with it
 			assert.are.equals("Patu\1 Ezomyta", DisplayItemOrigin("Ezomyte", "Patu\1"))
 			assert.are.equals("Ma\15a Kalguurana", DisplayItemOrigin("Kalguuran", "Ma\15a"))

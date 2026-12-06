@@ -138,7 +138,7 @@
 	<File name="Classes/ItemSetListControl.lua" part="program" sha1="39972b5424f6431fae7797bd2b0398bce11866d2" />
 	<File name="Classes/ItemSetService.lua" part="program" sha1="aee19148ff264e1963bd8ee0a947ee9d4e1092ff" />
 	<File name="Classes/ItemSlotControl.lua" part="program" sha1="1172e008d7db9544797e8c0733323761175a73be" />
-	<File name="Classes/ItemsTab.lua" part="program" sha1="36eb73ddf5d636c4d2a2abaa07fec63d524dff5f" />
+	<File name="Classes/ItemsTab.lua" part="program" sha1="9e18af04a33790fc32798c6f9e00921088c67af8" />
 	<File name="Classes/LabelControl.lua" part="program" sha1="b6c56903b054e14c302a5e4e60ed8e91764bc6a0" />
 	<File name="Classes/ListControl.lua" part="program" sha1="ba5079fe6a1a38bc8c1cf758d42a62a4a7209e84" />
 	<File name="Classes/MinionListControl.lua" part="program" sha1="274ee8212646cac14ad3e8ccde172cb5c50478a1" />
@@ -1061,7 +1061,7 @@
 	<File name="GameVersions.lua" part="program" sha1="5c28a199dbe6eb2066394ff795befdf6679d7342" />
 	<File name="Launch.lua" part="program" sha1="c5e6afecd3d09c7910e77058fbc5ad9f0084b0c1" />
 	<File name="LaunchServer.lua" part="program" sha1="3c9c4c6f14d18d331e34ac32b4716774cc11ac34" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="2d251aaf39e2a01cb2b0d4c68b8d4e4012ea4454" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="25bfcc66a6edef1e26a870d149c1ea4c4770151a" />
 	<File name="Locales/pt-BR/StatDescriptions/active_skill_gem_stat_descriptions.lua" part="program" sha1="92661752bf3174ae5f48e0691abed636165109e9" />
 	<File name="Locales/pt-BR/StatDescriptions/gem_stat_descriptions.lua" part="program" sha1="784ad0c4c938406a2ddf5bf86aced817aeba0602" />
 	<File name="Locales/pt-BR/StatDescriptions/meta_gem_stat_descriptions.lua" part="program" sha1="9c7f0ad44b0e409aba2e3064ce8f859617a5720f" />
@@ -1608,7 +1608,7 @@
 	<File name="Modules/ConfigOptions.lua" part="program" sha1="2f9ceedc2a77f9d040c42984ce9b0b3f6a4928b2" />
 	<File name="Modules/Data.lua" part="program" sha1="5c69dbdfde68a994353086cda4d1590ce83b36f8" />
 	<File name="Modules/DataLegionLookUpTableHelper.lua" part="program" sha1="170699925a438275137ba621206800e29f453eb3" />
-	<File name="Modules/I18n.lua" part="program" sha1="8f04e0f79c8b1cf5fc3460f9906f7cb81b589e27" />
+	<File name="Modules/I18n.lua" part="program" sha1="c1f7c7c394d83a8a9d5fcb83d1b2442122f4e7d0" />
 	<File name="Modules/ItemSlotHelper.lua" part="program" sha1="e325374ec97a87acba7eb6051494eeb99e20002f" />
 	<File name="Modules/ItemTools.lua" part="program" sha1="7c03ff9a19316d698a93fdd54f8e8ed3e2fec7d7" />
 	<File name="Modules/Main.lua" part="program" sha1="57ded72f535f8b0d40b6c6cebad4d2e1b15c57e4" />
