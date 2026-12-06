@@ -155,6 +155,14 @@ function DisplaySkillName(name)
 	return out or name
 end
 
+--- Returns the label of a skill stat set ("Normal Strikes", "Buff") for display; a stat set without
+--- its own label is named after its skill.
+---@param label string
+---@return string
+function DisplayStatSetLabel(label)
+	return i18n.strings["Stat set: "..tostring(label)] or DisplaySkillName(label)
+end
+
 --- Returns the description of a gem for its tooltip, from the game client's translation.
 ---@param description string
 ---@return string

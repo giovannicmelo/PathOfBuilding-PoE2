@@ -364,7 +364,7 @@ function CompareEntryClass:RefreshSkillSelectControls(controls, mainGroup, suffi
 		wipeTable(controls.statSet.list)
 		for i, statSet in ipairs(activeEffect.grantedEffect.statSets) do
 			t_insert(controls.statSet.list,
-				{ val = i, label = DisplaySkillName(statSet.label), grantedEffectId = activeEffect.grantedEffect.id })
+				{ val = i, label = DisplayStatSetLabel(statSet.label), grantedEffectId = activeEffect.grantedEffect.id })
 		end
 		controls.statSet.selIndex = activeEffect.srcInstance["statSet" .. suffix] and
 		activeEffect.srcInstance["statSet" .. suffix][activeEffect.grantedEffect.id] or 1
@@ -423,7 +423,7 @@ function CompareEntryClass:RefreshMinionControls(controls, activeSkill, activeEf
 		wipeTable(controls.mainSkillMinionSkillStatSet.list)
 		for _, statSet in ipairs(activeSkill.minion.activeSkillList[controls.mainSkillMinionSkill.selIndex].activeEffect.grantedEffect.statSets) do
 			t_insert(controls.mainSkillMinionSkillStatSet.list,
-				{ label = DisplaySkillName(statSet.label), grantedEffectId = activeEffect.grantedEffect.id })
+				{ label = DisplayStatSetLabel(statSet.label), grantedEffectId = activeEffect.grantedEffect.id })
 		end
 		local minionStatSetIndexLookup = activeEffect.srcInstance["skillMinionSkillStatSetIndexLookup" .. suffix]
 		controls.mainSkillMinionSkillStatSet.selIndex = minionStatSetIndexLookup and

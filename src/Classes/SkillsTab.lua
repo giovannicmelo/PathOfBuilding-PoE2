@@ -921,7 +921,7 @@ function SkillsTabClass:CreateGemSlot(index)
 		local addQualityLines = function(qualityList, grantedEffect)
 			if #qualityList > 0 then
 				if grantedEffect.name == "" then
-					tooltip:AddLine(18, colorCodes.GEM..DisplaySkillName(grantedEffect.statSets[1].label))
+					tooltip:AddLine(18, colorCodes.GEM..DisplayStatSetLabel(grantedEffect.statSets[1].label))
 				else
 					tooltip:AddLine(18, colorCodes.GEM..DisplaySkillName(grantedEffect.name))
 				end

@@ -74,6 +74,10 @@ describe("I18n", function()
 			-- a spectre keeps the monster name
 			assert.are.equals("Espectro: Some Monster", DisplaySkillName("Spectre: Some Monster"))
 			assert.are.equals("Not A Gem", DisplaySkillName("Not A Gem"))
+			-- stat set labels have their own names; one named after its skill falls back to the skill name
+			assert.are.equals("Golpes Normais", DisplayStatSetLabel("Normal Strikes"))
+			assert.are.equals("B\11nus", DisplayStatSetLabel("Buff"))
+			assert.are.equals("Arco Voltaico", DisplayStatSetLabel("Arc"))
 			-- searches typed without accents match the displayed name
 			assert.are.equals("Investida com Escudo", StripAccents(DisplaySkillName("Shield Charge")))
 			assert.are.equals("Nova Glacial", StripAccents(DisplaySkillName("Ice Nova")))

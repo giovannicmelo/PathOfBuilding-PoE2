@@ -211,7 +211,7 @@ local function addStatSetInfo(tooltip, build, gemInstance, grantedEffect, statSe
 	local statSetLevel = statSet.levels[levelRange and gemInstance.level or displayInstance.level] or statSet.levels[1] or { }
 	if not (index == 1 and statSet.label == grantedEffect.name) and statSet.label ~= "" and not noLabel then
 		tooltip:AddSeparator(10)
-		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. DisplaySkillName(statSet.label), "FONTIN SC")
+		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. DisplayStatSetLabel(statSet.label), "FONTIN SC")
 		tooltip:AddSeparator(10)
 	end
 	if statSetLevel.critChance then

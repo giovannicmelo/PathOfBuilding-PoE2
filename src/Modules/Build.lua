@@ -1984,7 +1984,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 			if activeEffect then
 				wipeTable(controls.statSet.list)
 				for i, statSet in ipairs(activeEffect.grantedEffect.statSets) do
-					t_insert(controls.statSet.list, { val = i, label = DisplaySkillName(statSet.label), grantedEffectId = activeEffect.grantedEffect.id })
+					t_insert(controls.statSet.list, { val = i, label = DisplayStatSetLabel(statSet.label), grantedEffectId = activeEffect.grantedEffect.id })
 				end
 				controls.statSet.selIndex = activeEffect.srcInstance["statSet"..suffix] and activeEffect.srcInstance["statSet"..suffix][activeEffect.grantedEffect.id] or 1
 				controls.statSet.enabled = #controls.statSet.list > 1
@@ -2060,7 +2060,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 							controls.mainSkillMinionSkill.enabled = #controls.mainSkillMinionSkill.list > 1
 							wipeTable(controls.mainSkillMinionSkillStatSet.list)
 							for _, statSet in ipairs(activeSkill.minion.activeSkillList[controls.mainSkillMinionSkill.selIndex].activeEffect.grantedEffect.statSets) do
-								t_insert(controls.mainSkillMinionSkillStatSet.list, {label =  DisplaySkillName(statSet.label), grantedEffectId = activeEffect.grantedEffect.id})
+								t_insert(controls.mainSkillMinionSkillStatSet.list, {label =  DisplayStatSetLabel(statSet.label), grantedEffectId = activeEffect.grantedEffect.id})
 							end
 							local minionStatSetIndexLookup = activeEffect.srcInstance["skillMinionSkillStatSetIndexLookup"..suffix]
 							controls.mainSkillMinionSkillStatSet.selIndex = minionStatSetIndexLookup and minionStatSetIndexLookup[activeEffect.grantedEffect.id] and minionStatSetIndexLookup[activeEffect.grantedEffect.id][controls.mainSkillMinionSkill.selIndex] or 1
