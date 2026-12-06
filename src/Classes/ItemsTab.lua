@@ -711,9 +711,9 @@ holding Shift will put it in the second.]])
 		drop.tooltipFunc = function(tooltip, mode, index, value)
 			tooltip:Clear()
 			if value.lines and value.lines[1] ~= "None" then
-				tooltip:AddLine(14, "^7"..value.name)
+				tooltip:AddLine(14, "^7"..DisplayItemBase(value.name))
 				for _, line in ipairs(value.lines) do
-					tooltip:AddLine(14, "^7"..line)
+					tooltip:AddLine(14, "^7"..TranslateStatLine(line))
 				end
 				-- Adding Comparison
 				local compLines = { type = "Rune" }
@@ -817,9 +817,9 @@ holding Shift will put it in the second.]])
 			elseif tooltip:CheckForUpdate(modList) then
 				if value.modId or #modList == 1 then
 					local mod = self.displayItem.affixes[value.modId or modList[1]]
-					tooltip:AddLine(16, "^7"..T("Affix:").." "..mod.affix)
+					tooltip:AddLine(16, "^7"..T("Affix:").." "..DisplayAffixName(mod.affix))
 					for _, line in ipairs(mod) do
-						tooltip:AddLine(14, "^7"..line)
+						tooltip:AddLine(14, "^7"..TranslateStatLine(line))
 					end
 					if mod.level > 1 then
 						tooltip:AddLine(16, T("Level:").." "..mod.level)
@@ -828,17 +828,17 @@ holding Shift will put it in the second.]])
 						tooltip:AddLine(16, T("Tags:").." "..table.concat(mod.modTags, ', '))
 					end
 				else
-					tooltip:AddLine(16, "^7"..#modList.." Tiers")
+					tooltip:AddLine(16, "^7"..T("{1} Tiers", #modList))
 					local minMod = self.displayItem.affixes[modList[1]]
 					local maxMod = self.displayItem.affixes[modList[#modList]]
 					for l, line in ipairs(minMod) do
 						local minLine = line:gsub("%((%d[%d%.]*)%-(%d[%d%.]*)%)", "%1")
 						local maxLine = maxMod[l]:gsub("%((%d[%d%.]*)%-(%d[%d%.]*)%)", "%2")
 						if maxLine == maxMod[l] then
-							tooltip:AddLine(14, maxLine)
+							tooltip:AddLine(14, TranslateStatLine(maxLine))
 						else
 							local start = 1
-							tooltip:AddLine(14, (minLine:gsub("%d[%d%.]*", function(min)
+							tooltip:AddLine(14, TranslateStatLine((minLine:gsub("%d[%d%.]*", function(min)
 								local s, e, max = maxLine:find("(%d[%d%.]*)", start)
 								start = e + 1
 								if min == max then
@@ -846,7 +846,7 @@ holding Shift will put it in the second.]])
 								else
 									return "("..min.."-"..max..")"
 								end
-							end)))
+							end))))
 						end
 					end
 					tooltip:AddLine(16, T("Level: {1} to {2}", minMod.level, maxMod.level))
@@ -948,16 +948,16 @@ holding Shift will put it in the second.]])
 				local modId = modList[index]
 				local mod = self.displayItem.affixes[modId]
 				for _, line in ipairs(mod) do
-					tooltip:AddLine(16, itemLib.applyRange(line, range))
+					tooltip:AddLine(16, TranslateStatLine(itemLib.applyRange(line, range)))
 				end
 				tooltip:AddSeparator(10)
 				if #modList > 1 then
-					tooltip:AddLine(16, "^7"..T("Affix: Tier {1} ({2})", #modList - isValueInArray(modList, modId) + 1, mod.affix))
+					tooltip:AddLine(16, "^7"..T("Affix: Tier {1} ({2})", #modList - isValueInArray(modList, modId) + 1, DisplayAffixName(mod.affix)))
 				else
-					tooltip:AddLine(16, "^7"..T("Affix:").." "..mod.affix)
+					tooltip:AddLine(16, "^7"..T("Affix:").." "..DisplayAffixName(mod.affix))
 				end
 				for _, line in ipairs(mod) do
-					tooltip:AddLine(14, line)
+					tooltip:AddLine(14, TranslateStatLine(line))
 				end
 				if mod.level > 1 then
 					tooltip:AddLine(16, T("Level:").." "..mod.level)
@@ -1980,12 +1980,15 @@ function ItemsTabClass:GetValidRunesForItem(item)
 	local soulCoreTypes = item.socketedSoulCoreTypes
 	for _, rune in ipairs(runeModLines) do
 		if rune.slot == "None" then
-			t_insert(runes, rune)
+			local none = copyTable(rune, true)
+			none.label = T("None")
+			t_insert(runes, none)
 		elseif (rune.slot == baseType or rune.slot == specificType or (rune.type == "SoulCore" and soulCoreTypes[rune.slot])) and (not socketedItemType or rune.type == socketedItemType) then
 			local addedRune = addedRunes[rune.name]
 			if not addedRune then
 				addedRune = copyTable(rune, true)
 				addedRune.lines = { }
+				addedRune.label = TranslateStatLine(rune.label)
 				t_insert(runes, addedRune)
 				addedRunes[rune.name] = addedRune
 			end
@@ -2087,7 +2090,7 @@ function ItemsTabClass:UpdateAffixControl(control, item, type, outputTable, outp
 		return modA.level > modB.level
 	end)
 	control.selIndex = 1
-	control.list = { "None" }
+	control.list = { T("None") }
 	control.outputTable = outputTable
 	control.outputIndex = outputIndex
 	control.slider.shown = false
@@ -2100,13 +2103,19 @@ function ItemsTabClass:UpdateAffixControl(control, item, type, outputTable, outp
 				control.selIndex = i + 1
 			end
 			local modString = table.concat(mod, "/")
-			local label = modString
+			local label = DisplayModLabel(modString)
 			if item.type == "Flask" then
-				label = mod.affix .. "   ^8[" .. modString .. "]"
+				label = DisplayAffixName(mod.affix) .. "   ^8[" .. label .. "]"
 			end
 			-- shorten time-lost jewel affix labels to fit the dropdown
 			if label and item.baseName:find("Time%-Lost") ~= nil then
 				label = label:gsub(" Passive Skills in Radius also grant", ":")
+				for _, size in ipairs({ "Notable", "Small" }) do
+					local translated = i18n.strings["Stat prefix: "..size.." Passive Skills in Radius also grant "]
+					if translated then
+						label = label:gsub(translated:gsub("%p", "%%%0"):gsub("%s+$", ""), ":")
+					end
+				end
 			end
 			control.list[i + 1] = {
 				label = label,
@@ -2136,6 +2145,11 @@ function ItemsTabClass:UpdateAffixControl(control, item, type, outputTable, outp
 			if #lastSeries.modList == 2 then
 				lastSeries.label = lastSeries.label:gsub("%(%-?[%d%.]+%-%-?[%d%.]+%)","#"):gsub("%-?%d+%.?%d*","#")
 				lastSeries.haveRange = true
+			end
+		end
+		for _, series in ipairs(control.list) do
+			if series.label then
+				series.label = DisplayModLabel(series.label)
 			end
 		end
 	end
@@ -2760,7 +2774,7 @@ function ItemsTabClass:CorruptDisplayItem() -- todo implement vaal orb new outco
 				end
 			end
 			if not alreadySelected then
-				t_insert(control.list, { label = table.concat(mod, "/"), mod = mod })
+				t_insert(control.list, { label = DisplayModLabel(table.concat(mod, "/")), mod = mod })
 			end
 		end
 		control:SelByValue(selfMod, "mod")
@@ -3062,7 +3076,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 			for _, mod in pairs(self.displayItem.affixes) do
 				if sourceId:lower() == mod.type:lower() and self.displayItem:GetModSpawnWeight(mod) > 0 then
 					t_insert(modList, {
-						label = mod.affix .. "   ^8[" .. table.concat(mod, "/") .. "]",
+						label = DisplayAffixName(mod.affix) .. "   ^8[" .. DisplayModLabel(table.concat(mod, "/")) .. "]",
 						mod = mod,
 						type = "custom",
 					})
@@ -3090,7 +3104,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 					local mod = self.displayItem.affixes[modId] or data.itemMods.Exclusive[modId]
 					if mod then -- passive_hash mods don't get described
 						t_insert(modList, {
-							label = essence.name .. "   " .. "^8[" .. table.concat(mod, "/") .. "]" .. " (" .. T(mod.type or "Suffix") .. ")",
+							label = DisplayItemBase(essence.name) .. "   " .. "^8[" .. DisplayModLabel(table.concat(mod, "/")) .. "]" .. " (" .. T(mod.type or "Suffix") .. ")",
 							mod = mod,
 							type = "custom",
 							essence = essence,
@@ -3121,7 +3135,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 							local mod = data.itemMods.Jewel[modId]
 							if mod then
 								t_insert(modList, {
-									label = string.format("%s ^8[%s] (%s)", emotion.name, table.concat(mod, "/"),
+									label = string.format("%s ^8[%s] (%s)", DisplayItemBase(emotion.name), DisplayModLabel(table.concat(mod, "/")),
 										T(mod.type or "")),
 									mod = mod,
 									type = "custom",
@@ -3150,7 +3164,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 			for _, mod in pairs(self.displayItem.affixes) do -- Normal mods for the item can be desecrated as well.
 				if (mod.type == "Prefix" or mod.type == "Suffix") and self.displayItem:GetModSpawnWeight(mod) > 0 then
 					t_insert(modList, {
-						label = mod.affix .. "   ^8[" .. table.concat(mod, "/") .. "]",
+						label = DisplayAffixName(mod.affix) .. "   ^8[" .. DisplayModLabel(table.concat(mod, "/")) .. "]",
 						mod = mod,
 						type = "desecrated",
 					})
@@ -3159,7 +3173,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 			for _, mod in pairs(self.build.data.itemMods.Desecrated) do
 				if isDesecratedMod(mod) and self.displayItem:GetModSpawnWeight(mod) > 0 then
 					t_insert(modList, {
-						label = mod.affix .. "   " .. "^8[" .. table.concat(mod, "/") .. "]" .. " (" .. T(mod.type or "Suffix") .. ") (" .. T("Desecrated") .. ")",
+						label = DisplayAffixName(mod.affix) .. "   " .. "^8[" .. DisplayModLabel(table.concat(mod, "/")) .. "]" .. " (" .. T(mod.type or "Suffix") .. ") (" .. T("Desecrated") .. ")",
 						mod = mod,
 						type = "desecrated",
 						desecratedSpecific = true,

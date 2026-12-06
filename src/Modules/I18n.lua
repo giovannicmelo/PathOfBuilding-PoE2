@@ -214,9 +214,14 @@ function TranslateStatLine(line)
 		return line
 	end
 	-- a range "(10-20)" of an item mod counts as one value
+	-- a "#" (an affix list entry shows a range of tiers as one) stands for a value too
 	local values, parts, pos = { }, { }, 1
 	while true do
 		local first, last, whole, fraction = line:find("(%d+)(%.?%d*)", pos)
+		local hash = line:find("#", pos, true)
+		if hash and (not first or hash < first) then
+			first, last, whole, fraction = hash, hash, "#", ""
+		end
 		if not first then
 			break
 		end
@@ -241,6 +246,27 @@ function TranslateStatLine(line)
 	return (out:gsub("{(%d+)}", function(index)
 		return values[tonumber(index)]
 	end))
+end
+
+--- Returns an affix list entry ("+# to maximum Life/#% increased Armour") for display, translating each line.
+---@param label string
+---@return string
+function DisplayModLabel(label)
+	if i18n.language == "en-US" then
+		return label
+	end
+	local out = { }
+	for line in (label.."/"):gmatch("(.-)/") do
+		out[#out + 1] = TranslateStatLine(line)
+	end
+	return table.concat(out, "/")
+end
+
+--- Returns the name of an affix ("of the Brute") for display.
+---@param name string
+---@return string
+function DisplayAffixName(name)
+	return i18n.strings["Affix: "..tostring(name)] or name
 end
 
 -- Lines the game composes from a prefix and another stat line ("Bonded: +10 to Armour",

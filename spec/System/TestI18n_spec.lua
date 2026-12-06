@@ -123,6 +123,10 @@ describe("I18n", function()
 			assert.are.equals("Vinculado: +37 de vida maxima", StripAccents(TranslateStatLine("Bonded: +37 to maximum Life")))
 			assert.are.equals("Concede a Habilidade: Nivel 5 Arco Voltaico", StripAccents(TranslateStatLine("Grants Skill: Level 5 Arc")))
 			assert.are.equals("Bonded: not a stat", TranslateStatLine("Bonded: not a stat"))
+			-- an affix list entry shows a tier range as "#"; its lines are joined by "/"
+			assert.are.equals("+# de vida maxima", StripAccents(TranslateStatLine("+# to maximum Life")))
+			assert.are.equals("+# de vida maxima/+# de vida maxima", StripAccents(DisplayModLabel("+# to maximum Life/+# to maximum Life")))
+			assert.are.equals("do Bruto", DisplayAffixName("of the Brute"))
 			assert.are.same({ "Forje sua perseveran\15a na Bigorna da F\5." }, DisplayUniqueFlavour({ "Forge your Perseverance on the Anvil of Faith." }))
 			-- list names of a unique and of a normal item; a magic name keeps its English affixes
 			assert.are.equals("A Bigorna, Couraca Abissal", StripAccents(DisplayItemName({ title = "The Anvil", baseName = "Abyssal Cuirass", name = "The Anvil, Abyssal Cuirass" })))
