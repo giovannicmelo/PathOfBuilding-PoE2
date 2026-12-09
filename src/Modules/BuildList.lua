@@ -105,7 +105,7 @@ function listMode:Init(selBuildName, subPath)
 		main.filterBuildList = buf
 		self:FilterBuildList()
 	end, nil, nil, true)
-	self.controls.searchText:SetPlaceholder("(e.g. class:invoker myfilename)")
+	self.controls.searchText:SetPlaceholder(T("(e.g. class:invoker myfilename)"))
 	self.controls.searchText.width = buildListWidth
 	self.controls.searchText.x = buildListOffset
 

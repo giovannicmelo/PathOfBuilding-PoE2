@@ -837,8 +837,8 @@ function ConfigTabClass:ConfigTab(build)
 								-- we restore the previous state if the user
 								-- hasn't actually clicked
 								self.build.buildFlag = buildFlag
-								local prefix = (varData.type == "check") and "^7Toggling this" or "^7Selecting this"
-								self.build:AddStatComparesToTooltip(tooltip, self.calcBase, outputCache[key], prefix .. " option will give you:")
+								local header = (varData.type == "check") and T("Toggling this option will give you:") or T("Selecting this option will give you:")
+								self.build:AddStatComparesToTooltip(tooltip, self.calcBase, outputCache[key], "^7"..header)
 								-- clear tooltip if it only has our separator
 								if #tooltip.lines == 1 then
 									tooltip:Clear()

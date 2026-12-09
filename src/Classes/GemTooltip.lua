@@ -398,7 +398,7 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 		tooltip:AddSeparator(10)
 		tooltip:AddLine(14, colorCodes.TIP .. T("Shift + Right-Click to add a build note (PoE2 .build export)"))
 		if gemInstance.note and gemInstance.note ~= "" then
-			tooltip:AddBuildPlannerNote(14, gemInstance.note, "^7Note: ")
+			tooltip:AddBuildPlannerNote(14, gemInstance.note, "^7"..T("Note:").." ")
 		end
 	end
 end

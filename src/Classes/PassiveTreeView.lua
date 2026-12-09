@@ -2144,7 +2144,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		tooltip:AddSeparator(10)
 		tooltip:AddLine(14, colorCodes.TIP..T("Shift + Right-Click to add a build note (PoE2 .build export)"))
 		if existing and existing ~= "" then
-			tooltip:AddBuildPlannerNote(14, existing, "^7Note: ")
+			tooltip:AddBuildPlannerNote(14, existing, "^7"..T("Note:").." ")
 		end
 	end
 end

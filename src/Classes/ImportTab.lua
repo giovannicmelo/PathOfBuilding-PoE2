@@ -360,8 +360,8 @@ function ImportTabClass:ImportTab(build)
 		self.controls.poe2ExportPath:SetText(BuildExportPoE2.BuildPath(buildName, spec and spec.treeVersion, self.controls.poe2ExportPath.buf))
 	end
 	self.controls.sectionPoE2Export = new("SectionControl"):SectionControl({ "TOPLEFT", self.controls.sectionBuild, "BOTTOMLEFT", true }, { 0, 18, 650, 330 }, T("Export to in-game build planner"))
-	self.controls.poe2ExportDesc = new("LabelControl"):LabelControl({"TOPLEFT",self.controls.sectionPoE2Export,"TOPLEFT"}, {6, 14, 0, 16}, "^7Save this build as a .build file the in-game build planner can load.")
-	self.controls.poe2ExportDesc2 = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.poe2ExportDesc, "BOTTOMLEFT" }, { 0, 2, 0, 14 }, "^8Each file holds one passive tree, one skill set and one item set.")
+	self.controls.poe2ExportDesc = new("LabelControl"):LabelControl({"TOPLEFT",self.controls.sectionPoE2Export,"TOPLEFT"}, {6, 14, 0, 16}, "^7"..T("Save this build as a .build file the in-game build planner can load."))
+	self.controls.poe2ExportDesc2 = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.poe2ExportDesc, "BOTTOMLEFT" }, { 0, 2, 0, 14 }, "^8"..T("Each file holds one passive tree, one skill set and one item set."))
 
 	self.controls.buildPlannerBuildName = new("EditControl"):EditControl({ "TOPLEFT", self.controls.poe2ExportDesc2, "BOTTOMLEFT" }, { 0, 8, 200, 20 }, nil, T("Build name"), nil, nil, function()
 		updateBuildPlannerPath()
@@ -375,22 +375,22 @@ function ImportTabClass:ImportTab(build)
 	self.controls.buildPlannerSpec = new("DropDownControl"):DropDownControl({ "TOPLEFT", self.controls.buildPlannerTreeLabel, "BOTTOMLEFT" }, { 0, 2, 180, 20 }, {}, function(index, value)
 		self.exportSpecIndex = value.key
 		updateBuildPlannerPath()
-	end, "^7Which passive tree to export")
+	end, "^7"..T("Which passive tree to export"))
 	self.controls.buildPlannerSkillSet = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.buildPlannerSpec, "RIGHT" }, { 8, 0, 180, 20 }, {}, function(index, value)
 		self.exportSkillSetId = value.key
-	end, "^7Which skill set to export")
+	end, "^7"..T("Which skill set to export"))
 	self.controls.buildPlannerItemSet = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.buildPlannerSkillSet, "RIGHT" }, { 8, 0, 180, 20 }, {}, function(index, value)
 		self.exportItemSetId = value.key
-	end, "^7Which item set to export")
+	end, "^7"..T("Which item set to export"))
 	self.controls.buildPlannerUseGeneratedItemText = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", self.controls.buildPlannerSpec, "BOTTOMLEFT" }, { 0, 2, 18 }, T("Generated text for empty item notes"), function()
 		self.build.modFlag = true
-	end, "^7For items without a note, generate a note that contains the current mods, item name and item base", true)
+	end, "^7"..T("For items without a note, generate a note that contains the current mods, item name and item base"), true)
 	self.controls.buildPlannerUseGeneratedItemText.labelRight = true
 	self:RefreshBuildPlannerSets()
 
 	self.controls.buildPlannerDescLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.buildPlannerSpec, "BOTTOMLEFT" }, { 0, 28, 0, 16 }, "^7"..T("Description:"))
 	self.controls.buildPlannerDescription = new("EditControl"):EditControl({"TOPLEFT",self.controls.buildPlannerDescLabel,"BOTTOMLEFT"}, {0, 8, 560, 64}, "", nil, "^%C\t\n", nil, nil, 16)
-	self.controls.poe2ExportPath = new("EditControl"):EditControl({ "TOPLEFT", self.controls.buildPlannerDescription, "BOTTOMLEFT" }, { 0, 8, 560, 20 }, BuildExportPoE2.BuildPath(self.controls.buildPlannerBuildName.placeholder), "Path", nil, 260)
+	self.controls.poe2ExportPath = new("EditControl"):EditControl({ "TOPLEFT", self.controls.buildPlannerDescription, "BOTTOMLEFT" }, { 0, 8, 560, 20 }, BuildExportPoE2.BuildPath(self.controls.buildPlannerBuildName.placeholder), T("Path"), nil, 260)
 	updateBuildPlannerPath()
 	self.controls.poe2ExportPath.shown = function() return self.controls.poe2ExportShowPath.state end
 	self.controls.poe2ExportPathDisplay = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.buildPlannerDescription, "BOTTOMLEFT" }, { 0, 10, 0, 16 }, function()
@@ -405,7 +405,7 @@ function ImportTabClass:ImportTab(build)
 		local directory = path:match("^(.*[/\\])") or "."
 		local err = OpenURL(directory)
 		if err then
-			main:OpenMessagePopup("Error", T("Couldn't open the folder:").."\n" .. displayPath(directory) .. "\n\n" .. err)
+			main:OpenMessagePopup(T("Error"), T("Couldn't open the folder:").."\n" .. displayPath(directory) .. "\n\n" .. err)
 		end
 	end)
 	self.controls.poe2ExportOpenFolder.tooltipText = "^7"..T("Open the BuildPlanner export folder.")
@@ -419,7 +419,7 @@ function ImportTabClass:ImportTab(build)
 				itemSetId = self.exportItemSetId,
 			})
 			if not ok then
-				main:OpenMessagePopup("Error", T("Couldn't save the build file to:").."\n" .. displayPath(path) .. "\n\n" .. err .. "\n"..T("Make sure the save folder exists and is writable."))
+				main:OpenMessagePopup(T("Error"), T("Couldn't save the build file to:").."\n" .. displayPath(path) .. "\n\n" .. err .. "\n"..T("Make sure the save folder exists and is writable."))
 			else
 				main:OpenMessagePopup(T("Success"), T("Build file exported successfully to:\n{1}", displayPath(path)))
 			end
@@ -498,14 +498,14 @@ function ImportTabClass:RefreshBuildPlannerSets()
 	-- these shouldn't really ever be empty as even a fresh build will have default sets active
 	local treeList = {}
 	for index, spec in ipairs(build.treeTab.specList) do
-		t_insert(treeList, { label = spec.title or "Default", key = index })
+		t_insert(treeList, { label = DisplaySetTitle(spec.title), key = index })
 	end
 
 	local skillList = {}
 	for _, setId in ipairs(build.skillsTab.skillSetOrderList) do
 		local skillSet = build.skillsTab.skillSets[setId]
 		if skillSet then
-			t_insert(skillList, { label = skillSet.title or "Default", key = setId })
+			t_insert(skillList, { label = DisplaySetTitle(skillSet.title), key = setId })
 		end
 	end
 
@@ -513,7 +513,7 @@ function ImportTabClass:RefreshBuildPlannerSets()
 	for _, setId in ipairs(build.itemsTab.itemSetOrderList) do
 		local itemSet = build.itemsTab.itemSets[setId]
 		if itemSet then
-			t_insert(itemList, { label = itemSet.title or "Default", key = setId })
+			t_insert(itemList, { label = DisplaySetTitle(itemSet.title), key = setId })
 		end
 	end
 

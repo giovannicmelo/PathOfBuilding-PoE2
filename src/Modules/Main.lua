@@ -1816,7 +1816,7 @@ function main:OpenNoteEditPopup(title, initial, onSave, generatedText)
 	for index, code in ipairs(noteColorCodes) do
 		local col = (index - 1) % markupButtonsPerRow
 		local row = m_floor((index - 1) / markupButtonsPerRow)
-		controls["color" .. code] = new("ButtonControl"):ButtonControl(nil, { -250 + col * 100, 132 + row * 20, 96, 18 }, colorCodes[code] .. code, function()
+		controls["color" .. code] = new("ButtonControl"):ButtonControl(nil, { -250 + col * 100, 132 + row * 20, 96, 18 }, colorCodes[code] .. T(code:sub(1, 1) .. code:sub(2):lower()), function()
 			return insertMarkup(colorCodeToMarkupColour(colorCodes[code]))
 		end)
 		controls["color" .. code].tooltipText = hoverText
@@ -1836,7 +1836,7 @@ function main:OpenNoteEditPopup(title, initial, onSave, generatedText)
 		controls.save.enabled = true
 	end, 16)
 	local buttonY = editY + 250
-	controls.save = new("ButtonControl"):ButtonControl(nil, { -45, buttonY, 80, 20 }, "Save", function()
+	controls.save = new("ButtonControl"):ButtonControl(nil, { -45, buttonY, 80, 20 }, T("Save"), function()
 		local buf = controls.edit.buf
 		if buf == "" then buf = nil end
 		onSave(buf)
@@ -1851,7 +1851,7 @@ function main:OpenNoteEditPopup(title, initial, onSave, generatedText)
 		end
 	end
 	controls.save.forceTooltip = true
-	controls.cancel = new("ButtonControl"):ButtonControl(nil, { 45, buttonY, 80, 20 }, "Cancel", function()
+	controls.cancel = new("ButtonControl"):ButtonControl(nil, { 45, buttonY, 80, 20 }, T("Cancel"), function()
 		main:ClosePopup()
 	end)
 	self:OpenPopup(624, buttonY + 40, title or T("Edit Note"), controls, "save", "edit", "cancel")

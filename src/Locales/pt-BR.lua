@@ -51,7 +51,7 @@ return {
 	["Overrides the default hex colour for highlighting nodes in passive tree search. \nExpected format is 0x000000. The default value is {1}\nIf updating while inside a build, please re-load the build after saving."] = "Substitui a cor hex padrão dos nós destacados na busca da árvore. \nFormato esperado: 0x000000. O valor padrão é {1}\nSe alterar com uma build aberta, recarregue a build depois de salvar.",
 	["Opt-in to weekly beta test builds:"] = "Receber versões beta semanais:",
 	["Show search circles at viewport edge"] = "Círculos de busca na borda da tela",
-	["Styled Tooltips with Flavour Text:"] = "Tooltips estilizadas com texto de ambientação:",
+	["Styled Tooltips with Flavour Text:"] = "Tooltips com texto de ambientação:",
 	["If updating while inside a build, please re-load the build after saving."] = "Se alterar com uma build aberta, recarregue a build depois de salvar.",
 	["Show Animations:"] = "Mostrar animações:",
 	["Show all item affixes sliders:"] = "Mostrar todos os sliders de afixos:",
@@ -22271,4 +22271,14 @@ return {
 
 	-- release 0.24.0 (config)
 	["Leylines:"] = "Fluxos Energéticos:",
+
+	-- release 0.24.0 (conferência na tela)
+	["Path"] = "Caminho",
+	["Positive"] = "Positivo",
+	["Negative"] = "Negativo",
+	["Warning"] = "Aviso",
+	["Tip"] = "Dica",
+	["Currency"] = "Moeda",
+	["Note:"] = "Nota:",
+	["(e.g. class:invoker myfilename)"] = "(ex.: class:invoker nomedoarquivo)",
 }

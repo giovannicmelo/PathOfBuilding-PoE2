@@ -207,8 +207,8 @@ function SkillsTabClass:SkillsTab(build)
 			elseif self.displayGroup and self:IsSocketGroupWeaponSetLocked(self.displayGroup) then
 				tooltip:Clear()
 				tooltip:AddLine(16, self.displayGroup.source == "Default Attack"
-					and "Default attack skills can only be used in the weapon set that grants them."
-					or "Skills granted by items in weapon slots can only be used in that item's weapon set.")
+					and T("Default attack skills can only be used in the weapon set that grants them.")
+					or T("Skills granted by items in weapon slots can only be used in that item's weapon set."))
 			elseif self.displayGroup and not self:IsSocketGroupWeaponSetValid(self.displayGroup, set) then
 				tooltip:Clear()
 				tooltip:AddLine(16, colorCodes.NEGATIVE .. T("This skill cannot be used with the weapons equipped in Set {1}.", set))

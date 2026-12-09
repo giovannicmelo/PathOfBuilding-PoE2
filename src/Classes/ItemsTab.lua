@@ -309,7 +309,7 @@ function ItemsTabClass:ItemsTab(build)
 					end
 					local calcFunc, outputBase = self.build.calcsTab:GetMiscCalculator()
 					outputCache[rune] = outputCache[rune] or calcFunc({ repSlotName = slotName, repRune = rune })
-					self.build:AddStatComparesToTooltip(tooltip, outputBase, outputCache[rune], "\n^7Adding this mod will give: ")
+					self.build:AddStatComparesToTooltip(tooltip, outputBase, outputCache[rune], "\n^7"..T("Adding this mod will give: "))
 				end
 			end
 		end
@@ -4019,7 +4019,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 				and self.build.calcsTab and self.build.calcsTab.mainEnv and self.build.calcsTab.mainEnv.modDB then
 				local upgradePct = self.build.calcsTab.mainEnv.modDB:Sum("INC", nil, "NonUniqueTimeLostJewelRadius")
 				if upgradePct > 0 then
-					radiusLine = radiusLine .. " ^x7F7F7F(+"..upgradePct.."% from tree)"
+					radiusLine = radiusLine .. " ^x7F7F7F"..T("(+{1}% from tree)", upgradePct)
 				end
 			end
 			tooltip:AddLine(fontSizeBig, radiusLine, "FONTIN SC")
