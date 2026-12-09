@@ -9,15 +9,18 @@ local t_remove = table.remove
 local s_format = string.format
 local m_max = math.max
 
-local MinionListClass = newClass("MinionListControl", "ListControl", function(self, anchor, rect, data, list, dest, label, showCompanionStats)
-	self.ListControl(anchor, rect, 16, "VERTICAL", not dest, list)
+---@class MinionListControl: ListControl
+local MinionListClass = newClass("MinionListControl", "ListControl")
+
+function MinionListClass:MinionListControl(anchor, rect, data, list, dest, label, showCompanionStats)
+	self:ListControl(anchor, rect, 16, "VERTICAL", not dest, list)
 	self.data = data
 	self.dest = dest
 	self.showCompanionStats = showCompanionStats
 	if dest then
 		self.dragTargetList = { dest }
 		self.label = label or "^7"..T("Available Spectres:")
-		self.controls.add = new("ButtonControl", {"BOTTOMRIGHT",self,"TOPRIGHT"}, {0, -2, 70, 18}, T("Add"), function()
+		self.controls.add = new("ButtonControl"):ButtonControl({ "BOTTOMRIGHT", self, "TOPRIGHT" }, { 0, -2, 70, 18}, T("Add"), function()
 			self:AddSel()
 		end)
 		self.controls.add.enabled = function()
@@ -25,14 +28,15 @@ local MinionListClass = newClass("MinionListControl", "ListControl", function(se
 		end
 	else
 		self.label = label or "^7"..T("Spectres in Build:")
-		self.controls.delete = new("ButtonControl", {"BOTTOMRIGHT",self,"TOPRIGHT"}, {0, -2, 60, 18}, T("Remove"), function()
+		self.controls.delete = new("ButtonControl"):ButtonControl({ "BOTTOMRIGHT", self, "TOPRIGHT" }, { 0, -2, 60, 18 }, T("Remove"), function()
 			self:OnSelDelete(self.selIndex, self.selValue)
 		end)
 		self.controls.delete.enabled = function()
 			return self.selValue ~= nil
 		end
 	end
-end)
+	return self
+end
 
 function MinionListClass:AddSel()
 	if self.dest and not isValueInArray(self.dest.list, self.selValue) then
@@ -133,11 +137,15 @@ function MinionListClass:OnSelDelete(index, minionId)
 	end
 end
 
-local SpawnListClass = newClass("SpawnListControl", "ListControl", function(self, anchor, rect, data, list, label)
-	self.ListControl(anchor, rect, 16, "VERTICAL", false)
+---@class SpawnListControl: ListControl
+local SpawnListClass = newClass("SpawnListControl", "ListControl")
+
+function SpawnListClass:SpawnListControl(anchor, rect, data, list, label)
+	self:ListControl(anchor, rect, 16, "VERTICAL", false)
 	self.data = data
 	self.label = label or "^7"..T("Available Items:")
-end)
+	return self
+end
 
 function SpawnListClass:GetRowValue(column, index, spawnLocation)
 		return spawnLocation
@@ -157,7 +165,7 @@ function SpawnListClass:AddValueTooltip(tooltip, index, value)
 				tooltip:AddLine(14, colorCodes.CURRENCY .. '"' .. foundArea.description .. '"')
 			end
 			if foundArea.bossVarieties and #foundArea.bossVarieties > 0 then
-				tooltip:AddLine(14, colorCodes.UNIQUE..T("Bosses:").." ^7" .. table.concat(foundArea.bossVarieties, ", "))
+				tooltip:AddLine(14, colorCodes.UNIQUE.. T("Bosses:").." ^7" .. table.concat(foundArea.bossVarieties, ", "))
 			end
 			tooltip:AddLine(14, "^7"..T("Area Level: {1}", foundArea.level))
 			local biomeNameMap = {
