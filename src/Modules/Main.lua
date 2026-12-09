@@ -1373,7 +1373,8 @@ function main:SetManifestBranch(branchName)
 	if localManXML and localManXML[1].elem == "PoBVersion" then
 		for _, node in ipairs(localManXML[1]) do
 			if type(node) == "table" then
-				if node.elem == "Version" then
+				-- only the upstream channels are switched; a fork channel (e.g. i18n/pt-br-release) keeps its own branch
+				if node.elem == "Version" and (node.attrib.branch == "master" or node.attrib.branch == "beta") then
 					node.attrib.branch = branchName
 				end
 			end

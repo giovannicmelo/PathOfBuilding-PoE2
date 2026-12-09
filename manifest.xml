@@ -1621,7 +1621,7 @@
 	<File name="Modules/I18n.lua" part="program" sha1="fcdc83084a301dc9329b3dff7bc4bdbf132a5bea" />
 	<File name="Modules/ItemSlotHelper.lua" part="program" sha1="72d614f0cdaf15826d86d1096e8121f182142074" />
 	<File name="Modules/ItemTools.lua" part="program" sha1="bbc522c99656d173012ee5d38023f0dcbdaef518" />
-	<File name="Modules/Main.lua" part="program" sha1="78a9eef52d54c4f980d7c4ddc0fcdb4116002010" />
+	<File name="Modules/Main.lua" part="program" sha1="b9a1f5d7b95e97709809bf541f92f1f8d230e257" />
 	<File name="Modules/ModParser.lua" part="program" sha1="c5f95460d550e5fca8b83151df12506bd89f5dae" />
 	<File name="Modules/ModTools.lua" part="program" sha1="792ec7e1870495f9c13e157a974fa750a20569b0" />
 	<File name="Modules/StatDescriber.lua" part="program" sha1="85d7ff4648f418670f4faedc37b86948de3c1146" />
