@@ -240,7 +240,12 @@ function main:Init()
 		return not launch.devMode and (not launch.updateAvailable or launch.updateAvailable == "none")
 	end
 	self.controls.checkUpdate.label = function()
-		return launch.updateCheckRunning and launch.updateProgress or T("Check for Update")
+		if not launch.updateCheckRunning then
+			return T("Check for Update")
+		end
+		-- the update scripts report in English and run without T(), so translate on display
+		local done, total = launch.updateProgress:match("^Downloading (%d+)/(%d+)$")
+		return done and T("Downloading {1}/{2}", done, total) or T(launch.updateProgress)
 	end
 	self.controls.checkUpdate.enabled = function()
 		return not launch.updateCheckRunning

@@ -1068,7 +1068,7 @@
 	<File name="GameVersions.lua" part="program" sha1="50de0725c3137a0618111276ac3d9d1bb9d47964" />
 	<File name="Launch.lua" part="program" sha1="4699d67b5a84ebd9d6526afb35d046a68b69de66" />
 	<File name="LaunchServer.lua" part="program" sha1="bd098fdbdef8765435c35c3aceff2fcf12bd6051" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="ebc7caa0c8b35b34a7784f75ab2c784fa3b7495c" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="b5cac9a7e1414b579e4c35ce022f0c25058af433" />
 	<File name="Locales/pt-BR/StatDescriptions/active_skill_gem_stat_descriptions.lua" part="program" sha1="92661752bf3174ae5f48e0691abed636165109e9" />
 	<File name="Locales/pt-BR/StatDescriptions/gem_stat_descriptions.lua" part="program" sha1="784ad0c4c938406a2ddf5bf86aced817aeba0602" />
 	<File name="Locales/pt-BR/StatDescriptions/meta_gem_stat_descriptions.lua" part="program" sha1="9c7f0ad44b0e409aba2e3064ce8f859617a5720f" />
@@ -1621,7 +1621,7 @@
 	<File name="Modules/I18n.lua" part="program" sha1="fcdc83084a301dc9329b3dff7bc4bdbf132a5bea" />
 	<File name="Modules/ItemSlotHelper.lua" part="program" sha1="72d614f0cdaf15826d86d1096e8121f182142074" />
 	<File name="Modules/ItemTools.lua" part="program" sha1="bbc522c99656d173012ee5d38023f0dcbdaef518" />
-	<File name="Modules/Main.lua" part="program" sha1="722394567394de447d0a6f3df3e5a3ed206955aa" />
+	<File name="Modules/Main.lua" part="program" sha1="78a9eef52d54c4f980d7c4ddc0fcdb4116002010" />
 	<File name="Modules/ModParser.lua" part="program" sha1="c5f95460d550e5fca8b83151df12506bd89f5dae" />
 	<File name="Modules/ModTools.lua" part="program" sha1="792ec7e1870495f9c13e157a974fa750a20569b0" />
 	<File name="Modules/StatDescriber.lua" part="program" sha1="85d7ff4648f418670f4faedc37b86948de3c1146" />

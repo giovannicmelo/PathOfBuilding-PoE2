@@ -22281,4 +22281,8 @@ return {
 	["Currency"] = "Moeda",
 	["Note:"] = "Nota:",
 	["(e.g. class:invoker myfilename)"] = "(ex.: class:invoker nomedoarquivo)",
+
+	-- status do botão de atualização
+	["Checking..."] = "Verificando...",
+	["Downloading {1}/{2}"] = "Baixando {1}/{2}",
 }
