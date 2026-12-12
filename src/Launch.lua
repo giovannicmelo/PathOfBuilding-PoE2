@@ -128,7 +128,7 @@ function launch:OnFrame()
 		SetDrawColor(0, 0, 0, 0.75)
 		DrawImage(nil, 0, 0, screenW, screenH)
 		SetDrawColor(1, 1, 1)
-		DrawString(0, screenH/2, "CENTER", 24, "FIXED", self.doRestart)
+		DrawString(0, screenH/2, "CENTER", 24, "FIXED", T and T(self.doRestart) or self.doRestart)
 		Restart()
 	end
 	if not self.devMode and (GetTime() - self.lastUpdateCheck) > 1000*60*60*12 then

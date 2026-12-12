@@ -22451,4 +22451,8 @@ return {
 	["= 0% ^8(Effective chance to trigger)"] = "= 0% ^8(chance efetiva de acionar)",
 	["/ %.2f ^8(Estimated impact of cooldown alignment and trigger chance)"] = "/ %.2f ^8(impacto estimado do alinhamento de recarga e da chance de acionar)",
 	["= %.2f%% ^8(Effective chance to trigger)"] = "= %.2f%% ^8(chance efetiva de acionar)",
+
+	-- launch overlay
+	["Updating..."] = "Atualizando...",
+	["Restarting..."] = "Reiniciando...",
 }
