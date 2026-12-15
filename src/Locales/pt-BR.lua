@@ -25818,4 +25818,10 @@ return {
 	["Soul Link"] = "Elo de Alma",
 	["Allies in Presence"] = "Aliados na Presença",
 	["% uptime"] = "% ativo",
+
+	-- Classes: ascendancies added in 1.0
+	["Class: Master at Arms"] = "Mestre de Armas",
+	["Class: Knight"] = "Cavaleiro",
+	["Class: Assassin"] = "Assassino",
+	["Class: Infiltrator"] = "Infiltrador",
 }

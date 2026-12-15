@@ -1342,7 +1342,7 @@
 	<File name="GameVersions.lua" part="program" sha1="6f118426c5bd99f76b79ea8a7ac46d4a5f786fcc" />
 	<File name="Launch.lua" part="program" sha1="9b6f4debc5132c7d3db9115fa422fef43d2fc4ec" />
 	<File name="LaunchServer.lua" part="program" sha1="bd098fdbdef8765435c35c3aceff2fcf12bd6051" />
-	<File name="Locales/pt-BR.lua" part="program" sha1="de29dbcfe822b98a4cfa5530cf8f539787a30467" />
+	<File name="Locales/pt-BR.lua" part="program" sha1="9feb4138ea4281fd9d92db71b51661fc4d76bf09" />
 	<File name="Locales/pt-BR/StatDescriptions/active_skill_gem_stat_descriptions.lua" part="program" sha1="7160589b5578348126e112014cc8ad8ad942b33e" />
 	<File name="Locales/pt-BR/StatDescriptions/gem_stat_descriptions.lua" part="program" sha1="040ce885d97d7327d9078076e46b021dfef8055f" />
 	<File name="Locales/pt-BR/StatDescriptions/meta_gem_stat_descriptions.lua" part="program" sha1="74158a60a581dfd6875fda691019e510f4fd0506" />
