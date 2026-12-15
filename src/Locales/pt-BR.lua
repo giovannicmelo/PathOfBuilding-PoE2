@@ -25824,4 +25824,17 @@ return {
 	["Class: Knight"] = "Cavaleiro",
 	["Class: Assassin"] = "Assassino",
 	["Class: Infiltrator"] = "Infiltrador",
+
+	-- Sidebar: Full DPS breakdown rows
+	["Best Bleed DPS"] = "Maior DPS Sangramento",
+	["Best Corr. Blood DPS"] = "Maior DPS Sangue Corr.",
+	["Best Ignite DPS"] = "Maior DPS de Incêndio",
+	["Best Burning Ground DPS"] = "Maior DPS Solo Chamas",
+	["Best Poison DPS"] = "Maior DPS de Veneno",
+	["Best Caustic Ground DPS"] = "Maior DPS Solo Cáustico",
+	["Full Impale DPS"] = "DPS Empalamento total",
+	["Full Decay DPS"] = "DPS de Podridão total",
+	["Full DoT DPS"] = "DPS Degen. completo",
+	["Full Culling DPS"] = "DPS de Abate total",
+	["from {1}"] = "de {1}",
 }

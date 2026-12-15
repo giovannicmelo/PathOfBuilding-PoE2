@@ -276,13 +276,13 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 			end
 		end
 	end)
-	self.controls.ascendDrop = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.classDrop, "RIGHT" }, { 8, 0, 120, 20 }, nil, function(index, value)
+	self.controls.ascendDrop = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.classDrop, "RIGHT" }, { 8, 0, 150, 20 }, nil, function(index, value)
 		self.spec:SelectAscendClass(value.ascendClassId)
 		self.spec:AddUndoState()
 		self.spec:SetWindowTitleWithBuildClass()
 		self.buildFlag = true
 	end)
-	self.controls.buildLoadouts = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.ascendDrop, "RIGHT" }, { 8, 0, 190, 20 }, {}, function(index, value)
+	self.controls.buildLoadouts = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.ascendDrop, "RIGHT" }, { 8, 0, 160, 20 }, {}, function(index, value)
 		-- a loadout shown with a translated label keeps its saved name in `value`
 		if type(value) == "table" then
 			value = value.value
@@ -2423,9 +2423,10 @@ function buildMode:AddDisplayStatList(statList, actor, actorName)
 								triggerStr = colorCodes.WARNING.." ("..skillData.trigger..")"..labelColor
 							end
 							local skillCount = skillData.count or 1
-							local lhsString = labelColor..DisplaySkillName(skillData.name)..triggerStr..":"
+							local name = T(DisplaySkillName(skillData.name))
+							local lhsString = labelColor..name..triggerStr..":"
 							if skillCount ~= 1 then
-								lhsString = labelColor..s_format("%g", skillCount).."x "..DisplaySkillName(skillData.name)..triggerStr..":"
+								lhsString = labelColor..s_format("%g", skillCount).."x "..name..triggerStr..":"
 							end
 							t_insert(statBoxList, {
 								height = 16,
@@ -2443,7 +2444,7 @@ function buildMode:AddDisplayStatList(statList, actor, actorName)
 								t_insert(statBoxList, {
 									height = 14,
 									align = "CENTER_X", x = 140,
-									colorCodes.WARNING.."from " ..skillData.source,
+									colorCodes.WARNING..T("from {1}", DisplaySkillName(skillData.source)),
 								})
 							end
 						end
