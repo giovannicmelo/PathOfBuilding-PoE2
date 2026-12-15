@@ -1928,7 +1928,7 @@ function main:SetWindowTitleSubtext(subtext)
 	if not subtext or not self.showTitlebarName then
 		SetWindowTitle(APP_NAME)
 	else
-		SetWindowTitle(subtext.." - "..APP_NAME)
+		SetWindowTitle(StripAccents(subtext).." - "..APP_NAME)
 	end
 end
 

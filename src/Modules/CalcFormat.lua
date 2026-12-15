@@ -45,6 +45,10 @@ function formatCalcStr(str, actor, colData)
 				return lead..TranslateBreakdownLine(text)
 			end)
 		end
+		-- the unit of the damage header ("1.0 average damage") is built into the value
+		if (var or c) == "DisplayDamage" and value ~= "" then
+			value = value:gsub("average damage$", T("average damage"))
+		end
 		-- aura/buff and curse lists hold skill names (also saved in English); translate each entry
 		if (var or c) == "BuffList" or (var or c) == "CurseList" then
 			value = value:gsub("[^,]+", function(entry)
