@@ -5,17 +5,6 @@
 return {
 	["active_skill_area_of_effect_radius"]={
 	},
-	["active_skill_attack_speed_+%_final_while_dual_wielding"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Ao usar duas armas, dispara duas vezes mais projéteis com +{0}% de velocidade de ataque"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Ao usar duas armas, dispara duas vezes mais projéteis com -{0}% de velocidade de ataque"
-		},
-	},
 	["active_skill_base_area_of_effect_radius"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },

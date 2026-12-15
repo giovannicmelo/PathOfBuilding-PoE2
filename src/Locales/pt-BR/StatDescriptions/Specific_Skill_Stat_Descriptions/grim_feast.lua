@@ -15,4 +15,6 @@ return {
 			text="Você pode guardar até {0} de vida coletada dos lacaios"
 		},
 	},
+	["virtual_grim_remnant_health_stored_in_globe_%"]={
+	},
 }

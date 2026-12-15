@@ -7,12 +7,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Raio de alcance de impacto: {0} metro"
+			text="Raio de alcance de impacto: {0} m"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Raio de alcance de impacto: {0} metros"
+			text="Raio de alcance de impacto: {0} m"
 		},
 	},
 	["ancestral_cry_non_skill_physical_to_fire_convert_%"]={

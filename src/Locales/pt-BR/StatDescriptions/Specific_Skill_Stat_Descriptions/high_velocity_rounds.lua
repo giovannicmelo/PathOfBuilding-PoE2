@@ -17,7 +17,7 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Aplica Armadura Fendida ao atingir\nDuração de Armadura Fendida é de {0} segundo ou até a\narmadura destruída ser removida"
+			text="Aplica Armadura Fendida ao atingir\nArmadura Fendida dura até a armadura destruída ser removida"
 		},
 	},
 	["projectile_base_number_of_targets_to_pierce"]={
@@ -30,7 +30,5 @@ return {
 			limit={ { 2, "#" } },
 			text="Setas perfuram {0} alvos"
 		},
-	},
-	["skill_effect_duration"]={
 	},
 }

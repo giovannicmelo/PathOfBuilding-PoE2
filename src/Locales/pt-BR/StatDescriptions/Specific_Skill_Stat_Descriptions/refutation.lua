@@ -3,35 +3,6 @@
 -- pt-BR text of the stat descriptions, keyed by their stats (pob-i18n-tools/ggpk/statdesc_pt.py)
 
 return {
-	["base_parry_buff_damage_taken_+%_final_to_apply"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Penalidade de Aparo faz com que os alvos sofram +{0}% de dano de ataque"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Penalidade de Aparo faz com que os alvos sofram -{0}% de dano de ataque"
-		},
-	},
-	["base_parry_duration_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			["gem_quality"]=true,
-			limit={ { "#", "#" } },
-			text="Penalidade de Aparo dura {0:+d} segundos adicionais"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { 1000, 1000 } },
-			text="Penalidade de Aparo dura {0} segundo"
-		},
-		[3]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { "#", "#" } },
-			text="Penalidade de Aparo dura {0} segundos"
-		},
-	},
 	["base_skill_effect_duration"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },

@@ -6,8 +6,13 @@ return {
 	["active_skill_base_area_of_effect_radius quality_display_active_skill_base_area_of_effect_radius_is_gem"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { 10, 10 }, { "#", "#" } },
+			text="Habilidades encaixadas têm {0:+d} m ao raio de alcance base"
+		},
+		[2]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, "#" }, { "#", "#" } },
-			text="Habilidades encaixadas têm {0:+d} metros ao raio de alcance base"
+			text="Habilidades encaixadas têm {0:+d} m ao raio de alcance base"
 		},
 	},
 	["base_cooldown_speed_+%"]={
@@ -99,17 +104,26 @@ return {
 			text="Habilidades de ataque encaixadas não podem ser usadas com armas corpo a corpo"
 		},
 	},
-	["display_bear_warcry"]={
+	["enduring_legacy_aura_effect_+%_final"]={
 		[1]={
-			limit={ { "#", "#" } },
-			text="Passa a ativar clamores encaixados em vez de efeitos de Rugido Feroz"
+			limit={ { 1, "#" } },
+			text="Habilidades de estandarte encaixadas têm +{0}% de intensidade de aura"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades de estandarte encaixadas têm -{0}% de intensidade de aura"
 		},
 	},
-	["feral_invocation_energy_cost_per_X_ms_of_base_attack_time"]={
+	["enduring_legacy_banner_area_of_effect_+%_final"]={
 		[1]={
-			[1]={ k="divide_by_one_hundred_2dp_if_required", v=1 },
-			limit={ { "#", "#" } },
-			text="Ataques encaixados consomem 10 de energia por {0} segundos do tempo de ataque base da habilidade para criar uma projeção"
+			limit={ { 1, "#" } },
+			text="Habilidades de estandarte encaixadas têm +{0}% de área de efeito"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades de estandarte encaixadas têm -{0}% de área de efeito"
 		},
 	},
 	["generic_ongoing_trigger_1_maximum_energy_per_Xms_total_cast_time generic_ongoing_trigger_triggers_at_maximum_energy"]={
@@ -162,6 +176,23 @@ return {
 			text="Efeito das marcas encaixadas reduzido em {0}%"
 		},
 	},
+	["meta_totem_support_mana_cost_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades encaixadas têm {0}% mais custo de mana"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades encaixadas têm {0}% menos custo de mana"
+		},
+	},
+	["skill_base_cooldown_is_added_to_mortar_cannon"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Os tempos de recarga base das habilidades encaixadas são\nsomados ao tempo de recarga de Canhão Morteiro"
+		},
+	},
 	["skill_effect_duration_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -181,6 +212,30 @@ return {
 		[2]={
 			limit={ { "#", "#" }, { 0, 0 } },
 			text="Clamores encaixados impelem {0} ataques adicionais"
+		},
+	},
+	["skill_invocation_energy_cost_per_X_ms_of_base_attack_time is_dark_invocation"]={
+		[1]={
+			[1]={ k="divide_by_one_hundred_2dp_if_required", v=1 },
+			limit={ { "#", "#" }, { 0, 0 } },
+			text="Consome 10 de energia por {0} s do tempo de ataque base da habilidade dos ataques encaixados para criar uma projeção que usa esse ataque"
+		},
+		[2]={
+			[1]={ k="divide_by_one_hundred_2dp_if_required", v=1 },
+			limit={ { "#", "#" }, { "!", 0 } },
+			text="Consome 10 de energia por {0} s do tempo de ataque base da habilidade dos ataques encaixados para criar uma Penumbra que executa esse ataque"
+		},
+	},
+	["skill_triggered_by_bear_warcry"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ativa clamores encaixados em vez de efeitos de Rugido Feroz"
+		},
+	},
+	["skill_triggered_by_cultural_banner_ezomyte"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Auras de estandarte também aplicam habilidades de maldição aos inimigos"
 		},
 	},
 	["support_additional_totem_damage_+%_final"]={
@@ -216,6 +271,28 @@ return {
 			text="Maldições reforçadas têm -{0}% de intensidade"
 		},
 	},
+	["support_grenade_ballista_attack_speed_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades encaixadas têm +{0}% de velocidade de ataque"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades encaixadas têm -{0}% de velocidade de ataque"
+		},
+	},
+	["support_grenade_ballista_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades encaixadas causam +{0}% de dano"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades encaixadas causam -{0}% de dano"
+		},
+	},
 	["support_spell_totem_cast_speed_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -238,6 +315,23 @@ return {
 			text="Habilidades encaixadas causam -{0}% de dano"
 		},
 	},
+	["totems_spells_cast_speed_+%_per_active_totem"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades encaixadas têm a velocidade de conjuração aumentada em {0}% por totem criado"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades encaixadas têm a velocidade de conjuração reduzida em {0}% por totem criado"
+		},
+	},
+	["trap_rearm_surpassing_%_chance"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Armadilhas encaixadas têm {0}% de chance superior de serem rearmadas"
+		},
+	},
 	["trigger_meta_gem_damage_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -247,6 +341,22 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades encaixadas causam -{0}% de dano"
+		},
+	},
+	["triggered_skill_damage_+%"]={
+		[1]={
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="Magias encaixadas causam dano aumentado em {0}% quando ativadas"
+		},
+		[2]={
+			limit={ { 1, "#" } },
+			text="Magias ativadas reforçadas causam dano aumentado em {0}%"
+		},
+		[3]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Magias ativadas reforçadas causam dano reduzido em {0}%"
 		},
 	},
 	["warcry_buff_effect_+%"]={

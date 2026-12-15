@@ -21,7 +21,7 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
 			limit={ { "#", "#" }, { "#", "#" } },
-			text="Atinge um total de {0} vezes durante {1} segundos"
+			text="Atinge um total de {0} vezes durante {1} s"
 		},
 	},
 	["display_annihilation_tag_conversion"]={

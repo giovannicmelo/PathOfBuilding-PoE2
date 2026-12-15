@@ -17,14 +17,4 @@ return {
 			text="Raio de alcance do pilar: {0} metros"
 		},
 	},
-	["unique_flame_pillar_fire_damage_equal_to_%_of_remaining_ignite_damage"]={
-		[1]={
-			limit={ { 100, 100 } },
-			text="Piras Macabras causam dano equivalente ao maior dano restante esperado dos incêndios consumidos"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Piras Macabras causam dano equivalente a {0}% do maior dano restante esperado dos incêndios consumidos"
-		},
-	},
 }

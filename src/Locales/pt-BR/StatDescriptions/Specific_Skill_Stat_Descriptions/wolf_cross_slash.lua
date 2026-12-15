@@ -45,7 +45,7 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Arremessa fragmentos de gelo a até {0} metros"
+			text="Arremessa fragmentos a até {0} m"
 		},
 	},
 }

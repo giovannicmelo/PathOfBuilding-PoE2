@@ -8,11 +8,13 @@ return {
 	["active_skill_base_area_of_effect_radius"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			["gem_quality"]=true,
 			limit={ { 10, 10 } },
 			text="Erupção tem {0} metro de raio"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			["gem_quality"]=true,
 			limit={ { "#", "#" } },
 			text="Erupção tem {0} metros de raio"
 		},

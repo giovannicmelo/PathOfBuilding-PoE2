@@ -23,4 +23,10 @@ return {
 	},
 	["skill_effect_duration"]={
 	},
+	["skill_specific_stat_description_mode"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Monstros normais e mágicos concedem 1 carga de frenesi\nMonstros raros concedem 2 cargas de frenesi\nMonstros únicos concedem 3 cargas de frenesi"
+		},
+	},
 }

@@ -3,6 +3,13 @@
 -- pt-BR text of the stat descriptions, keyed by their stats (pob-i18n-tools/ggpk/statdesc_pt.py)
 
 return {
+	["base_decay_to_consume_per_minute"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { 1, "#" } },
+			text="Remove {0} de Podridão por segundo dos alvos"
+		},
+	},
 	["base_skill_effect_duration"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },

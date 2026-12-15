@@ -60,6 +60,12 @@ return {
 	},
 	["mirror_of_refraction_limit"]={
 	},
+	["returning_projectiles_cannot_trigger_mirror_nova"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Projéteis que retornam não são copiados por espelhos"
+		},
+	},
 	["skill_effect_duration"]={
 	},
 	["total_number_of_projectiles_to_fire_from_stats"]={

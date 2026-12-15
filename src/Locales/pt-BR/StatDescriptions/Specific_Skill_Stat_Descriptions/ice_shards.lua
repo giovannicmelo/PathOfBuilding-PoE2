@@ -17,6 +17,18 @@ return {
 			text="Raio da explosão: {0} metros"
 		},
 	},
+	["base_skill_effect_duration"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Fragmento dura {0} s"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Fragmento dura {0} s"
+		},
+	},
 	["permafrost_shard_arming_time_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
@@ -57,5 +69,7 @@ return {
 			limit={ { 2, "#" } },
 			text="Máximo de {0} estilhaços ativos"
 		},
+	},
+	["skill_effect_duration"]={
 	},
 }

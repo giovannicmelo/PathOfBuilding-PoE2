@@ -41,4 +41,6 @@ return {
 	},
 	["skill_effect_duration"]={
 	},
+	["virtual_rapid_assault_attached_spear_limit"]={
+	},
 }

@@ -9,24 +9,24 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Raio de alcance de Armadura de Gelo: {0} metro"
+			text="Raio de alcance de Armadura de Gelo: {0} m"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Raio de alcance de Armadura de Gelo: {0} metros"
+			text="Raio de alcance de Armadura de Gelo: {0} m"
 		},
 	},
 	["base_skill_effect_duration"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Armadura de Gelo dura {0} segundo"
+			text="Armadura de Gelo dura {0} s"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Armadura de Gelo dura {0} segundos"
+			text="Armadura de Gelo dura {0} s"
 		},
 	},
 	["rime_damage_taken_+%_final"]={

@@ -6,7 +6,7 @@ return {
 	["frozen_claws_hits_trigger_ballistic_ice_chunks_vs_frozen_enemies"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Ativa fragmentos de gelo ao atingir contra\ninimigos congelados, limitado a uma vez por uso"
+			text="Ativa fragmentos de gelo no primeiro alvo congelado atingido"
 		},
 	},
 }

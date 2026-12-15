@@ -18,7 +18,7 @@ return {
 		},
 		[2]={
 			limit={ { 1, "#" } },
-			text="Dano elemental de ataques é subtraído da barreira antes de afetar sua vida, mana ou escudo de energia\nA barreira pode sofrer dano elemental equivalente a {0}% da sua armadura e evasão, até 32.000"
+			text="Dano elemental de ataques é subtraído da barreira antes de afetar sua vida, mana ou escudo de energia\nA barreira pode sofrer dano elemental equivalente a {0}% da sua armadura e evasão, até 5000"
 		},
 	},
 }

@@ -9,36 +9,36 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Raio de alcance de clamor: {0} metro"
+			text="Raio de alcance de clamor: {0} m"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Raio de alcance de clamor: {0} metros"
+			text="Raio de alcance de clamor: {0} m"
 		},
 	},
 	["active_skill_base_secondary_area_of_effect_radius"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Raio da explosão de congelamento: {0} metro"
+			text="Raio da explosão de congelamento: {0} m"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Raio da explosão de congelamento: {0} metros"
+			text="Raio da explosão de congelamento: {0} m"
 		},
 	},
 	["base_skill_effect_duration"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Intimidação dura {0} segundo"
+			text="Intimidação dura {0} s"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Intimidação dura {0} segundos"
+			text="Intimidação dura {0} s"
 		},
 	},
 }

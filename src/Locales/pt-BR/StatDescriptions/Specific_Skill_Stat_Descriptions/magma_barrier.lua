@@ -3,25 +3,7 @@
 -- pt-BR text of the stat descriptions, keyed by their stats (pob-i18n-tools/ggpk/statdesc_pt.py)
 
 return {
-	["igneous_shield_charge_up_time_+%"]={
-		[1]={
-			[1]={ k="negate", v=1 },
-			["gem_quality"]=true,
-			limit={ { "#", "#" } },
-			text="Tempo de imbuimento reduzido em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Tempo de imbuimento reduzido em {0}%"
-		},
-		[3]={
-			[1]={ k="negate", v=1 },
-			limit={ { 1, "#" } },
-			text="Tempo de imbuimento aumentado em {0}%"
-		},
-	},
-	["igneous_shield_charge_up_time_ms"]={
+	["base_cooldown_modifiable_repeat_interval_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
@@ -31,6 +13,12 @@ return {
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
 			text="Imbui totalmente o escudo em {0} segundos"
+		},
+	},
+	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Modificadores de velocidade de recarga também se aplicam\nà taxa de imbuição"
 		},
 	},
 	["skill_igneous_shield_grants_block_chance_+%"]={
@@ -49,6 +37,6 @@ return {
 			text="Concede chance de bloqueio reduzida em {0}%"
 		},
 	},
-	["virtual_igneous_shield_charge_up_time_ms"]={
+	["virtual_cooldown_modifiable_repeat_interval_ms"]={
 	},
 }

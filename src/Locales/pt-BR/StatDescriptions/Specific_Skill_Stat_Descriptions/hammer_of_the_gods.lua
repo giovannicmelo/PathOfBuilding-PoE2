@@ -39,6 +39,16 @@ return {
 			text="Queda do Martelo dura {0} segundos"
 		},
 	},
-	["skill_effect_duration"]={
+	["skill_unscalable_fall_time_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Queda do Martelo dura {0} segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Queda do Martelo dura {0} segundos"
+		},
 	},
 }

@@ -84,7 +84,7 @@ return {
 	["display_fake_attack_hit_ignite"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Chão incendiado incendeia inimigos como se causasse o dano da explosão"
+			text="Chão incendiado incendeia alvos como se causasse o dano da explosão"
 		},
 	},
 	["skill_ignited_ground_effect_duration_ms"]={

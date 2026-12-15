@@ -3,11 +3,17 @@
 -- pt-BR text of the stat descriptions, keyed by their stats (pob-i18n-tools/ggpk/statdesc_pt.py)
 
 return {
-	["base_secondary_skill_effect_duration"]={
+	["base_cooldown_modifiable_repeat_interval_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1, "#" } },
 			text="{0} segundo de intervalo entre os consumos de cadáver"
+		},
+	},
+	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Modificadores de velocidade de recarga também se aplicam\nà frequência de consumo de cadáveres"
 		},
 	},
 	["maximum_corpse_beetles_allowed"]={
@@ -30,8 +36,6 @@ return {
 			text="Máximo de {0} Besouros de Cadáveres"
 		},
 	},
-	["secondary_skill_effect_duration"]={
-	},
 	["skill_specific_stat_description_mode"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -41,5 +45,7 @@ return {
 			limit={ { 2, "#" } },
 			text="Invoca {0} Besouros por cadáver consumido"
 		},
+	},
+	["virtual_cooldown_modifiable_repeat_interval_ms"]={
 	},
 }

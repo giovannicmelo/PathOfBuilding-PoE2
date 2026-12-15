@@ -14,9 +14,8 @@ return {
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
-			["gem_quality"]=true,
-			limit={ { "#", "#" } },
-			text="{0:+d} metros ao raio da explosão"
+			limit={ { 10, 10 } },
+			text="Raio da explosão: {0} metro"
 		},
 		[3]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },

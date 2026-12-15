@@ -29,16 +29,15 @@ return {
 			text="Incêndios duram {0} segundos"
 		},
 	},
-	["herald_of_ash_burning_%_overkill_damage_per_minute quality_display_herald_of_ash_burning_%_overkill_damage_per_minute_is_gem"]={
+	["herald_of_ash_%_overkill_damage_as_fire_attack_damage"]={
 		[1]={
-			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
-			limit={ { "#", "#" }, { 0, 0 } },
-			text="Um adicional de {0:+d}% do dano de massacre contribui para o dano base dos incêndios"
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="Incendeia como se causasse {0:+d}% de\ndano de massacre como dano fixo de fogo"
 		},
 		[2]={
-			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
-			limit={ { "!", 0 }, { "#", "#" } },
-			text="Dano base dos incêndios é {0}% do dano de massacre"
+			limit={ { "!", 0 } },
+			text="Incendeia como se causasse {0}% de\ndano de massacre como dano fixo de fogo"
 		},
 	},
 	["herald_of_ash_overkill_threshold_%"]={

@@ -31,7 +31,7 @@ return {
 	["skill_specific_stat_description_mode"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Pode receber Reforço Ancestral como se fosse um golpe"
+			text="Pode receber Impulso Ancestral como se fosse um golpe"
 		},
 	},
 	["virtual_bell_hit_limit"]={

@@ -9,12 +9,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Raio do chão espinhoso: {0} metro"
+			text="Raio do chão espinhoso: {0} m"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Raio do chão espinhoso: {0} metros"
+			text="Raio do chão espinhoso: {0} m"
 		},
 	},
 	["base_briarpatch_ground_limit"]={
@@ -27,12 +27,12 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Chão espinhoso dura {0} segundo"
+			text="Chão espinhoso dura {0} s"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Chão espinhoso dura {0} segundos"
+			text="Chão espinhoso dura {0} s"
 		},
 	},
 	["briarpatch_ground_creation_delay_ms"]={
@@ -44,7 +44,7 @@ return {
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Não pode criar mais que um trecho de\nchão espinhoso a cada {0} segundos"
+			text="Não pode criar mais que um trecho de\nchão espinhoso a cada {0} s"
 		},
 	},
 	["briarpatch_stores_permyriad_of_physical_damage_dealt briarpatch_maximum_stored_physical_damage"]={

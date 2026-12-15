@@ -39,6 +39,6 @@ return {
 			text="Nuvem dura {0} segundos"
 		},
 	},
-	["skill_effect_duration"]={
+	["skill_ground_effect_duration"]={
 	},
 }

@@ -28,34 +28,34 @@ return {
 	["wind_dancer_area_of_effect_+%_final_per_stage"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="+{0}% de área de efeito por estágio"
+			text="+{0}% de área de efeito por estágio perdido"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="-{0}% de área de efeito por estágio"
+			text="-{0}% de área de efeito por estágio perdido"
 		},
 	},
 	["wind_dancer_damage_+%_final_per_stage"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="+{0}% de dano por estágio"
+			text="+{0}% de dano por estágio perdido"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="-{0}% de dano por estágio"
+			text="-{0}% de dano por estágio perdido"
 		},
 	},
 	["wind_dancer_knockback_+%_final_per_stage"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="+{0}% de distância de empurrão por estágio"
+			text="+{0}% de distância de empurrão por estágio perdido"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="-{0}% de distância de empurrão por estágio"
+			text="-{0}% de distância de empurrão por estágio perdido"
 		},
 	},
 }

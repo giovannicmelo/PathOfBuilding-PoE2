@@ -30,4 +30,11 @@ return {
 	},
 	["skill_effect_duration"]={
 	},
+	["support_corrupting_cry_apply_corrupted_blood_+%_final_permyriad_per_10_upfront_life_cost_of_triggering_skill"]={
+		[1]={
+			[1]={ k="divide_by_one_hundred", v=1 },
+			limit={ { 1, "#" } },
+			text="Inflige +{0}% de Sangue Corrompido por 10 de custo de vida inicial da habilidade ativada"
+		},
+	},
 }

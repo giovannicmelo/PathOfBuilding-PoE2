@@ -80,7 +80,7 @@ return {
 	},
 	["skill_effect_duration"]={
 	},
-	["thrashing_vines_retarget_cooldown_ms"]={
+	["thrashing_vines_base_retarget_frequency_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
@@ -91,5 +91,7 @@ return {
 			limit={ { "#", "#" } },
 			text="Vinhas crescem direcionadas aos alvos próximos, limitadas a uma vez por\n{0} segundos para cada alvo"
 		},
+	},
+	["virtual_thrashing_vines_retarget_cooldown_ms"]={
 	},
 }

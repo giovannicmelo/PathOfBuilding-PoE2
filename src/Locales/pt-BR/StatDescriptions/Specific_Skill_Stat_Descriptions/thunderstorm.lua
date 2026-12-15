@@ -47,7 +47,7 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Encharcamento dura por {0} segundo"
+			text="Encharcamento nos alvos dura por {0} segundo"
 		},
 	},
 	["base_skill_effect_duration"]={
@@ -104,18 +104,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Não pode encharcar inimigos acima de nível {0}"
-		},
-	},
-	["thunderstorm_wet_debuff_hit_damage_freeze_multiplier_+%_final"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Inimigos encharcados recebem +{0}% de acúmulo de congelamento"
-		},
-	},
-	["thunderstorm_wet_debuff_shock_chance_on_+%_final"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Inimigos encharcados recebem +{0}% de chance de serem eletrificados"
 		},
 	},
 	["virtual_lightning_storm_max_number_of_storms"]={

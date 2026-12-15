@@ -55,6 +55,27 @@ return {
 			text="Sino dura {0} segundos"
 		},
 	},
+	["bell_hit_limit"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Sinos são destruídos após {0} acerto"
+		},
+		[2]={
+			limit={ { "#", 1 } },
+			text="Sinos são destruídos após {0} acertos"
+		},
+	},
+	["bell_shockwave_cooldown_ms"]={
+		[1]={
+			limit={ { 1000, 1000 } },
+			text="Onda de choque pode ser ativada uma vez a cada segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Onda de choque pode ser ativada uma vez a cada {0} segundos"
+		},
+	},
 	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]={
 		[1]={
 			limit={ { "#", "#" } },

@@ -7,7 +7,7 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Propaga o veneno mais danoso aos inimigos que você matar em um raio de {0} metro"
+			text="Cada envenenamento afetando os inimigos que você matar se propaga para um inimigo a até {0} m"
 		},
 	},
 	["hinder_chance_%_on_spreading_poioson"]={

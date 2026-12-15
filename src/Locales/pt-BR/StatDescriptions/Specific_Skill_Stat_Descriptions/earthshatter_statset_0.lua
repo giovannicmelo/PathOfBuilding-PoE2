@@ -16,12 +16,12 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Estaca dura {0} segundo"
+			text="O Pilar de Terra dura {0} segundo"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Estaca dura {0} segundos"
+			text="O Pilar de Terra dura {0} segundos"
 		},
 	},
 	["skill_effect_duration"]={
@@ -29,19 +29,19 @@ return {
 	["spike_slam_max_spikes quality_display_earthshatter_is_gem"]={
 		[1]={
 			limit={ { 1, 1 }, { 0, 0 } },
-			text="{0:+d} de limite de Estacas"
+			text="{0:+d} de limite de Pilares de Terra"
 		},
 		[2]={
 			limit={ { 2, "#" }, { 0, 0 } },
-			text="{0:+d} de limite de Estacas"
+			text="{0:+d} de limite de Pilares de Terra"
 		},
 		[3]={
 			limit={ { 1, 1 }, { "#", "#" } },
-			text="Limite de {0} Estaca"
+			text="Limite de {0} Pilar de Terra"
 		},
 		[4]={
 			limit={ { 2, "#" }, { "#", "#" } },
-			text="Limite de {0} Estacas"
+			text="Limite de {0} Pilares de Terra"
 		},
 	},
 	["virtual_spike_slam_max_spikes"]={

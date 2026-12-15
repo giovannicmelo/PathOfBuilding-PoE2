@@ -854,6 +854,7 @@ end
 function TreeTabClass:ModifyVariantPopup(node)
 	local controls = { }
 	local spec = self.build.spec
+	local tracePath = self.viewer.tracePath and node == self.viewer.tracePath[#self.viewer.tracePath] and copyTable(self.viewer.tracePath, true)
 	local options = { }
 	local nameCounts = { }
 	for _, option in ipairs(node.options) do
@@ -889,7 +890,7 @@ function TreeTabClass:ModifyVariantPopup(node)
 			if node.alloc then
 				spec:BuildAllDependsAndPaths()
 			else
-				spec:AllocNode(node, self.viewer.tracePath and node == self.viewer.tracePath[#self.viewer.tracePath] and self.viewer.tracePath)
+				spec:AllocNode(node, tracePath)
 			end
 			spec:AddUndoState()
 			self.build.buildFlag = true
@@ -905,9 +906,11 @@ end
 function TreeTabClass:ModifyAttributePopup(hoverNode, allocMode)
 	local controls = { }
 	local spec = self.build.spec
+	local attributeNames = spec:GetUnlockedAttributeListForNodeId(hoverNode.id)
+	local tracePath = self.viewer.tracePath and hoverNode == self.viewer.tracePath[#self.viewer.tracePath] and copyTable(self.viewer.tracePath, true)
 	-- the names index the node options, so they stay English; the list shows them translated
 	local attributes = { }
-	for _, name in ipairs(spec:GetUnlockedAttributeListForNodeId(hoverNode.id)) do
+	for _, name in ipairs(attributeNames) do
 		t_insert(attributes, { label = T(name), value = name })
 	end
 	
@@ -918,7 +921,7 @@ function TreeTabClass:ModifyAttributePopup(hoverNode, allocMode)
 		spec.attributeIndex = attributeIndex
 		local prevAllocMode = spec.allocMode
 		spec.allocMode = allocMode or prevAllocMode
-		spec:AllocNode(hoverNode, spec.tracePath and hoverNode == spec.tracePath[#spec.tracePath] and spec.tracePath)
+		spec:AllocNode(hoverNode, tracePath)
 		spec.allocMode = prevAllocMode
 		spec:AddUndoState()
 		self.build.buildFlag = true

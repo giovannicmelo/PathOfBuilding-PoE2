@@ -6,39 +6,23 @@ return {
 	["base_number_of_living_lightning_allowed"]={
 		[1]={
 			limit={ { 1, 1 } },
-			text="Limite de {0} lacaio"
+			text="Limite de {0} Relâmpago Vivo"
 		},
 		[2]={
 			limit={ { 2, "#" } },
-			text="Limite de {0} lacaios"
+			text="Limite de {0} Relâmpagos Vivos"
 		},
 	},
 	["base_skill_effect_duration"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Lacaio dura {0} segundo"
+			text="Relâmpago Vivo dura {0} s"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Lacaio dura {0} segundos"
-		},
-	},
-	["chance_to_trigger_living_lightning_on_lightning_damage_%"]={
-		[1]={
-			limit={ { 100, 100 } },
-			text="Esta habilidade é ativada ao causar dano elétrico com a habilidade reforçada"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="{0} de chance de ativar esta habilidade ao causar dano elétrico com a habilidade reforçada"
-		},
-	},
-	["display_minion_level_from_triggering_skill_level"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Cria 1 lacaio\nNível dos lacaios tem como base o nível da habilidade ativadora"
+			text="Relâmpago Vivo dura {0} s"
 		},
 	},
 	["living_lightning_beam_attack_time_ms"]={
@@ -56,11 +40,11 @@ return {
 	["living_lightning_maximum_number_of_attacks"]={
 		[1]={
 			limit={ { 1, 1 } },
-			text="Lacaios se dispersam após {0} ataque"
+			text="Relâmpago Vivo se dispersa após {0} raio"
 		},
 		[2]={
 			limit={ { 2, "#" } },
-			text="Lacaios se dispersam após {0} ataques"
+			text="Relâmpago Vivo se dispersa após {0} raios"
 		},
 	},
 	["minion_base_physical_damage_%_to_convert_to_lightning"]={

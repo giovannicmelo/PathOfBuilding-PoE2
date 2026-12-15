@@ -9,12 +9,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Raio de alcance da jaula: {0} metro"
+			text="Raio de alcance da jaula: {0} m"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Raio de alcance da jaula: {0} metros"
+			text="Raio de alcance da jaula: {0} m"
 		},
 	},
 	["active_skill_base_secondary_area_of_effect_radius"]={
@@ -35,12 +35,12 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Jaula dura {0} segundo"
+			text="Jaula dura {0} s"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Jaula dura {0} segundos"
+			text="Jaula dura {0} s"
 		},
 	},
 	["skill_effect_duration"]={

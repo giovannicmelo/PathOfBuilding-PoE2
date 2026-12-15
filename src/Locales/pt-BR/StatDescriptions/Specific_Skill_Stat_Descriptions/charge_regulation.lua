@@ -25,6 +25,17 @@ return {
 			text="-{0}% de chance de golpe crítico, se\nvocê tiver uma carga de poder"
 		},
 	},
+	["charge_mastery_crit_chance_+%_with_power_charges"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Chance de golpe crítico aumentada em {0}%, se\nvocê tiver uma carga de poder"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Chance de golpe crítico reduzida em {0}%, se\nvocê tiver uma carga de poder"
+		},
+	},
 	["charge_mastery_skill_speed_+%_final_with_frenzy_charges"]={
 		[1]={
 			limit={ { 1, "#" } },

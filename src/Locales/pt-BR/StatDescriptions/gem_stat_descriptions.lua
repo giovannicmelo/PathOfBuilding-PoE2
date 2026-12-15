@@ -3,46 +3,6 @@
 -- pt-BR text of the stat descriptions, keyed by their stats (pob-i18n-tools/ggpk/statdesc_pt.py)
 
 return {
-	["%_chance_to_gain_frenzy_charge_on_mine_detonated_targeting_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de ganhar 1 carga de frenesi quando uma mina de habilidade\nreforçada é detonada contra um inimigo"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Ganha 1 carga de frenesi quando uma mina de habilidade reforçada é detonada contra um inimigo"
-		},
-	},
-	["%_chance_to_gain_frenzy_charge_on_trap_triggered_by_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm {0}% de chance de ganhar 1 carga de frenesi quando sua armadilha é ativada por um inimigo"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Habilidades reforçadas ganham 1 carga de frenesi quando sua armadilha é ativada por um inimigo"
-		},
-	},
-	["%_chance_to_gain_power_charge_on_mine_detonated_targeting_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de ganhar 1 carga de poder quando uma mina de habilidade\nreforçada é detonada contra um inimigo"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Ganha 1 carga de poder quando uma mina de habilidade reforçada é detonada contra um inimigo"
-		},
-	},
-	["%_chance_to_gain_power_charge_on_trap_triggered_by_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm {0}% de chance de ganhar 1 carga de poder quando sua armadilha é ativada por um inimigo"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Habilidades reforçadas ganham 1 carga de poder quando sua armadilha é ativada por um inimigo"
-		},
-	},
 	["accuracy_rating"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -80,23 +40,6 @@ return {
 			text="Aumentos e reduções de dano mágico também se aplicam ao dano de ataque desta habilidade em {0}% de seu valor"
 		},
 	},
-	["active_skill_base_physical_damage_%_to_convert_to_lightning"]={
-		[1]={
-			["gem_quality"]=true,
-			limit={ { 1, "#" } },
-			text="Converte {0}% do dano físico em dano elétrico"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			["gem_quality"]=true,
-			limit={ { "#", 1 } },
-			text="Converte -{0}% do dano físico em dano elétrico"
-		},
-		[3]={
-			limit={ { 1, "#" } },
-			text="Converte {0}% do dano físico em dano elétrico"
-		},
-	},
 	["active_skill_base_physical_damage_%_to_gain_as_fire"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -115,26 +58,27 @@ return {
 			text="Habilidades de munição de besta reforçadas não podem recarregar"
 		},
 	},
-	["active_skill_fire_damage_+%_final"]={
+	["active_skill_electrocute_duration_+%_final"]={
 		[1]={
-			["gem_quality"]=true,
-			limit={ { "#", "#" } },
-			text="Causa +{0}% de dano de fogo"
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas têm +{0}% de duração de eletrocussão"
 		},
 		[2]={
-			limit={ { 1, "#" } },
-			text="Causa +{0}% de dano de fogo"
-		},
-		[3]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Causa -{0}% de dano de fogo"
+			text="Habilidades reforçadas têm -{0}% de duração de eletrocussão"
 		},
 	},
 	["active_skill_generates_%_of_life_spent_as_glory"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades reforçadas ganham glória equivalente a {0}% da vida\ngasta em outras habilidades"
+		},
+	},
+	["active_skill_generates_mp_%_glory_per_attack_hit"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas geram {0}% de poder de monstro como glória ao atingir com um ataque"
 		},
 	},
 	["active_skill_minion_attack_speed_+%_final"]={
@@ -148,22 +92,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades reforçadas não podem infligir congelamentos, eletrificações ou incêndios"
-		},
-	},
-	["active_skill_projectile_speed_+%_final"]={
-		[1]={
-			["gem_quality"]=true,
-			limit={ { "#", "#" } },
-			text="+{0}% de velocidade de projétil"
-		},
-		[2]={
-			limit={ { 1, "#" } },
-			text="+{0}% de velocidade de projétil"
-		},
-		[3]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="-{0}% de velocidade de projétil"
 		},
 	},
 	["active_skill_requires_X_glory"]={
@@ -194,6 +122,16 @@ return {
 			text="Habilidades reforçadas causam dano frio adicionado equivalente a\n{0}% do custo da Salvaguarda Rúnica"
 		},
 	},
+	["added_cooldown_count_if_not_instant"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Habilidades não instantâneas reforçadas têm {0:+d} ao uso de recarga"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Habilidades não instantâneas reforçadas têm {0:+d} aos usos de recarga"
+		},
+	},
 	["added_damage_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -209,6 +147,29 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades reforçadas causam dano físico adicionado equivalente a\n{0}% do custo da Salvaguarda Rúnica"
+		},
+	},
+	["additional_ballista_totems_allowed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas têm {0:+d} de limite de Totens Balista"
+		},
+	},
+	["additional_base_combo_stacks_decay_delay_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="{0:+d} s ao temporizador de perda de combo base das habilidades reforçadas"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { -1000, -1000 } },
+			text="{0:+d} s ao temporizador de perda de combo base das habilidades reforçadas"
+		},
+		[3]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="{0:+d} s ao temporizador de perda de combo base das habilidades reforçadas"
 		},
 	},
 	["additional_base_critical_strike_chance"]={
@@ -356,18 +317,25 @@ return {
 			text="Habilidades reforçadas aplicam Exposição por {0} segundos ao atingir"
 		},
 	},
+	["allies_in_font_of_anger_radius_non_skill_base_all_damage_%_to_gain_as_fire_with_attacks font_of_anger_radius"]={
+		[1]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
+			limit={ { 1, "#" }, { "#", "#" } },
+			text="Totens criados por habilidades reforçadas criam uma Fonte de Raiva com {1} m de raio\nAliados nas Fontes de Raiva ganham {0}% do dano como dano de fogo com ataques"
+		},
+	},
 	["allies_in_font_of_blood_radius_leech_%_of_my_physical_damage_as_life font_of_blood_radius"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
 			limit={ { 1, "#" }, { "#", "#" } },
-			text="Totens criados por habilidades reforçadas criam uma Fonte de Sangue com {1} metros de raio\nAliados nas Fontes de Sangue roubam vida equivalente a {0}% do dano físico causado pelo totem reforçado"
+			text="Totens criados por habilidades reforçadas criam uma Fonte de Sangue com {1} m de raio\nAliados nas Fontes de Sangue roubam vida equivalente a {0}% do dano físico causado pelo totem reforçado"
 		},
 	},
 	["allies_in_font_of_mana_radius_leech_%_of_my_physical_damage_as_mana font_of_mana_radius"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
 			limit={ { 1, "#" }, { 1, "#" } },
-			text="Totens criados por habilidades reforçadas criam uma Fonte de Mana com {1} metros de raio\nAliados nas Fontes de Mana roubam mana equivalente a {0}% do dano físico causado pelo totem reforçado"
+			text="Totens criados por habilidades reforçadas criam uma Fonte de Mana com {1} m de raio\nAliados nas Fontes de Mana roubam mana equivalente a {0}% do dano físico causado pelo totem reforçado"
 		},
 	},
 	["always_pierce"]={
@@ -402,6 +370,26 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Área de efeito com habilidades corpo a corpo aumentada em {0}% enquanto o totem estiver ativo"
+		},
+	},
+	["ancestral_advantage_ancestrally_boost_next_X_attacks_on_consuming_parried ancestral_advantage_cooldown_ms"]={
+		[1]={
+			limit={ { 1, 1 }, { 1000, 1000 } },
+			text="Consumir aparos com uma habilidade reforçada faz com que seu próximo golpe ou pancada receba Impulso Ancestral, limitado a uma vez por segundo"
+		},
+		[2]={
+			limit={ { 2, "#" }, { 1000, 1000 } },
+			text="Consumir aparos com uma habilidade reforçada faz com que seus próximos {0} golpes ou pancadas recebam Impulso Ancestral, limitado a uma vez por segundo"
+		},
+		[3]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
+			limit={ { 1, 1 }, { "#", "#" } },
+			text="Consumir aparos com uma habilidade reforçada faz com que seu próximo golpe ou pancada receba Impulso Ancestral, limitado a uma vez a cada {1} segundo(s)"
+		},
+		[4]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
+			limit={ { 2, "#" }, { "#", "#" } },
+			text="Consumir aparos com uma habilidade reforçada faz com que seus próximos {0} golpes ou pancadas recebam Impulso Ancestral, limitado a uma vez a cada {1} segundo(s)"
 		},
 	},
 	["ancestral_aid_required_count_of_recent_blocks"]={
@@ -462,10 +450,38 @@ return {
 			text="Ataques das habilidades reforçadas infligem {0} incisões"
 		},
 	},
+	["apply_X_stacks_of_critical_weakness_on_hit_vs_enemies_on_full_life"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Habilidade reforçada inflige Fraqueza a Críticos ao atingir contra inimigos em vida cheia"
+		},
+		[2]={
+			limit={ { 1, "#" } },
+			text="Habilidade reforçada inflige {0} de Fraqueza a Críticos ao atingir contra inimigos em vida cheia"
+		},
+	},
+	["apply_attack_projectile_weakness_%_on_knockback"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas aplicam Presa Fácil ao empurrar\nPresa Fácil aplicada desta forma têm a intensidade de {0}%"
+		},
+	},
 	["apply_attack_projectile_weakness_%_per_1m_knockback"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Habilidades reforçadas aplicam Presa Fácil ao empurrar\nPresa Fácil aplicada desta forma têm a intensidade de {0}% por metro da distância esperada do empurrão"
+		},
+	},
+	["apply_coated_in_blood_on_killing_a_bleeding_enemy"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas concedem Ensanguentado quando seus ataques matam alvos sangrando"
+		},
+	},
+	["apply_coated_in_sand_on_killing_a_blinded_enemy"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas concedem Impregnado de Areia quando seus ataques matam alvos cegos"
 		},
 	},
 	["apply_linked_curses_on_hit_%"]={
@@ -488,6 +504,16 @@ return {
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
 			text="Inimigos pacificados dessa maneira não podem ser pacificados novamente por {0} segundos"
+		},
+	},
+	["apply_x_wind_blade_stacks_on_hit"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Ataques das habilidades reforçadas infligem {0} Lâmina de Vento"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Ataques das habilidades reforçadas infligem {0} Lâminas de Vento"
 		},
 	},
 	["area_damage_+%"]={
@@ -660,12 +686,6 @@ return {
 			text="Ataques reforçados causam de {0} a {1} de dano físico adicionado com armas"
 		},
 	},
-	["attack_skills_additional_ballista_totems_allowed"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm {0:+d} à quantidade máxima de Totens Balista criados"
-		},
-	},
 	["attack_speed_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -697,16 +717,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas têm a velocidade de ataque reduzida em {0}% com 20 ou mais de Fúria"
-		},
-	},
-	["attacks_impale_on_hit_%_chance"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="Habilidades reforçadas têm {0}% de chance de empalar inimigos ao atingir"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Habilidades reforçadas sempre empalam inimigos ao atingir"
 		},
 	},
 	["attacks_roll_crits_twice"]={
@@ -792,6 +802,12 @@ return {
 			text="Ataques reforçados têm a duração de sangramento reduzida em {0}%"
 		},
 	},
+	["base_cannot_apply_parried"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas não podem aplicar Aparo"
+		},
+	},
 	["base_cast_speed_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -841,22 +857,14 @@ return {
 	},
 	["base_chance_to_pierce_%"]={
 		[1]={
-			limit={ { 1, 99 } },
-			text="Projéteis de habilidades reforçadas têm {0}% de chance de perfurar um inimigo"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Projéteis de habilidades reforçadas perfuram um inimigo"
+			limit={ { "#", "#" } },
+			text="Projéteis de habilidades reforçadas têm {0:+d}% de chance superior de perfurar um alvo"
 		},
 	},
 	["base_chance_to_poison_on_hit_%"]={
 		[1]={
-			limit={ { 1, 99 } },
+			limit={ { 1, "#" } },
 			text="Habilidades reforçadas têm {0}% de chance de envenenar ao atingir"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Habilidades reforçadas sempre envenenam ao atingir"
 		},
 	},
 	["base_chance_to_shock_%"]={
@@ -873,32 +881,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Dano de caos de ataques com habilidades reforçadas também contribui para as intensidades de inflamabilidade e incêndio"
-		},
-	},
-	["base_chaos_damage_to_deal_per_minute"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { 1, "#" } },
-			text="Causa {0} de dano de caos por segundo"
-		},
-	},
-	["base_cold_damage_to_deal_per_minute"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { 1, "#" } },
-			text="Causa {0} de dano de frio por segundo"
-		},
-	},
-	["base_combo_stacks_decay_delay_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { 1000, 1000 } },
-			text="Habilidades reforçadas perdem combo se não\ngeraram combo por {0} segundo"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas perdem combo se não\ngeraram combo por {0} segundos"
 		},
 	},
 	["base_consume_enemy_freeze_on_hit"]={
@@ -1020,24 +1002,23 @@ return {
 			text="Habilidades reforçadas custam um adicional de {0}%\nde escudo de energia máximo"
 		},
 	},
-	["base_fire_damage_to_deal_per_minute"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { 1, "#" } },
-			text="Causa {0} de dano de fogo por segundo"
-		},
-	},
 	["base_freezing_enemy_chills_enemies_in_radius"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, "#" } },
-			text="Habilidades reforçadas esfriam os inimigos em um raio de {0} metro ao congelar um inimigo"
+			text="Habilidades reforçadas esfriam os inimigos em um raio de {0} m ao congelar um inimigo"
 		},
 	},
 	["base_global_chance_to_knockback_%"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Habilidades reforçadas têm {0}% de chance de empurrar inimigos ao atingir"
+		},
+	},
+	["base_grenade_limit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas têm um limite de {0} granada(s)"
 		},
 	},
 	["base_inflict_cold_exposure_on_hit_%_chance"]={
@@ -1206,6 +1187,12 @@ return {
 			text="Habilidades reforçadas têm a eficiência de custo de mana\naumentada em {0}% durante o\nefeito de um frasco de mana"
 		},
 	},
+	["base_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas têm a eficiência de custo de mana aumentada em {0}%,\nse você usou um frasco de mana nos últimos 8 segundos"
+		},
+	},
 	["base_mana_leech_from_physical_attack_damage_permyriad"]={
 		[1]={
 			[1]={ k="divide_by_one_hundred", v=1 },
@@ -1234,20 +1221,6 @@ return {
 			text="Habilidades reforçadas têm no máximo {0} selos"
 		},
 	},
-	["base_mine_detonation_time_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm um tempo base de detonação de mina de {0} segundos"
-		},
-	},
-	["base_mine_duration"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { "#", "#" } },
-			text="Mina dura {0} segundos"
-		},
-	},
 	["base_number_of_additional_fissures"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -1258,14 +1231,14 @@ return {
 			text="Habilidades reforçadas criam {0} fendas adicionais"
 		},
 	},
-	["base_number_of_remote_mines_allowed"]={
+	["base_number_of_additional_traps_to_attempt_to_throw"]={
 		[1]={
 			limit={ { 1, 1 } },
-			text="Pode ter até {0} mina remota armada por vez"
+			text="Habilidades reforçadas arremessam 1 armadilha adicional"
 		},
 		[2]={
-			limit={ { "#", "#" } },
-			text="Pode ter até {0} minas remotas armadas por vez"
+			limit={ { 2, "#" } },
+			text="Habilidades reforçadas arremessam {0} armadilhas adicionais"
 		},
 	},
 	["base_number_of_runic_aftershocks_allowed"]={
@@ -1294,16 +1267,6 @@ return {
 			text="Habilidades reforçadas têm {0:+d} de limite de totens"
 		},
 	},
-	["base_number_of_traps_allowed"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Pode ter até {0} armadilha armada por vez"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Pode ter até {0} armadilhas armadas por vez"
-		},
-	},
 	["base_overkill_icy_vortex_duration_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
@@ -1316,11 +1279,10 @@ return {
 			text="Vórtice dura {0} segundos"
 		},
 	},
-	["base_physical_damage_to_deal_per_minute"]={
+	["base_penetrate_elemental_resistances_%"]={
 		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { 1, "#" } },
-			text="Causa {0} de dano físico por segundo"
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas ignoram {0}% das resistências elementais do inimigo"
 		},
 	},
 	["base_poison_chance_is_bleed_chance_instead"]={
@@ -1430,6 +1392,12 @@ return {
 			text="Habilidades reforçadas têm os custos de mana convertidos em custos de vida"
 		},
 	},
+	["base_skill_gain_es_cost_%_of_mana_cost"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas ganham {0}% do custo de mana como custo de escudo de energia adicional"
+		},
+	},
 	["base_skill_no_reservation"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -1509,29 +1477,38 @@ return {
 			text="Habilidades reforçadas aumentam a resistência-limite a atordoamento dos inimigos em {0}%"
 		},
 	},
-	["base_totem_duration quality_display_base_totem_duration_is_gem"]={
+	["base_totem_duration"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { 1000, 1000 }, { 0, 0 } },
+			["gem_quality"]=true,
+			limit={ { 1000, 1000 } },
 			text="{0:+d} segundo à duração dos totens"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { "#", "#" }, { 0, 0 } },
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
 			text="{0:+d} segundos à duração dos totens"
 		},
 		[3]={
 			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { 1000, 1000 }, { "#", "#" } },
+			limit={ { 1000, 1000 } },
 			text="Totem dura {0} segundo"
 		},
 		[4]={
 			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { "#", "#" }, { "#", "#" } },
+			limit={ { "#", "#" } },
 			text="Totem dura {0} segundos"
 		},
 	},
-	["base_trap_duration"]={
+	["base_trap_duration_+"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { "#", "#" } },
+			text="Armadilha dura {0:+d} segundos"
+		},
+	},
+	["base_trap_duration_override"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds", v=1 },
 			limit={ { "#", "#" } },
@@ -1609,19 +1586,19 @@ return {
 	["bleed_on_hit_with_attacks_% attacks_inflict_bleeding_on_hit cannot_cause_bleeding"]={
 		[1]={
 			limit={ { "#", "#" }, { "#", "#" }, { "!", 0 } },
-			text="Ataques reforçados não podem causar sangramento"
+			text="Habilidades reforçadas não podem infligir sangramento"
 		},
 		[2]={
 			limit={ { "#", "#" }, { "!", 0 }, { 0, 0 } },
-			text="Ataques reforçados causam sangramento"
+			text="Habilidades reforçadas infligem sangramento"
 		},
 		[3]={
 			limit={ { 100, "#" }, { 0, 0 }, { 0, 0 } },
-			text="Ataques reforçados causam sangramento"
+			text="Habilidades reforçadas infligem sangramento"
 		},
 		[4]={
 			limit={ { "#", "#" }, { 0, 0 }, { 0, 0 } },
-			text="Ataques reforçados têm {0}% de chance de causar sangramento"
+			text="Habilidades reforçadas têm {0}% de chance de infligir sangramento"
 		},
 	},
 	["bleeding_monsters_attack_speed_+%"]={
@@ -1666,6 +1643,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Efeito de cegueira causada com habilidades reforçadas reduzido em {0}%"
+		},
+	},
+	["blind_on_hit_vs_enemies_on_full_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas cegam inimigos com vida cheia ao atingir"
 		},
 	},
 	["blood_magic_skill_life_cost_+%_final"]={
@@ -1752,16 +1735,28 @@ return {
 			text="Acúmulo de atordoamento causado por habilidades reforçadas não pode chegar a 100%"
 		},
 	},
-	["cannot_consume_impale"]={
+	["cannot_consume_cold_infusions"]={
 		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas não podem extrair empalamentos"
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas não podem consumir Infusões Frias"
+		},
+	},
+	["cannot_consume_fire_infusions"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas não podem consumir Infusões Quentes"
 		},
 	},
 	["cannot_consume_infusions"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Habilidades reforçadas não podem consumir infusões"
+		},
+	},
+	["cannot_consume_lightning_infusions"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas não podem consumir Infusões Elétricas"
 		},
 	},
 	["cannot_consume_power_frenzy_endurance_charges"]={
@@ -1774,6 +1769,18 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades reforçadas não podem infligir desorientação"
+		},
+	},
+	["cannot_electrocute"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas não podem contribuir para o acúmulo de eletrocussão"
+		},
+	},
+	["cannot_impale cannot_extract_impale"]={
+		[1]={
+			limit={ { 0, 0 }, { "#", "#" } },
+			text="Habilidades reforçadas não podem extrair empalamentos"
 		},
 	},
 	["cannot_inflict_blind"]={
@@ -1887,17 +1894,6 @@ return {
 			text="{0}% de chance de ativar magias reforçadas quando você sofrer atordoamento ou\nbloquear um ataque atordoante"
 		},
 	},
-	["cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas têm a velocidade de conjuração aumentada em {0}% para cada magia diferente que você lançou nos últimos 8 segundos"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas têm a velocidade de conjuração reduzida em {0}% para cada magia diferente que você lançou nos últimos 8 segundos"
-		},
-	},
 	["cast_speed_+%_per_num_unique_spells_cast_recently"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -1960,6 +1956,26 @@ return {
 			text="Benefícios por consumir cargas para a habilidade reforçada são dobrados"
 		},
 	},
+	["chance_%_to_gain_a_power_charge_per_combo_spent"]={
+		[1]={
+			limit={ { 1, 99 } },
+			text="{0}% de chance de ganhar 1 carga de poder ao gastar combo com habilidades reforçadas por combo gasto"
+		},
+		[2]={
+			limit={ { 100, "#" } },
+			text="Ganha 1 carga de poder ao gastar combo com\nhabilidades reforçadas"
+		},
+	},
+	["chance_%_to_gain_abyssal_modifier_for_20_sec_on_cull"]={
+		[1]={
+			limit={ { 1, 99 } },
+			text="{0}% de chance de ganhar 1 modificador de monstro abissal por 20 segundos quando as habilidades reforçadas aniquilam um inimigo\nMáximo de 1 modificador de monstro abissal ganho dessa forma"
+		},
+		[2]={
+			limit={ { 100, "#" } },
+			text="Ganha 1 modificador de monstro abissal por 20 segundos quando as habilidades reforçadas aniquilam um inimigo\nMáximo de 1 modificador de monstro abissal ganho dessa forma"
+		},
+	},
 	["chance_%_to_gain_abyssal_modifier_on_minion_death"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -1968,12 +1984,6 @@ return {
 		[2]={
 			limit={ { 100, "#" } },
 			text="Ganha um modificador de monstro abissal por 20 segundos quando um lacaio de habilidades reforçadas morre\nMáximo de 3 modificadores de monstro abissal ganhos dessa forma"
-		},
-	},
-	["chance_%_to_gain_power_charges_per_combo_spent"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="{0}% de chance superior de ganhar 1 carga de poder ao gastar combo com habilidades reforçadas por combo gasto"
 		},
 	},
 	["chance_for_coin_shower_on_kill_%"]={
@@ -2007,6 +2017,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas têm uma chance reduzida em {0}% de causar tremores secundários por cada quarto de segundo do tempo de ataque"
+		},
+	},
+	["chance_to_apply_wind_blade_on_hit_%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ataques das habilidades reforçadas têm {0}% de chance de infligir 1 Lâmina de Vento"
 		},
 	},
 	["chance_to_bleed_on_hit_%_vs_maimed"]={
@@ -2134,12 +2150,6 @@ return {
 			text="Feitiços aplicados por habilidades de maldição reforçadas têm {0}% de chance de afetar inimigos imunes a feitiços"
 		},
 	},
-	["chance_to_inflict_additional_impale_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm {0}% de chance de infligir um empalamento adicional em inimigos que elas empalarem"
-		},
-	},
 	["chance_to_intimidate_on_hit_%"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -2174,12 +2184,6 @@ return {
 		[2]={
 			limit={ { 100, 100 } },
 			text="Projéteis de habilidades reforçadas perfuram inimigos incendiados"
-		},
-	},
-	["chance_to_place_an_additional_mine_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm {0}% de chance de lançar até 1 mina adicional"
 		},
 	},
 	["chance_to_summon_support_ghost_on_hitting_rare_or_unique_%"]={
@@ -2370,12 +2374,6 @@ return {
 			text="Companheiros de habilidades reforçadas têm {0:+d} de evasão por 10 da evasão do seu personagem"
 		},
 	},
-	["companion_takes_%_damage_before_you_from_support"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% do dano dos ataques é subtraído da vida do companheiro reforçado antes de atingir você"
-		},
-	},
 	["companions_are_gigantic"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -2404,20 +2402,16 @@ return {
 			text="Após cumprir os requisitos, as habilidades condicionais reforçadas podem ser utilizadas mais {0} vezes em até {1} segundos"
 		},
 	},
+	["consume_all_freeze_on_ignite"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas consomem todos os consumos restantes de congelamento dos inimigos que elas incendeiam"
+		},
+	},
 	["consume_armour_break_to_trigger_battershout_explosion"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades reforçadas consomem a armadura destruída dos inimigos dentro do alcance para ativar Clamor Explosivo"
-		},
-	},
-	["consume_bleed_to_create_X_haemocrystals"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Habilidades reforçadas consomem o sangramento dos inimigos atingidos, criando {0} Hemocristal"
-		},
-		[2]={
-			limit={ { 2, "#" } },
-			text="Habilidades reforçadas consomem o sangramento dos inimigos atingidos, criando {0} Hemocristais"
 		},
 	},
 	["consume_endurance_charges_on_use_to_recover_%_maximum_life_per_charge"]={
@@ -2442,6 +2436,18 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades reforçadas ativam Troca da Natureza ao [Consume|consumir congelamentos"
+		},
+	},
+	["consume_enemy_fully_broken_armour_to_trigger_armour_implosion"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas consomem a armadura destruída ao atingir para ativar Implosão"
+		},
+	},
+	["consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas consomem congelamentos nos inimigos para infligir Sangue Corrompido equivalente a {0}% do dano causado"
 		},
 	},
 	["consume_ignite_freeze_shock_on_hit_to_trigger_elemental_discharge"]={
@@ -2469,21 +2475,21 @@ return {
 	["consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"]={
 		[1]={
 			limit={ { 1, 1 } },
-			text="Habilidades Suportadas Consome Debuff do Aparo no Acerto para gerar Carga de Frenesi"
+			text="Habilidades reforçadas consomem a penalidade de Aparo ao atingir para conceder 1 carga de frenesi"
 		},
 		[2]={
 			limit={ { "#", "#" } },
-			text="Habilidades Suportadas Consome Debuff do Aparo no Acerto para gerar {0} Cargas de Frenesi"
+			text="Habilidades reforçadas consomem a penalidade de Aparo ao atingir para conceder {0} cargas de frenesi"
 		},
 	},
 	["cooldown_recovery_rate_+%_when_a_unique_enemy_in_your_presence"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Velocidade de recarga aumentada em {0}% se usada enquanto um inimigo único estiver em sua Presença"
+			text="Velocidade de recarga aumentada em {0}% se usada enquanto um inimigo único estiver em sua presença"
 		},
 		[2]={
 			limit={ { "#", -1 } },
-			text="Velocidade de recarga reduzida em {0}% se usada enquanto um inimigo único estiver em sua Presença"
+			text="Velocidade de recarga reduzida em {0}% se usada enquanto um inimigo único estiver em sua presença"
 		},
 	},
 	["create_X_briar_thorns_on_slam"]={
@@ -2663,10 +2669,10 @@ return {
 			text="Habilidades reforçadas ganham Golpe Aniquilador contra inimigos congelados"
 		},
 	},
-	["curse_apply_as_aura curse_supported_by_blasphemy"]={
+	["culling_strike_vs_rare_or_unique_enemy"]={
 		[1]={
-			limit={ { "#", "#" }, { 0, 0 } },
-			text="Habilidades de maldição encaixadas se aplicam em uma aura ao seu redor"
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas têm Golpe Aniquilador contra inimigos raros ou únicos"
 		},
 	},
 	["curse_apply_as_curse_zone"]={
@@ -2713,6 +2719,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades reforçadas ativam Apodrecimento Profano em cada alvo amaldiçoado por elas"
+		},
+	},
+	["curse_triggers_wasting_hex"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas ativam Tormento Devastador em cada alvo amaldiçoado"
 		},
 	},
 	["curse_zones_are_hazards"]={
@@ -3175,6 +3187,28 @@ return {
 			text="Efeito de Elusividade das habilidades reforçadas reduzido em {0}%"
 		},
 	},
+	["empowered_skills_treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"]={
+		[1]={
+			limit={ { 1, 99 } },
+			text="Ataques com habilidades reforçadas, se fortalecidas, têm {0}% de chance de considerar os valores de resistência elemental dos monstros inimigos como invertidos"
+		},
+		[2]={
+			limit={ { 100, "#" } },
+			text="Ataques com habilidades reforçadas, se fortalecidas, consideram os valores de resistência elemental dos monstros inimigos como invertidos"
+		},
+	},
+	["enemies_within_x_units_avoid_your_projectiles"]={
+		[1]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { 10, 10 } },
+			text="Projéteis disparados por habilidades reforçadas não podem colidir com alvos até que tenham percorrido pelo menos {0} m"
+		},
+		[2]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Projéteis disparados por habilidades reforçadas não podem colidir com alvos até que tenham percorrido pelo menos {0} m"
+		},
+	},
 	["enemies_you_shock_movement_speed_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -3215,6 +3249,18 @@ return {
 			text="Habilidades reforçadas ganham Energia reduzida em {0}%"
 		},
 	},
+	["entering_readied_stance_guard_duration_X_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Guarda dura {0} segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Guarda dura {0} segundos"
+		},
+	},
 	["evasion_+%_while_performing_action_per_250_ms_attack_time"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -3247,6 +3293,16 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Alvos adicionais das habilidades reforçadas podem ser encontrados {0}% mais longe"
+		},
+	},
+	["extract_up_to_X_additional_impale_stacks_on_hit"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas removem {0} empalamento adicional ao atingir"
+		},
+		[2]={
+			limit={ { "#", 1 } },
+			text="Habilidades reforçadas removem {0} empalamentos adicionais ao atingir"
 		},
 	},
 	["faster_bleed_%"]={
@@ -3300,6 +3356,12 @@ return {
 			text="Lacaios de habilidades reforçadas sofrem -{0}% de dano"
 		},
 	},
+	["final_strike_apply_X_armour_break_on_hit"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Golpes finais de habilidades reforçadas quebram {0} de armadura ao atingir"
+		},
+	},
 	["final_strike_attack_damage_%_dealt_as_armour_break"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -3340,6 +3402,18 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Máximo de {0} Pilares Flamejantes"
+		},
+	},
+	["flamepierce_minimum_added_fire_damage_if_pierced_ignited_enemy flamepierce_maximum_added_fire_damage_if_pierced_ignited_enemy"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Projéteis de habilidades reforçadas causam de {0} a {1} de dano de fogo adicionado se perfurarem um inimigo incendiado"
+		},
+	},
+	["flamepierce_pierce_one_ignited_enemy"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Projéteis de habilidades reforçadas perfuram inimigos incendiados mais uma vez"
 		},
 	},
 	["fortify_duration_+%"]={
@@ -3387,11 +3461,16 @@ return {
 			text="Congelamentos infligidos por habilidades reforçadas duram {0} segundos a mais"
 		},
 	},
-	["freeze_mine_cold_resistance_+_while_frozen"]={
+	["freezefork_fork_once_on_hitting_frozen_enemy"]={
 		[1]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Inimigos perdem {0}% de resistência a dano de frio enquanto congelados"
+			limit={ { 1, "#" } },
+			text="Projéteis de habilidades reforçadas se ramificam após atingir um inimigo congelado"
+		},
+	},
+	["freezefork_minimum_added_cold_damage_if_forked_from_frozen_enemy freezefork_maximum_added_cold_damage_if_forked_from_frozen_enemy"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Projéteis de habilidades reforçadas causam de {0} a {1} de dano de frio adicionado após se ramificarem"
 		},
 	},
 	["from_quality_brand_activation_rate_+%_final_if_75%_attached_duration_expired"]={
@@ -3428,6 +3507,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Armadura destruída infligida com habilidades reforçadas também aumenta o dano de frio e elétrico sofrido de ataques"
+		},
+	},
+	["fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_cold_damage"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Armadura destruída infligida por você com a habilidade reforçada também aumenta o dano de frio sofrido de ataques"
 		},
 	},
 	["fully_broken_armour_duration_ms_removed_on_hit"]={
@@ -3467,16 +3552,52 @@ return {
 			text="{0}% de chance de ganhar 1 Fúria ao usar habilidades reforçadas"
 		},
 	},
-	["gain_X_guard_on_heavy_stun_per_10_strength gain_X_guard_on_stun_per_10_strength guard_on_stun_guard_duration_ms"]={
+	["gain_X_flask_and_charm_charges_after_4_seconds_after_on_kill"]={
 		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=3 },
-			limit={ { 1, "#" }, { 1, "#" }, { 1000, 1000 } },
-			text="Ganha {1} Guarda(s) por 10 de Força ao atordoar um inimigo\nGanha {0} Guarda(s) adicional(is) por 10 de Força ao atordoar totalmente\nGuarda dura {2} segundo"
+			limit={ { "#", "#" } },
+			text="Ganha {0} de cargas de frasco de vida, frasco de mana e de patuá 4 segundos após você matar um inimigo com habilidades reforçadas"
 		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=3 },
-			limit={ { 1, "#" }, { 1, "#" }, { "#", "#" } },
-			text="Ganha {1} Guarda(s) por 10 de Força ao atordoar um inimigo\nGanha {0} Guarda(s) adicional(is) por 10 de Força ao atordoar totalmente\nGuarda dura {2} segundos"
+	},
+	["gain_X_flask_and_charm_charges_on_kill"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} de cargas de frasco de vida, frasco de mana e de patuá ao matar um inimigo com habilidades reforçadas"
+		},
+	},
+	["gain_X_glory_when_an_enemy_is_killed"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas geram {0} de glória ao matar um inimigo"
+		},
+	},
+	["gain_X_guard_on_entering_readied_stance gain_%_of_maximum_life_as_guard_on_entering_readied_stance"]={
+		[1]={
+			limit={ { 1, "#" }, { 1, "#" } },
+			text="Ao entrar em postura preparada com habilidades reforçadas, você ganha guarda equivalente a {1}% da vida máxima mais {0}"
+		},
+	},
+	["gain_X_guard_on_heavy_stun gain_X_guard_on_stun"]={
+		[1]={
+			limit={ { 1, "#" }, { 1, "#" } },
+			text="Ganha {1} de Guarda ao atordoar um inimigo\nGanha {0} de Guarda adicional(is) ao atordoar totalmente"
+		},
+	},
+	["gain_X_guard_on_heavy_stun_per_10_strength gain_X_guard_on_stun_per_10_strength"]={
+		[1]={
+			limit={ { 1, "#" }, { 1, "#" } },
+			text="Ganha {1} de Guarda por 10 de Força ao atordoar um inimigo\nGanha {0} de Guarda adicional(is) por 10 de Força ao atordoar totalmente"
+		},
+	},
+	["gain_X_life_flask_charges_on_using_corpse"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas concedem {0} cargas de frasco de vida por cadáver consumido"
+		},
+	},
+	["gain_X_mana_flask_charges_on_using_corpse"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas concedem {0} cargas de frasco de mana por cadáver consumido"
 		},
 	},
 	["gain_X_perfection_on_successful_perfect_timing"]={
@@ -3488,7 +3609,7 @@ return {
 	["gain_X_tasalios_perfection_on_perfect_timing"]={
 		[1]={
 			limit={ { 1, 1 } },
-			text="Executar momentos certos com habilidades reforçadas concede uma instância de Cadência de Tasalio\nToda a Cadência de Tasalio é perdida ao falhar na execução de um momento certo\nHabilidades reforçadas causam +10% de dano por instância de Cadência de Tasalio\nHabilidades reforçadas têm uma janela de momento certo 30% menor por instância de Cadência de Tasalio\nCadência de Tasalio pode ter até 5 instâncias"
+			text="Executar momentos certos com habilidades reforçadas concede uma instância de Cadência de Tasalio\nToda a Cadência de Tasalio é perdida ao falhar na execução de um momento certo\nHabilidades reforçadas causam +15% de dano por instância de Cadência de Tasalio\nHabilidades reforçadas têm uma janela de momento certo 50% menor por instância de Cadência de Tasalio\nCadência de Tasalio pode ter até 3 instâncias"
 		},
 	},
 	["gain_X_volatility_on_empowered_skill_use"]={
@@ -3515,6 +3636,12 @@ return {
 		[2]={
 			limit={ { 100, "#" } },
 			text="Ganha Arconte de Chamas ao incendiar um inimigo com habilidades reforçadas"
+		},
+	},
+	["gain_corrupted_blood_%_maximum_life_on_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha Sangue Corrompido equivalente a {0}% da sua vida máxima ao atingir com habilidades reforçadas"
 		},
 	},
 	["gain_dangerous_resolve_stack_per_X_ms_channeling"]={
@@ -3612,12 +3739,6 @@ return {
 			text="Habilidades reforçadas ganham uma Alma Vaal ao atingir\nÉ possível gerar apenas uma alma a cada {0} segundos"
 		},
 	},
-	["gain_x%_of_maximum_rage_on_melee_hit"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas concedem {0}% da fúria máxima ao atingir corpo a corpo"
-		},
-	},
 	["gain_x_endurance_charges_on_heavy_stunning_unique_enemy"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -3626,6 +3747,12 @@ return {
 		[2]={
 			limit={ { 2, "#" } },
 			text="Ganha {0} cargas de tolerância ao atordoar totalmente um inimigo único com a habilidade reforçada"
+		},
+	},
+	["gain_x_rage_on_hit_bleeding_enemy"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas concedem {0} de fúria ao atingir um inimigo sangrando"
 		},
 	},
 	["gain_x_rage_on_melee_hit"]={
@@ -3721,10 +3848,21 @@ return {
 			text="Projéteis de habilidades reforçadas causam -{0}% de dano com ataques por intensidade"
 		},
 	},
+	["grenade_hit_damage_+%_final_per_500_ms_stopped_up_to_cap grenade_hit_damage_+%_final_per_500_ms_stopped_cap"]={
+		[1]={
+			limit={ { 1, "#" }, { "#", "#" } },
+			text="Granadas disparadas por Habilidades reforçadas causam +{0}% de dano para cada segundo que permanecerem paradas, até {1}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 }, { "#", "#" } },
+			text="Granadas disparadas por Habilidades reforçadas causam -{0}% de dano para cada segundo que permanecerem paradas, até {1}%"
+		},
+	},
 	["grenade_only_detonate_from_detonators"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Granadas de habilidades reforçadas não podem explodir a menos que sejam detonadas por um detonador"
+			text="Granadas de habilidades reforçadas podem ser detonadas por habilidades de detonação, mas não podem explodir de outra forma"
 		},
 	},
 	["grenade_skill_%_chance_to_explode_twice"]={
@@ -3754,6 +3892,18 @@ return {
 			text="Habilidades de granada reforçadas param onde caírem"
 		},
 	},
+	["grenades_can_be_detonated_by_detonators"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="WIP"
+		},
+	},
+	["grenades_have_infinite_fuse"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Granadas de habilidades reforçadas não podem explodir a menos que sejam detonadas por um detonador"
+		},
+	},
 	["ground_effects_apply_cooldown_speed_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -3771,34 +3921,50 @@ return {
 			text="Superfícies no chão criadas por habilidades reforçadas não podem ser destruídas, exceto ao expirar"
 		},
 	},
+	["grounding_rod_create_rod_on_electrocuting_enemy"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas aplicam Haste de Aterramento ao eletrocutar um inimigo"
+		},
+	},
 	["grounding_shocks_chance_%_to_create_orb_on_shocking_enemy"]={
 		[1]={
 			limit={ { 1, 99 } },
-			text="Habilidades reforçadas têm {0}% de chance de ativar Choques Estáticos ao eletrificar um inimigo"
+			text="Habilidades reforçadas têm {0}% de chance de ativar a habilidade Choques Estáticos correspondente ao eletrificar ou eletrocutar um inimigo"
 		},
 		[2]={
 			limit={ { 100, "#" } },
-			text="Habilidades reforçadas ativam Choques Estáticos ao eletrificar um inimigo"
+			text="Habilidades reforçadas ativam a habilidade Choques Estáticos correspondente ao eletrificar ou eletrocutar um inimigo"
+		},
+	},
+	["guard_on_stun_guard_duration_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Guarda dura {0} segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Guarda dura {0} segundos"
 		},
 	},
 	["haemocrystals_X_additional_crystals_on_consuming_aggravated_bleed"]={
 		[1]={
-			limit={ { 1, 1 } },
-			text="Habilidades reforçadas criam {0} Hemocristal adicional ao consumir sangramento agravado"
-		},
-		[2]={
-			limit={ { 2, "#" } },
-			text="Habilidades reforçadas criam {0} Hemocristais adicionais ao consumir sangramento agravado"
+			limit={ { "#", "#" } },
+			text="Hemocristais disparam {0:+d} projéteis se o sangramento no alvo estiver agravado"
 		},
 	},
-	["hazard_rearm_%_chance"]={
+	["hazard_can_be_detonated_by_detonator_skills"]={
 		[1]={
-			limit={ { 100, 100 } },
-			text="Ameaças criadas por habilidades reforçadas são rearmadas após serem ativadas"
+			limit={ { 1, "#" } },
+			text="Armadilhas reforçadas podem ser detonadas por habilidades de detonação"
 		},
-		[2]={
+	},
+	["hazard_rearm_surpassing_%_chance"]={
+		[1]={
 			limit={ { "#", "#" } },
-			text="Ameaças criadas por habilidades reforçadas têm {0}% de chance de serem rearmadas após serem ativadas"
+			text="Ameaças criadas por habilidades reforçadas têm {0}% de chance superior de serem rearmadas"
 		},
 	},
 	["hazards_trigger_at_end_of_duration_instead"]={
@@ -3840,6 +4006,12 @@ return {
 			text="Habilidades reforçadas causam dano com ataques reduzido em {0}%"
 		},
 	},
+	["hits_cannot_consume_corrupted_blood"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O dano de ataques proveniente de habilidades reforçadas\nnão remove Sangue Corrompido"
+		},
+	},
 	["hits_grant_cruelty"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -3864,10 +4036,14 @@ return {
 			text="Cristais de Gelo criados por habilidades reforçadas podem empalar com dano de frio como se fosse físico"
 		},
 	},
-	["ice_crystal_explosion_impale_chance_%"]={
+	["ice_crystal_explosion_impales_X_times_on_hit"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="Cristais de Gelo criados por habilidades reforçadas têm {0}% de chance de empalar"
+			limit={ { 1, 1 } },
+			text="Cristais de Gelo criados por habilidades reforçadas empalam ao atingir"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Cristais de Gelo criados por habilidades reforçadas empalam {0} vezes ao atingir"
 		},
 	},
 	["ignite_duration_+%"]={
@@ -3907,16 +4083,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Ataques reforçados têm a intensidade do empalamento reduzida em {0}%"
-		},
-	},
-	["impale_on_hit_%_chance"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="Habilidades reforçadas têm {0}% de chance de empalar inimigos ao atingir"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Habilidades reforçadas empalam inimigos ao atingir"
 		},
 	},
 	["impale_support_physical_damage_+%_final"]={
@@ -3976,6 +4142,16 @@ return {
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
 			text="Habilidades reforçadas infligem Exposição por {0} segundos ao eletrificar um alvo"
+		},
+	},
+	["inflict_impale_X_times_on_hit"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Habilidades reforçadas empalam ao atingir"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Habilidades reforçadas empalam {0} vezes ao atingir"
 		},
 	},
 	["inspiration_charge_duration_+%"]={
@@ -4042,14 +4218,15 @@ return {
 			text="Modificadores de dano corpo a corpo também se aplicam ao dano mágico da habilidade reforçada"
 		},
 	},
-	["is_remote_mine number_of_mines_to_place"]={
+	["jagged_ground_enemy_damage_taken_+%"]={
 		[1]={
-			limit={ { 1, "#" }, { 1, 1 } },
-			text="Arremessa uma Mina Remota que usa a habilidade reforçada ao ser detonada"
+			limit={ { 1, "#" } },
+			text="Inimigos em chão de estacas criado por habilidades reforçadas sofrem dano aumentado em {0}%"
 		},
 		[2]={
-			limit={ { 1, "#" }, { 2, "#" } },
-			text="Arremessa {1} Minas Remotas que usam a habilidade reforçada ao serem detonadas"
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Inimigos em chão de estacas criado por habilidades reforçadas sofrem dano reduzido em {0}%"
 		},
 	},
 	["keystone_point_blank"]={
@@ -4067,13 +4244,13 @@ return {
 	["knights_legacy_non_active_blocking_melee_skill_damage_+%_final_to_grant_if_active_blocked_with_supported_skills_recently"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Habilidades corpo a corpo que não erguem o escudo causam +{0}% de dano, se você bloqueou durante a utilização de habilidades reforçadas recentemente"
+			text="Habilidades corpo a corpo não relacionadas a bloqueio ativo causam +{0}% de dano, se você bloqueou um ataque com habilidades reforçadas recentemente"
 		},
 	},
 	["knockback_chance_%_at_close_range"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm {0}% de chance de empurrar inimigos com ataques à queima-roupa"
+			text="Habilidades reforçadas têm {0}% de chance de empurrar inimigos a até 2 metros com ataques"
 		},
 	},
 	["knockback_distance_+%"]={
@@ -4176,16 +4353,10 @@ return {
 			text="Perde todas as cargas de inspiração após gastar um total de {0} de mana em custos iniciais e efeitos de habilidades reforçadas"
 		},
 	},
-	["lose_x%_of_life_per_5_rage_on_supported_skill_use"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Você perde {0}% da vida máxima por 5 de fúria\nao usar habilidades reforçadas"
-		},
-	},
 	["loyalty_%_of_redirected_damage_recouped_as_life_for_owner"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Você recupera como vida {0}% do dano causado desta forma à vida do lacaio reforçado"
+			text="Você recupera como vida {0}% do dano causado desta forma à vida dos lacaios reforçados"
 		},
 	},
 	["maim_effect_+%"]={
@@ -4266,6 +4437,17 @@ return {
 			[1]={ k="divide_by_one_hundred", v=1 },
 			limit={ { "#", "#" } },
 			text="Inimigos marcados por habilidades reforçadas fazem você roubar mana equivalente a {0}% do dano de ataque físico que sofrerem dos seus acertos"
+		},
+	},
+	["marked_enemy_armour_break_taken_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Alvos marcados por habilidades reforçadas sofrem quebra de armadura aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Alvos marcados por habilidades reforçadas sofrem quebra de armadura reduzida em {0}%"
 		},
 	},
 	["marked_target_%_physical_damage_taken_as_armour_break"]={
@@ -4349,90 +4531,13 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm {0:+d} metros para o alcance do golpe corpo a corpo"
+			text="Habilidades reforçadas têm {0:+d} m para o alcance do golpe corpo a corpo"
 		},
 	},
 	["melee_splash"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades reforçadas causam dano propagado aos alvos próximos"
-		},
-	},
-	["mine_critical_strike_chance_+%_per_power_charge"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="A chance de golpe crítico das habilidades reforçadas aumenta em {0}% por\ncarga de poder usada por minas"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="A chance de golpe crítico das habilidades reforçadas reduz em {0}% por\ncarga de poder usada por minas"
-		},
-	},
-	["mine_detonation_radius_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas têm a área de efeito da detonação de mina aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas têm a área de efeito da detonação de mina reduzida em {0}%"
-		},
-	},
-	["mine_detonation_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Minas de habilidades reforçadas têm a velocidade de detonação aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Minas de habilidades reforçadas têm a velocidade de detonação reduzida em {0}%"
-		},
-	},
-	["mine_duration_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas têm a duração aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas têm a duração reduzida em {0}%"
-		},
-	},
-	["mine_laying_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas têm a velocidade de arremessar minas aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas têm a velocidade de arremessar minas reduzida em {0}%"
-		},
-	},
-	["mine_projectile_speed_+%_per_frenzy_charge"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Projéteis de habilidades reforçadas têm a velocidade aumentada em {0}% por carga de frenesi usada por minas"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Projéteis de habilidades reforçadas têm a velocidade reduzida em {0}% por carga de frenesi usada por minas"
-		},
-	},
-	["mine_throwing_speed_+%_per_frenzy_charge"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas têm a velocidade de arremessar minas aumentada em {0}% por carga de frenesi"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas têm a velocidade de arremessar minas reduzida em {0}% por carga de frenesi"
 		},
 	},
 	["minimum_added_cold_damage_per_frenzy_charge maximum_added_cold_damage_per_frenzy_charge"]={
@@ -4507,7 +4612,7 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, "#" } },
-			text="Lacaios de habilidades reforçadas cegam inimigos em um raio de {0} metro"
+			text="Lacaios de habilidades reforçadas cegam inimigos em um raio de {0} m"
 		},
 	},
 	["minion_chance_to_deal_double_damage_%"]={
@@ -4542,6 +4647,28 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Lacaios de habilidades reforçadas têm a velocidade de recarga reduzida em {}%"
+		},
+	},
+	["minion_critical_strike_chance_+%_per_recent_attack_crit_up_to_cap minion_critical_strike_chance_+%_per_recent_attack_crit_cap"]={
+		[1]={
+			limit={ { 1, "#" }, { 1, "#" } },
+			text="Companheiros de habilidades reforçadas têm a chance de causar golpe crítico\naumentada em {0}% para cada vez que você causar um golpe crítico recentemente com um ataque, até {1}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 }, { "#", -1 } },
+			text="Companheiros de habilidades reforçadas têm a chance de causar golpe crítico\nreduzida em {0}% para cada vez que você causar um golpe crítico\nrecentemente com um ataque, até {1}%"
+		},
+	},
+	["minion_critical_strike_multiplier_+_per_recent_attack_crit_up_to_cap minion_critical_strike_multiplier_+_per_recent_attack_crit_cap"]={
+		[1]={
+			limit={ { 1, "#" }, { 1, "#" } },
+			text="Companheiros de habilidades reforçadas têm o bônus de dano crítico\naumentado em {0}% para cada vez que você causar um golpe crítico\nrecentemente com um ataque, até {1}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 }, { "#", -1 } },
+			text="Companheiros de habilidades reforçadas têm o bônus de dano crítico\nreduzido em {0}% para cada vez que você causar um golpe crítico\nrecentemente com um ataque, até {1}%"
 		},
 	},
 	["minion_damage_+%"]={
@@ -4652,7 +4779,7 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
 			limit={ { "#", "#" }, { "#", "#" } },
-			text="Lacaios de habilidades reforçadas curam lacaios aliados a até {1} metros em {0}% da vida dos lacaios reforçados ao morrer, bem como removem todas as afecções desses lacaios"
+			text="Lacaios de habilidades reforçadas curam lacaios aliados a até {1} m em {0}% da vida dos lacaios reforçados ao morrer, bem como removem todas as afecções desses lacaios"
 		},
 	},
 	["minion_projectile_speed_+%"]={
@@ -4743,12 +4870,12 @@ return {
 	["movement_speed_penalty_+%_while_performing_action"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Penalidade de velocidade de movimento aumentada em {0}% durante o movimento"
+			text="Habilidades reforçadas têm a penalidade de velocidade de movimento aumentada em {0}% durante o movimento"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Penalidade de velocidade de movimento reduzida em {0}% durante o movimento"
+			text="Habilidades reforçadas têm a penalidade de velocidade de movimento reduzida em {0}% durante o movimento"
 		},
 	},
 	["multiple_projectiles_projectile_spread_+%"]={
@@ -4832,10 +4959,22 @@ return {
 			text="Ataques reforçados ganham {0}% do dano como dano de caos adicional"
 		},
 	},
+	["non_skill_base_all_damage_%_to_gain_as_cold"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas ganham {0}% do dano como dano de frio adicional"
+		},
+	},
 	["non_skill_base_all_damage_%_to_gain_as_cold_with_attacks"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Ataques reforçados ganham {0}% do dano como dano de frio adicional"
+		},
+	},
+	["non_skill_base_all_damage_%_to_gain_as_fire"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas ganham {0}% do dano como dano de fogo adicional"
 		},
 	},
 	["non_skill_base_all_damage_%_to_gain_as_fire_with_attacks"]={
@@ -4850,10 +4989,22 @@ return {
 			text="Ataques reforçados ganham {0}% do dano como dano de fogo adicional contra inimigos incendiados"
 		},
 	},
+	["non_skill_base_all_damage_%_to_gain_as_lightning"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas ganham {0}% do dano como dano elétrico adicional"
+		},
+	},
 	["non_skill_base_all_damage_%_to_gain_as_lightning_with_attacks"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Ataques reforçados ganham {0}% do dano como dano elétrico adicional"
+		},
+	},
+	["non_skill_base_all_damage_%_to_gain_as_physical"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas ganham {0}% de dano como dano físico adicional"
 		},
 	},
 	["non_skill_base_cold_damage_%_to_convert_to_fire"]={
@@ -4970,30 +5121,10 @@ return {
 			text="Projéteis das habilidades reforçadas se ramificam mais {0} vezes"
 		},
 	},
-	["number_of_additional_mines_to_place"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Habilidades reforçadas lançam até 1 mina adicional"
-		},
-		[2]={
-			limit={ { 2, "#" } },
-			text="Habilidades reforçadas lançam até {0} minas adicionais"
-		},
-	},
 	["number_of_additional_poison_stacks"]={
 		[1]={
 			limit={ { 1, 1 } },
 			text="Alvos podem ser afetados por {0:+d} envenenamentos de habilidades reforçadas simultaneamente"
-		},
-	},
-	["number_of_additional_remote_mines_allowed"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Habilidades reforçadas podem ter até {0} Mina Remota adicional armada por vez"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas podem ter até {0} Minas Remotas adicionais armadas por vez"
 		},
 	},
 	["number_of_additional_traps_allowed"]={
@@ -5004,16 +5135,6 @@ return {
 		[2]={
 			limit={ { "#", "#" } },
 			text="Habilidades reforçadas podem ter até {0} armadilhas adicionais armadas por vez"
-		},
-	},
-	["number_of_additional_traps_to_throw"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Habilidades reforçadas lançam até 1 armadilha adicional"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas lançam até {0} armadilhas adicionais"
 		},
 	},
 	["number_of_branching_fissures"]={
@@ -5173,6 +5294,24 @@ return {
 			text="Habilidades reforçadas aprisionam os inimigos que estejam vulneráveis a aprisionamento"
 		},
 	},
+	["pinned_enemies_have_enemy_critical_strike_chance_+%_against_self"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques contra inimigos aprisionados por habilidades reforçadas têm uma chance de golpe crítico aumentada em {0}%"
+		},
+	},
+	["pinned_enemies_have_physical_damage_taken_+%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inimigos aprisionados por habilidades reforçadas sofrem dano físico aumentado em {0}% durante o aprisionamento"
+		},
+	},
+	["pinned_enemies_take_X_armour_break_when_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aprisionamento infligido por habilidades reforçadas também faz os acertos contra os inimigos quebrarem {0} de armadura"
+		},
+	},
 	["placing_traps_cooldown_recovery_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -5188,6 +5327,12 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="+{0}% de dano com crescimento descontrolado"
+		},
+	},
+	["poison_clouds_trigger_cloud_of_vipers"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="A habilidade reforçada ativa Nuvem de Víboras ao criar uma nuvem de gás"
 		},
 	},
 	["poison_effect_+%_vs_non_poisoned_enemies"]={
@@ -5327,13 +5472,6 @@ return {
 			text="Habilidades reforçadas disparam projéteis em espiral"
 		},
 	},
-	["pustules_grow_as_though_dealing_X_poison_damage_per_minute_when_wet"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second_1dp", v=1 },
-			limit={ { "#", "#" } },
-			text="Pústulas com crescimento descontrolado crescem como se tivessem causado {0} de dano de veneno por segundo"
-		},
-	},
 	["rage_skip_consume_chance_%"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -5353,7 +5491,7 @@ return {
 	["randomly_curse_self_on_skill_use"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Inflige uma maldição aleatória em você ao usar habilidades reforçadas, ignorando o limite de maldições"
+			text="Uma maldição aleatória é infligida em você ao usar habilidades reforçadas, ignorando o limite de maldições"
 		},
 	},
 	["recoup_%_of_spell_cost_as_mana_on_cast"]={
@@ -5512,22 +5650,10 @@ return {
 			text="Vestígios criados por habilidades reforçadas desaparecem após {0} segundos"
 		},
 	},
-	["remote_mined_by_support"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas ganham uma reserva base equivalente ao custo de mana e vida base"
-		},
-	},
 	["remove_ailment_when_applying_relevant_ailment"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ao infligir uma afecção com a habilidade reforçada, remove essa afecção de você"
-		},
-	},
-	["remove_freeze_on_ignite"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas consomem o congelamento dos inimigos que elas incendeiam"
 		},
 	},
 	["repeat_last_step_of_combo_attack"]={
@@ -5558,7 +5684,7 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Vestígios são criados a até {0} metro de raio do inimigo morto"
+			text="Vestígios são criados a até {0} m de raio do inimigo morto"
 		},
 	},
 	["runic_boosted_attack_damage_%_gained_as_physical"]={
@@ -5579,6 +5705,23 @@ return {
 			text="Lacaios criados por habilidades reforçadas são sempre considerados detonáveis"
 		},
 	},
+	["sand_disk_non_skill_physical_damage_%_to_gain_as_lightning"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Discos de Areia criados por habilidades reforçadas ganham {0}% do dano como dano elétrico adicional"
+		},
+	},
+	["sand_disk_physical_damage_+%_final_from_sandstorm_support"]={
+		[1]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Discos de Areia criados por habilidades reforçadas causam\n-{0}% de dano físico"
+		},
+		[2]={
+			limit={ { 1, "#" } },
+			text="Discos de Areia criados por habilidades reforçadas causam\n+{0}% de dano físico"
+		},
+	},
 	["seal_gain_frequency_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -5590,17 +5733,34 @@ return {
 			text="Habilidades reforçadas têm a frequência de ganho de selos reduzida em {0}%"
 		},
 	},
-	["secondary_base_fire_damage_to_deal_per_minute"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { 1, "#" } },
-			text="A penalidade secundária causa {0} de dano de fogo base por segundo"
-		},
-	},
 	["shapeshift_slam_skill_aftershock_chance_%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="{0}% de chance de as habilidades de pancada de transformação usadas por você causarem um tremor secundário adicional"
+			text="{0}% de chance superior de as habilidades de pancada de transformação usadas por você causarem um tremor secundário"
+		},
+	},
+	["sharpened_blades_duration_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Ganhe Corte Afiado por {0} segundo quando uma habilidade reforçada desmembrar um alvo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Ganhe Corte Afiado por {0} segundos quando uma habilidade reforçada desmembrar um alvo"
+		},
+	},
+	["sharpened_blades_gain_%_of_damage_as_physical_on_slicing"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Corte Afiado concede {0}% do dano ganho como dano físico"
+		},
+	},
+	["sharpened_blades_max_stacks"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Máximo de {0} de Corte Afiado"
 		},
 	},
 	["shock_chance_+%"]={
@@ -5663,6 +5823,17 @@ return {
 			text="Habilidades reforçadas disparam {0} projéteis adicionais por selo quebrado"
 		},
 	},
+	["skill_area_of_effect_+%_if_used_from_readied"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas têm a área de efeito aumentada em {0}% quando preparadas"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas têm a área de efeito reduzida em {0}% quando preparadas"
+		},
+	},
 	["skill_area_of_effect_+%_per_broken_seal"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -5672,6 +5843,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas recebem a área de efeito reduzida em {0}% por selo quebrado"
+		},
+	},
+	["skill_area_of_effect_+%_per_second_of_storm_current_lifetime_up_to_cap skill_area_of_effect_+%_from_storm_current_lifetime_cap"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Habilidades de tempestade reforçadas ganham área de efeito aumentada em {0}% por segundo, até {1}%"
 		},
 	},
 	["skill_aura_also_disables_non_blessing_mana_reservation_skills"]={
@@ -5749,12 +5926,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" }, { 1, 1 } },
-			text="Quando usadas, as habilidades reforçadas consomem 1 cadáver a até {0} metros\nse possível"
+			text="Quando usadas, as habilidades reforçadas consomem 1 cadáver a até {0} m\nse possível"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" }, { 1, "#" } },
-			text="Quando usadas, as habilidades reforçadas consomem até {1} cadáveres a até {0} metros\nse possível"
+			text="Quando usadas, as habilidades reforçadas consomem até {1} cadáveres a até {0} m\nse possível"
 		},
 	},
 	["skill_consume_frenzy_charge_to_armour_break_for_%_of_physical_damage"]={
@@ -5783,6 +5960,18 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas consumirão 1 carga de poder durante o uso, se possível\nHabilidades reforçadas têm -{0}% de chance de causar golpes críticos ao consumir cargas de poder"
+		},
+	},
+	["skill_count_as_consuming_darkness_amount_+%_final"]={
+		[1]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", 1 } },
+			text="Habilidades reforçadas têm -{0}% de efeito de Trevas"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas têm +{0}% de efeito de Trevas"
 		},
 	},
 	["skill_detonate_random_volatility_amount_on_use"]={
@@ -5922,6 +6111,17 @@ return {
 			text="Habilidades reforçadas podem ganhar até {0} de combo\nHabilidades reforçadas gastam todo o combo durante o uso"
 		},
 	},
+	["skill_mysticism_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Efeito de Misticismo aumentado em {0}% enquanto uma habilidade reforçada está ativa"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Efeito de Misticismo reduzido em {0}% enquanto uma habilidade reforçada está ativa"
+		},
+	},
 	["skill_offering_targets_an_additional_skeleton"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -5950,7 +6150,7 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Habilidades reforçadas se tornam utilizáveis após você se mover {0} metros\nHabilidades reforçadas voltam a ficar inutilizáveis após a utilização"
+			text="Habilidades reforçadas se tornam utilizáveis após você se mover {0} m\nHabilidades reforçadas voltam a ficar inutilizáveis após a utilização"
 		},
 	},
 	["skill_used_by_fractured_mimic_spell_damage_+%_final"]={
@@ -5962,6 +6162,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Magias reforçadas causam -{0}% de dano quando\nconjuradas por Mímicos Fraturados"
+		},
+	},
+	["skill_werewolf_pack_size"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Tamanho da matilha de Lobisomens: {0}"
 		},
 	},
 	["skill_wolf_pack_size"]={
@@ -5979,7 +6185,18 @@ return {
 	["slam_aftershock_chance_%"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm {0}% de chance de causar um tremor secundário adicional"
+			text="Habilidades reforçadas têm {0}% de chance superior de causar um tremor secundário"
+		},
+	},
+	["slam_skill_area_of_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas têm a área de efeito aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas têm a área de efeito reduzida em {0}%"
 		},
 	},
 	["snipe_triggered_skill_damage_+%_final"]={
@@ -5991,13 +6208,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas causam -{0}% de dano"
-		},
-	},
-	["solar_orb_base_pulse_frequency_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { "#", "#" } },
-			text="Pulsa a cada {0} segundos"
 		},
 	},
 	["spell_critical_strike_chance_+%"]={
@@ -6044,6 +6254,18 @@ return {
 		[1]={
 			limit={ { "#", "#" }, { "#", "#" } },
 			text="Você não pode conjurar magias ativáveis reforçadas diretamente"
+		},
+	},
+	["spells_consume_x_endurance_charges_to_become_ancestrally_boosted"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", 1 } },
+			text="Magias de fogo reforçadas consomem 1 carga de tolerância para receberem Impulso Ancestral"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1, "#" } },
+			text="Magias de fogo reforçadas consomem {0} cargas de tolerância para receberem Impulso Ancestral"
 		},
 	},
 	["spellslinger_trigger_on_wand_attack_%"]={
@@ -6144,17 +6366,47 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp", v=3 },
 			limit={ { "#", "#" }, { "#", "#" }, { "#", "#" } },
-			text="Ataques eletrificantes das habilidades reforçadas têm {0}% de chance de também eletrificar os inimigos em um raio de {2} metro"
+			text="Ataques eletrificantes das habilidades reforçadas têm {0}% de chance de também eletrificar os inimigos em um raio de {2} m"
 		},
 	},
-	["support_%_chance_to_trigger_deadly_current_on_shock"]={
+	["support_%_chance_to_trigger_deadly_current_on_shock_or_electrocute"]={
 		[1]={
 			limit={ { 1, 99 } },
-			text="{0}% de chance de ativar Corrente Viva quando um ataque de habilidades reforçadas eletrificar"
+			text="{0}% de chance de ativar a habilidade Corrente Viva correspondente quando um ataque de habilidades reforçadas eletrificar ou eletrocutar"
 		},
 		[2]={
 			limit={ { 100, "#" } },
-			text="Ativa Corrente Viva quando um ataque de habilidades reforçadas eletrificar"
+			text="Ativa a habilidade Corrente Viva correspondente quando um ataque de habilidades reforçadas eletrificar ou eletrocutar"
+		},
+	},
+	["support_%_chance_trigger_flesh_chunks_on_applying_bleed"]={
+		[1]={
+			limit={ { 1, 99 } },
+			text="Habilidades reforçadas têm {0}% de chance de ativar\nPedaços de Carne ao infligir sangramento"
+		},
+		[2]={
+			limit={ { 100, "#" } },
+			text="Habilidades reforçadas ativam Pedaços de Carne\nao infligir sangramento"
+		},
+	},
+	["support_%_chance_trigger_flesh_chunks_on_slice"]={
+		[1]={
+			limit={ { 1, 99 } },
+			text="Habilidades reforçadas têm {0}% de chance de ativar\nPedaços de Carne ao desmembrar um alvo"
+		},
+		[2]={
+			limit={ { 100, "#" } },
+			text="Habilidades reforçadas ativam Pedaços de Carne\nao desmembrar um alvo"
+		},
+	},
+	["support_%_chance_trigger_flesh_chunks_on_windblade_stack_hit"]={
+		[1]={
+			limit={ { 1, 99 } },
+			text="Habilidades reforçadas têm {0}% de chance de ativar\nPedaços de Carne quando uma Lâmina de Vento criada por elas é ativada"
+		},
+		[2]={
+			limit={ { 100, "#" } },
+			text="Habilidades reforçadas ativam Pedaços de Carne quando\numa Lâmina de Vento criada por elas é ativada"
 		},
 	},
 	["support_%_of_total_cast_time_as_base_skill_seal_gain_interval"]={
@@ -6174,6 +6426,17 @@ return {
 			text="Habilidades de oferenda reforçadas causam -{0}% de dano"
 		},
 	},
+	["support_acrimony_damage_over_time_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano degenerativo não relacionado a afecções"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano degenerativo não relacionado a afecções"
+		},
+	},
 	["support_active_skill_consume_enemy_freeze_to_apply_chill"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -6189,16 +6452,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas consomem o congelamento em inimigos para causar -{0}% de dano"
-		},
-	},
-	["support_added_cooldown_count_if_not_instant"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Habilidades não instantâneas reforçadas têm {0:+d} ao uso de recarga"
-		},
-		[2]={
-			limit={ { 2, "#" } },
-			text="Habilidades não instantâneas reforçadas têm {0:+d} aos usos de recarga"
 		},
 	},
 	["support_additional_accurary_rating_+%_final"]={
@@ -6251,44 +6504,26 @@ return {
 			text="Habilidades reforçadas têm {0}% de chance de lançar 1 armadilha adicional"
 		},
 	},
-	["support_additional_trap_mine_%_chance_for_1_additional_trap_mine"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm {0}% de chance de lançar até 1 armadilha ou mina adicional"
-		},
-	},
-	["support_additional_trap_mine_%_chance_for_2_additional_trap_mine"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm {0}% de chance de lançar até 2 armadilhas ou minas adicionais"
-		},
-	},
-	["support_additional_trap_mine_%_chance_for_3_additional_trap_mine"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm {0}% de chance de lançar até 3 armadilhas ou minas adicionais"
-		},
-	},
-	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_2_seconds"]={
+	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Habilidades reforçadas causam +{0}% de dano corpo a corpo se você tiver ferido um inimigo com um acerto de ataque de projétil nos últimos 2 segundos"
+			text="Habilidades reforçadas causam +{0}% de dano corpo a corpo, se você tiver ferido um inimigo com um acerto de ataque de projétil recentemente"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Habilidades reforçadas causam -{0}% de dano corpo a corpo se você tiver ferido um inimigo com um acerto de ataque de projétil nos últimos 2 segundos"
+			text="Habilidades reforçadas causam -{0}% de dano corpo a corpo, se você tiver ferido um inimigo com um acerto de ataque de projétil recentemente"
 		},
 	},
 	["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_8_seconds"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Habilidades reforçadas causam +{0}% de dano corpo a corpo se você tiver ferido um inimigo com um acerto de ataque de projétil nos últimos 8 segundos"
+			text="Habilidades reforçadas causam +{0}% de dano corpo a corpo, se você tiver ferido um inimigo com um acerto de ataque de projétil nos últimos 8 segundos"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Habilidades reforçadas causam -{0}% de dano corpo a corpo se você tiver ferido um inimigo com um acerto de ataque de projétil nos últimos 8 segundos"
+			text="Habilidades reforçadas causam -{0}% de dano corpo a corpo, se você tiver ferido um inimigo com um acerto de ataque de projétil nos últimos 8 segundos"
 		},
 	},
 	["support_advancing_assault_projectile_damage_+%_final"]={
@@ -6428,6 +6663,18 @@ return {
 			text="Habilidades reforçadas desorientam os inimigos"
 		},
 	},
+	["support_apply_exposure_for_X_ms_on_freeze"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Habilidades reforçadas infligem Exposição por {0} segundo ao infligir congelamento"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas infligem Exposição por {0} segundos ao infligir congelamento"
+		},
+	},
 	["support_arcane_archery_damage_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -6446,6 +6693,11 @@ return {
 			text="Ganha Fúria Arcana por {1} segundo após gastar um total de {0}% do seu mana máximo em habilidades reforçadas"
 		},
 		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
+			limit={ { "#", "#" }, { 8000, 8000 } },
+			text="Ganha Fúria Arcana por {1} segundos após gastar um total de {0}% do seu mana máximo em habilidades reforçadas"
+		},
+		[3]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
 			limit={ { "#", "#" }, { "#", "#" } },
 			text="Ganha Fúria Arcana por {1} segundos após gastar um total de {0}% do seu mana máximo em habilidades reforçadas"
@@ -6484,6 +6736,17 @@ return {
 			text="Habilidades reforçadas têm -{0}% de área de efeito"
 		},
 	},
+	["support_armour_break_attack_speed_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas têm +{0}% de velocidade de ataque"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas têm -{0}% de velocidade de ataque"
+		},
+	},
 	["support_armour_explosion"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -6510,6 +6773,22 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas têm -{0}% de área de efeito"
+		},
+	},
+	["support_atmospheric_mana_spells_usable_without_mana_cost_for_X_ms_on_reaching_low_mana"]={
+		[1]={
+			limit={ { 4000, 4000 } },
+			text="Mana insuficiente não impede conjurar ou ativar magias se você tiver atingido o estado de mana baixa recentemente enquanto uma habilidade reforçada está ativa"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Mana insuficiente não impede conjurar ou ativar magias se você tiver atingido o estado de mana baixa no último segundo enquanto uma habilidade reforçada está ativa"
+		},
+		[3]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { "#", "#" } },
+			text="Mana insuficiente não impede conjurar ou ativar magias se você tiver atingido o estado de mana baixa nos últimos {0} segundos enquanto uma habilidade reforçada está ativa"
 		},
 	},
 	["support_attack_damage_spirit_cost_attack_damage_+%_on_low_life"]={
@@ -6554,13 +6833,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas têm -{0}% de efeito de maldição"
-		},
-	},
-	["support_aura_duration_base_buff_duration"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
-			limit={ { 1, "#" } },
-			text="Auras de habilidades reforçadas têm a duração base de {0} segundos"
 		},
 	},
 	["support_auto_shotgun_attack_speed_+%_final"]={
@@ -6638,17 +6910,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas causam -{0}% de dano"
-		},
-	},
-	["support_barrage_trap_and_mine_throwing_time_+%_final_per_projectile_fired"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas têm {0}% mais tempo de arremesso de armadilhas e minas por projétil"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas têm {0}% menos tempo de arremesso de armadilhas e minas por projétil"
 		},
 	},
 	["support_base_cruelty_duration_ms"]={
@@ -6775,10 +7036,10 @@ return {
 			text="Habilidades reforçadas ativam Onda de Choque ao atingir corpo a corpo"
 		},
 	},
-	["support_bone_shrapnel_physical_damage_equal_to_%_monster_life"]={
+	["support_bone_spire_trigger_on_hit"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Causa {0}% da vida máxima do alvo aprisionado como dano físico"
+			text="Habilidades reforçadas ativam Torre de Osso ao atingir inimigos aprisionados"
 		},
 	},
 	["support_brand_area_of_effect_+%_final"]={
@@ -6840,6 +7101,24 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas causam -{0}% de dano físico"
+		},
+	},
+	["support_buried_blade_%_damage_to_gain_as_cold_when_consuming_frenzy_charges_for_chilled_ground"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas ganham {0}% do dano como dano de frio adicional, se uma carga de frenesi foi consumida"
+		},
+	},
+	["support_buried_blade_fountain_melee_weapon_damage_+%_final buried_blade_damage_font_radius"]={
+		[1]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
+			limit={ { 1, "#" }, { 10, 10 } },
+			text="Você e seus aliados causam +{0}% de dano corpo a corpo com armas corpo a corpo por Lâmina Enterrada a até {1} m, até um máximo de 5 lâminas"
+		},
+		[2]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
+			limit={ { 1, "#" }, { "#", "#" } },
+			text="Você e seus aliados causam +{0}% de dano corpo a corpo com armas corpo a corpo por Lâmina Enterrada a até {1} m, até um máximo de 5 lâminas"
 		},
 	},
 	["support_burning_damage_+%_final"]={
@@ -6927,6 +7206,17 @@ return {
 			text="Magias reforçadas têm -{0}% de dano mágico"
 		},
 	},
+	["support_cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas têm a velocidade de conjuração aumentada em {0}% para cada magia diferente que você lançou nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas têm a velocidade de conjuração reduzida em {0}% para cada magia diferente que você lançou nos últimos 8 segundos"
+		},
+	},
 	["support_cast_while_channelling_triggered_skill_damage_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -6952,7 +7242,7 @@ return {
 	["support_catalysing_elements_triggers_elemental_discharge"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Habilidades reforçadas ativam Descarga Catalisadora quando potencializadas por um chão elemental"
+			text="Habilidades reforçadas ativam a habilidade Descarga Catalisadora correspondente quando potencializadas por um chão elemental"
 		},
 	},
 	["support_chain_hit_damage_+%_final"]={
@@ -6964,6 +7254,39 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas causam -{0}% de dano com ataques"
+		},
+	},
+	["support_chain_hit_damage_+%_final_after_chaining"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano de ataque após se propagarem"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano de ataque após se propagarem"
+		},
+	},
+	["support_chain_reaction_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano de armadilha"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano de armadilha"
+		},
+	},
+	["support_chain_reaction_damage_+%_final_per_trap_in_stealth_trigger_sequence"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano por armadilha ativada anteriormente ao sair da Furtividade"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano por armadilha ativada anteriormente ao sair da Furtividade"
 		},
 	},
 	["support_chance_to_bleed_bleeding_effect_+%_final"]={
@@ -7033,15 +7356,15 @@ return {
 			text="Habilidades reforçadas causam -{0}%\nde dano de caos por cadáver consumido dessa forma"
 		},
 	},
-	["support_chaos_support_non_chaos_damage_+%_final"]={
+	["support_chaos_support_elemental_damage_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Habilidades reforçadas causam +{0}% de dano não caótico"
+			text="Habilidades reforçadas causam +{0}% de dano elemental"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Habilidades reforçadas causam -{0}% de dano não caótico"
+			text="Habilidades reforçadas causam -{0}% de dano elemental"
 		},
 	},
 	["support_chaotic_assassination_damage_over_time_+%_final_against_full_life_enemies"]={
@@ -7065,6 +7388,17 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Dano de caos contribui para o acúmulo de congelamento de ataques contra alvos que sofrem dano degenerativo de habilidades reforçadas"
+		},
+	},
+	["support_charge_inhibitor_damage_+%_final_if_you_have_charge"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano, se você tiver uma carga"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano, se você tiver uma carga"
 		},
 	},
 	["support_charged_shots_%_damage_to_gain_as_lightning"]={
@@ -7109,6 +7443,24 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Chão congelado criado por habilidades reforçadas dura {0}% menos"
+		},
+	},
+	["support_chilly_blade_ground_effect_radius_+%_per_second support_chilly_blade_ground_effect_radius_+%_max"]={
+		[1]={
+			limit={ { 1, "#" }, { 1, "#" } },
+			text="Chão congelado ganha +{0}% de raio por segundo, até {1}%"
+		},
+	},
+	["support_chilly_blades_chilled_ground_radius"]={
+		[1]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { 10, 10 } },
+			text="Raio do chão congelado: {0} m"
+		},
+		[2]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Raio do chão congelado: {0} m"
 		},
 	},
 	["support_clarity_mana_regeneration_rate_+%"]={
@@ -7170,6 +7522,28 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas causam -{0}% de dano"
+		},
+	},
+	["support_cold_inhibitor_cold_damage_+%_final_if_you_have_a_cold_infusion"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano de frio enquanto você tiver uma Infusão fria"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano de frio enquanto você tiver uma Infusão fria"
+		},
+	},
+	["support_cold_inhibitor_fire_and_lightning_damage_+%_final_if_you_have_a_cold_infusion"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano de fogo e elétrico se você tiver uma Infusão Fria"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano de fogo e elétrico se você tiver uma Infusão Fria"
 		},
 	},
 	["support_combo_finisher_damage_+%_final"]={
@@ -7264,6 +7638,13 @@ return {
 			text="Habilidades reforçadas consomem {0} cargas de tolerância durante o uso"
 		},
 	},
+	["support_consume_X_frenzy_charge_to_create_chilled_ground_around_buried_blades"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas consomem 1 carga de frenesi, se possível, para fazer as Lâminas Enterradas ativadas por elas criarem um chão congelado"
+		},
+	},
 	["support_consume_power_charge_to_gain_curse_duration_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -7331,6 +7712,12 @@ return {
 			text="Clamores reforçados têm -{0}% de área de efeito"
 		},
 	},
+	["support_crater_trigger_fissure_on_landing"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas ativam Cratera ao tocarem o chão"
+		},
+	},
 	["support_crazed_minions_minion_damage_+%_final_if_revived_recently"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -7342,10 +7729,34 @@ return {
 			text="Lacaios reforçados causam -{0}% de dano se tiverem sido revividos recentemente"
 		},
 	},
-	["support_create_jagged_ground_if_consumed_endurance_charge"]={
+	["support_crazed_minions_minion_hit_damage_freeze_multiplier_+%_final_if_revived_recently"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas criam chão de estacas ao consumir 1 carga de tolerância"
+			limit={ { "#", "#" } },
+			text="Lacaios reforçados causam +{0}% de acúmulo de congelamento se tiverem sido revividos recentemente"
+		},
+	},
+	["support_crazed_minions_minion_non_skill_base_physical_damage_%_to_convert_to_cold_if_revived_recently"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Lacaios reforçados convertem {0}% do dano físico em dano de frio se tiverem sido revividos recentemente"
+		},
+	},
+	["support_crazed_minions_non_skill_base_all_damage_%_to_gain_as_cold_if_revived_recently"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Lacaios reforçados ganham {0}% do dano como dano de frio adicional se tiverem sido revividos recentemente"
+		},
+	},
+	["support_create_jagged_ground_if_consumed_endurance_charge support_jagged_ground_base_duration_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
+			limit={ { 1, "#" }, { 1000, 1000 } },
+			text="Habilidades reforçadas criam um chão de estacas que dura {1} s ao consumir 1 carga de tolerância"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
+			limit={ { 1, "#" }, { "#", "#" } },
+			text="Habilidades reforçadas criam um chão de estacas que dura {1} s ao consumir 1 carga de tolerância"
 		},
 	},
 	["support_creeping_chill_consume_X_power_charges_to_trigger_on_ice_crystals"]={
@@ -7358,15 +7769,15 @@ return {
 			text="Consome {0} cargas de poder para ativar Arrefecimento Insidioso em um Cristal de Gelo criado por habilidades reforçadas"
 		},
 	},
-	["support_crescendo_non_final_strike_attack_speed_+%_final"]={
+	["support_crescendo_non_final_strike_attack_speed_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ataques com habilidades reforçadas que não sejam golpes finais têm +{0}% velocidade de ataque"
+			text="Ataques com habilidades reforçadas que não sejam golpes finais têm a velocidade de ataque aumentada em {0}%"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Ataques com habilidades reforçadas que não sejam golpes finais têm -{0}% velocidade de ataque"
+			text="Ataques com habilidades reforçadas que não sejam golpes finais têm a velocidade de ataque reduzida em {0}%"
 		},
 	},
 	["support_crit_cooldown_crit_chance_+%_final"]={
@@ -7438,12 +7849,6 @@ return {
 			text="Recebe {0}% de redução de resistência-limite a Golpe Aniquilador por 20 segundos ao aniquilar com habilidades reforçadas"
 		},
 	},
-	["support_culling_strike_vs_rare_or_unique_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm Golpe Aniquilador contra inimigos raros ou únicos"
-		},
-	},
 	["support_culmination_damage_+%_final_per_combo_stack"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -7474,6 +7879,17 @@ return {
 		[2]={
 			limit={ { 100, "#" } },
 			text="Chão amaldiçoado criado por habilidades reforçadas ativa Plano Sombrio de Doedre quando os inimigos o adentram"
+		},
+	},
+	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades de besta reforçadas causam +{0}% de dano para\ncada seta recarregada pela habilidade nos últimos 4 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades de besta reforçadas causam -{0}% de dano para\ncada seta recarregada pela habilidade nos últimos 4 segundos"
 		},
 	},
 	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"]={
@@ -7518,6 +7934,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades de oferenda reforçadas causam -{0}% de dano"
+		},
+	},
+	["support_dark_torture_darkness_cost"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas gastam {0} de Trevas, se possível, para\nserem consideradas como ataques realizados a partir de Furtividade"
 		},
 	},
 	["support_daze_break_duration_ms"]={
@@ -7576,7 +7998,20 @@ return {
 			text="-{0}% de intensidade do veneno infligido com habilidades reforçadas"
 		},
 	},
-	["support_debilitate_hit_damage_+%_final_per_poison_stack support_debilitate_hit_damage_max_poison_stacks"]={
+	["support_deatheater_consume_up_to_X_corpses_on_entering_stealth support_deatheater_corpse_search_radius"]={
+		[1]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
+			limit={ { 1, "#" }, { "#", "#" } },
+			text="Habilidades reforçadas consomem {0} cadáveres em um raio de {1} m ao entrar em Furtividade"
+		},
+	},
+	["support_deatheater_recover_%_maximum_life_per_corpse support_deatheater_recover_%_maximum_mana_per_corpse"]={
+		[1]={
+			limit={ { 1, "#" }, { 1, "#" } },
+			text="Habilidades reforçadas recuperam {0}% da vida máxima por cadáver consumido\nHabilidades reforçadas recuperam {1}% do mana máximo por cadáver consumido"
+		},
+	},
+	["support_debilitate_hit_damage_+%_final_per_poison_stack support_debilitate_hit_damage_+%_final_max"]={
 		[1]={
 			limit={ { 1, "#" }, { "#", "#" } },
 			text="Habilidades reforçadas causam +{0}% de dano com ataques por veneno no inimigo, até {1}%"
@@ -7596,6 +8031,39 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas têm -{0}% de efeito de envenenamento"
+		},
+	},
+	["support_decay_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano"
+		},
+	},
+	["support_decay_decay_inflicted_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas infligem +{0}% de Podridão"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas infligem -{0}% de Podridão"
+		},
+	},
+	["support_deceleration_projectile_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Projéteis de habilidades reforçadas causam +{0}% de dano"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Projéteis de habilidades reforçadas causam -{0}% de dano"
 		},
 	},
 	["support_deep_cuts_bleeding_effect_+%_final"]={
@@ -7618,6 +8086,18 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas causam -{0}% de dano com ataques"
+		},
+	},
+	["support_delayed_reaction_base_hazard_duration_override"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Ameaças criadas por habilidades reforçadas que não possuem duração ganham uma duração base de {0} s"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Ameaças criadas por habilidades reforçadas que não possuem duração ganham uma duração base de {0} s"
 		},
 	},
 	["support_deliberation_damage_+%_final"]={
@@ -7646,6 +8126,17 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Ao destruir a armadura com habilidades reforçadas, os alvos afetados passam a sofrer dano físico aumentado em {0}% de forma permanente, até 20%"
+		},
+	},
+	["support_derange_damage_over_time_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano degenerativo não relacionado a afecções"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano degenerativo não relacionado a afecções"
 		},
 	},
 	["support_discount_accuracy_rating_+%_final_if_empowered"]={
@@ -7820,12 +8311,6 @@ return {
 			text="Habilidades reforçadas causam -{0}% de dano"
 		},
 	},
-	["support_electrocute_lineage_triggers_explosion"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas ativam Fulminação Voltaica ao matar inimigos eletrocutados"
-		},
-	},
 	["support_elemental_armament_attack_damage_+%_final_per_elemental_ailment_on_target"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -7848,15 +8333,26 @@ return {
 			text="Habilidades reforçadas causam -{0}% de dano corpo a corpo para cada afecção elemental nos inimigos atingidos"
 		},
 	},
-	["support_elemental_damage_+%_final_per_different_elemental_skill_used_recently"]={
+	["support_elemental_damage_+%_final_per_different_elemental_skill_used_in_the_past_8_seconds"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Habilidades reforçadas causam +{0}% de dano elemental por cada\nhabilidade usada recentemente de um tipo elemental diferente"
+			text="Habilidades reforçadas causam +{0}% de dano elemental para cada tipo\nelemental de habilidades usadas nos últimos 8 segundos"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Habilidades reforçadas causam -{0}% de dano elemental por cada\nhabilidade usada recentemente de um tipo elemental diferente"
+			text="Habilidades reforçadas causam -{0}% de dano elemental para cada tipo\nelemental de habilidades usadas nos últimos 8 segundos"
+		},
+	},
+	["support_elemental_damage_+%_final_per_different_elemental_skill_used_recently"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano elemental para cada tipo\nelemental de habilidades usadas recentemente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano elemental para cada tipo\nelemental] de habilidades usadas Recentlyrecentemente"
 		},
 	},
 	["support_elemental_proliferation_damage_+%_final"]={
@@ -7868,12 +8364,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas causam -{0}% de dano"
-		},
-	},
-	["support_empower_X_attacks_with_spark_on_power_charge_gain"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Gerar 1 carga de poder com habilidades reforçadas fortalece {0} ataques"
 		},
 	},
 	["support_empowered_culling_strike"]={
@@ -7901,6 +8391,12 @@ return {
 		[2]={
 			limit={ { 2, "#" } },
 			text="Habilidades reforçadas fortalecem {0} usos de habilidade adicionais"
+		},
+	},
+	["support_enter_shadow_gain_darkness_on_entering_stealth"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha {0} de Trevas ao entrar em Furtividade com habilidades reforçadas"
 		},
 	},
 	["support_eternal_flame_chance_to_ignite_+%_final"]={
@@ -7959,13 +8455,13 @@ return {
 	["support_explosive_growth_trigger_explosion_on_plant_growth"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Ativa Crescimento Acelerado em plantas com crescimento descontrolado criadas por habilidades reforçadas"
+			text="Plantas de habilidades reforçadas ativam a habilidade Crescimento Acelerado correspondente ao ter crescimento descontrolado"
 		},
 	},
 	["support_fan_the_flames_trigger_explosion_on_hit_vs_ignited_enemies"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Ativa Lenha na Fogueira ao atingir um inimigo incendiado com habilidades reforçadas"
+			text="Ativa a habilidade Lenha na Fogueira correspondente ao atingir um inimigo incendiado com habilidades reforçadas"
 		},
 	},
 	["support_far_combat_attack_damage_+%_final_from_distance"]={
@@ -8029,6 +8525,13 @@ return {
 			text="Habilidades reforçadas têm -{0}% de velocidade de projétil"
 		},
 	},
+	["support_fiery_demise_buff_grant_minimum_added_fire_damage support_fiery_demise_buff_grant_maximum_added_fire_damage support_fiery_demise_base_buff_duration"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds", v=3 },
+			limit={ { 1, "#" }, { 1, "#" }, { "#", "#" } },
+			text="Adiciona de {0} a {1} de dano de fogo aos ataques por {2} s ao matar inimigos incendiados por habilidades reforçadas"
+		},
+	},
 	["support_fire_and_lightning_damage_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -8051,14 +8554,26 @@ return {
 			text="Habilidades reforçadas causam -{0}% de dano"
 		},
 	},
-	["support_fissure_on_landing_create_X_fissures_on_impact"]={
+	["support_fire_inhibitor_cold_and_lightning_damage_+%_final_if_you_have_a_fire_infusion"]={
 		[1]={
-			limit={ { 1, 1 } },
-			text="Habilidades reforçadas criam {0} fenda ao tocar o chão"
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano de frio e elétrico se você tiver uma Infusão Quente"
 		},
 		[2]={
-			limit={ { 2, "#" } },
-			text="Habilidades reforçadas criam {0} fendas ao tocar o chão"
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano de frio e elétrico se você tiver uma Infusão Quente"
+		},
+	},
+	["support_fire_inhibitor_fire_damage_+%_final_if_you_have_a_fire_infusion"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano de fogo enquanto você tiver uma Infusão Quente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano de fogo enquanto você tiver uma Infusão Quente"
 		},
 	},
 	["support_focus_curse_curse_delay_+%_final"]={
@@ -8138,27 +8653,43 @@ return {
 			text="-{0}% de duração de congelamentos em você enquanto uma habilidade reforçada está ativa"
 		},
 	},
-	["support_from_the_grave_%_minion_maximum_life_dealt_as_cold_damage"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Causa dano de frio equivalente a {0}% da vida máxima do lacaio morto"
-		},
-	},
-	["support_frostfire_ignite_effect_+%_final_vs_frozen_unique_enemies"]={
+	["support_frostfire_ignite_effect_+%_final_per_freeze_consumption"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="+{0}% de intensidade do incêndio infligido com habilidades reforçadas em inimigos únicos congelados"
+			text="+{0}% de intensidade do incêndio infligido com habilidades reforçadas em inimigos por congelamento consumido"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="-{0}% de intensidade do incêndio infligido com habilidades reforçadas em inimigos únicos congelados"
+			text="-{0}% de intensidade do incêndio infligido com habilidades reforçadas em inimigos por congelamento consumido"
 		},
 	},
-	["support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage"]={
+	["support_frozen_fragments_create_ice_fragment_every_X_life_lost"]={
 		[1]={
+			limit={ { "#", "#" } },
+			text="Cristais de Gelo criados por habilidades reforçadas ativam um fragmento de gelo para cada {0} de vida que eles perderem"
+		},
+	},
+	["support_fury_buff_grant_%_added_physical_damage support_fury_base_buff_duration"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds", v=2 },
+			limit={ { 1, "#" }, { "#", "#" } },
+			text="Ganha {0}% do dano como dano físico por {1} segundos ao atordoar totalmente um inimigo com habilidades reforçadas"
+		},
+	},
+	["support_fury_hit_damage_stun_multiplier_+%_final"]={
+		[1]={
+			limit={ { -100, -100 } },
+			text="Habilidades reforçadas não causam acúmulo de atordoamento"
+		},
+		[2]={
 			limit={ { 1, "#" } },
-			text="Causa {0}% da vida máxima do alvo congelado como dano de frio"
+			text="Habilidades reforçadas têm +{0}% de acúmulo de atordoamento"
+		},
+		[3]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas têm -{0}% de acúmulo de atordoamento"
 		},
 	},
 	["support_fusillade_skill_speed_+%_final"]={
@@ -8170,6 +8701,27 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas têm -{0}% de velocidade de habilidade"
+		},
+	},
+	["support_gain_X_frenzy_charges_on_dismembering_killing_blow"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Concede 1 carga de frenesi ao desmembrar com habilidades reforçadas"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Concede {0} cargas de frenesi ao desmembrar com habilidades reforçadas"
+		},
+	},
+	["support_gain_X_guard_on_skill_use support_guard_on_skill_use_cooldown_ms"]={
+		[1]={
+			limit={ { 1, "#" }, { 1000, 1000 } },
+			text="Ganha {0} de guarda ao usar a habilidade reforçada, limitado a uma vez por segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
+			limit={ { 1, "#" }, { "#", "#" } },
+			text="Ganha {0} de guarda ao usar a habilidade reforçada, limitado a uma vez a cada {1} segundos"
 		},
 	},
 	["support_gambleshot_projectile_damage_+%_final"]={
@@ -8205,17 +8757,6 @@ return {
 			text="Habilidades reforçadas causam -{0}% de dano elemental"
 		},
 	},
-	["support_gem_mine_damage_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas causam +{0}% de dano"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas causam -{0}% de dano"
-		},
-	},
 	["support_ghost_base_duration"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds", v=1 },
@@ -8243,18 +8784,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas requerem -{0}% de glória para serem usadas"
-		},
-	},
-	["support_grants_X_life_flask_charges_on_using_corpse"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas concedem {0} cargas de frasco de vida por cadáver consumido"
-		},
-	},
-	["support_grants_X_mana_flask_charges_on_using_corpse"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas concedem {0} cargas de frasco de mana por cadáver consumido"
 		},
 	},
 	["support_greater_projectile_intensity_projectile_damage_+%_final"]={
@@ -8307,34 +8836,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, 1 } },
-			text="Conta totens aliados ao alcance de {} metro de raio"
+			text="Conta totens aliados ao alcance de {0} m de raio"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 2, "#" } },
-			text="Conta totens aliados ao alcance de {} metros de raio"
-		},
-	},
-	["support_grenade_ballista_attack_speed_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas têm +{0}% de velocidade de ataque"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas têm -{0}% de velocidade de ataque"
-		},
-	},
-	["support_grenade_ballista_damage_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades de granada reforçadas causam +{0}% de dano"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades de granada reforçadas causam -{0}% de dano"
+			text="Conta totens aliados ao alcance de {0} m de raio"
 		},
 	},
 	["support_grenade_damage_+%_final"]={
@@ -8348,22 +8855,40 @@ return {
 			text="Habilidades de granada reforçadas causam -{0}% de dano"
 		},
 	},
-	["support_ground_effect_area_of_effect_+%_final_per_second support_ground_effect_area_of_effect_+%_final_per_second_max"]={
+	["support_ground_effect_radius_+%_final_per_second support_ground_effect_radius_+%_final_per_second_max"]={
 		[1]={
 			limit={ { 1, "#" }, { 1, "#" } },
-			text="Superfícies no chão criadas por habilidades reforçadas ganham área de efeito aumentada em {0}% por segundo, até {1}%"
+			text="Superfícies no chão criadas por habilidades reforçadas ganham +{0}% de raio por segundo, até {1}%"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			[2]={ k="negate", v=2 },
 			limit={ { "#", -1 }, { "#", -1 } },
-			text="Superfícies no chão criadas por habilidades reforçadas perdem área de efeito aumentada em {0}% por segundo, até {1}%"
+			text="Superfícies no chão criadas por habilidades reforçadas perdem +{0}% de raio por segundo, até {1}%"
 		},
 	},
-	["support_haemocrystals_maximum_allowed_crystals"]={
+	["support_ground_effect_radius_+%_per_second support_ground_effect_radius_+%_max"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="Máximo de {0} Hemocristais ativos"
+			limit={ { 1, "#" }, { 1, "#" } },
+			text="Superfícies no chão criadas por habilidades reforçadas ganham +{0}% de raio por segundo, até {1}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			[2]={ k="negate", v=2 },
+			limit={ { "#", -1 }, { "#", -1 } },
+			text="Superfícies no chão criadas por habilidades reforçadas perdem {0}% de raio por segundo, até {1}%"
+		},
+	},
+	["support_guard_on_skill_use_duration_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Guarda dura {1} segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Guarda dura {1} segundos"
 		},
 	},
 	["support_hardy_totems_trigger_splinter_explosion_on_death_chance_%"]={
@@ -8376,26 +8901,10 @@ return {
 			text="Totens criados por habilidades reforçadas ativam Vingança de Tawhoa ao morrer"
 		},
 	},
-	["support_hatching_elementals_hatch_after_X_deaths_in_radius support_hatching_elementals_base_radius"]={
+	["support_hatching_elementals_triggered_on_shatter"]={
 		[1]={
-			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
-			limit={ { 1, 1 }, { 10, 10 } },
-			text="Após {0} inimigo morrer a até {1} metro de objetos criados por habilidades reforçadas, estes se partirão e ativarão Pedras Rastejantes"
-		},
-		[2]={
-			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
-			limit={ { 2, "#" }, { 10, 10 } },
-			text="Após {0} inimigos morrerem a até {1} metro de objetos criados por habilidades reforçadas, estes se partirão e ativarão Pedras Rastejantes"
-		},
-		[3]={
-			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
-			limit={ { 1, 1 }, { "#", "#" } },
-			text="Após {0} inimigo morrer a até {1} metros de objetos criados por habilidades reforçadas, estes se partirão e ativarão Pedras Rastejantes"
-		},
-		[4]={
-			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
-			limit={ { 2, "#" }, { "#", "#" } },
-			text="Após {0} inimigos morrerem a até {1} metros de objetos criados por habilidades reforçadas, estes se partirão e ativarão Pedras Rastejantes"
+			limit={ { "#", "#" } },
+			text="Formações de terra criadas por habilidades reforçadas ativam Pedras Rastejantes quando despedaçadas"
 		},
 	},
 	["support_healing_runes_maximum_ward_spent_per_pulse_% support_healing_runes_healing_pulse_interval_ms support_healing_runes_healing_per_ward_spent_%"]={
@@ -8471,35 +8980,41 @@ return {
 			text="Ataques de habilidades reforçadas atordoam os inimigos como se causassem mais dano equivalente a\n{0}% da porcentagem atual da sua barra de atordoamento"
 		},
 	},
+	["support_hits_inflict_sundered_armour_on_hit"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas infligem Armadura Partida a alvos com armadura destruída que elas atingem"
+		},
+	},
 	["support_holy_descent_consecrated_ground_base_duration_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Habilidades reforçadas criam chão consagrado por {0} segundos ao tocar o chão"
+			text="Habilidades reforçadas criam chão consagrado por {0} s ao tocar o chão"
 		},
 	},
 	["support_holy_descent_consecrated_ground_on_landing_radius"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp", v=1 },
 			limit={ { 10, 10 } },
-			text="Habilidades reforçadas criam chão consagrado em uma área de {0} metro"
+			text="Habilidades reforçadas criam chão consagrado em uma área de {0} m"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp", v=1 },
 			limit={ { "#", "#" } },
-			text="Habilidades reforçadas criam chão consagrado em uma área de {0} metros"
+			text="Habilidades reforçadas criam chão consagrado em uma área de {0} m"
 		},
 	},
 	["support_hourglass_display_cooldown_time_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Habilidades reforçadas têm {0} segundo de recarga"
+			text="Habilidades reforçadas têm {0} s de recarga"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds", v=1 },
 			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm {0} segundos de recarga"
+			text="Habilidades reforçadas têm {0} s de recarga"
 		},
 	},
 	["support_hypothermia_cold_damage_over_time_+%_final"]={
@@ -8535,11 +9050,39 @@ return {
 			text="Habilidades reforçadas causam -{0}% de acúmulo de congelamento"
 		},
 	},
-	["support_ice_bite_buff_grant_%_added_cold_attack_damage support_ice_bite_base_buff_duration"]={
+	["support_ice_bite_base_buff_duration"]={
 		[1]={
-			[1]={ k="milliseconds_to_seconds", v=2 },
-			limit={ { 1, "#" }, { "#", "#" } },
-			text="Ganha {0}% do dano como dano de frio por {1} segundos ao congelar um inimigo com habilidades reforçadas"
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Mordida Congelante dura {0} s"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { 1, "#" } },
+			text="Mordida Congelante dura {0} s"
+		},
+	},
+	["support_ice_bite_buff_grant_%_added_cold_attack_damage"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas concedem o bônus Mordida Congelante ao congelar um alvo\nMordida Congelante concede {0}% do dano ganho como dano de frio adicional"
+		},
+	},
+	["support_ice_bite_hit_damage_freeze_multiplier_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de acúmulo de congelamento"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de acúmulo de congelamento"
+		},
+	},
+	["support_ice_bite_vs_unique_buff_duration_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de duração de Mordida Congelante ao congelar um alvo único"
 		},
 	},
 	["support_icicle_ice_crystal_maximum_life_+%_final"]={
@@ -8579,12 +9122,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Incêndios infligidos por habilidades reforçadas se espalham para outros\ninimigos que estejam a até {0} metro, por 1 segundo"
+			text="Incêndios infligidos por habilidades reforçadas se espalham para outros\ninimigos que estejam em até {0} m, por 0,5 s"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, "#" } },
-			text="Incêndios infligidos por habilidades reforçadas se espalham para outros\ninimigos que estejam a até {0} metros, por 1 segundo"
+			text="Incêndios infligidos por habilidades reforçadas se espalham para outros\ninimigos que estejam em até {0} m, por 0,5 s"
 		},
 	},
 	["support_ignite_protection_spirit_cost_ignite_duration_on_self_+%_final"]={
@@ -8620,16 +9163,45 @@ return {
 			text="Habilidades reforçadas têm -{0}% de intensidade de inflamabilidade"
 		},
 	},
+	["support_immolate_buff_grant_%_added_fire_damage support_immolate_base_buff_duration"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds", v=2 },
+			limit={ { 1, "#" }, { "#", "#" } },
+			text="Ganha {0}% do dano como dano de fogo por {1} segundos ao incendiar um inimigo com habilidades reforçadas"
+		},
+	},
+	["support_immolate_chance_to_ignite_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas têm +{0}% de intensidade de inflamabilidade"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas têm -{0}% de intensidade de inflamabilidade"
+		},
+	},
 	["support_impact_shockwave_base_non_slam_aftershock_on_heavy_stun_radius"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Habilidades reforçadas criam um tremor secundário ao atordoar totalmente um inimigo, causando dano a outros inimigos a até {0} metro\nTremores secundários causados dessa maneira não atordoam"
+			text="Habilidades reforçadas criam um tremor secundário ao atordoar totalmente um inimigo, causando dano a outros inimigos a até {0} m\nTremores secundários causados dessa maneira não atordoam"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Habilidades reforçadas criam um tremor secundário ao atordoar totalmente um inimigo, causando dano a outros inimigos a até {0} metros\nTremores secundários causados dessa maneira não atordoam"
+			text="Habilidades reforçadas criam um tremor secundário ao atordoar totalmente um inimigo, causando dano a outros inimigos a até {0} m\nTremores secundários causados dessa maneira não atordoam"
+		},
+	},
+	["support_impending_doom_curse_duration_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas têm +{0}% de duração de maldição"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas têm -{0}% de duração de maldição"
 		},
 	},
 	["support_incision_bleeding_effect_+%_final_per_incision_consumed_recently_up_to_30%"]={
@@ -8680,6 +9252,24 @@ return {
 			text="Habilidades reforçadas ganham -{0}% de bônus de dano crítico por segundo, até {1}%. Esse bônus de dano crítico é perdido sempre que uma habilidade reforçada por Crítico Inexorável causar um golpe crítico"
 		},
 	},
+	["support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Magias de fogo reforçadas recebem Impulso Ancestral, limitado a uma vez a cada {0} segundo(s)"
+		},
+	},
+	["support_infusion_inhibitor_damage_+%_final_if_you_have_infusion"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano, se você tiver uma infusão"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano, se você tiver uma infusão"
+		},
+	},
 	["support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -8695,7 +9285,18 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds", v=2 },
 			limit={ { 1, "#" }, { "#", "#" } },
-			text="Ganha {0}% do dano como dano elétrico por {1} segundos ao matar um inimigo eletrificado com habilidades reforçadas"
+			text="Ganha {0}% do dano como dano elétrico por {1} segundo(s) ao eletrificar ou eletrocutar alvos com habilidades reforçadas"
+		},
+	},
+	["support_innervate_chance_to_shock_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas têm +{0}% de chance de eletrificar"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas têm -{0}% de chance de eletrificar"
 		},
 	},
 	["support_inspiration_cost_+%_final"]={
@@ -8718,13 +9319,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Chão de estacas criado por habilidades reforçadas tem -{}% de área de efeito"
-		},
-	},
-	["support_jagged_ground_base_duration_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { "#", "#" } },
-			text="Chão de estacas dura {0} segundos"
 		},
 	},
 	["support_knights_ferocity_crush_on_hit_ms"]={
@@ -8836,6 +9430,28 @@ return {
 			text="Habilidades reforçadas causam -{0}% de dano"
 		},
 	},
+	["support_lightning_inhibitor_fire_and_cold_damage_+%_final_if_you_have_a_lightning_infusion"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano de fogo e frio se você tiver uma Infusão Elétrica"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano de fogo e frio se você tiver uma Infusão Elétrica"
+		},
+	},
+	["support_lightning_inhibitor_lightning_damage_+%_final_if_you_have_a_lightning_infusion"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano elétrico enquanto você tiver uma Infusão Elétrica"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano elétrico enquanto você tiver uma Infusão Elétrica"
+		},
+	},
 	["support_limit_skill_effect_duration_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -8884,6 +9500,42 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Detonações de habilidades reforçadas causam -{0}% de dano"
+		},
+	},
+	["support_loyalty_parent_damage_takes_%_from_companion_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% do dano dos ataques sofrido por você é subtraído da vida dos companheiros reforçados antes de atingir você"
+		},
+	},
+	["support_lunaris_boost_skill_lunaris_boosted_once_every_x_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Habilidades reforçadas recebem Impulso de Lunaris\numa vez a cada {0} segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas recebem Impulso de Lunaris\numa vez a cada {0} segundos"
+		},
+	},
+	["support_lundaras_gale_base_repeat_interval_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Habilidades de tempestade reforçadas ativam Ventania a cada {0} s"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Habilidades de tempestade reforçadas ativam Ventania a cada {0} s"
+		},
+	},
+	["support_lundaras_gale_cooldown_recovery_modifiers_also_apply_to_repeat_interval"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Modificadores de velocidade de recarga de habilidades reforçadas também se aplicam à frequência de ativação de Ventania"
 		},
 	},
 	["support_maim_chance_physical_damage_+%_final"]={
@@ -8947,15 +9599,15 @@ return {
 			text="Habilidades reforçadas causam +{0}% de dano com ataques por 1 de custo de mana"
 		},
 	},
-	["support_max_attack_damage_+%_final_from_current_poise"]={
+	["support_max_attack_damage_+%_final_if_current_poise_is_nonzero"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Habilidades reforçadas causam até +{0}% de dano de ataque, aumentando conforme sua barra de atordoamento enche"
+			text="Habilidades reforçadas causam +{0}% de dano de ataque enquanto você tiver acúmulo de atordoamento"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Habilidades reforçadas causam até -{0}% de dano de ataque, diminuindo conforme sua barra de atordoamento enche"
+			text="Habilidades reforçadas causam -{0}% de dano de ataque enquanto você tiver acúmulo de atordoamento"
 		},
 	},
 	["support_measured_speed_attack_speed_+%_final_per_stack"]={
@@ -8990,6 +9642,23 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Lacaios de habilidades reforçadas causam -{0}% de dano"
+		},
+	},
+	["support_medveds_felling_lose_x%_of_life_per_5_rage_on_skill_use"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas ganham Sentimento de Medved, caso seja possível pagar o custo de {0}% da vida máxima por 5 de fúria"
+		},
+	},
+	["support_meginord_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano"
 		},
 	},
 	["support_melee_damage_+%_final_vs_higher_percent_life_target support_melee_damage_+%_final_vs_lower_percent_life_target"]={
@@ -9061,28 +9730,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", "#" }, { 0, 0 } },
 			text="Habilidades reforçadas causam -{0}% de dano aos alvos próximos"
-		},
-	},
-	["support_minefield_mine_damage_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas causam +{0}% de dano"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas causam -{0}% de dano"
-		},
-	},
-	["support_minefield_mine_throwing_speed_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas têm +{0}% de velocidade de arremessar minas"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas têm -{0}% de velocidade de arremessar minas"
 		},
 	},
 	["support_minion_damage_+%_final"]={
@@ -9224,7 +9871,7 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
 			limit={ { "#", "#" }, { "#", "#" } },
-			text="Lacaios de habilidades reforçadas incendeiam inimigos dentro de um raio de {1} metros, como se causassem dano de fogo base equivalente a {0}% da vida máxima do lacaio"
+			text="Lacaios de habilidades reforçadas incendeiam inimigos dentro de um raio de {1} m, como se causassem dano de fogo base equivalente a {0}% da vida máxima do lacaio"
 		},
 	},
 	["support_mirage_archer_attack_speed_+%_final"]={
@@ -9293,24 +9940,24 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 }, { 1, "#" } },
-			text="Após se mover ao menos {0} metro durante um único uso de uma habilidade reforçada, o uso restante causa +{1}% de dano"
+			text="Após se mover ao menos {0} m durante um único uso de uma habilidade reforçada, o uso restante causa +{1}% de dano"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" }, { 1, "#" } },
-			text="Após se mover ao menos {0} metros durante um único uso de uma habilidade reforçada, o uso restante causa +{1}% de dano"
+			text="Após se mover ao menos {0} m durante um único uso de uma habilidade reforçada, o uso restante causa +{1}% de dano"
 		},
 		[3]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			[2]={ k="negate", v=2 },
 			limit={ { 10, 10 }, { "#", -1 } },
-			text="Após se mover ao menos {0} metro durante um único uso de uma habilidade reforçada, o uso restante causa -{1}% de dano"
+			text="Após se mover ao menos {0} m durante um único uso de uma habilidade reforçada, o uso restante causa -{1}% de dano"
 		},
 		[4]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			[2]={ k="negate", v=2 },
 			limit={ { "#", "#" }, { "#", -1 } },
-			text="Após se mover ao menos {0} metros durante um único uso de uma habilidade reforçada, o uso restante causa -{1}% de dano"
+			text="Após se mover ao menos {0} m durante um único uso de uma habilidade reforçada, o uso restante causa -{1}% de dano"
 		},
 	},
 	["support_more_duration_skill_effect_duration_+%_final"]={
@@ -9375,6 +10022,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas têm -{0}% de velocidade de conjuração"
+		},
+	},
+	["support_multiple_arrows_projectile_speed_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas têm +{0}% de velocidade de projétil"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas têm -{0}% de velocidade de projétil"
 		},
 	},
 	["support_multiple_attack_and_cast_speed_+%_final"]={
@@ -9454,6 +10112,17 @@ return {
 			text="Habilidades reforçadas causam -{0}% de dano"
 		},
 	},
+	["support_next_skill_used_from_readied_gains_area_of_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades usadas a partir de postura preparada reforçada têm a área de efeito aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades usadas a partir de postura preparada reforçada têm a área de efeito reduzida em {0}%"
+		},
+	},
 	["support_no_energy_shield_recharge_delay_for_duration_ms_on_stunned"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
@@ -9488,6 +10157,18 @@ return {
 			text="Objetos criados por habilidades reforçadas podem ser atingidos {0:+d} vezes"
 		},
 	},
+	["support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Concede um bônus que faz com que seus próximos {0} ataques ativem Raios da Lua de Sangue ao gerar uma carga de tolerância com habilidades reforçadas"
+		},
+	},
+	["support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Concede um bônus que faz com que seus próximos {0} ataques ativem Raios Lunares ao gerar uma carga de frenesi com habilidades reforçadas"
+		},
+	},
 	["support_overextend_critical_strike_multiplier_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -9497,6 +10178,32 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas têm -{0}% de bônus de dano crítico"
+		},
+	},
+	["support_overflowing_channel_become_prepared_after_X_ms_of_channel_time"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Ganhe Supercanalização após canalizar habilidades\nreforçadas por {0} segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Ganhe Supercanalização após canalizar habilidades\nreforçadas por {0} segundos"
+		},
+	},
+	["support_overflowing_channel_damage_+%_final overflowing_channel_support_area_of_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" }, { 0, 0 } },
+			text="Supercanalização concede às habilidades +{0}% de dano"
+		},
+		[2]={
+			limit={ { 0, 0 }, { 1, "#" } },
+			text="Supercanalização concede às habilidades área de efeito aumentada em {0}%"
+		},
+		[3]={
+			limit={ { 1, "#" }, { 1, "#" } },
+			text="Supercanalização concede às habilidades +{0}% de dano\ne área de efeito aumentada em {1}%"
 		},
 	},
 	["support_overpower_damage_+%_final"]={
@@ -9580,6 +10287,17 @@ return {
 			text="Ataques reforçados causam acúmulo de desorientação equivalente a {0}% do dano físico causado"
 		},
 	},
+	["support_physical_damage_taken_while_bleeding_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Alvos sofrem dano físico aumentado em {0}% enquanto estiverem sangrando devido a habilidades reforçadas"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Alvos sofrem dano físico reduzido em {0}% enquanto estiverem sangrando devido a habilidades reforçadas"
+		},
+	},
 	["support_pierce_damage_+%_final_per_pierced_target"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -9651,6 +10369,17 @@ return {
 			text="-{0}% de duração do aprisionamento causado por habilidades reforçadas"
 		},
 	},
+	["support_pinned_pin_duration_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de duração do aprisionamento causado por habilidades reforçadas"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de duração do aprisionamento causado por habilidades reforçadas"
+		},
+	},
 	["support_pinpoint_critical_strike_chance_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -9671,6 +10400,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas têm -{0}% de bônus de dano crítico"
+		},
+	},
+	["support_planned_trap_cannot_be_triggered_by_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Armadilhas reforçadas não podem ser acionadas pelos inimigos"
 		},
 	},
 	["support_poison_poison_effect_+%_final"]={
@@ -9759,6 +10494,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas causam -{0}% de dano de área corpo a corpo"
+		},
+	},
+	["support_puppet_master_surpassing_chance_%_to_gain_1_puppeteer_stack_when_one_of_your_minions_is_revived"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance superior de ganhar uma instância de Mestre das Marionetes quando um de seus lacaios for revivido enquanto uma habilidade reforçada está ativa"
 		},
 	},
 	["support_pure_shock_shock_duration_+%_final"]={
@@ -9970,59 +10711,6 @@ return {
 			text="Ao gastar {0} de fúria, você recebe o bônus Fúria Implacável, fazendo com que você receba {1} de fúria após ter esse bônus consumido ao usar habilidades reforçadas"
 		},
 	},
-	["support_remote_mine_2_base_mine_detonation_time_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm um tempo base de detonação de mina de {0} segundos"
-		},
-	},
-	["support_remote_mine_2_base_mine_duration"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { "#", "#" } },
-			text="Mina dura {0} segundos"
-		},
-	},
-	["support_remote_mine_2_chance_to_deal_double_damage_%_against_enemies_near_mines"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Cada mina de habilidades reforçadas aplica {0}% de chance de causar dano dobrado com ataques contra inimigos próximos a elas, até 100%"
-		},
-	},
-	["support_remote_mine_2_damage_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas causam +{0}% de dano"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas causam -{0}% de dano"
-		},
-	},
-	["support_remote_mine_damage_+%_final_per_mine_detonation_cascade"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas causam +{0}% de dano por mina anterior na sequência de detonação"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas causam -{0}% de dano por mina anterior na sequência de detonação"
-		},
-	},
-	["support_remote_mine_hit_damage_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas causam +{0}% de dano de mina com ataques"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas causam -{0}% de dano de mina com ataques"
-		},
-	},
 	["support_retreating_assault_melee_damage_+%_final"]={
 		[1]={
 			limit={ { -100, -100 } },
@@ -10036,6 +10724,28 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas causam -{0}% de dano corpo a corpo"
+		},
+	},
+	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano de projétil, se você tiver ferido um inimigo com um ataque corpo a corpo recentemente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano de projétil, se você tiver ferido um inimigo com um ataque corpo a corpo recentemente"
+		},
+	},
+	["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano de projétil, se você tiver ferido um inimigo com um ataque corpo a corpo nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano de projétil, se você tiver ferido um inimigo com um ataque corpo a corpo nos últimos 8 segundos"
 		},
 	},
 	["support_return_projectile_damage_+%_final"]={
@@ -10140,12 +10850,30 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Suas habilidades afetam lacaios de habilidades reforçadas a até\n{0} metro, se possível"
+			text="Suas habilidades afetam lacaios de habilidades reforçadas a até\n{0} m, se possível"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, "#" } },
-			text="Suas habilidades afetam lacaios de habilidades reforçadas a até\n{0} metros, se possível"
+			text="Suas habilidades afetam lacaios de habilidades reforçadas a até\n{0} m, se possível"
+		},
+	},
+	["support_sacrificial_shades_detection_immunity_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Sacrificar uma Penumbra evita a detecção por {0} s"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Sacrificar uma Penumbra evita a detecção por {0} s"
+		},
+	},
+	["support_sand_disk_break_X_armour_on_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Os acertos dos discos de areia criados por habilidades\nreforçadas quebram {0} de armadura"
 		},
 	},
 	["support_scattershot_skill_speed_+%_final"]={
@@ -10200,6 +10928,27 @@ return {
 			text="Os ataques dos inimigos têm {0}% de chance de considerar todas as suas resistências como sendo 90% enquanto uma habilidade reforçada está ativa"
 		},
 	},
+	["support_shade_all_elemental_resistance_%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Penumbras de habilidades reforçadas têm +{0}% a todas as resistências elementais"
+		},
+		[2]={
+			limit={ { "#", -1 } },
+			text="Penumbras de habilidades reforçadas têm -{0}% a todas as resistências elementais"
+		},
+	},
+	["support_shade_maximum_life_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Penumbras de habilidades reforçadas têm +{0}% de vida máxima"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Penumbras de habilidades reforçadas têm -{0}% de vida máxima"
+		},
+	},
 	["support_shield_sacrifice_damage_over_time_+%_final_per_100_intelligence"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -10238,25 +10987,25 @@ return {
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			[2]={ k="divide_by_ten_1dp_if_required", v=2 },
 			limit={ { 1000, 1000 }, { 10, 10 } },
-			text="Habilidades reforçadas criam chão eletrificado por {0} segundo ao causar um golpe crítico, limitado a uma vez por uso da habilidade\nChão eletrificado criado dessa forma tem {1} metro de raio"
+			text="Habilidades reforçadas criam chão eletrificado por {0} s ao causar um golpe crítico, limitado a uma vez por uso da habilidade\nChão eletrificado criado dessa forma tem {1} m de raio"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			[2]={ k="divide_by_ten_1dp_if_required", v=2 },
 			limit={ { 1000, 1000 }, { "#", "#" } },
-			text="Habilidades reforçadas criam chão eletrificado por {0} segundo ao causar um golpe crítico, limitado a uma vez por uso da habilidade\nChão eletrificado criado dessa forma tem {1} metros de raio"
+			text="Habilidades reforçadas criam chão eletrificado por {0} s ao causar um golpe crítico, limitado a uma vez por uso da habilidade\nChão eletrificado criado dessa forma tem {1} m de raio"
 		},
 		[3]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			[2]={ k="divide_by_ten_1dp_if_required", v=2 },
 			limit={ { "#", "#" }, { 10, 10 } },
-			text="Habilidades reforçadas criam chão eletrificado por {0} segundos ao causar um golpe crítico, limitado a uma vez por uso da habilidade\nChão eletrificado criado dessa forma tem {1} metro de raio"
+			text="Habilidades reforçadas criam chão eletrificado por {0} s ao causar um golpe crítico, limitado a uma vez por uso da habilidade\nChão eletrificado criado dessa forma tem {1} m de raio"
 		},
 		[4]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			[2]={ k="divide_by_ten_1dp_if_required", v=2 },
 			limit={ { "#", "#" }, { "#", "#" } },
-			text="Habilidades reforçadas criam chão eletrificado por {0} segundos ao causar um golpe crítico, limitado a uma vez por uso da habilidade\nChão eletrificado criado dessa forma tem {1} metros de raio"
+			text="Habilidades reforçadas criam chão eletrificado por {0} s ao causar um golpe crítico, limitado a uma vez por uso da habilidade\nChão eletrificado criado dessa forma tem {1} m de raio"
 		},
 	},
 	["support_short_fuse_damage_+%_final"]={
@@ -10411,6 +11160,17 @@ return {
 			text="Habilidades reforçadas causam -{0}% de dano quando disparadas de Projéteis Espectrais"
 		},
 	},
+	["support_spectral_arrows_delay_between_projectiles_ms"]={
+		[1]={
+			limit={ { 1000, 1000 } },
+			text="Um Projétil Espectral é disparado a cada segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 400, "#" } },
+			text="Um Projétil Espectral é disparado a cada {0} segundos"
+		},
+	},
 	["support_spectral_arrows_maximum_spectral_arrows"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -10502,17 +11262,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Magias reforçadas causam -{0}% de dano se você estiver com mais de 90% de mana máximo"
-		},
-	},
-	["support_spell_damage_spirit_cost_spell_damage_+%_on_full_energy_shield"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Causa dano mágico aumentado em {0}% quando com o escudo de energia cheio enquanto uma habilidade reforçada está ativa"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Causa dano mágico reduzido em {0}% quando com o escudo de energia cheio enquanto uma habilidade reforçada está ativa"
 		},
 	},
 	["support_spell_echo_area_of_effect_+%_final"]={
@@ -10759,6 +11508,16 @@ return {
 			text="Habilidades reforçadas se propagam {0} vezes por 10 Cargas Voltaicas consumidas"
 		},
 	},
+	["support_static_charge_X_chains_per_40_charge"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Habilidades reforçadas se propagam {0} vez por 40 Cargas Voltaicas consumidas"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas se propagam {0} vezes por 40 Cargas Voltaicas consumidas"
+		},
+	},
 	["support_static_charge_charge_gain_per_metre"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -10791,6 +11550,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Você tem -{0}% de resistência-limite a atordoamento ao canalizar habilidades reforçadas"
+		},
+	},
+	["support_steel_infusion_elemental_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano elemental"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano elemental"
 		},
 	},
 	["support_sticky_grenade_damage_+%_final"]={
@@ -10892,7 +11662,7 @@ return {
 	["support_stormfire_targets_shocked_by_this_take_%_of_damage_from_ignite_as_lightning_damage"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Inimigos eletrificados por habilidades reforçadas sofrem {0}% do dano de incêndio como dano elétrico, bem como de dano de fogo"
+			text="O incêndio em alvos eletrificados por habilidades reforçadas causa {0}% do dano de fogo como dano elétrico adicional"
 		},
 	},
 	["support_stronger_ignites_hit_damage_+%_final"]={
@@ -10917,16 +11687,41 @@ return {
 			text="-{0}% de intensidade do incêndio infligido com habilidades reforçadas"
 		},
 	},
-	["support_stunning_magic_grant_spell_damage_+%_buff_on_heavy_stunning support_stunning_magic_buff_duration_ms"]={
+	["support_stunforged_forged_in_flame_base_gain_cooldown_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Os alvos concedem Forjado em Chamas quando são totalmente atordoados por habilidades reforçadas, ou quando são atingidos por golpes enquanto estiverem totalmente atordoados por habilidades reforçadas\nCada alvo pode conceder Forjado em Chamas desta forma, no máximo, uma vez por golpe diferente, a cada {0} s"
+		},
+	},
+	["support_stunforged_gain_X_forged_in_flame_on_striking_anvil_enemy"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Alvos normais e mágicos concedem {0} de Forjado em Chama"
+		},
+	},
+	["support_stunforged_gain_X_forged_in_flame_on_striking_rare_anvil_enemy"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Alvos raros concedem {0} de Forjado em Chama"
+		},
+	},
+	["support_stunforged_gain_X_forged_in_flame_on_striking_unique_anvil_enemy"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Alvos únicos concedem {0} de Forjado em Chama"
+		},
+	},
+	["support_stunning_magic_grant_spell_damage_+%_final_buff_on_heavy_stunning support_stunning_magic_buff_duration_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds", v=2 },
 			limit={ { 1, "#" }, { 1000, 1000 } },
-			text="Ganha dano mágico aumentado em {0}% por {1} segundo ao atordoar totalmente um inimigo com habilidades reforçadas"
+			text="Ganha +{0}% de dano mágico por {1} segundo ao atordoar totalmente um inimigo com habilidades reforçadas"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds", v=2 },
 			limit={ { 1, "#" }, { "#", "#" } },
-			text="Ganha dano mágico aumentado em {0}% por {1} segundos ao atordoar totalmente um inimigo com habilidades reforçadas"
+			text="Ganha -{0}% de dano mágico por {1} segundo ao atordoar totalmente um inimigo com habilidades reforçadas"
 		},
 	},
 	["support_sunblast_hazard_hazard_damage_+%_final"]={
@@ -10949,6 +11744,39 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Ameaças criadas por habilidades reforçadas têm -{0}% de duração"
+		},
+	},
+	["support_surprise_attack_ambushing_critical_strike_chance_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas têm +{0}% de chance de golpe crítico ao emboscar"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas têm -{0}% de chance de golpe crítico ao emboscar"
+		},
+	},
+	["support_surprise_attack_ambushing_critical_strike_multiplier_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas têm +{0}% de bônus de dano crítico ao emboscar"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas têm -{0}% de bônus de dano crítico ao emboscar"
+		},
+	},
+	["support_swift_affliction_damaging_ailment_effect_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de intensidade das afecções danosas infligidas com habilidades reforçadas"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de intensidade das afecções danosas infligidas com habilidades reforçadas"
 		},
 	},
 	["support_swift_affliction_non_ailment_damage_over_time_+%_final_if_duration_below_1_second"]={
@@ -11005,7 +11833,7 @@ return {
 	["support_tempered_valour_banner_applies_%_elemental_exposure_per_1000_armour"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Estandartes reforçados aplicam Dissolução Refrativa aos inimigos na área\nDissolução Refrativa inflige {0}% de Exposição Elemental por 1.000 de armadura do jogador, até 80%"
+			text="Inimigos dentro do raio de estandartes reforçados sofrem {0}% de Exposição Elemental por 1.000 de armadura do jogador, até 50%"
 		},
 	},
 	["support_tempered_valour_deflection_rating_%_of_evasion_rating"]={
@@ -11025,22 +11853,33 @@ return {
 			text="Causa dano de espinhos reduzido em {0}% enquanto uma habilidade reforçada está ativa"
 		},
 	},
-	["support_thrill_of_the_kill_buff_grant_%_added_lightning_attack_damage support_thrill_of_the_kill_buff_base_duration_ms"]={
+	["support_thrill_of_the_kill_buff_base_duration_ms"]={
 		[1]={
-			[1]={ k="milliseconds_to_seconds", v=2 },
-			limit={ { 1, "#" }, { "#", "#" } },
-			text="Ataques ganham {0}% do dano como dano elétrico por {1} segundos ao aniquilar um inimigo com habilidades reforçadas"
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Ganha o bônus Emoção da Matança por {0} s ao aniquilar um alvo eletrificado ou eletrocutado com habilidades reforçadas"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { "#", "#" } },
+			text="Ganha o bônus Emoção da Matança por {0} s ao aniquilar um alvo eletrificado ou eletrocutado com habilidades reforçadas"
+		},
+	},
+	["support_thrill_of_the_kill_buff_grant_%_added_lightning_damage"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="O bônus Emoção da Matança concede {0}% do dano ganho como dano elétrico adicional"
 		},
 	},
 	["support_thrill_of_the_kill_buff_shock_chance_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Bônus de Emoção da Matança concede uma chance de eletrificar aumentada em {0}%"
+			text="O bônus Emoção da Matança concede uma chance de eletrificar aumentada em {0}%"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Bônus de Emoção da Matança concede uma chance de eletrificar reduzida em {0}%"
+			text="O bônus Emoção da Matança concede uma chance de eletrificar reduzida em {0}%"
 		},
 	},
 	["support_timerot_reparation_duration_per_timerot_lost_ms"]={
@@ -11109,39 +11948,6 @@ return {
 			text="Totens criados por habilidades\nreforçadas têm -{0}% de vida máxima"
 		},
 	},
-	["support_trap_and_mine_damage_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas causam +{0}% de dano de armadilha e mina"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas causam -{0}% de dano de armadilha e mina"
-		},
-	},
-	["support_trap_and_mine_damage_mine_throwing_speed_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas têm +{0}% de velocidade de arremessar minas"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas têm -{0}% de velocidade de arremessar minas"
-		},
-	},
-	["support_trap_and_mine_damage_trap_throwing_speed_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas têm +{0}% de velocidade de lançamento de armadilhas"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas têm -{0}% de velocidade de lançamento de armadilhas"
-		},
-	},
 	["support_trap_damage_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -11170,6 +11976,34 @@ return {
 			text="Magias reforçadas ativam Fragmentar-se"
 		},
 	},
+	["support_trigger_blood_nova_on_attack_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas ativam Nova de Sangue ao atingir com ataque"
+		},
+	},
+	["support_trigger_brambleslam_on_slam"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Pancadas reforçadas ativam Espinheiros"
+		},
+	},
+	["support_trigger_buried_blade_on_hit_% support_trigger_buried_blade_on_hit_base_minimum_interval_ms"]={
+		[1]={
+			limit={ { 1, 99 }, { "#", "#" } },
+			text="Habilidades reforçadas têm {0}% de chance ativar Lâmina Enterrada ao atingir"
+		},
+		[2]={
+			limit={ { 100, "#" }, { "#", "#" } },
+			text="Habilidades reforçadas ativam Lâmina Enterrada ao atingir"
+		},
+	},
+	["support_trigger_empowered_fire_explosion_on_kill"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques corpo a corpo fortalecidos por habilidades reforçadas ativam Combustão no golpe fatal"
+		},
+	},
 	["support_trigger_link_damage_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -11181,10 +12015,16 @@ return {
 			text="Magias reforçadas causam -{0}% de dano"
 		},
 	},
+	["support_trigger_mana_flare_on_cast_if_on_full_mana_and_mana_cost"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas ativam a habilidade Sinalizador de Mana correspondente ao serem usadas, caso tenham um custo de mana e você esteja com mana máximo"
+		},
+	},
 	["support_trigger_mana_flare_on_crit"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Habilidades reforçadas ativam Sinalizador de Mana ao causar golpe crítico"
+			text="Habilidades reforçadas ativam a habilidade Sinalizador de Mana correspondente ao causar golpe crítico"
 		},
 	},
 	["support_trigger_pummel_on_heavy_stun"]={
@@ -11231,18 +12071,23 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Habilidades reforçadas concedem Cálice Transbordante quando usadas, por {0} segundo por 1 segundo de tempo de recarga"
+			text="Habilidades reforçadas concedem Cálice Transbordante por {0} segundo, por 1 segundo de tempo de recarga"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1, "#" } },
-			text="Habilidades reforçadas concedem Cálice Transbordante quando usadas, por {0} segundos por 1 segundo de tempo de recarga"
+			text="Habilidades reforçadas concedem Cálice Transbordante por {0} segundos, por 1 segundo de tempo de recarga"
 		},
 	},
-	["support_uhtreds_chalice_damage_+%_final_during_life_flask"]={
+	["support_uhtreds_chalice_damage_+%_final_if_used_life_flask_in_past_8_seconds"]={
 		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas causam +{0}% de dano durante o\nefeito de um frasco de vida"
+			limit={ { 1, "#" } },
+			text="Habilidades reforçadas causam +{0}% de dano, se você\nusou um frasco de vida nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades reforçadas causam -{0}% de dano, se você\nusou um frasco de vida nos últimos 8 segundos"
 		},
 	},
 	["support_unbound_ailments_damaging_ailment_effect_+%_final"]={
@@ -11265,6 +12110,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="-{0}% de resistência-limite a atordoamento para atordoamentos leves durante a utilização de habilidades reforçadas"
+		},
+	},
+	["support_undead_minion_damage_+%_final_per_different_persistent_undead_minion"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Mortos-vivos lacaios reforçados causam +{0}% de dano por cada tipo diferente de morto-vivo lacaio revivente que você tiver invocado"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Mortos-vivos lacaios reforçados causam -{0}% de dano por cada tipo diferente de morto-vivo lacaio revivente que você tiver invocado"
 		},
 	},
 	["support_unending_ailments_all_ailment_duration_+%_final"]={
@@ -11339,15 +12195,16 @@ return {
 			text="Habilidades reforçadas ativam Recuperação Ardente ao tocar o chão"
 		},
 	},
-	["support_varied_troops_damage_+%_final_per_different_persistent_ominion"]={
+	["support_vampiric_strikes_empower_after_x_ms"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="Lacaios reforçados por habilidades causam +{0}% de dano por cada tipo diferente de lacaio revivente que você tiver invocado"
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Habilidades reforçadas recebem Reforço Vampírico\numa vez a cada {0} segundo"
 		},
 		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Lacaios reforçados por habilidades causam -{0}% de dano por cada tipo diferente de lacaio revivente que você tiver invocado"
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas recebem Reforço Vampírico\numa vez a cada {0} segundos"
 		},
 	},
 	["support_vicious_projectiles_chaos_damage_+%_final"]={
@@ -11606,12 +12463,6 @@ return {
 			text="{0:+d} ao nível das habilidades físicas reforçadas"
 		},
 	},
-	["supported_skill_attack_speed_+%_per_5_rage"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas ganham velocidade de ataque aumentada em {0}% por 5 de fúria"
-		},
-	},
 	["supported_skill_can_only_use_axe_and_sword"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -11645,13 +12496,31 @@ return {
 	["supported_skill_triggers_living_lightning_on_dealing_lightning_damage"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Ativa Relâmpago Vivo ao causar dano elétrico com a habilidade reforçada"
+			text="A habilidade reforçada ativa Relâmpago Vivo ao causar dano elétrico com ataques"
 		},
 	},
 	["supported_strike_skill_gem_level_+"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d} ao nível das habilidades de golpe reforçadas"
+		},
+	},
+	["surpassing_chance_%_to_gain_endurance_charge_per_monster_power_on_full_armour_break"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance superior de ganhar uma carga de tolerância por poder de inimigos com a armadura destruída por habilidades reforçadas"
+		},
+	},
+	["surpassing_chance_x%_to_gain_endurance_charge_per_monster_power_on_heavy_stun"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance superior por poder do inimigo de ganhar uma carga de tolerância ao atordoar totalmente com habilidades reforçadas"
+		},
+	},
+	["targets_electrocuted_by_you_gain_1_jolt_per_second jolt_lightning_damage_taken_+%_per_stack"]={
+		[1]={
+			limit={ { 1, 1 }, { 1, "#" } },
+			text="Alvos eletrocutados por habilidades reforçadas ganham 1 de Sobretensão a cada segundo, até 6\nApós o término da eletrocussão no alvo, as Sobretensões persistem por um período equivalente à duração da eletrocussão"
 		},
 	},
 	["throw_traps_in_circle_radius"]={
@@ -11696,6 +12565,17 @@ return {
 			text="Magias conjuradas por totens criados por habilidades reforçadas têm a velocidade de conjuração aumentada em {0}%"
 		},
 	},
+	["totem_skill_skill_speed_+%_per_second_of_totem_current_lifetime_up_to_cap totem_skill_skill_speed_+%_from_totem_current_lifetime_cap"]={
+		[1]={
+			limit={ { 1, "#" }, { "#", "#" } },
+			text="Totens criados por habilidades reforçadas têm a velocidade de habilidade aumentada em {0}% por segundo de existência, até {1}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 }, { "#", "#" } },
+			text="Totens criados por habilidades reforçadas têm a velocidade de habilidade reduzida em {0}% por segundo de existência, até {1}%"
+		},
+	},
 	["transfer_hexes_to_X_nearby_enemies_on_kill"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -11717,6 +12597,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas causam dano de armadilha reduzido em {0}%"
+		},
+	},
+	["trap_detonation_radius_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Armadilhas arremessadas por habilidades reforçadas têm +{0}% de alcance de acionamento"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Armadilhas arremessadas por habilidades reforçadas têm -{0}% de alcance de acionamento"
 		},
 	},
 	["trap_duration_+%"]={
@@ -11741,28 +12632,6 @@ return {
 			text="Habilidades reforçadas têm a dispersão de armadilhas reduzida em {0}%"
 		},
 	},
-	["trap_throwing_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas têm a velocidade de lançamento de armadilhas aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas têm a velocidade de lançamento de armadilhas reduzida em {0}%"
-		},
-	},
-	["trap_throwing_speed_+%_per_frenzy_charge"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades reforçadas têm a velocidade de lançamento de armadilhas aumentada em {0}% por carga de frenesi"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades reforçadas têm a velocidade de lançamento de armadilhas reduzida em {0}% por carga de frenesi"
-		},
-	},
 	["trap_trigger_radius_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -11785,6 +12654,12 @@ return {
 			text="Habilidades reforçadas têm o raio de alcance de ativação da armadilha reduzido em {}% por carga de poder"
 		},
 	},
+	["traps_have_legs"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Armadilhas arremessadas por habilidades reforçadas se armam à sua frente e avançam em direção aos inimigos, ativando-se assim que entram no alcance"
+		},
+	},
 	["treat_enemy_resistances_as_negated_on_elemental_damage_hit_%_chance"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -11798,13 +12673,13 @@ return {
 	["trigger_ballistic_ice_chunks_on_killing_frozen_enemy"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Habilidades reforçadas ativam fragmentos de gelo ao matar inimigos congelados"
+			text="Habilidades reforçadas ativam fragmentos de gelo no golpe fatal contra inimigos congelados"
 		},
 	},
 	["trigger_bone_shrapnel_explosion_on_killing_pinned_enemy"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Habilidades reforçadas ativam explosões de Estilhaços Ósseos ao matar inimigos aprisionados"
+			text="Habilidades reforçadas ativam explosões de Estilhaços Ósseos no golpe fatal contra inimigos aprisionados"
 		},
 	},
 	["trigger_brand_support_hit_damage_+%_final_vs_branded_enemy"]={
@@ -11824,6 +12699,18 @@ return {
 			text="Projéteis de habilidades reforçadas ativam Estrepes ao final do trajeto"
 		},
 	},
+	["trigger_doom_blast_when_curse_is_removed"]={
+		[1]={
+			limit={ { 1, 99 } },
+			text="Ativa Explosão Destruidora quando as maldições das habilidades reforçadas são removidas"
+		},
+	},
+	["trigger_doom_blast_when_target_is_killed"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ativa Explosão Destruidora quando alvos amaldiçoados por habilidades reforçadas são mortos"
+		},
+	},
 	["trigger_from_hayhoxis_binding_after_x_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
@@ -11840,6 +12727,16 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades reforçadas ativam Vórtice Congelante ao despedaçar um inimigo"
+		},
+	},
+	["trigger_haemocrystals_on_hit_vs_bleeding_enemy"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Habilidades reforçadas ativam Hemocristais quando atingem um alvo sangrando"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Habilidades reforçadas ativam Hemocristais quando atingem um alvo sangrando"
 		},
 	},
 	["trigger_on_attack_hit_against_rare_or_unique"]={
@@ -11890,12 +12787,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades reforçadas ativam Flechas Titânicas no impacto"
-		},
-	},
-	["trigger_vicious_hex_explosion_when_curse_ends"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="Ativa Explosão Destruidora quando as maldições das habilidades reforçadas expiram"
 		},
 	},
 	["triggered_by_brand_support"]={
@@ -11972,26 +12863,38 @@ return {
 			text="Velocidade de habilidades reduzida em {0}% se a afinidade total passar de 250"
 		},
 	},
-	["try_consuming_shock_to_trigger_shocking_rift_in_radius_on_shocking_enemy consume_shock_of_X_enemies_to_trigger_shocking_rift"]={
+	["try_consuming_shock_or_electrocute_to_trigger_shocking_rift_in_radius_on_hit consume_shock_or_electrocute_of_X_enemies_to_trigger_shocking_rift"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, 1 }, { 1, 1 } },
-			text="Ao eletrificar um inimigo onde houver pelo menos {1}\ninimigo eletrificado a até {0} metro que ainda não\nesteja em uma Fenda Elétrica, as habilidades reforçadas consomem\na eletrificação de todos os inimigos a até {0} metro para ativar Fenda Elétrica"
+			text="Ao atingir um inimigo onde houver pelo menos {1}\ninimigo eletrificado ou eletrocutado a até {0} m que ainda não esteja em uma Fenda Elétrica, as habilidades reforçadas consomem a eletrificação de todos os inimigos a até {0} m para ativar a habilidade Fenda Elétrica correspondente"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, 1 }, { 2, "#" } },
-			text="Ao eletrificar um inimigo onde houver pelo menos {1}\ninimigos eletrificado a até {0} metro que ainda não\nesteja em uma Fenda Elétrica, as habilidades reforçadas consomem\na eletrificação de todos os inimigos a até {0} metro para ativar Fenda Elétrica"
+			text="Ao atingir um inimigo onde houver pelo menos {1}\ninimigos eletrificados ou eletrocutados a até {0} m que ainda não estejam em uma Fenda Elétrica, as habilidades reforçadas consomem a eletrificação de todos os inimigos a até {0} m para ativar a habilidade Fenda Elétrica correspondente"
 		},
 		[3]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 2, "#" }, { 1, 1 } },
-			text="Ao eletrificar um inimigo onde houver pelo menos {1}\ninimigo eletrificado a até {0} metros que ainda não\nesteja em uma Fenda Elétrica, as habilidades reforçadas consomem\na eletrificação de todos os inimigos a até {0} metros para ativar Fenda Elétrica"
+			text="Ao atingir um inimigo onde houver pelo menos {1}\ninimigo eletrificado ou eletrocutado a até {0} m que ainda não esteja em uma Fenda Elétrica, as habilidades reforçadas consomem a eletrificação de todos os inimigos a até {0} m para ativar a habilidade Fenda Elétrica correspondente"
 		},
 		[4]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 2, "#" }, { 2, "#" } },
-			text="Ao eletrificar um inimigo onde houver pelo menos {1}\ninimigos eletrificado a até {0} metros que ainda não\nesteja em uma Fenda Elétrica, as habilidades reforçadas consomem\na eletrificação de todos os inimigos a até {0} metros para ativar Fenda Elétrica"
+			text="Ao atingir um inimigo onde houver pelo menos {1}\ninimigos eletrificados ou eletrocutados a até {0} m que ainda não estejam em uma Fenda Elétrica, as habilidades reforçadas consomem a eletrificação de todos os inimigos a até {0} m para ativar a habilidade Fenda Elétrica correspondente"
+		},
+	},
+	["vicious_hex_explosion_delay_ms_maximum"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="A ativação de Explosão Destruidora tem um atraso de até 1 segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="A ativação de Explosão Destruidora tem um atraso de até {0} segundos"
 		},
 	},
 	["wall_is_created_along_a_fissure_instead"]={
@@ -12102,6 +13005,12 @@ return {
 			text="Habilidades reforçadas têm 1% de chance de infligir\nAtrofia ao atingir a cada {0}% de resistência-limite a afecções\ndo inimigo causado como dano de caos"
 		},
 	},
+	["you_have_mysticism_while_on_full_energy_shield"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você tem Misticismo quando com o escudo de energia cheio enquanto uma habilidade reforçada está ativa"
+		},
+	},
 	["your_marks_spread_to_a_nearby_enemies_on_consume_%_chance"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -12110,6 +13019,12 @@ return {
 		[2]={
 			limit={ { 100, "#" } },
 			text="Habilidades reforçadas marcam outro inimigo a até 3 metros de um inimigo marcado ao consumir"
+		},
+	},
+	["your_strikes_are_vampirically_boosted"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas recebem Impulso Vampírico"
 		},
 	},
 }

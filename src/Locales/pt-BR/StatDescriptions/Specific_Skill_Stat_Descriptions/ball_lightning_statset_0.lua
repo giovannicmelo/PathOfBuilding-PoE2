@@ -14,22 +14,22 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, 1 }, { 0, 0 } },
-			text="Raios buscam alvos a até {0:+d} metro"
+			text="Raios buscam alvos a até {0:+d} m"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 2, "#" }, { 0, 0 } },
-			text="Raios buscam alvos a até {0:+d} metros"
+			text="Raios buscam alvos a até {0:+d} m"
 		},
 		[3]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, 1 }, { "#", "#" } },
-			text="Raios buscam alvos a até {0} metro"
+			text="Raios buscam alvos a até {0} m"
 		},
 		[4]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 2, "#" }, { "#", "#" } },
-			text="Raios buscam alvos a até {0} metros"
+			text="Raios buscam alvos a até {0} m"
 		},
 	},
 }

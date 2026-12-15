@@ -17,4 +17,22 @@ return {
 			text="Raio da explosão: {0} metros"
 		},
 	},
+	["explosive_shot_do_secondary_explode_on_hitting_ignited_enemy"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Provoca uma explosão secundária ao atingir um alvo incendiado"
+		},
+	},
+	["explosive_shot_secondary_explosion_ignite_damage_per_second_%_as_unscaled_fire_damage"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Causa {0}% da intensidade do incêndio como dano de fogo fixo"
+		},
+	},
+	["skill_specific_stat_description_mode"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Apenas uma explosão secundária, proveniente de cada explosão de projétil, pode atingir cada alvo"
+		},
+	},
 }

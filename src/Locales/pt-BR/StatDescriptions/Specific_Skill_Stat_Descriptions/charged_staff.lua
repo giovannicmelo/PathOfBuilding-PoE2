@@ -16,4 +16,6 @@ return {
 			text="Bônus dura {0} segundos por carga de poder consumida"
 		},
 	},
+	["virtual_charged_staff_buff_duration_per_stack_ms"]={
+	},
 }

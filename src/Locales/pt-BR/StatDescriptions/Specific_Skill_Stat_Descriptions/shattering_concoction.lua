@@ -17,4 +17,15 @@ return {
 			text="Raio da explosão: {0} metros"
 		},
 	},
+	["exposure_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Efeito de Exposição aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Efeito de Exposição reduzido em {0}%"
+		},
+	},
 }

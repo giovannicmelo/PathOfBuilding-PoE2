@@ -7,12 +7,12 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Fraqueza a Críticos dura {0} segundo"
+			text="Fraqueza a Críticos dura {0} s"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Fraqueza a Críticos dura {0} segundos"
+			text="Fraqueza a Críticos dura {0} s"
 		},
 	},
 	["critical_chance_against_aura_apply_brittle_every_x_ms"]={

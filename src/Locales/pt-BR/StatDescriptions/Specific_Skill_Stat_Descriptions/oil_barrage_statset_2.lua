@@ -29,6 +29,12 @@ return {
 			text="Óleo dura {0} segundos"
 		},
 	},
+	["cannot_gain_power_charges_during_skill"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você não pode ganhar cargas de poder durante a utilização desta habilidade"
+		},
+	},
 	["electric_spit_empowered_channel_consume_power_charge_per_X_ms"]={
 		[1]={
 			limit={ { 1000, 1000 } },

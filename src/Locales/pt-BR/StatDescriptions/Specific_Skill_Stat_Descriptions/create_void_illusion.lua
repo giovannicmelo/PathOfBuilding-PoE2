@@ -5,38 +5,39 @@
 return {
 	["active_skill_area_of_effect_radius"]={
 	},
-	["active_skill_base_area_of_effect_radius quality_display_active_skill_base_area_of_effect_radius_is_gem"]={
+	["active_skill_base_area_of_effect_radius"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
-			limit={ { 10, 10 }, { 0, 0 } },
-			text="{0:+d} metro ao raio da explosão"
+			limit={ { 10, 10 } },
+			text="Raio da explosão: {0} metro"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
-			limit={ { "#", "#" }, { 0, 0 } },
-			text="{0:+d} metro ao raio da explosão"
+			limit={ { 10, 10 } },
+			text="Raio da explosão: {0} metro"
 		},
 		[3]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
-			limit={ { 10, 10 }, { "#", "#" } },
-			text="Raio da explosão: {0} metro"
-		},
-		[4]={
-			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
-			limit={ { "#", "#" }, { "#", "#" } },
+			limit={ { "#", "#" } },
 			text="Raio da explosão: {0} metros"
+		},
+	},
+	["apply_modifiers_to_damage_with_shades"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Modificadores de dano de Penumbra também se aplicam ao dano de explosão"
 		},
 	},
 	["base_skill_effect_duration"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Ilusão dura {0} segundo"
+			text="Penumbra dura {0} s"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Ilusão dura {0} segundos"
+			text="Penumbra dura {0} s"
 		},
 	},
 	["skill_effect_duration"]={

@@ -17,10 +17,42 @@ return {
 			text="Raio da explosão: {0} metros"
 		},
 	},
-	["skill_specific_stat_description_mode"]={
+	["pustules_grow_as_though_taking_X_additional_poison_damage_per_minute_when_overgrown"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second_1dp", v=1 },
+			limit={ { "#", "#" } },
+			text="Pústulas com crescimento descontrolado contam como se sofressem {0} de dano de veneno adicional por segundo"
+		},
+	},
+	["toxic_pustule_duration_expires_1%_faster_per_x_poison_millidamage_taken"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
+			limit={ { "#", "#" } },
+			text="Pústulas detonam 1% mais rápido por {0} de dano sofrido do envenenamento"
+		},
+	},
+	["toxic_pustule_max_additional_burst_base_radius_+"]={
+		[1]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { 10, 10 } },
+			text="O dano de veneno sofrido adiciona até {0} metro ao raio de alcance da explosão"
+		},
+		[2]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { 1, "#" } },
+			text="O dano de veneno sofrido adiciona até {0} metro(s) ao raio de alcance da explosão"
+		},
+	},
+	["toxic_pustule_max_burst_damage_+%_final_from_stored_poison"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="O dano de veneno sofrido concede até +{0}% de dano"
+		},
+	},
+	["toxic_pustule_poison_damage_taken_for_max_damage_and_area_bonus"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Pústulas guardam o dano esperado de venenos infligido a elas"
+			text="Pústulas concedem o bônus máximo de dano e raio de alcance após sofrerem um total de {0} de dano de veneno"
 		},
 	},
 }

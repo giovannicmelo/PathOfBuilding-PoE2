@@ -17,4 +17,10 @@ return {
 			text="Raio da explosão: {0} metros"
 		},
 	},
+	["ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Causa {0}% da vida máxima do alvo abatido como dano de frio"
+		},
+	},
 }

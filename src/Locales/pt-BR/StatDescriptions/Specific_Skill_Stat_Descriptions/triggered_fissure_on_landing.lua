@@ -31,6 +31,16 @@ return {
 	},
 	["skill_effect_duration"]={
 	},
+	["support_fissure_on_landing_create_X_fissures_on_impact"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Cria {0} fissura"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Cria {0} fissuras"
+		},
+	},
 	["support_fissure_on_landing_maximum_fissure_count"]={
 		[1]={
 			limit={ { 1, 1 } },

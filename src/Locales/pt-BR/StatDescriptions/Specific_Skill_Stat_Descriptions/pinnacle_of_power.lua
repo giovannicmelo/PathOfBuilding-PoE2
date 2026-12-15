@@ -3,6 +3,13 @@
 -- pt-BR text of the stat descriptions, keyed by their stats (pob-i18n-tools/ggpk/statdesc_pt.py)
 
 return {
+	["elemental_power_buff_base_duration_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Bônus dura {0} segundos"
+		},
+	},
 	["elemental_power_buff_duration_per_power_charge_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },

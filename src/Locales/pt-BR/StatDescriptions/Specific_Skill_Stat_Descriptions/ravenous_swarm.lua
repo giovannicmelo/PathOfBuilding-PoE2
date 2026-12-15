@@ -30,25 +30,17 @@ return {
 			text="Gera um novo enxame a cada {0} segundos"
 		},
 	},
-	["base_skill_effect_duration"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { 1000, 1000 } },
-			text="Enxame dura {0} segundo"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { "#", "#" } },
-			text="Enxame dura {0} segundos"
-		},
-	},
 	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Modificadores de velocidade de recarga também se aplicam\nà frequência de aparecimento dos enxames"
 		},
 	},
-	["minion_duration"]={
+	["ravenous_swarm_maximum_swarm_count"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Invoca {0} enxames"
+		},
 	},
 	["virtual_cooldown_modifiable_repeat_interval_ms"]={
 	},

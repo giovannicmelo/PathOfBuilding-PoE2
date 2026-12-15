@@ -15,6 +15,12 @@ return {
 			text="{0}% de chance de recarga imediata ao recarregar uma besta"
 		},
 	},
+	["%_chance_on_kill_per_ailment_on_enemy_to_reset_single_cooldown_charge_of_each_trap_skill_independently"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você tem {0}% de chance de ganhar um uso de recarga de suas armadilhas por afecção presente nos inimigos que você mata"
+		},
+	},
 	["%_chance_to_apply_hounded_by_wisps_on_hit"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -39,12 +45,6 @@ return {
 			text="{0}% de chance de fazer os inimigos sangrando fugirem ao atingir"
 		},
 	},
-	["%_chance_to_create_smoke_cloud_on_mine_or_trap_creation"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="{0}% de chance de criar uma Nuvem de Fumaça ao armar uma mina ou lançar uma armadilha"
-		},
-	},
 	["%_chance_to_deal_150%_area_damage_+%_final"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -61,62 +61,16 @@ return {
 			text="Ganha 1 carga de tolerância por segundo ao canalizar"
 		},
 	},
-	["%_chance_to_gain_endurance_charge_on_trap_triggered_by_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de ganhar 1 carga de tolerância quando sua armadilha é ativada por um inimigo"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Ganha 1 carga de tolerância quando sua armadilha é ativada por um inimigo"
-		},
-	},
-	["%_chance_to_gain_frenzy_charge_on_trap_triggered_by_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de ganhar 1 carga de frenesi quando sua armadilha é ativada por um inimigo"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Ganha 1 carga de frenesi quando sua armadilha é ativada por um inimigo"
-		},
-	},
 	["%_chance_to_gain_power_charge_on_hit_against_enemies_on_full_life"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="{0}% de chance de ganhar 1 carga de poder ao atingir inimigos em vida cheia"
 		},
 	},
-	["%_chance_to_gain_power_charge_on_mine_detonated_targeting_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de ganhar 1 carga de poder quando sua mina é detonada contra um inimigo"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Ganha 1 carga de poder quando sua mina é detonada contra um inimigo"
-		},
-	},
 	["%_chance_to_gain_power_charge_on_placing_a_totem"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="{0}% de chance de ganhar 1 carga de poder ao invocar um totem"
-		},
-	},
-	["%_chance_to_gain_power_charge_on_trap_triggered_by_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de ganhar 1 carga de poder quando sua armadilha é ativada por um inimigo"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Ganha 1 carga de poder quando sua armadilha é ativada por um inimigo"
-		},
-	},
-	["%_chance_to_gain_random_charge_on_trap_triggered_by_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de ganhar 1 carga de frenesi, poder ou tolerância quando\numa de suas armadilhas é ativada por um inimigo"
 		},
 	},
 	["%_maximum_life_as_focus"]={
@@ -469,6 +423,17 @@ return {
 			text="Precisão reduzida em {0}%, se você causou um golpe crítico nos últimos 8 segundos"
 		},
 	},
+	["accuracy_rating_+%_if_used_life_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Precisão aumentada em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Precisão reduzida em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+	},
 	["accuracy_rating_+%_per_10_tribute"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -500,50 +465,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Precisão reduzida em {0}% por carga de frenesi"
-		},
-	},
-	["accuracy_rating_+%_vs_abyssal_wasting_afflicted"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Precisão contra inimigos afetados por Devastação Abissal aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Precisão contra inimigos afetados por Devastação Abissal reduzida em {0}%"
-		},
-	},
-	["accuracy_rating_+%_vs_enemies_in_close_range"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Precisão aumentada em {0}% à queima-roupa"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Precisão reduzida em {0}% à queima-roupa"
-		},
-	},
-	["accuracy_rating_+%_vs_rare_or_unique_enemy"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Precisão contra inimigos raros ou únicos aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Precisão contra inimigos raros ou únicos reduzida em {0}%"
-		},
-	},
-	["accuracy_rating_+%_vs_unique_enemies"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Precisão contra inimigos únicos aumentada em {}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Precisão contra inimigos únicos reduzida em {}%"
 		},
 	},
 	["accuracy_rating_+%_when_on_low_life"]={
@@ -608,17 +529,6 @@ return {
 			text="{0:+d} à precisão por encaixe verde no arco equipado"
 		},
 	},
-	["accuracy_rating_against_marked_enemies_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Precisão contra inimigos marcados aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Precisão contra inimigos marcados reduzida em {0}%"
-		},
-	},
 	["accuracy_rating_is_doubled"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -629,12 +539,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d} à precisão por nível"
-		},
-	},
-	["accuracy_rating_vs_bleeding_enemies"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0:+d} à precisão contra inimigos sangrando"
 		},
 	},
 	["accuracy_rating_while_at_maximum_frenzy_charges"]={
@@ -710,45 +614,10 @@ return {
 			text="-{0}% de velocidade de ataque"
 		},
 	},
-	["active_skill_attack_speed_+%_final_per_frenzy_charge"]={
+	["active_skill_base_number_of_rapid_fire_repeats"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="+{0}% de velocidade de ataque por carga de frenesi"
-		},
-	},
-	["active_skill_generates_mp_%_glory_per_armour_break"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Gera {0}% de poder de monstro como glória para esta habilidade ao destruir a armadura"
-		},
-	},
-	["active_skill_generates_mp_%_glory_per_attack_hit"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Gera {0}% de poder de monstro como glória para esta habilidade ao atingir com um  ataque"
-		},
-	},
-	["active_skill_generates_mp_%_glory_per_heavy_stun"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Gera {0}% de poder de monstro como glória para esta habilidade\nmao atordoar totalmente um inimigo"
-		},
-	},
-	["active_skill_generates_mp_%_glory_per_ignite"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Gera {0}% de poder de monstro como glória para esta habilidade\nao incendiar um inimigo"
-		},
-	},
-	["active_skill_impale_magnitude_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="+{0}% de intensidade de empalamento"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="-{0}% de intensidade de empalamento"
+			text="Repete-se {0} vezes"
 		},
 	},
 	["active_skill_level_+"]={
@@ -803,16 +672,28 @@ return {
 			text="Ganha resistência-limite a atordoamento adicional equivalente a {0}% de armadura de item de itens de armadura equipados"
 		},
 	},
+	["add_%_maximum_energy_shield_to_ailment_threshold"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Adiciona {0}% do escudo de energia máximo à sua resistência-limite a afecções"
+		},
+	},
+	["add_%_maximum_energy_shield_to_freeze_threshold"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Adiciona {0}% do escudo de energia máximo à sua resistência-limite a congelamento"
+		},
+	},
+	["add_%_maximum_energy_shield_to_stun_threshold"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Adiciona {0}% do escudo de energia máximo à sua resistência-limite a atordoamento"
+		},
+	},
 	["add_1_stage_to_banners_on_melee_hit_up_to_5_per_second"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Estandartes que você carrega ganham 1 estágio ao atingir corpo a corpo, até 5 por segundo"
-		},
-	},
-	["add_X_guard_on_trigger_per_100_ms_total_use_time_of_triggered_skill_up_to_maximum_mana"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Ganha {0} de Guarda ao ativar uma habilidade a cada 0,1 segundo do tempo de uso base daquela hablidade"
 		},
 	},
 	["add_X_ms_to_energy_shield_recharge_delay_per_combo_spent"]={
@@ -867,6 +748,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha 1 carga de frenesi a cada 50 mortes com Furor"
+		},
+	},
+	["add_frenzy_charge_on_consuming_corpse_%_chance"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0}% de chance de ganhar 1 carga de frenesi ao consumir um cadáver"
 		},
 	},
 	["add_frenzy_charge_on_critical_strike"]={
@@ -991,6 +878,16 @@ return {
 			text="Inflige {0} Vinhas Constringentes ao atingir"
 		},
 	},
+	["added_cooldown_count_if_not_instant"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Habilidades não instantâneas com tempo de recarga têm {0:+d} uso de recarga"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Habilidades não instantâneas com tempo de recarga têm {0:+d} usos de recarga"
+		},
+	},
 	["added_cooldown_count_if_not_instant_and_you_have_at_least_100_tribute"]={
 		[1]={
 			limit={ { -1, 1 } },
@@ -1043,10 +940,16 @@ return {
 			text="{0:+d}% à chance de bloquear dano de ataques por Esqueleto invocado"
 		},
 	},
+	["additional_attacking_totems_allowed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} à quantidade máxima de totens criados que usam ataques"
+		},
+	},
 	["additional_ballista_totems_allowed"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="{0:+d} ao número máximo de Totens Balista criados"
+			text="{0:+d} ao limite de Totens Balista"
 		},
 	},
 	["additional_base_critical_strike_chance"]={
@@ -1087,6 +990,23 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d}% à chance de bloquear dano de ataques, se você causou um golpe crítico recentemente"
+		},
+	},
+	["additional_block_%_per_10%_current_mana"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0:+d}% à chance de bloqueio por 10% de mana máximo que você possui"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="{0:+d}% à chance de bloqueio por 10% de mana máximo que você possui"
+		},
+	},
+	["additional_block_%_per_active_undead_minion"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d}% à chance de bloqueio por morto-vivo lacaio"
 		},
 	},
 	["additional_block_%_per_endurance_charge"]={
@@ -1207,6 +1127,20 @@ return {
 			text="{0:+d}% à chance de golpe crítico por carga de poder"
 		},
 	},
+	["additional_critical_strike_chance_permyriad_against_marked_enemies"]={
+		[1]={
+			[1]={ k="divide_by_one_hundred", v=1 },
+			limit={ { "#", "#" } },
+			text="{0:+d}% à chance de golpe crítico contra inimigos marcados"
+		},
+	},
+	["additional_critical_strike_chance_permyriad_for_ambushing_hits"]={
+		[1]={
+			[1]={ k="divide_by_one_hundred", v=1 },
+			limit={ { "#", "#" } },
+			text="{0:+d}% à chance de golpe crítico com habilidades de emboscada"
+		},
+	},
 	["additional_critical_strike_chance_permyriad_per_poison_on_enemy_up_to_2%"]={
 		[1]={
 			[1]={ k="divide_by_one_hundred", v=1 },
@@ -1240,6 +1174,13 @@ return {
 			[1]={ k="divide_by_one_hundred", v=1 },
 			limit={ { "#", "#" } },
 			text="{0:+d}% à chance de golpe crítico de habilidades de arauto"
+		},
+	},
+	["additional_critical_strike_chance_permyriad_with_opening_blows"]={
+		[1]={
+			[1]={ k="divide_by_one_hundred", v=1 },
+			limit={ { "#", "#" } },
+			text="Agressões Iniciais têm {0:+d}% à chance de golpe crítico"
 		},
 	},
 	["additional_deflection_rating"]={
@@ -1401,13 +1342,19 @@ return {
 	["additional_maximum_block_%_if_blocked_with_active_block_recently"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="{0:+d}% de chance de bloqueio máxima, se você bloqueou com um escudo erguido recentemente"
+			text="{0:+d}% de chance de bloqueio máxima, se você bloqueou um ataque com uma habilidade de bloqueio ativo recentemente"
 		},
 	},
 	["additional_maximum_infusion_stacks"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d} à quantidade máxima de Infusões Elementais"
+		},
+	},
+	["additional_melee_attacking_totems_allowed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} à quantidade máxima de totens criados que usam ataques corpo a corpo"
 		},
 	},
 	["additional_number_of_brands_to_create"]={
@@ -1432,6 +1379,16 @@ return {
 			[1]={ k="divide_by_one_hundred", v=1 },
 			limit={ { "#", "#" } },
 			text="{0:+d}% à chance de golpe crítico com a mão secundária com duas armas"
+		},
+	},
+	["additional_parry_duration_seconds"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Aparo dura {0:+d} s adicional"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Aparo dura {0:+d} s adicionais"
 		},
 	},
 	["additional_physical_damage_reduction_%_during_flask_effect"]={
@@ -1536,6 +1493,12 @@ return {
 			text="{0}% de chance de os monstros mortos largarem um Pergaminho de Sabedoria adicional"
 		},
 	},
+	["additional_spell_casting_totems_allowed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} à quantidade máxima de totens criados que conjuram magias"
+		},
+	},
 	["additional_staff_block_%"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -1573,12 +1536,6 @@ return {
 			text="{0:+d}% à chance de golpe crítico de espinhos por 50 Tributos"
 		},
 	},
-	["additive_cast_speed_modifiers_apply_to_trap_throwing_speed"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Aumentos e reduções de velocidade de conjuração também se aplicam à velocidade de lançamento de armadilhas"
-		},
-	},
 	["additive_energy_shield_modifiers_apply_to_spell_damage_at_30%_value"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -1609,16 +1566,34 @@ return {
 			text="Aumentos e reduções de dano dos lacaios também afetam você em 150% de seu valor"
 		},
 	},
+	["additive_modifiers_to_cast_speed_also_apply_to_attack_speed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aumentos e reduções de velocidade de conjuração também se aplicam à velocidade de ataque"
+		},
+	},
 	["additive_modifiers_to_life_regeneration_also_apply_to_mana_regeneration_rate"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Aumentos e reduções de velocidade de regeneração de vida também se aplicam à velocidade de regeneração de mana"
 		},
 	},
+	["additive_modifiers_to_light_radius_also_apply_to_ignite_magnitude"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aumentos e reduções de campo de visão também\nse aplicam à intensidade do incêndio"
+		},
+	},
 	["additive_modifiers_to_mana_regeneration_also_apply_to_energy_shield_recharge_rate"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Aumentos e reduções de velocidade de regeneração de mana também se aplicam à velocidade de recarga do escudo de energia"
+		},
+	},
+	["additive_modifiers_to_mana_regeneration_also_apply_to_mana_flask_recovery_amount"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Aumentos e reduções de velocidade de regeneração de mana também\nse aplicam à quantidade de mana recuperada com frascos"
 		},
 	},
 	["additive_modifiers_to_minion_attack_speed_also_affect_you"]={
@@ -1672,6 +1647,12 @@ return {
 			text="Área de efeito do tremor secundário reduzida em {0}%"
 		},
 	},
+	["aftershocks_create_jagged_ground_chance_%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Tremores secundários de habilidades de pancada têm {0}% de chance de criar um chão de estacas"
+		},
+	},
 	["aggravate_bleeding_inflicted_vs_shocked_enemy"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -1716,6 +1697,12 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="{0}% de chance de agravar os sangramentos em alvos ao atingi-los com ataques fortalecidos"
+		},
+	},
+	["aggravate_bleeding_when_freezing_targets"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Agrava os sangramentos em alvos ao congelá-los"
 		},
 	},
 	["aggravate_bleeding_when_inflicted_vs_cursed_enemy"]={
@@ -1858,6 +1845,17 @@ return {
 			text="Intensidade das afecções infligidas por você reduzida em {0}%"
 		},
 	},
+	["ailment_effect_+%_with_skills_that_have_consumed_charges"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades que consomem uma carga têm a intensidade das afecções aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades que consomem uma carga têm a intensidade das afecções reduzida em {0}%"
+		},
+	},
 	["ailment_magnitude_+%_vs_marked_enemies"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -1884,12 +1882,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Resistência-limite a afecções elementais reduzida em {0}%"
-		},
-	},
-	["ailment_threshold_+_from_%_maximum_energy_shield"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Ganha Resistência-limite a afecções adicional equivalente a {0}% do escudo de energia máximo"
 		},
 	},
 	["ailment_threshold_+_from_lowest_of_base_boots_evasion_rating_and_armour"]={
@@ -1998,6 +1990,12 @@ return {
 			text="{0}% do dano não caótico é sofrido como dano de caos"
 		},
 	},
+	["all_damage_taken_%_as_fire_damage"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% do dano que não seja de fogo é sofrido como dano de fogo"
+		},
+	},
 	["all_damage_taken_can_ignite"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -2056,6 +2054,12 @@ return {
 			text="Dano elétrico de ataques contra inimigos sangrando contribui para o acúmulo de eletrocussão"
 		},
 	},
+	["all_lightning_damage_to_enemies_on_shocked_ground_can_electrocute"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Dano elétrico de ataques contra inimigos em chão eletrificado contribui para o acúmulo de eletrocussão"
+		},
+	},
 	["all_projectile_damage_can_pin"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -2084,6 +2088,23 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Aliados em sua presença têm {0:+d} de precisão"
+		},
+	},
+	["allies_in_presence_additional_maximum_all_elemental_resistances_%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aliados em sua presença têm {0:+d}% às resistências elementais"
+		},
+	},
+	["allies_in_presence_all_ailment_duration_on_self_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Aliados em sua presença têm a duração das afecções aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Aliados em sua presença têm a duração das afecções reduzida em {0}%"
 		},
 	},
 	["allies_in_presence_attack_minimum_added_chaos_damage allies_in_presence_attack_maximum_added_chaos_damage"]={
@@ -2147,6 +2168,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Aliados em sua presença causam dano de caos reduzido em {0}%"
+		},
+	},
+	["allies_in_presence_chaos_damage_resistance_%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aliados em sua presença têm {0:+d}% à resistência a dano de caos"
 		},
 	},
 	["allies_in_presence_critical_strike_chance_+%"]={
@@ -2226,6 +2253,12 @@ return {
 			text="Aliados em sua presença regeneram {0}% da sua vida máxima por segundo"
 		},
 	},
+	["allies_in_presence_mana_regeneration_rate_+%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aliados em sua presença têm a velocidade de regeneração de mana aumentada em {0}%"
+		},
+	},
 	["allies_in_presence_movement_speed_+%"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -2249,6 +2282,12 @@ return {
 			text="Aliados em sua presença causam dano físico reduzido em {0}%"
 		},
 	},
+	["allies_in_presence_physical_damage_reduction_rating"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aliados em sua presença ganham {0:+d} de armadura"
+		},
+	},
 	["allies_in_presence_regenerate_X_rage_per_minute_if_you_gained_rage_recently"]={
 		[1]={
 			[1]={ k="per_minute_to_per_second", v=1 },
@@ -2262,16 +2301,46 @@ return {
 			text="Aliados em sua presença têm {0:+d}% a todas as resistências elementais"
 		},
 	},
+	["allies_in_presence_stun_and_ailment_threshold_+%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aliados em sua presença têm a resistência-limite a afecções e atordoamento aumentada em {0}%"
+		},
+	},
+	["allies_in_your_presence_gain_armour_and_evasion_rating_equal_to_%_of_respective_stats_from_your_armour_items"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aliados em sua presença ganham {0}% do total de armadura de seus itens de armadura equipados\nAliados em sua presença ganham {0}% do total de evasão de seus itens de armadura equipados"
+		},
+	},
+	["allies_in_your_presence_gain_armour_equal_to_%_of_the_total_armour_on_your_equipped_armour_items"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aliados em sua presença ganham armadura adicional equivalente a {0}%\nda armadura total de seus itens de armadura equipados"
+		},
+	},
+	["allies_in_your_presence_gain_evasion_rating_equal_to_%_of_the_total_evasion_rating_on_your_equipped_armour_items"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aliados em sua presença ganham evasão adicional equivalente a {0}%\nda evasão total de seus itens de armadura equipados"
+		},
+	},
+	["allies_in_your_presence_gain_x_life_regen_per_second_equal_to_%_of_your_maximum_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aliados em sua presença regeneram vida equivalente a {0}% da sua vida máxima por segundo"
+		},
+	},
+	["allies_in_your_presence_gain_x_mana_regen_per_second_equal_to_%_of_your_maximum_mana"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aliados em sua presença regeneram mana equivalente a {0}% do seu mana máximo por segundo"
+		},
+	},
 	["allies_in_your_presence_share_charges_with_you"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Aliados em sua presença compartilham cargas com você"
-		},
-	},
-	["allow_2_active_banners"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Você pode ter dois estandartes diferentes ao mesmo tempo"
 		},
 	},
 	["allow_hellscaping_unique_items"]={
@@ -2286,10 +2355,28 @@ return {
 			text="Você pode ter uma oferenda de cada tipo"
 		},
 	},
+	["always_coated_in_blood"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Você está Ensanguentado"
+		},
+	},
+	["always_coated_in_sand"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Você está [SandIngrained|Impregnado de Areia"
+		},
+	},
 	["always_crit_shocked_enemies"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Golpes críticos garantidos contra inimigos eletrificados"
+		},
+	},
+	["always_deflect_if_you_have_endurance_charges"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Deflete todos os ataques que você sofrer enquanto tiver cargas de tolerância"
 		},
 	},
 	["always_frostburn_while_affected_by_hatred"]={
@@ -2380,6 +2467,61 @@ return {
 			text="-{0}% de chance de golpe crítico contra inimigos em vida cheia"
 		},
 	},
+	["ambushing_skill_critical_strike_chance_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Chance de golpe crítico com habilidades de emboscada aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Chance de golpe crítico com habilidades de emboscada reduzida em {0}%"
+		},
+	},
+	["ambushing_skill_critical_strike_damage_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Bônus de dano crítico com habilidades de emboscada aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Bônus de dano crítico com habilidades de emboscada reduzido em {0}%"
+		},
+	},
+	["ambushing_skill_damage_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano com habilidades de emboscada aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano com habilidades de emboscada reduzido em {0}%"
+		},
+	},
+	["ambushing_skill_immobilisation_buildup_+%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Acúmulo de imobilização com habilidades de emboscada aumentado em {0}%"
+		},
+	},
+	["ambushing_strikes_are_lunaris_boosted"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Os golpes de emboscada recebem Impulso de Lunaris"
+		},
+	},
+	["ambushing_strikes_inflict_corrupted_blood_%_damage_dealt"]={
+		[1]={
+			limit={ { 100, 100 } },
+			text="Acertos de emboscada corrompem"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Acertos de emboscada infligem Sangue Corrompido ao\natingir equivalente a {0}% do dano causado"
+		},
+	},
 	["ancestor_totem_buff_effect_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -2403,33 +2545,28 @@ return {
 			text="Bônus de Totens Ancestrais ativos perduram por {0} segundos"
 		},
 	},
-	["ancestor_totem_parent_activation_range_+%"]={
+	["ancestral_boost_effect_+%_per_summoned_raging_ancestral_spirit"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="Totens Ancestrais têm a distância de ativação aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Totens Ancestrais têm a distância de ativação reduzida em {0}%"
+			limit={ { "#", "#" } },
+			text="Impulso Ancestral tem o efeito em suas habilidades aumentado em {0}% para cada Espírito de Ngamahu invocado"
 		},
 	},
 	["ancestral_boosted_area_of_effect_+%"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Área de efeito de ataques com Reforço Ancestral aumentada em {0}%"
+			text="Área de efeito de ataques com Impulso Ancestral aumentada em {0}%"
 		},
 	},
 	["ancestral_boosted_attack_damage_+%"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Ataques com Reforço Ancestral causam dano aumentado em {0}%"
+			text="Ataques com Impulso Ancestral causam dano aumentado em {0}%"
 		},
 	},
 	["ancestral_boosted_attack_hit_damage_stun_multiplier_+%"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Ataques com Reforço Ancestral têm o acúmulo de atordoamento aumentado em {0}%"
+			text="Ataques com Impulso Ancestral têm o acúmulo de atordoamento aumentado em {0}%"
 		},
 	},
 	["ancestral_cry_attacks_exerted_+"]={
@@ -2638,10 +2775,22 @@ return {
 			text="Área de efeito reduzida em {0}% por segundo que você ficou imóvel, até 50%"
 		},
 	},
+	["apply_%_of_maximum_life_as_corrupted_blood_on_block"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inflige Sangue Corrompido equivalente a {0}% da sua vida máxima ao bloquear"
+		},
+	},
 	["apply_X_armour_break_on_hit"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Acertos quebram {0} de armadura"
+		},
+	},
+	["apply_X_armour_break_to_targets_when_applying_parry_with_supported_skills"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas quebram {0} de armadura ao infligir Aparo"
 		},
 	},
 	["apply_X_critical_weakness_on_consuming_mark"]={
@@ -2670,14 +2819,35 @@ return {
 			text="Golpes críticos com magias aplicam {0} instâncias de Fraqueza a Críticos"
 		},
 	},
+	["apply_X_stacks_of_critical_weakness_on_enemies_within_3m_of_shades_you_create"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inflige {0} de Fraqueza a Críticos nos inimigos a até 3 metros das Penumbras que você cria"
+		},
+	},
 	["apply_X_stacks_of_critical_weakness_on_hit"]={
 		[1]={
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="Inflige {0} de Fraqueza a Críticos ao atingir"
+		},
+		[2]={
 			limit={ { 1, 1 } },
 			text="Inflige Fraqueza a Críticos ao atingir"
 		},
-		[2]={
+		[3]={
 			limit={ { 1, "#" } },
 			text="Inflige {0} de Fraqueza a Críticos ao atingir"
+		},
+	},
+	["apply_X_stacks_of_critical_weakness_on_hit_vs_enemies_on_full_life"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Inflige Fraqueza a Críticos ao atingir contra inimigos em vida cheia"
+		},
+		[2]={
+			limit={ { 1, "#" } },
+			text="Inflige {0} de Fraqueza a Críticos ao atingir contra inimigos em vida cheia"
 		},
 	},
 	["apply_X_stacks_of_critical_weakness_on_parry"]={
@@ -2693,14 +2863,14 @@ return {
 	["apply_anaemia_magnitude_on_hit"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Inflige Anemia ao atingir\nAnemia permite que sejam aplicadas {0:+d} penalidades de Sangue Corrompido aos inimigos"
+			text="Inflige Anemia ao atingir, aumentando a perda de vida ??adicional causada por Sangue Corrompido em {0}%"
 		},
 	},
 	["apply_ancients_challenge_in_front_facing_radius_on_raise_shield"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Com o escudo erguido, inflige Desafio do Pai das Runas nos inimigos a {0} metros à sua frente, limitado a uma vez a cada 2 segundos"
+			text="Enquanto estiver em bloqueio ativo, inflige Desafio do Pai das Runas nos inimigos a {0} m à sua frente, limitado a uma vez a cada 2 s"
 		},
 	},
 	["apply_blind_on_hit_while_ruby_sapphire_socketed"]={
@@ -2755,6 +2925,22 @@ return {
 		[2]={
 			limit={ { 100, "#" } },
 			text="Sempre envenena ao atingir contra inimigos sangrando"
+		},
+	},
+	["apply_ruptured_bleeding_as_%_of_physical_damage_dealt"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ao atingir um alvo sangrando, causa Sangramento por Ruptura equivalente a {0}% do dano físico do acerto"
+		},
+	},
+	["apply_x_wind_blade_stacks_on_hit"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Ataques infligem {0} Lâmina de Vento"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Ataques infligem {0} Lâminas de Vento"
 		},
 	},
 	["arc_and_crackling_lance_added_cold_damage_%_mana_cost_if_payable"]={
@@ -2898,6 +3084,12 @@ return {
 			text="Clamores concedem Fúria Arcana a você e a aliados, com efeito aumentado em {0}% por 5 poderes, até 50%"
 		},
 	},
+	["arcane_surge_while_on_cursed_ground"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você tem Fúria Arcana enquanto permanecer em chão amaldiçoado"
+		},
+	},
 	["arcanist_brand_cast_speed_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -2913,6 +3105,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Magias ativadas por Glifo do Arcanista enervam inimigos por 4 segundos ao atingir"
+		},
+	},
+	["archmage_affects_attacks"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Os benefícios concedidos por Arquimago também se aplicam a ataques"
 		},
 	},
 	["archon_delay_expires_x%_faster"]={
@@ -2946,6 +3144,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Efeito do bônus de arconte em você reduzido em {0}%"
+		},
+	},
+	["archon_effect_on_you_+%_final_from_passive"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de efeito do bônus de arconte em você"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de efeito do bônus de arconte em você"
 		},
 	},
 	["archon_grants_all_elemental_resistance_+%"]={
@@ -3093,6 +3302,12 @@ return {
 			text="Área de efeito de Geada Gradativa reduzida em {0}%"
 		},
 	},
+	["arctic_tomb_minimum_added_cold_damage_per_stage arctic_tomb_maximum_added_cold_damage_per_stage"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Causa de {0} a {1} de dano de frio por instância"
+		},
+	},
 	["area_damage_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -3213,6 +3428,16 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Área de efeito reduzida em {0}%, se você matou ao menos 5 inimigos recentemente"
+		},
+	},
+	["area_of_effect_+%_if_shade_created_in_last_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Área de efeito aumentada em {0}%, se você criou uma Penumbra nos últimos 8 segundos"
+		},
+		[2]={
+			limit={ { "#", -1 } },
+			text="Área de efeito reduzida em {0}%, se você criou uma Penumbra nos últimos 8 segundos"
 		},
 	},
 	["area_of_effect_+%_if_you_have_blocked_recently"]={
@@ -3464,6 +3689,17 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Defende contra ataques como se você tivesse +{0}% de armadura por 1% de escudo de energia atual"
+		},
+	},
+	["armour_+%_if_consumed_endurance_charge_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Armadura aumentada em {0}%, se você consumiu uma carga de tolerância nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Armadura reduzida em {0}%, se você consumiu uma carga de tolerância nos últimos 8 segundos"
 		},
 	},
 	["armour_+%_if_consumed_endurance_charge_recently"]={
@@ -3719,6 +3955,17 @@ return {
 			text="Armadura e evasão reduzidas em {0}% com a condição Fortificado"
 		},
 	},
+	["armour_and_evasion_on_full_life_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Armadura e evasão aumentadas em {0}% com vida cheia"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Armadura e evasão reduzidas em {0}% com vida cheia"
+		},
+	},
 	["armour_and_evasion_on_low_life_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -3728,6 +3975,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Armadura e evasão reduzidas em {0}% em vida baixa"
+		},
+	},
+	["armour_and_evasion_rating_+"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} de armadura e evasão"
 		},
 	},
 	["armour_and_evasion_rating_+%_if_killed_a_taunted_enemy_recently"]={
@@ -3784,6 +4037,17 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Quebra {0}% de armadura ao atordoar totalmente um inimigo"
+		},
+	},
+	["armour_break_+%_on_critical_strikes"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Quebra de armadura com golpes críticos aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Quebra de armadura com golpes críticos reduzida em {0}%"
 		},
 	},
 	["armour_break_amount_+%"]={
@@ -3843,10 +4107,22 @@ return {
 			text="Quebra a armadura equivalente a {0}% do dano de fogo causado"
 		},
 	},
+	["armour_break_for_%_of_ignite_damage_over_ignite_duration"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O incêndio infligido por você também quebra a armadura equivalente\na {0}% do dano de incêndio"
+		},
+	},
 	["armour_break_physical_damage_%_dealt_as_armour_break"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Quebra a armadura equivalente a {0}% do dano físico causado"
+		},
+	},
+	["armour_break_physical_damage_%_dealt_as_armour_break_to_self"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Quebra sua armadura equivalente a {0}% do dano físico causado pelos seus acertos"
 		},
 	},
 	["armour_break_taken_+%"]={
@@ -3987,6 +4263,12 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Flechas ganham chance de golpe crítico na medida em que percorrem sua trajetória, podendo\n chegar a uma chance de golpe crítico aumentada em {0}% após 7 metros"
+		},
+	},
+	["arrow_critical_strike_damage_+%_max_as_distance_travelled_increases"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Flechas ganham bônus de dano crítico na medida em que percorrem sua trajetória, podendo\n chegar a um bônus de dano crítico aumentado em {0}% após 7 metros"
 		},
 	},
 	["arrow_damage_+%_max_as_distance_travelled_increases"]={
@@ -4157,6 +4439,24 @@ return {
 			text="+1 de espírito máximo por {0} de vida máxima"
 		},
 	},
+	["ascendancy_chronomancer_apex_of_the_moment_base_slow_aura_value"]={
+		[1]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Inimigos em sua presença são desacelerados em {0}%"
+		},
+	},
+	["ascendancy_druid_shaman_elemental_damage_taken_+%_final_per_matching_adaptation"]={
+		[1]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano sofrido de cada tipo de dano elemental por adaptação correspondente"
+		},
+		[2]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano sofrido de cada tipo de dano elemental por adaptação correspondente"
+		},
+	},
 	["ascendancy_energy_generated_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -4172,6 +4472,20 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Luvas equipadas por você têm seu tipo base transformado em Punhos de Pedra enquanto estiverem equipadas, e\nseus modificadores explícitos são transformados em modificadores relacionados mais poderosos"
+		},
+	},
+	["ascendancy_master_at_arms_slams_destroy_corpses_for_blood_ground_dealing_%_life_per_minute"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { "#", "#" } },
+			text="Pancadas destroem cadáveres para criar um chão de sangue que causa {0}% da vida máxima do cadáver como dano físico por segundo"
+		},
+	},
+	["ascendancy_master_at_arms_strikes_are_ancestral_boosted_once_every_x_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Golpes recebem recebem Reforço Ancestral, limitado a uma vez a cada {0} s"
 		},
 	},
 	["ascendancy_pathfinder_chaos_damage_with_attack_skills_+%_final"]={
@@ -4211,6 +4525,33 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="-{0}% de dano elemental sofrido"
+		},
+	},
+	["ascendancy_spell_deja_vu_skill_echo_chance_%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Magias em cascata têm {0}% de chance de ecoar"
+		},
+	},
+	["ascendancy_spell_deja_vu_spell_%_chance_to_reoccur_an_additional_time"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Magias repetíveis têm {0}% de chance de repetir"
+		},
+	},
+	["ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final"]={
+		[1]={
+			limit={ { -100, -100 } },
+			text="Não causa acúmulo de imobilização"
+		},
+		[2]={
+			limit={ { 1, "#" } },
+			text="+{0}% de acúmulo de imobilização"
+		},
+		[3]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de acúmulo de imobilização"
 		},
 	},
 	["ascendancy_titan_damage_reduction_rating_from_body_armour_+%_final"]={
@@ -4296,6 +4637,12 @@ return {
 			text="Aspecto da Aranha pode infligir Teia de Aranha aos inimigos mais {0} vezes"
 		},
 	},
+	["assassin_coin_mod_strikes_are_vampirically_boosted_once_every_6_sec"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Seus golpes recebem Impulso Vampírico uma vez a cada 6 s"
+		},
+	},
 	["assassinate_passive_critical_strike_chance_vs_enemies_on_low_life_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -4311,6 +4658,12 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Ataques têm dano de caos adicionado equivalente a {0}% da vida máxima"
+		},
+	},
+	["attack_added_physical_damage_%_of_life_cost"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques ganham dano físico adicionado equivalente a {0}% do custo de vida"
 		},
 	},
 	["attack_added_physical_damage_%_of_maximum_life"]={
@@ -4431,6 +4784,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Velocidade de ataque e de conjuração reduzida em {0}%, se você não foi atingido recentemente"
+		},
+	},
+	["attack_and_cast_speed_+%_if_used_mana_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de ataque e de conjuração aumentada em {0}%, se você usou um frasco de mana nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de ataque e de conjuração reduzida em {0}%, se você usou um frasco de mana nos últimos 8 segundos"
 		},
 	},
 	["attack_and_cast_speed_+%_on_placing_totem"]={
@@ -4880,7 +5244,13 @@ return {
 	["attack_consume_endurance_charge_to_always_crit"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Ataques consomem 1 carga de tolerância para causar um golpe crítico"
+			text="Ataques danosos que já não consomem cargas de tolerância consomem 1 carga de tolerância se capazes de causar golpes críticos"
+		},
+	},
+	["attack_consume_endurance_charge_to_gain_%_of_damage_as_chaos"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ataques danosos que já não consomem cargas de tolerância consomem 1 carga de tolerância se capazes de ganhar +{0}% do dano como dano de caos"
 		},
 	},
 	["attack_crit_chance_override_%"]={
@@ -4962,6 +5332,17 @@ return {
 			text="Dano de ataque reduzido em {0}%, se você sofreu um atordoamento total recentemente"
 		},
 	},
+	["attack_damage_+%_if_blocked_with_active_block_recently"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano de ataque aumentado em {0}%, se você bloqueou um ataque com uma habilidade de bloqueio ativo recentemente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano de ataque reduzido em {0}%, se você bloqueou um ataque com uma habilidade de bloqueio ativo recentemente"
+		},
+	},
 	["attack_damage_+%_if_other_ring_is_shaper_item"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -4971,6 +5352,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano de ataque reduzido em {0}%, se o seu outro anel for um Item do Criador"
+		},
+	},
+	["attack_damage_+%_if_used_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano de ataque aumentado em {0}%, se você usou um frasco nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano de ataque reduzido em {0}%, se você usou um frasco nos últimos 8 segundos"
 		},
 	},
 	["attack_damage_+%_if_youve_shapeshifted_to_animal_recently"]={
@@ -5199,17 +5591,6 @@ return {
 			text="Dano de ataque reduzido em {0}% ao usar um escudo"
 		},
 	},
-	["attack_damage_+%_while_in_blood_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano de ataque aumentado em {0}% em Postura de Sangue"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Dano de ataque reduzido em {0}% em Postura de Sangue"
-		},
-	},
 	["attack_damage_+%_while_leeching"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -5274,6 +5655,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano de ataque reduzido em {0}% enquanto cercado"
+		},
+	},
+	["attack_damage_+%_while_totem_active"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano de ataque aumentado em {0}%, se você tiver um totem"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano de ataque reduzido em {0}%, se você tiver um totem"
 		},
 	},
 	["attack_damage_+%_while_you_have_at_least_20_fortification"]={
@@ -5344,6 +5736,12 @@ return {
 			text="Dano de ataque contra inimigos sangrando reduzido em {0}%"
 		},
 	},
+	["attack_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Golpes críticos de ataques inevitáveis"
+		},
+	},
 	["attack_mana_cost_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -5360,6 +5758,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Eficiência de custo de mana de ataques aumentada em {0}% durante o efeito de um frasco de mana"
+		},
+	},
+	["attack_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Eficiência de custo de mana de ataques aumentada em {0}%,\nse você usou um frasco de mana nos últimos 8 segundos"
 		},
 	},
 	["attack_maximum_added_lightning_damage_%_of_maximum_mana"]={
@@ -5826,18 +6230,6 @@ return {
 			text="Habilidades de ataque ganham {0}% do dano físico como dano de fogo adicional por gema vermelha encaixada"
 		},
 	},
-	["attack_skills_additional_ballista_totems_allowed"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades de ataque têm {0:+d} à quantidade máxima de Totens Balista criados"
-		},
-	},
-	["attack_skills_additional_totems_allowed"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades de ataque têm {0:+d} à quantidade máxima de totens criados"
-		},
-	},
 	["attack_skills_damage_+%_while_dual_wielding"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -5888,6 +6280,12 @@ return {
 			text="Velocidade de ataque reduzida em {0}% durante o efeito de um frasco"
 		},
 	},
+	["attack_speed_+%_during_life_flask_effect"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de ataque aumentada em {0}% durante o efeito de um frasco de vida"
+		},
+	},
 	["attack_speed_+%_final_per_blitz_charge"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -5908,17 +6306,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Velocidade de ataque reduzida em {0}%, se você atacou recentemente"
-		},
-	},
-	["attack_speed_+%_if_changed_stance_recently"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de ataque aumentada em {0}%, se você mudou de postura recentemente"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de ataque reduzida em {0}%, se você mudou de postura recentemente"
 		},
 	},
 	["attack_speed_+%_if_enemy_hit_with_main_hand_weapon_recently"]={
@@ -6031,6 +6418,18 @@ return {
 			text="Velocidade de ataque reduzida em {0}%, se você usou uma marca recentemente"
 		},
 	},
+	["attack_speed_+%_if_used_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de ataque aumentada em {0}%, se você usou um frasco nos últimos 8 segundos"
+		},
+	},
+	["attack_speed_+%_if_used_life_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de ataque aumentada em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+	},
 	["attack_speed_+%_if_you_have_at_least_600_strength"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -6108,6 +6507,12 @@ return {
 			text="Velocidade de ataque reduzida em {0}% por 20 de Destreza"
 		},
 	},
+	["attack_speed_+%_per_20_dex_up_to_12%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de ataque aumentada em {0}% por 20 de Destreza, até 12%"
+		},
+	},
 	["attack_speed_+%_per_20_spirit"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -6128,12 +6533,12 @@ return {
 	["attack_speed_+%_per_enemy_in_close_range"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Velocidade de ataque aumentada em {0}% por inimigo à queima-roupa"
+			text="Velocidade de ataque aumentada em {0}% por inimigo a até 2 metros"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Velocidade de ataque reduzida em {0}% por inimigo à queima-roupa"
+			text="Velocidade de ataque reduzida em {0}% por inimigo a até 2 metros"
 		},
 	},
 	["attack_speed_+%_per_explicit_map_mod_affecting_area"]={
@@ -6239,17 +6644,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Velocidade de ataque reduzida em {0}% enquanto seu companheiro estiver em sua presença"
-		},
-	},
-	["attack_speed_+%_while_in_sand_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de ataque aumentada em {0}% em Postura de Areia"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de ataque reduzida em {0}% em Postura de Areia"
 		},
 	},
 	["attack_speed_+%_while_leeching"]={
@@ -6440,16 +6834,6 @@ return {
 			text="Seus ataques não custam mana"
 		},
 	},
-	["attacks_impale_on_hit_%_chance"]={
-		[1]={
-			limit={ { "#", 99 } },
-			text="{0}% de chance de empalar inimigos ao atingir com ataques"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Empala inimigos ao atingir com ataques"
-		},
-	},
 	["attacks_inflict_bleeding_if_last_movement_skill_was_advancing_strike"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -6512,6 +6896,12 @@ return {
 			text="Ataques envenenam inimigos, se você tiver a quantidade máxima de cargas de frenesi"
 		},
 	},
+	["attacks_sacrifice_%_of_maximum_energy_shield"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Sacrifica {0}% de escudo de energia máximo ao atacar"
+		},
+	},
 	["attacks_use_life_in_place_of_mana"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -6528,12 +6918,6 @@ return {
 		[1]={
 			limit={ { 1, "#" }, { 1, "#" } },
 			text="Adiciona de {0} a {1} de dano de frio aos ataques com esta arma por 10 de Destreza"
-		},
-	},
-	["attacks_with_two_handed_weapons_impale_on_hit_%_chance"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de empalar inimigos ao atingir com armas de duas mãos"
 		},
 	},
 	["attribute_requirements_can_be_satisfied_by_%_of_ascendance"]={
@@ -6602,6 +6986,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Você e seus aliados próximos ganham dano físico corpo a corpo aumentado em {0}% por 10 de Força"
+		},
+	},
+	["aura_skill_gem_level_+"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} ao nível de todas as habilidades de aura"
 		},
 	},
 	["avatar_of_fire_rotation_active"]={
@@ -6774,16 +7164,6 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="{0}% de chance de evitar incêndios em vida baixa"
-		},
-	},
-	["avoid_impale_%"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de evitar empalamentos"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Você não pode sofrer empalamento"
 		},
 	},
 	["avoid_interruption_while_casting_%"]={
@@ -7130,12 +7510,6 @@ return {
 			text="Reserva de habilidades de estandarte reduzida em {0}%"
 		},
 	},
-	["banner_resource_maximum_+"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0:+d} à bravura máxima"
-		},
-	},
 	["banner_skills_mana_reservation_efficiency_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -7177,69 +7551,10 @@ return {
 			text="Estandarte Desafiador tem a duração da provocação reduzida em {0}%"
 		},
 	},
-	["banners_always_have_max_valour"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Estandartes sempre têm bravura máxima"
-		},
-	},
 	["banners_gain_X_glory_per_second"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Estandartes ganham {0} de glória por segundo"
-		},
-	},
-	["barrage_and_frenzy_critical_strike_chance_+%_per_endurance_charge"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Barragem e Frenesi têm uma chance de golpe crítico aumentada em {0}% por carga de tolerância"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Barragem e Frenesi têm uma chance de golpe crítico reduzida em {0}% por carga de tolerância"
-		},
-	},
-	["barrage_attack_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de ataque de Barragem aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de ataque de Barragem reduzida em {0}%"
-		},
-	},
-	["barrage_damage_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano de Barragem aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Dano de Barragem reduzido em {0}%"
-		},
-	},
-	["barrage_final_volley_fires_x_additional_projectiles_simultaneously"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Barragem dispara 1 projétil adicional simultâneo no primeiro e último ataque"
-		},
-		[2]={
-			limit={ { 2, "#" } },
-			text="Barragem dispara {0} projéteis adicionais simultâneos no primeiro e último ataque"
-		},
-	},
-	["barrage_num_of_additional_projectiles"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Barragem dispara 1 projétil adicional"
-		},
-		[2]={
-			limit={ { 2, "#" } },
-			text="Barragem dispara {0} projéteis adicionais"
 		},
 	},
 	["basalt_flask_armour_+%_final"]={
@@ -7251,12 +7566,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="-{0}% de armadura"
-		},
-	},
-	["base_%_maximum_life_inflicted_as_aoe_fire_damage_when_hit"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Causa {0}% da sua vida máxima como dano de fogo em inimigos próximos"
 		},
 	},
 	["base_actor_scale_+%"]={
@@ -7562,6 +7871,17 @@ return {
 			text="Intensidade dos sangramentos infligidos por você reduzida em {0}%"
 		},
 	},
+	["base_bleeding_effect_+%_if_used_from_readied"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades usadas com postura preparada têm a intensidade do sangramento aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades usadas com postura preparada têm a intensidade do sangramento reduzida em {0}%"
+		},
+	},
 	["base_bleeding_magnitude_+%_on_self"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -7702,6 +8022,12 @@ return {
 			text="Velocidade de conjuração reduzida em {0}%"
 		},
 	},
+	["base_chance_to_avoid_cooldown_%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades têm {0}% de chance de não consumirem seu tempo de recarga ao serem usadas"
+		},
+	},
 	["base_chance_to_daze_%"]={
 		[1]={
 			limit={ { 100, 100 } },
@@ -7750,18 +8076,8 @@ return {
 	},
 	["base_chance_to_not_consume_corpse_%"]={
 		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de não destruir cadáveres ao consumi-los."
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Não destrói cadáveres ao consumi-los."
-		},
-	},
-	["base_chance_to_pierce_%"]={
-		[1]={
 			limit={ { 1, "#" } },
-			text="{0}% de chance de perfurar um inimigo"
+			text="{0}% de chance de não destruir cadáveres ao consumi-los"
 		},
 	},
 	["base_chance_to_poison_on_hit_%"]={
@@ -7845,6 +8161,27 @@ return {
 			text="{0} de dano de caos sofrido por segundo"
 		},
 	},
+	["base_chaos_damage_taken_per_minute_per_entropic_wasting_stack_while_not_on_low_life"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second_0dp", v=1 },
+			limit={ { "#", "#" } },
+			text="Sofre {0} de dano de caos por segundo por Desgaste Entrópico quando não estiver em vida baixa"
+		},
+	},
+	["base_chaos_damage_to_deal_per_minute"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { 1, "#" } },
+			text="Causa {0} de dano de caos por segundo"
+		},
+	},
+	["base_chaos_damage_to_deal_per_minute_if_target_has_decay"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { 1, "#" } },
+			text="Causa {0:+} de dano de caos por segundo se o alvo tiver Podridão"
+		},
+	},
 	["base_chaos_golem_granted_buff_effect_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -7867,6 +8204,12 @@ return {
 			text="Duração de carga reduzida em {0}%"
 		},
 	},
+	["base_cold_damage_can_impale"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Considera o dano de frio como se fosse físico para determinar a intensidade de empalamento"
+		},
+	},
 	["base_cold_damage_can_poison"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -7883,6 +8226,13 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d}% à resistência a dano de frio"
+		},
+	},
+	["base_cold_damage_to_deal_per_minute"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { 1, "#" } },
+			text="Causa {0} de dano de frio por segundo"
 		},
 	},
 	["base_cold_immunity"]={
@@ -7935,6 +8285,23 @@ return {
 			text="Bônus de dano crítico reduzido em {0}%"
 		},
 	},
+	["base_culling_strike_threshold_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Resistência-limite a Golpe Aniquilador aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Resistência-limite a Golpe Aniquilador reduzida em {0}%"
+		},
+	},
+	["base_culling_strike_vs_unique_enemy"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Golpe Aniquilador contra inimigos únicos"
+		},
+	},
 	["base_curse_delay_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -7967,6 +8334,12 @@ return {
 			text="{0:+d}% à quantidade de dano evitado por deflexão"
 		},
 	},
+	["base_damage_%_deflected_if_you_have_magic_barrier"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Evita {0:+d}% do dano de ataques defletidos enquanto você tiver uma Barreira Mágica"
+		},
+	},
 	["base_damage_%_deflected_if_you_have_not_deflected_recently"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -7985,6 +8358,12 @@ return {
 		[2]={
 			limit={ { "#", -1 } },
 			text="{0:+d}% à quantidade de dano evitado dos ataques críticos defletidos"
+		},
+	},
+	["base_damage_%_deflected_vs_elemental_damage"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Evita {0:+d}% do dano elemental de ataques defletidos"
 		},
 	},
 	["base_damage_removed_from_mana_before_life_%"]={
@@ -8043,17 +8422,11 @@ return {
 			text="Intensidade de afecções danosas infligidas por você reduzida em {0}% por 10 Tributos"
 		},
 	},
-	["base_darkness"]={
+	["base_darkness_regeneration_per_minute"]={
 		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
 			limit={ { "#", "#" } },
-			text="Você não tem espírito\n{0} de Escuridão máxima base\nReserva o dano sofrido na Escuridão antes de ele ser subtraído da vida ou do escudo de energia"
-		},
-	},
-	["base_darkness_refresh_rate_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { "#", "#" } },
-			text="Reserva na Escuridão dura {0} segundos"
+			text="Regenera {0} de Trevas por segundo"
 		},
 	},
 	["base_deal_no_chaos_damage"]={
@@ -8131,6 +8504,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha deflexão equivalente a {0}% da evasão por 25 Tributos"
+		},
+	},
+	["base_deflection_rating_%_of_missing_armour"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha deflexão equivalente a {0}% da armadura ausente"
 		},
 	},
 	["base_dexterity_per_25_tribute"]={
@@ -8262,6 +8641,13 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d}% à resistência a dano de fogo"
+		},
+	},
+	["base_fire_damage_to_deal_per_minute"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { 1, "#" } },
+			text="Causa {0} de dano de fogo por segundo"
 		},
 	},
 	["base_fire_elemental_maximum_life_+%"]={
@@ -8446,6 +8832,17 @@ return {
 			text="{0:+d} à Inteligência por 25 Tributos"
 		},
 	},
+	["base_intimidate_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Efeito de Intimidação aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Efeito de Intimidação reduzido em {0}%"
+		},
+	},
 	["base_item_found_quantity_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -8499,6 +8896,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Quantidade de roubo de recurso reduzida em {0}%"
+		},
+	},
+	["base_leech_amount_+%_if_used_from_readied"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades usadas com postura preparada têm a quantidade de roubo de recursos aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades usadas com postura preparada têm a quantidade de roubo de recursos reduzida em {0}%"
 		},
 	},
 	["base_leech_is_instant_on_critical"]={
@@ -8618,6 +9026,20 @@ return {
 			text="{0}% do dano de ataques físicos é roubado como vida"
 		},
 	},
+	["base_life_leech_from_physical_attack_damage_permyriad_on_opening_strike"]={
+		[1]={
+			[1]={ k="divide_by_one_hundred", v=1 },
+			limit={ { 1, "#" } },
+			text="{0}% do dano de ataques físicos de Agressões Iniciais é roubado como vida"
+		},
+	},
+	["base_life_leech_from_physical_attack_damage_permyriad_vs_ignited_enemies"]={
+		[1]={
+			[1]={ k="divide_by_one_hundred", v=1 },
+			limit={ { 1, "#" } },
+			text="{0}% do dano de ataques físicos contra inimigos incendiados é roubado como vida"
+		},
+	},
 	["base_life_leech_is_instant"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -8653,6 +9075,13 @@ return {
 			[1]={ k="per_minute_to_per_second", v=1 },
 			limit={ { 1, "#" } },
 			text="Regenera {0} de vida por segundo por 10 de Inteligência"
+		},
+	},
+	["base_life_regeneration_rate_per_minute_per_rage"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
+			limit={ { 1, "#" } },
+			text="Cada fúria também concede {0} de regeneração de vida por segundo"
 		},
 	},
 	["base_life_reservation_+%"]={
@@ -8791,6 +9220,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Eficiência de custo de mana reduzida em {0}%"
+		},
+	},
+	["base_mana_cost_efficiency_+%_of_channelling_skills"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Eficiência de custo de mana de habilidades de canalização aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Eficiência de custo de mana de habilidades de canalização reduzida em {0}%"
 		},
 	},
 	["base_mana_cost_efficiency_+%_of_command_skills"]={
@@ -9007,6 +9447,12 @@ return {
 			text="+{0} de mana máximo por encaixe verde"
 		},
 	},
+	["base_maximum_number_of_blade_pillars_allowed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} ao limite de Lâminas Enterradas"
+		},
+	},
 	["base_maximum_seals_for_skill"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -9134,14 +9580,10 @@ return {
 			text="{0:+d} à quantidade máxima de Relíquias Sagradas invocadas"
 		},
 	},
-	["base_number_of_remote_mines_allowed"]={
+	["base_number_of_shades_limit_+"]={
 		[1]={
-			limit={ { 1, 1 } },
-			text="Pode ter até {0} mina remota armada por vez"
-		},
-		[2]={
 			limit={ { "#", "#" } },
-			text="Pode ter até {0} minas remotas armadas por vez"
+			text="{0:+d} ao limite de Penumbras"
 		},
 	},
 	["base_number_of_sigils_allowed_per_target"]={
@@ -9180,12 +9622,8 @@ return {
 	},
 	["base_number_of_traps_allowed"]={
 		[1]={
-			limit={ { 1, 1 } },
-			text="Pode ter até {0} armadilha armada por vez"
-		},
-		[2]={
 			limit={ { "#", "#" } },
-			text="Pode ter até {0} armadilhas armadas por vez"
+			text="{0:+d} ao limite de armadilhas"
 		},
 	},
 	["base_off_hand_attack_speed_+%"]={
@@ -9211,6 +9649,19 @@ return {
 			text="Dano de ataque com a mão secundária reduzido em {0}%"
 		},
 	},
+	["base_old_darkness"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você não tem espírito\n{0} de Escuridão máxima base\nReserva o dano sofrido na Escuridão antes de ele ser subtraído da vida ou do escudo de energia"
+		},
+	},
+	["base_old_darkness_refresh_rate_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Reserva na Escuridão dura {0} segundos"
+		},
+	},
 	["base_onlsaught_on_hit_%_chance"]={
 		[1]={
 			limit={ { 100, 100 } },
@@ -9219,6 +9670,17 @@ return {
 		[2]={
 			limit={ { "#", "#" } },
 			text="{0}% de chance de ganhar Agressividade por 4 segundos ao atingir"
+		},
+	},
+	["base_opening_strike_threshold_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Resistência-limite a Agressões Iniciais aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Resistência-limite a Agressões Iniciais reduzida em {0}%"
 		},
 	},
 	["base_penetrate_elemental_resistances_%"]={
@@ -9249,6 +9711,13 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d} de armadura"
+		},
+	},
+	["base_physical_damage_to_deal_per_minute"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { 1, "#" } },
+			text="Causa {0} de dano físico por segundo"
 		},
 	},
 	["base_poison_chance_is_bleed_chance_instead"]={
@@ -9509,19 +9978,41 @@ return {
 	["base_skill_detonation_time"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { 1000, 1000 } },
-			text="Tempo de detonação de {0} segundo"
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="{0:+d} s ao tempo de detonação"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Tempo de detonação de {0} s"
+		},
+		[3]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Tempo de detonação de {0} segundos"
+			text="Tempo de detonação de {0} s"
+		},
+	},
+	["base_skill_gain_es_cost_%_of_mana_cost"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades ganham {0}% do custo de mana como custo de escudo de energia adicional"
 		},
 	},
 	["base_skill_gain_life_cost_%_of_mana_cost"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades ganham {0}% do custo de mana como custo de vida adicional"
+		},
+	},
+	["base_slams_you_use_aftershocks_+"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Habilidades de pancada usadas por você causam {0} tremor secundário adicional"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Habilidades de pancada usadas por você causam {0} tremores secundários adicionais"
 		},
 	},
 	["base_slow_potency_+%"]={
@@ -9568,6 +10059,13 @@ return {
 			[1]={ k="divide_by_one_hundred", v=1 },
 			limit={ { "#", "#" } },
 			text="{0}% de chance de golpe crítico"
+		},
+	},
+	["base_spell_critical_strike_chance_cap_is_15%"]={
+		[1]={
+			[1]={ k="divide_by_one_hundred", v=1 },
+			limit={ { "#", "#" } },
+			text="Chance de golpe crítico base máxima de magias é de 15%"
 		},
 	},
 	["base_spell_critical_strike_chance_override_permyriad"]={
@@ -9750,10 +10248,16 @@ return {
 			text="Você pode conjurar {0} glifos adicionais"
 		},
 	},
+	["base_unaffected_by_bleeding"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não sofre sangramento"
+		},
+	},
 	["base_unaffected_by_poison"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre efeitos de veneno"
+			text="Você não é afetado por envenenamento"
 		},
 	},
 	["base_unholy_might_granted_magnitude_+%"]={
@@ -9841,17 +10345,6 @@ return {
 			text="Penalidades de Armadilha de Urso e Armadilha Drenante também aplicam velocidade de recarga reduzido em {0}% aos inimigos afetados"
 		},
 	},
-	["bear_trap_additional_damage_taken_+%_from_traps_and_mines"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Inimigos afetados por Armadilha de Urso sofrem dano de ataques de armadilhas e minas aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Inimigos afetados por Armadilha de Urso sofrem dano de ataques de armadilhas e minas reduzido em {0}%"
-		},
-	},
 	["bear_trap_cooldown_speed_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -9874,17 +10367,6 @@ return {
 			text="Dano de Armadilha de Urso reduzido em {0}%"
 		},
 	},
-	["bear_trap_damage_taken_+%_from_traps_and_mines"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Inimigos afetados por Armadilha de Urso sofrem dano de ataques de armadilhas e minas aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Inimigos afetados por Armadilha de Urso sofrem dano de ataques de armadilhas e minas reduzido em {0}%"
-		},
-	},
 	["bear_trap_movement_speed_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -9900,6 +10382,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Sinos Tempestuosos são destruídos após {0} ataques adicionais"
+		},
+	},
+	["bell_limit_+"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades que criam sinos têm {0:+d} de limite"
 		},
 	},
 	["belt_enchant_enemies_you_taunt_have_area_damage_+%_final"]={
@@ -10103,26 +10591,10 @@ return {
 			text="Área de efeito de Armadilha de Lâminas reduzida em {0}%"
 		},
 	},
-	["blade_vortex_blade_blast_impale_on_hit_%_chance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="{0}% de chance de Vórtice de Lâminas e Explosão de Lâminas empalarem inimigos ao atingir"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Vórtice de Lâminas e Explosão de Lâminas empalam inimigos ao atingir"
-		},
-	},
 	["blade_vortex_blade_deal_no_non_physical_damage"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Vórtice de Lâminas e Explosão de Lâminas não causam nenhum dano que não seja físico"
-		},
-	},
-	["blade_vortex_critical_strike_multiplier_+_per_blade"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Vórtice de Lâminas tem {0:+d}% ao bônus de dano crítico por lâmina"
 		},
 	},
 	["blade_vortex_damage_+%"]={
@@ -10366,6 +10838,12 @@ return {
 			text="{0}% de chance de causar sangramento ao causar golpes críticos com ataques"
 		},
 	},
+	["bleed_on_crit_%_with_spells"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance de infligir sangramento ao causar golpes críticos com magias"
+		},
+	},
 	["bleed_on_hit_with_attacks_% attacks_inflict_bleeding_on_hit cannot_cause_bleeding"]={
 		[1]={
 			limit={ { "#", "#" }, { "#", "#" }, { "!", 0 } },
@@ -10421,6 +10899,12 @@ return {
 		[1]={
 			limit={ { "!", 0 } },
 			text="Você sofre dano de fogo em vez de dano físico do sangramento"
+		},
+	},
+	["bleeding_effect_+%_also_applies_to_blood_ground_physical_damage_over_time"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aumentos e reduções de intensidade de sangramento também se aplicam ao dano degenerativo de chão de sangue"
 		},
 	},
 	["bleeding_effect_+%_per_endurance_charge"]={
@@ -10501,10 +10985,22 @@ return {
 			text="Inimigos com sangramento mortos por você explodem,\ncausando {0}% da própria vida máxima como dano físico"
 		},
 	},
+	["bleeding_inflicted_on_low_life_targets_is_aggravated"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Seus sangramentos em vida baixa são agravados"
+		},
+	},
 	["bleeding_magnitude_+%_against_pinned_enemies"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Intensidade dos sangramentos infligidos por você contra inimigos aprisionados aumentada em {0}%"
+		},
+	},
+	["bleeding_magnitude_+%_vs_nonbleeding_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Intensidade dos sangramentos infligidos por você contra inimigos sem sangramento aumentada em {0}%"
 		},
 	},
 	["bleeding_monsters_movement_velocity_+%"]={
@@ -11632,6 +12128,12 @@ return {
 			text="Efeito de cegueira reduzido em {0}%"
 		},
 	},
+	["blind_effect_+%_per_current_darkness"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Toda Trevas também concede efeito de cegueira aumentado em {0}%"
+		},
+	},
 	["blind_enemies_when_hit_%_chance"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -11670,16 +12172,28 @@ return {
 			text="Cega inimigos próximos ao sofrer incêndio"
 		},
 	},
+	["blind_on_hit_vs_enemies_on_full_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Cega inimigos com vida cheia ao atingir"
+		},
+	},
 	["blind_on_poison_inflicted"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Cega os alvos ao envenená-los"
 		},
 	},
+	["blind_on_shock_inflicted"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Inimigos eletrificados por você são cegados por 4 segundos"
+		},
+	},
 	["blind_reflected_to_self"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Cegueira infligida por você é refletida para você"
+			text="A cegueira que você inflige com ataques contra inimigos também é aplicada a você"
 		},
 	},
 	["blink_and_mirror_arrow_cooldown_speed_+%"]={
@@ -11735,7 +12249,7 @@ return {
 	["block_%_damage_taken_while_active_blocking"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Você sofre {0}% do dano de ataques bloqueados com o escudo levantado"
+			text="Você sofre {0:+%}% do dano de ataques bloqueados enquanto estiver em bloqueio ativo"
 		},
 	},
 	["block_%_if_blocked_an_attack_recently"]={
@@ -11800,12 +12314,12 @@ return {
 	["block_chance_+%_if_blocked_with_active_block_recently"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Chance de bloqueio aumentada em {0}% se você bloqueou com o escudo levantado recentemente"
+			text="Chance de bloqueio aumentada em {0}%, se você bloqueou um ataque com uma habilidade de bloqueio ativo recentemente"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Chance de bloqueio reduzida em {0}% se você bloqueou com o escudo levantado recentemente"
+			text="Chance de bloqueio reduzida em {0}%, se você bloqueou um ataque com uma habilidade de bloqueio ativo recentemente"
 		},
 	},
 	["block_chance_+%_if_you_have_at_least_100_tribute"]={
@@ -11818,6 +12332,17 @@ return {
 			text="Chance de bloqueio reduzida em {0}% com 100 ou mais Tributos"
 		},
 	},
+	["block_chance_+%_per_10%_current_mana"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Chance de bloqueio aumentada em {0}% por 10% de mana máximo que você possui"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Chance de bloqueio reduzida em {0}% por 10% de mana máximo que você possui"
+		},
+	},
 	["block_chance_+%_while_companion_in_presence"]={
 		[1]={
 			[1]={ k="canonical_line", v=true },
@@ -11828,6 +12353,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Chance de bloqueio reduzida em {0}% enquanto seu companheiro estiver em sua presença"
+		},
+	},
+	["block_chance_+%_while_sprinting"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Chance de bloqueio durante a corrida aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Chance de bloqueio durante a corrida reduzida em {0}%"
 		},
 	},
 	["block_chance_+%_while_surrounded"]={
@@ -11887,6 +12423,13 @@ return {
 			text="Pegadas Sanguinolentas"
 		},
 	},
+	["blood_ground_applies_%_target_max_life_as_corrupted_blood_per_minute"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { "#", "#" } },
+			text="Seu chão de sangue aplica Febre Sangrenta aos inimigos, fazendo com que eles ganhem {0}% da própria vida máxima como Sangue Corrompido por segundo"
+		},
+	},
 	["blood_mage_flask_life_to_recover_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -11896,6 +12439,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="-{0}% de vida recuperada de frascos"
+		},
+	},
+	["blood_price_extra_blood"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Sangue adicional"
 		},
 	},
 	["blood_rage_grants_additional_%_chance_to_gain_frenzy_on_kill"]={
@@ -11913,53 +12462,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Fúria Sangrenta concede uma redução de {0}% de velocidade de ataque adicional"
-		},
-	},
-	["blood_sand_armour_mana_reservation_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Reserva de Carne e Pedra aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			[2]={ k="canonical_line", v=true },
-			limit={ { "#", -1 } },
-			text="Reserva de Carne e Pedra reduzida em {0}%"
-		},
-	},
-	["blood_sand_mana_reservation_efficiency_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Sangue e Areia tem a eficiência da reserva de mana aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Sangue e Areia tem a eficiência da reserva de mana reduzida em {0}%"
-		},
-	},
-	["blood_sand_mana_reservation_efficiency_-2%_per_1"]={
-		[1]={
-			[1]={ k="double", v=1 },
-			limit={ { 1, "#" } },
-			text="Sangue e Areia tem a eficiência da reserva de mana reduzida em {0}%"
-		},
-		[2]={
-			[1]={ k="negate_and_double", v=1 },
-			[2]={ k="canonical_line", v=true },
-			limit={ { "#", -1 } },
-			text="Sangue e Areia tem a eficiência da reserva de mana aumentada em {0}%"
-		},
-	},
-	["blood_sand_stance_buff_effect_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Efeito de bônus de Sangue e Areia aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Efeito de bônus de Sangue e Areia reduzido em {0}%"
 		},
 	},
 	["blood_spears_area_of_effect_+%"]={
@@ -12288,6 +12790,34 @@ return {
 			text="Oferenda Óssea tem o efeito reduzido em {0}%"
 		},
 	},
+	["bone_skill_damage_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano com habilidades de osso aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano com habilidades de osso reduzido em {0}%"
+		},
+	},
+	["bones_buff_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Intensidade de Profanador aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Intensidade de Profanador reduzida em {0}%"
+		},
+	},
+	["bones_buff_physical_damage_taken_+"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você sofre {0:+d} de dano físico de ataques enquanto tiver Profanador"
+		},
+	},
 	["boneshatter_chance_to_gain_+1_trauma"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -12325,6 +12855,41 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Duração do atordoamento de Esmaga-ossos reduzida em {0}%"
+		},
+	},
+	["boosted_skills_%_chance_to_intimidate_on_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades impulsionadas têm {0}% de chance de intimidar ao atingir"
+		},
+	},
+	["boosted_skills_area_of_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades impulsionadas têm a área de efeito aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades impulsionadas têm a área de efeito reduzida em {0}%"
+		},
+	},
+	["boosted_skills_damage_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades impulsionadas causam dano aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Ataques impulsionados causam dano reduzido em {0}%"
+		},
+	},
+	["boosted_skills_grant_onslaught_on_killing_blow_for_x_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_0dp", v=1 },
+			limit={ { "#", "#" } },
+			text="Ganha Agressividade por {0} segundos no golpe fatal com habilidades impulsionadas"
 		},
 	},
 	["boots_implicit_accuracy_rating_+%_final"]={
@@ -12431,6 +12996,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano físico com arco reduzido em {0}% ao usar um escudo"
+		},
+	},
+	["bow_rain_skills_number_of_arrows_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades de chuva de arco disparam uma quantidade de projéteis aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades de chuva de arco disparam uma quantidade de projéteis reduzida em {0}%"
 		},
 	},
 	["bow_skill_gem_level_+"]={
@@ -14109,6 +14685,17 @@ return {
 			text="Inimigos com armadura destruída por você não podem regenerar vida"
 		},
 	},
+	["broken_stance_magnitude_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Intensidade de Postura Rompida aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Intensidade de Postura Rompida reduzida em {0}%"
+		},
+	},
 	["buff_affects_party"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -14205,6 +14792,12 @@ return {
 			text="Ganha uma instância de jade a cada {0} segundos"
 		},
 	},
+	["buried_blade_is_ancestrally_boosted"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Lâminas Enterradas têm Impulso Ancestral"
+		},
+	},
 	["burn_damage_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -14298,7 +14891,7 @@ return {
 	["can_block_from_all_directions"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Pode bloquear de todas as direções enquanto o escudo estiver levantado"
+			text="Habilidades de bloqueio ativo podem bloquear ataques de qualquer direção"
 		},
 	},
 	["can_catch_corrupted_fish"]={
@@ -14317,6 +14910,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Você pode capturar Peixes Castigados"
+		},
+	},
+	["can_fulfill_dexterity_requirements_with_intelligence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="A Inteligência pode satisfazer os requisitos de Destreza de itens e gemas"
 		},
 	},
 	["can_gain_combo_from_any_attack_hit"]={
@@ -14341,12 +14940,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Máximo de 1 bônus de um Totem Ancestral ativo por vez"
-		},
-	},
-	["can_place_multiple_banners"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Pode posicionar vários estandartes"
 		},
 	},
 	["can_wield_2h_axe_sword_mace_in_one_hand"]={
@@ -14377,6 +14970,12 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Frascos não se aplicam a você"
+		},
+	},
+	["cannot_be_armour_broken"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="A sua armadura não pode ser quebrada"
 		},
 	},
 	["cannot_be_blinded"]={
@@ -14463,6 +15062,12 @@ return {
 			text="Não pode sofrer atordoamento total durante a corrida"
 		},
 	},
+	["cannot_be_heavy_stunned_while_sprinting_if_hit_recently"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não pode sofrer atordoamento total durante a corrida se você foi atingido recentemente"
+		},
+	},
 	["cannot_be_ignited_if_you_have_been_ignited_recently"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -14533,6 +15138,18 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Você não pode sofrer atordoamento leve, se sofreu um recentemente"
+		},
+	},
+	["cannot_be_light_stunned_while_attacking"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não pode sofrer atordoamento leve ao atacar"
+		},
+	},
+	["cannot_be_light_stunned_while_channelling"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não pode sofrer atordoamento leve ao canalizar"
 		},
 	},
 	["cannot_be_poisoned"]={
@@ -14749,16 +15366,16 @@ return {
 			text="Não pode ganhar cargas"
 		},
 	},
-	["cannot_gain_corrupted_blood_while_you_have_at_least_5_stacks"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Você não pode sofrer Sangue Corrompido, se tiver ao menos 5 penalidades de Sangue Corrompido"
-		},
-	},
 	["cannot_gain_endurance_charges_while_have_onslaught"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Você não pode ganhar cargas de tolerância durante a Agressividade"
+		},
+	},
+	["cannot_gain_flammability"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você não pode sofrer inflamabilidade"
 		},
 	},
 	["cannot_gain_power_charges"]={
@@ -14815,10 +15432,30 @@ return {
 			text="Se você já tiver uma afecção não danosa, não poderá receber outra"
 		},
 	},
+	["cannot_heavy_stun"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Não pode causar acúmulo de atordoamento"
+		},
+	},
 	["cannot_immobilise_enemies"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Não pode imobilizar inimigos"
+		},
+	},
+	["cannot_impale cannot_extract_impale"]={
+		[1]={
+			limit={ { "#", "#" }, { 0, 0 } },
+			text="Não pode empalar"
+		},
+		[2]={
+			limit={ { 0, 0 }, { "#", "#" } },
+			text="Não pode remover empalamentos"
+		},
+		[3]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Não pode infligir ou remover empalamentos"
 		},
 	},
 	["cannot_increase_quantity_of_dropped_items"]={
@@ -14977,6 +15614,12 @@ return {
 			text="Não pode provocar inimigos"
 		},
 	},
+	["cannot_use_charms"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Patuás não podem ser utilizados"
+		},
+	},
 	["cannot_use_flask_in_fifth_slot"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -14995,70 +15638,16 @@ return {
 			text="Não pode usar clamores"
 		},
 	},
-	["carrion_golem_impale_on_hit_if_same_number_of_summoned_chaos_golems"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Golens Carniceiros invocados empalam ao atingir, se você tiver a mesma quantidade deles como Golens Caóticos invocados"
-		},
-	},
 	["cascadable_spells_final_echo_also_cascades_to_sides"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Eco final das magias em cascata também cascateiam nas laterais da área selecionada em um eixo aleatório"
 		},
 	},
-	["cast_a_socketed_spell_on_channel_with_blade_flurry_or_charged_dash"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ativa uma magia encaixada a cada segundo ao canalizar Rajada de Lâminas ou Impulso Energizado"
-		},
-	},
-	["cast_blink_arrow_on_attack_with_mirror_arrow"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ativa Flecha Translocadora nível 20 ao atacar com Flecha Espelhada"
-		},
-	},
-	["cast_body_swap_on_detonate_dead_cast"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ativa Troca de Corpos nível 20 ao explodir um cadáver com Detonar Morto"
-		},
-	},
-	["cast_bone_corpses_on_stun_with_heavy_strike_or_boneshatter"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ativa Cadáveres Ósseos nível 20 ao atordoar um inimigo com Golpe Pesado ou Esmaga-ossos"
-		},
-	},
-	["cast_gravity_sphere_on_cast_from_storm_burst_or_divine_ire"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ativa Esfera Gravitacional nível 20 ao conjurar Estouro Tempestuoso ou Ira Divina"
-		},
-	},
-	["cast_hydrosphere_while_channeling_winter_orb"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ativa Hidrosfera nível 20 ao canalizar Orbe Invernal"
-		},
-	},
-	["cast_ice_nova_on_final_burst_of_glacial_cascade"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ativa Nova Glacial nível 20 do local da rajada final de Cascatas Glaciais que você conjurar"
-		},
-	},
 	["cast_linked_spells_on_shocked_enemy_kill_%"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0}% de chance de ativar magias encaixadas ao matar um inimigo eletrificado"
-		},
-	},
-	["cast_mirror_arrow_on_attack_with_blink_arrow"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ativa Flecha Espelhada nível 20 ao atacar com Flecha Translocadora"
 		},
 	},
 	["cast_socketed_minion_skills_on_bow_kill_%"]={
@@ -15144,15 +15733,15 @@ return {
 			text="Velocidade de conjuração reduzida em {0}%, se um lacaio foi morto recentemente"
 		},
 	},
-	["cast_speed_+%_if_you_have_used_a_mana_flask_recently"]={
+	["cast_speed_+%_if_you_have_used_a_mana_flask_in_past_8_seconds"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Velocidade de conjuração aumentada em {0}%, se você usou um frasco de mana recentemente"
+			text="Velocidade de conjuração aumentada em {0}%, se você usou um frasco de mana nos últimos 8 segundos"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Velocidade de conjuração reduzida em {0}%, se você usou um frasco de mana recentemente"
+			text="Velocidade de conjuração reduzida em {0}%, se você usou um frasco de mana nos últimos 8 segundos"
 		},
 	},
 	["cast_speed_+%_per_20_spirit"]={
@@ -15326,6 +15915,17 @@ return {
 			text="Velocidade de conjuração reduzida em {0}% com mana cheio"
 		},
 	},
+	["cast_speed_+%_while_totem_active"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de conjuração aumentada em {0}%, se você tiver um totem"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de conjuração reduzida em {0}%, se você tiver um totem"
+		},
+	},
 	["cast_speed_for_brand_skills_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -15401,24 +16001,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Velocidade de conjuração reduzida em {0}% ao usar duas armas"
-		},
-	},
-	["cast_stance_change_on_attack_from_perforate_or_lacerate"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ativa Alternar Postura nível 20 ao atacar com Perfurar ou Dilacerar"
-		},
-	},
-	["cast_summon_spectral_wolf_on_crit_with_cleave_or_reave"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ativa Invocar Lobo Espectral nível 20 ao causar golpes críticos com Clivagem ou Devastação"
-		},
-	},
-	["cast_tornado_on_attack_with_split_arrow_or_tornado_shot"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ativa Tornado nível 20 ao atacar com Flecha Dividida ou Disparo Tornado"
 		},
 	},
 	["cat_aspect_reserves_no_mana"]={
@@ -15602,6 +16184,22 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Aliados próximos contam como tendo Fortificação equivalente à sua"
+		},
+	},
+	["chance_%_for_extra_infusion_on_infused_remnant_pickup"]={
+		[1]={
+			limit={ { 1, 99 } },
+			text="Ao coletar uma Infusão Elemental, há {0}% de chance de ganhar outra Infusão Elemental diferente"
+		},
+		[2]={
+			limit={ { 100, "#" } },
+			text="Ao coletar uma Infusão Elemental, ganha outra Infusão Elemental diferente"
+		},
+	},
+	["chance_%_for_life_mana_recoup_speed_+%_from_stat life_mana_recoup_speed_+%_from_chance"]={
+		[1]={
+			limit={ { 1, "#" }, { 1, "#" } },
+			text="{0}% de chance de que a vida ou mana recuperado tenha a velocidade de recuperação aumentada em {1}%"
 		},
 	},
 	["chance_%_for_other_flasks_to_gain_charge_on_charge_gain"]={
@@ -16402,6 +17000,12 @@ return {
 			text="{0}% de ganhar Arconte da Morte-viva ao criar uma oferenda"
 		},
 	},
+	["chance_%_to_gain_bones_buff_on_hitting_rare_or_unique_with_bone_skill"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance de ganhar 1 de Profanador ao atingir um alvo raro ou único com uma habilidade de osso"
+		},
+	},
 	["chance_%_to_gain_one_stone_skin_stack_on_immobilising stone_skin_maximum_stacks"]={
 		[1]={
 			limit={ { "#", "#" }, { 0, 0 } },
@@ -16440,10 +17044,10 @@ return {
 			text="Plantas têm {0}% de chance de receber crescimento descontrolado imediatamente"
 		},
 	},
-	["chance_for_skills_to_avoid_cooldown_%"]={
+	["chance_for_sand_disks_to_return_%"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades têm {0}% de chance de não consumir uma recarga ao usar"
+			limit={ { "#", "#" } },
+			text="{0}% de chance de os Discos de Areia serem recuperados ao fim de sua duração"
 		},
 	},
 	["chance_for_spells_to_not_pay_costs_%"]={
@@ -16461,6 +17065,18 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="{0}% de chance de o fogo se alastrar entre os inimigos"
+		},
+	},
+	["chance_to_apply_additional_wind_blade_on_hit_%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ataques que infligem Lâminas de Vento têm {0}% de chance de infligir +1 Lâmina de Vento"
+		},
+	},
+	["chance_to_apply_wind_blade_on_hit_%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ataques têm {0}% de chance de infligir 1 Lâmina de Vento"
 		},
 	},
 	["chance_to_avoid_death_%"]={
@@ -16728,7 +17344,7 @@ return {
 	["chance_to_fire_1_additional_projectile_%_with_rollover_with_bow_attacks"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="{0:+d}% de chance superior de disparar uma flecha adicional"
+			text="Ataques com arco têm {0:+d}% de chance superior de disparar um projétil adicional"
 		},
 	},
 	["chance_to_fork_extra_projectile_%"]={
@@ -17181,16 +17797,6 @@ return {
 			text="{0}% de chance de os acertos de ataques aplicarem 10 incisões"
 		},
 	},
-	["chance_to_inflict_additional_impale_%"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de infligir um empalamento adicional aos inimigos empalados por você"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Inflige um empalamento adicional aos inimigos empalados por você"
-		},
-	},
 	["chance_to_inflict_brittle_on_enemy_on_block_%"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -17275,6 +17881,16 @@ return {
 			text="{0}% de chance de infligir Atrofia com ataques contra alvos afetados por Devastação Abissal"
 		},
 	},
+	["chance_to_intimidate_enemies_in_presence_on_killing_blow_%"]={
+		[1]={
+			limit={ { 1, 99 } },
+			text="{0}% de chance de intimidar inimigos em sua presença ao matar"
+		},
+		[2]={
+			limit={ { 100, "#" } },
+			text="Intimida inimigos em sua presença ao matar"
+		},
+	},
 	["chance_to_intimidate_nearby_enemies_on_melee_kill_%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -17329,12 +17945,6 @@ return {
 		[2]={
 			limit={ { 100, "#" } },
 			text="Fúrias impregnam seus projéteis sem serem consumidas"
-		},
-	},
-	["chance_to_place_an_additional_mine_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de arremessar até 1 mina adicional ao arremessar minas"
 		},
 	},
 	["chance_to_poison_%_vs_cursed_enemies"]={
@@ -17579,6 +18189,12 @@ return {
 			text="Dano de caos aumentado em {0}% por 100 de mana máximo, até 80%"
 		},
 	},
+	["chaos_damage_+%_per_current_darkness"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Toda Trevas também concede dano de caos aumentado em {0}%"
+		},
+	},
 	["chaos_damage_+%_per_equipped_corrupted_item"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -17688,6 +18304,12 @@ return {
 			text="Dano de caos degenerativo aumentado em {0}% por Volatilidade"
 		},
 	},
+	["chaos_damage_over_time_+%_per_x_capped_chaos_damage_resistance_for_growing_peril"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano de caos degenerativo aumentado em 1% por {0}% de resistência a dano de caos limitada"
+		},
+	},
 	["chaos_damage_over_time_heals_while_leeching_life"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -17710,6 +18332,22 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d}% ao multiplicador de dano de caos degenerativo com habilidades de ataque"
+		},
+	},
+	["chaos_damage_reduction_%_from_evasion_rating"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0}% da evasão também concede redução de dano de caos"
+		},
+		[2]={
+			limit={ { 100, "#" } },
+			text="Evasão também concede redução de dano de caos"
+		},
+	},
+	["chaos_damage_resistance_%_if_used_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d}% de resistência a dano de caos, se você usou um frasco de mana nos últimos 8 segundos"
 		},
 	},
 	["chaos_damage_resistance_%_per_endurance_charge"]={
@@ -17780,6 +18418,17 @@ return {
 			[2]={ k="canonical_line", v=true },
 			limit={ { "#", -1 } },
 			text="Dano de caos sofrido reduzido em {0}%"
+		},
+	},
+	["chaos_damage_taken_+%_from_hits"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano de caos sofrido de ataques aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano de caos sofrido de ataques reduzido em {0}%"
 		},
 	},
 	["chaos_damage_taken_over_time_+%"]={
@@ -17860,12 +18509,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d}% às resistências elementais do Golem Caótico"
-		},
-	},
-	["chaos_golem_impale_on_hit_if_same_number_of_summoned_stone_golems"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Golens Caóticos invocados empalam ao atingir, se você tiver a mesma quantidade deles como Golens Pétreos invocados"
 		},
 	},
 	["chaos_hit_and_dot_damage_%_taken_as_fire"]={
@@ -18158,6 +18801,50 @@ return {
 			text="Patuás que afetam você têm o efeito reduzido em {0}% por espaço de patuá vazio"
 		},
 	},
+	["charm_empowerment_chaos_damage_taken_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano de caos sofrido"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano de caos sofrido"
+		},
+	},
+	["charm_empowerment_cold_damage_taken_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano de frio sofrido"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano de frio sofrido"
+		},
+	},
+	["charm_empowerment_fire_damage_taken_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano de fogo sofrido"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano de fogo sofrido"
+		},
+	},
+	["charm_empowerment_lightning_damage_taken_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano elétrico sofrido"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano elétrico sofrido"
+		},
+	},
 	["charm_enemies_extra_damage_rolls_with_lightning_damage_during_effect"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -18316,6 +19003,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Patuás não usam cargas"
+		},
+	},
+	["chayula_clone_gains_benefit_of_breach_flames"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="As Chamas de Chayula que você coleta também afetam o seu Protetor da Chama"
 		},
 	},
 	["chest_drop_additional_corrupted_item_divination_cards"]={
@@ -18906,6 +19599,12 @@ return {
 			text="{0:+d}% à resistência a dano de frio e elétrico"
 		},
 	},
+	["cold_and_lightning_hit_and_dot_damage_%_taken_as_fire"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% do dano de frio e elétrico é sofrido como dano de fogo"
+		},
+	},
 	["cold_and_lightning_hit_and_dot_damage_%_taken_as_fire_while_affected_by_purity_of_fire"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -19097,6 +19796,12 @@ return {
 			text="Toda fúria também concede dano de frio reduzido em {0}%"
 		},
 	},
+	["cold_damage_+%_while_5_blade_pillar_in_presence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Dano de frio aumentado em {0}% enquanto houver pelo menos 5 Lâminas Enterradas em sua presença"
+		},
+	},
 	["cold_damage_+%_while_affected_by_hatred"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -19140,6 +19845,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Dano de frio de ataques também contribui para as intensidades de inflamabilidade e incêndio"
+		},
+	},
+	["cold_damage_can_inflict_bleeding"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O dano de frio também contribui para a intensidade do sangramento"
 		},
 	},
 	["cold_damage_can_shock"]={
@@ -19365,45 +20076,6 @@ return {
 			text="Dano ignora {0}% da resistência a dano de frio contra inimigos esfriados"
 		},
 	},
-	["cold_projectile_mine_critical_multiplier_+"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Mina de Sincelos tem {0:+d}% de bônus de dano crítico"
-		},
-	},
-	["cold_projectile_mine_damage_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Mina de Sincelos causa dano aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Mina de Sincelos causa dano reduzido em {0}%"
-		},
-	},
-	["cold_projectile_mine_throwing_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Mina de Sincelos tem a velocidade de arremesso aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Mina de Sincelos tem a velocidade de arremesso reduzida em {0}%"
-		},
-	},
-	["cold_projectile_mine_throwing_speed_negated_+%"]={
-		[1]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Mina de Sincelos tem a velocidade de arremessar minas aumentada em {0}%"
-		},
-		[2]={
-			limit={ { 1, "#" } },
-			text="Mina de Sincelos tem a Velocidade de arremessar minas reduzida em {0}%"
-		},
-	},
 	["cold_reflect_damage_taken_+%_while_affected_by_purity_of_ice"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -19431,6 +20103,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d} ao nível de todas as habilidades de frio"
+		},
+	},
+	["cold_skill_limit_+"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0:+d} ao limite de habilidades de frio"
 		},
 	},
 	["cold_skills_chance_to_poison_on_hit_%"]={
@@ -19527,6 +20205,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Enregelamento pode afetar inimigos imunes a feitiços"
+		},
+	},
+	["collect_all_remnants_in_presence_when_losing_stealth"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Coleta todos os vestígios em sua presença ao interromper a Furtividade"
 		},
 	},
 	["combo_falloff_speed_+%"]={
@@ -19717,12 +20401,6 @@ return {
 			text="{0}% do dano dos ataques é subtraído da vida do seu companheiro que pode sofrer dano antes de atingir você"
 		},
 	},
-	["companion_takes_%_damage_before_you_from_support"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% do dano dos ataques é subtraído da vida do seu companheiro antes de atingir você"
-		},
-	},
 	["companion_takes_%_damage_from_deflected_hits_before_you"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -19854,6 +20532,18 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="+{0} de armadura por habilidade passiva notável conectada atribuída"
+		},
+	},
+	["conquerors_league_special_currency_ignite_proliferaion_range_override_quarter_second"]={
+		[1]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { 10, 10 } },
+			text="Seus incêndios se alastram para outros inimigos em até {0} m por 0,25 s"
+		},
+		[2]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { 1, "#" } },
+			text="Seus incêndios se alastram para outros inimigos em até {0} m por 0,25 s"
 		},
 	},
 	["consecrate_ground_for_3_seconds_when_hit_%"]={
@@ -20055,10 +20745,28 @@ return {
 			text="Sacrifica {0} de vida para não gastar a última seta ao disparar"
 		},
 	},
+	["consume_all_power_charges_on_entering_stealth_to_gain_reapers_touch_per_power_charge_consumed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Consome todas as cargas de poder ao entrar em Furtividade para ganhar uma quantidade equivalente de Toque do Ceifador"
+		},
+	},
+	["consume_all_power_charges_to_create_an_additional_shade_per_power_charge_consumed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ao criar uma Penumbra, consome todas as suas cargas de poder para criar uma Penumbra adicional por carga de poder consumida"
+		},
+	},
 	["consume_enemy_freeze_to_guarantee_crit"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Consome o congelamento dos inimigos para garantir um golpe crítico"
+		},
+	},
+	["consume_nearby_corpse_every_3_seconds_to_gain_bones_buff"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="A cada 3 segundos, consome um cadáver em sua presença para ganhar 1 de Profanador"
 		},
 	},
 	["consume_nearby_corpse_every_3_seconds_to_recover_%_maximum_life"]={
@@ -20076,6 +20784,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Consome toda a fúria durante a transformação para a forma humana e recupera {0}% de vida máxima por fúria consumida"
+		},
+	},
+	["consume_up_to_50%_mana_flask_charges_on_spell_cast_for_chaos_damage_over_time_+%_final_per_charge"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ao conjurar uma magia, define um frasco de mana com mais de 50% das cargas máximas restantes para 50%\nEssa magia causa +{0}% de dano de caos degenerativo para cada carga de frasco removida dessa maneira"
 		},
 	},
 	["contagion_damage_+%"]={
@@ -20222,6 +20936,17 @@ return {
 			text="Velocidade de recarga reduzida em {0}% por carga de poder"
 		},
 	},
+	["cooldown_recovery_rate_+%_per_different_skill_with_cooldown_used_in_last_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de recarga aumentada em {0}% por habilidade diferente com tempo de recarga utilizada por você recentemente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de recarga reduzida em {0}% por habilidade diferente com tempo de recarga utilizada por você recentemente"
+		},
+	},
 	["cooldown_speed_+%_per_brand_up_to_40%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -20293,10 +21018,23 @@ return {
 			text="Clamores explodem cadáveres, causando {0}% da vida deles como dano físico"
 		},
 	},
+	["corpses_of_enemies_you_curse_are_destroyed_on_kill"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Cadáveres de inimigos amaldiçoados por você são destruídos ao serem mortos"
+		},
+	},
 	["corrosive_shroud_%_of_stored_poison_damage_to_deal_per_second"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Porta-pestes causa dano com base em um adicional de {0}% do valor da Praga"
+		},
+	},
+	["corrupted_blood_%_max_life_removal_per_minute"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Remove Sangue Corrompido equivalente a {0}% da sua vida máxima por segundo"
 		},
 	},
 	["corrupted_charms_have_+%_duration"]={
@@ -20515,6 +21253,12 @@ return {
 			text="{0}% de chance de criar uma Nuvem de Fumaça ao matar"
 		},
 	},
+	["created_remnants_have_%_chance_to_be_power_charge_remnants"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0}% de chance de, ao criar um vestígio, ele\nser um vestígio de carga de poder"
+		},
+	},
 	["created_remnants_have_%_chance_to_duplicate_pick_up_results"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -20565,6 +21309,12 @@ return {
 			text="Bônus de dano crítico aumentado em {0}% por 50 da vida atual"
 		},
 	},
+	["critical_damage_bonus_+_against_enemies_on_high_alert"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Bônus de dano crítico contra inimigos em Alerta Máximo aumentado em {0}%"
+		},
+	},
 	["critical_hit_bleeding_effect_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -20609,6 +21359,17 @@ return {
 			text="Bônus de dano crítico contra inimigos que deixaram sua presença recentemente reduzido em {0}%"
 		},
 	},
+	["critical_hit_damage_bonus_+%_if_consumed_power_charge_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Bônus de dano crítico aumentado em {0}%, se você consumiu uma carga de poder nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Bônus de dano crítico reduzido em {0}%, se você consumiu uma carga de poder nos últimos 8 segundos"
+		},
+	},
 	["critical_hit_damage_bonus_+%_if_consumed_power_charge_recently"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -20618,6 +21379,28 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Bônus de dano crítico reduzido em {0}%, se você consumiu uma carga de poder recentemente"
+		},
+	},
+	["critical_hit_damage_bonus_+%_if_culled_recently"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Bônus de dano crítico aumentado em {0}%, se você tiver aniquilado um inimigo recentemente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Bônus de dano crítico reduzido em {0}%, se você tiver aniquilado um inimigo recentemente"
+		},
+	},
+	["critical_hit_damage_bonus_+%_per_5%_increased_culling_strike_threshold"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Bônus de dano crítico aumentado em {0}% por 5% de aumento de resistência-limite a Golpe Aniquilador"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Bônus de dano crítico reduzido em {0}% por 5% de aumento de resistência-limite a Golpe Aniquilador"
 		},
 	},
 	["critical_hit_damage_bonus_+%_vs_enemies_further_than_6m_distance"]={
@@ -20640,6 +21423,18 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Projéteis têm o bônus de dano crítico contra inimigos a até 2 m reduzido em {0}%"
+		},
+	},
+	["critical_hit_damage_bonus_+1%_per_X_accuracy_rating"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Bônus de dano crítico aumentado em 1% por {0} de precisão"
+		},
+	},
+	["critical_hit_damage_is_lucky_against_pinned_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O dano com golpes críticos contra alvos aprisionados é Sortudo"
 		},
 	},
 	["critical_hit_damaging_ailment_effect_+%"]={
@@ -20675,12 +21470,6 @@ return {
 			text="Intensidade dos envenenamentos infligidos por você com golpes críticos reduzida em {0}%"
 		},
 	},
-	["critical_hits_always_apply_impale"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Golpes críticos infligem empalamento"
-		},
-	},
 	["critical_hits_apply_life_regeneration_rate_+%_for_4_seconds"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -20692,7 +21481,7 @@ return {
 			text="Inimigos atingidos de forma crítica por você recebem velocidade de regeneração de vida reduzida em {0}% por 4 segundos"
 		},
 	},
-	["critical_hits_cannot_consume_impale"]={
+	["critical_hits_cannot_extract_impale"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Golpes críticos não podem extrair empalamentos"
@@ -20742,6 +21531,17 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Chance de golpe crítico contra inimigos em chão consagrado e sob efeito de Fanatismo aumentada em {0}%"
+		},
+	},
+	["critical_strike_chance_+%_against_low_life_monsters"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Chance de golpe crítico contra alvos em vida baixa aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Chance de golpe crítico contra alvos em vida baixa reduzida em {0}%"
 		},
 	},
 	["critical_strike_chance_+%_during_any_flask_effect"]={
@@ -20803,6 +21603,23 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Chance de golpe crítico mágico reduzida em {0}%, se você matou recentemente"
+		},
+	},
+	["critical_strike_chance_+%_from_far_combat_distance"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Disparo Certeiro"
+		},
+	},
+	["critical_strike_chance_+%_if_culled_recently"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Chance de golpe crítico aumentada em {0}%, se você tiver aniquilado um inimigo recentemente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Chance de golpe crítico reduzida em {0}%, se você tiver aniquilado um inimigo recentemente"
 		},
 	},
 	["critical_strike_chance_+%_if_enemy_killed_recently"]={
@@ -20980,17 +21797,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Chance de golpe crítico reduzida em {0}% por Adaptação à Eletricidade"
-		},
-	},
-	["critical_strike_chance_+%_per_mine_detonated_recently_up_to_100%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Chance de golpe crítico aumentada em {0}% por mina detonada\nrecentemente, até 100%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Chance de golpe crítico reduzida em {0}% por mina detonada\nrecentemente, até 100%"
 		},
 	},
 	["critical_strike_chance_+%_per_power_charge"]={
@@ -21299,6 +22105,28 @@ return {
 			text="Chance de golpe crítico reduzida em {0}% ao usar um escudo"
 		},
 	},
+	["critical_strike_damage_+%_against_enemies_with_fully_broken_armour"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Bônus de dano crítico contra inimigos com armadura destruída aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Bônus de dano crítico contra inimigos com armadura destruída reduzido em {0}%"
+		},
+	},
+	["critical_strike_damage_+%_against_low_life_monsters"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Bônus de dano crítico contra inimigos em vida baixa aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Bônus de dano crítico contra inimigos em vida baixa reduzido em {0}%"
+		},
+	},
 	["critical_strike_damage_cannot_be_reflected"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -21392,6 +22220,12 @@ return {
 			text="{0:+d}% ao bônus de dano crítico, se você sofreu um Ataque Brutal recentemente"
 		},
 	},
+	["critical_strike_multiplier_+_if_used_from_readied"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades usadas quando preparadas têm o bônus de dano crítico aumentado em {0}%"
+		},
+	},
 	["critical_strike_multiplier_+_if_you_have_blocked_recently"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -21408,12 +22242,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d}% ao bônus de dano crítico por 1% de chance de bloquear dano de ataque"
-		},
-	},
-	["critical_strike_multiplier_+_per_mine_detonated_recently_up_to_40"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0:+d}% ao bônus de dano crítico por mina detonada\nrecentemente, até 40%"
 		},
 	},
 	["critical_strike_multiplier_+_per_power_charge"]={
@@ -21448,7 +22276,7 @@ return {
 	["critical_strike_multiplier_+_vs_stunned_enemies"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="{0:+d}% ao bônus de dano crítico contra inimigos atordoados"
+			text="Bônus de dano crítico contra inimigos atordoados aumentado em {0}%"
 		},
 	},
 	["critical_strike_multiplier_+_vs_taunted_enemies"]={
@@ -21460,7 +22288,7 @@ return {
 	["critical_strike_multiplier_+_vs_unique_enemies"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="+{0}% ao bônus de dano crítico contra inimigos únicos"
+			text="Bônus de dano crítico contra inimigos únicos aumentado em {0}%"
 		},
 	},
 	["critical_strike_multiplier_+_while_affected_by_anger"]={
@@ -21571,6 +22399,17 @@ return {
 			text="{0:+d} ao nível de todas as gemas de reforço relacionadas a críticos"
 		},
 	},
+	["critical_weakness_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Intensidade da Fraqueza a Críticos infligida aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Intensidade da Fraqueza a Críticos infligida reduzida em {0}%"
+		},
+	},
 	["crits_have_culling_strike"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -21600,6 +22439,12 @@ return {
 			text="Setas disparadas por ataques de besta têm {0}% de chance de não gastar munição"
 		},
 	},
+	["crossbow_attack_%_chance_to_not_consume_ammo_for_4_seconds_after_reloading_an_empty_clip"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance, ao recarregar um pente vazio, de que a habilidade de besta não gaste munição por 4 segundos"
+		},
+	},
 	["crossbow_attack_%_chance_to_not_consume_ammo_if_reloaded_recently"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -21615,6 +22460,16 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Velocidade de ataque com bestas reduzida em {0}%"
+		},
+	},
+	["crossbow_bolt_additional_number_of_targets_to_pierce"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Setas perfuram {0} alvo adicional"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Setas perfuram {0} alvos adicionais"
 		},
 	},
 	["crossbow_critical_strike_chance_+%"]={
@@ -21730,17 +22585,6 @@ return {
 			text="Golpe Aniquilador contra inimigos em chamas"
 		},
 	},
-	["culling_strike_threshold_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Resistência-limite a Golpe Aniquilador aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Resistência-limite a Golpe Aniquilador reduzida em {0}%"
-		},
-	},
 	["culling_strike_threshold_+%_if_culled_recently"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -21772,6 +22616,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Resistência-limite a Golpe Aniquilador contra inimigos raros ou únicos reduzida em {0}%"
+		},
+	},
+	["culling_strike_threshold_+%_vs_unique_monsters"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Resistência-limite a Golpe Aniquilador contra inimigos únicos aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Resistência-limite a Golpe Aniquilador contra inimigos únicos reduzida em {0}%"
 		},
 	},
 	["culling_strike_vs_beasts_while_in_presence_of_beast_companion"]={
@@ -21991,6 +22846,17 @@ return {
 			text="Maldições infligidas por você ignoram o limite de maldições"
 		},
 	},
+	["curse_magnitude_+%_per_stack_of_impale_on_target_up_to_20%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Intensidade das maldições infligidas por você nos alvos aumentada em {0}% por empalamento neles, até 20%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Intensidade das maldições infligidas por você nos alvos reduzida em {0}% por empalamento neles, até 20%"
+		},
+	},
 	["curse_mana_cost_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -22185,6 +23051,12 @@ return {
 			text="{0:+d} ao nível de todas as habilidades de maldição"
 		},
 	},
+	["curse_skill_limit_+"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades de maldição têm {0:+d} ao limite"
+		},
+	},
 	["curse_with_enfeeble_on_hit_%_against_uncursed_enemies"]={
 		[1]={
 			limit={ { 100, "#" } },
@@ -22370,6 +23242,18 @@ return {
 			text="Dano com adagas reduzido em {0}%"
 		},
 	},
+	["dagger_skill_projectiles_always_chain_from_bleeding_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Projéteis de habilidades de adaga podem se propagar a partir de qualquer número de alvos sangrando"
+		},
+	},
+	["dagger_skills_%_chance_to_fire_doubled_amount_of_projectiles"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades de adaga têm {0}% de chance de dobrar a quantidade de projéteis disparados"
+		},
+	},
 	["damage_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -22390,6 +23274,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano com ataques contra inimigos marcados reduzido em {0}%"
+		},
+	},
+	["damage_+%_against_enemies_on_high_alert"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Dano contra inimigos em Alerta Máximo aumentado em {0}%"
 		},
 	},
 	["damage_+%_against_enemies_with_fully_broken_armour"]={
@@ -22514,17 +23404,6 @@ return {
 			text="Dano com ataques reduzido em {0}% para cada nível superior ao seu do inimigo"
 		},
 	},
-	["damage_+%_for_each_trap_and_mine_active"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano aumentado em {0}% por armadilha e mina que você tiver"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Dano reduzido em {0}% por armadilha e mina que você tiver"
-		},
-	},
 	["damage_+%_for_enemies_you_inflict_spiders_web_upon"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -22546,6 +23425,28 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Você e seus aliados próximos causam dano reduzido em {0}%"
+		},
+	},
+	["damage_+%_if_applied_damage_ailment_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano aumentado em {0}%, se você infligiu uma afecção danosa nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano reduzido em {0}%, se você infligiu uma afecção danosa nos últimos 8 segundos"
+		},
+	},
+	["damage_+%_if_consumed_frenzy_charge_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano aumentado em {0}%, se você usou uma carga de frenesi nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano reduzido em {0}%, se você usou uma carga de frenesi nos últimos 8 segundos"
 		},
 	},
 	["damage_+%_if_consumed_frenzy_charge_recently"]={
@@ -22590,6 +23491,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano reduzido em {0}%, se você despedaçou um inimigo recentemente"
+		},
+	},
+	["damage_+%_if_extracted_impale_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano aumentado em {0}%, se os seus ataques tiverem extraído empalamento nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano reduzido em {0}%, se os seus ataques tiverem extraído empalamento nos últimos 8 segundos"
 		},
 	},
 	["damage_+%_if_firing_atleast_7_projectiles"]={
@@ -22669,6 +23581,39 @@ return {
 			text="Dano reduzido em {0}%, se você ativou uma habilidade recentemente"
 		},
 	},
+	["damage_+%_if_used_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano aumentado em {0}%, se você usou um frasco nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano reduzido em {0}%, se você usou um frasco nos últimos 8 segundos"
+		},
+	},
+	["damage_+%_if_used_life_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano aumentado em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano reduzido em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+	},
+	["damage_+%_if_used_mana_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano aumentado em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano reduzido em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+	},
 	["damage_+%_if_used_travel_skill_recently"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -22711,6 +23656,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano reduzido em {0}%, se você eletrificou um inimigo recentemente"
+		},
+	},
+	["damage_+%_if_you_have_used_a_skill_from_readied_stance_recently"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano aumentado em {0}%, se você usou uma habilidade com a postura preparada recentemente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", 1 } },
+			text="Dano reduzido em {0}%, se você usou uma habilidade com a postura preparada recentemente"
 		},
 	},
 	["damage_+%_of_each_type_that_you_have_an_active_golem_of"]={
@@ -22897,6 +23853,12 @@ return {
 			text="Você ganha dano aumentado em {0}% por armadilha"
 		},
 	},
+	["damage_+%_per_combo_consumed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades causam dano aumentado em {0}% por combo consumido"
+		},
+	},
 	["damage_+%_per_crab_charge"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -22990,6 +23952,17 @@ return {
 			text="Dano reduzido em {0}% por carga de frenesi, poder ou tolerância"
 		},
 	},
+	["damage_+%_per_hazard_triggered_in_last_8_seconds_up_to_50%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano aumentado em {0}% por ameaça ativada nos últimos 8 segundos, até 50%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano reduzido em {0}% por ameaça ativada nos últimos 8 segundos, até 50%"
+		},
+	},
 	["damage_+%_per_poison_stack"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -23032,17 +24005,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano reduzido em {0}% por Zumbi invocado"
-		},
-	},
-	["damage_+%_per_recently_triggered_hazard_up_to_50%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano aumentado em {0}% por ameaça ativada recentemente, até 50%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Dano reduzido em {0}% por ameaça ativada recentemente, até 50%"
 		},
 	},
 	["damage_+%_per_shock"]={
@@ -23333,6 +24295,12 @@ return {
 			text="Dano reduzido em {0}% em vida baixa"
 		},
 	},
+	["damage_+%_while_5_blade_pillar_in_presence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Dano aumentado em {0}% enquanto houver pelo menos 5 Lâminas Enterradas em sua presença"
+		},
+	},
 	["damage_+%_while_affected_by_a_herald"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -23342,6 +24310,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano reduzido em {0}% enquanto sob efeito de um arauto"
+		},
+	},
+	["damage_+%_while_blade_pillar_in_presence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Dano aumentado em {0}% enquanto houver uma Lâmina Enterrada em sua presença"
 		},
 	},
 	["damage_+%_while_channelling"]={
@@ -23399,17 +24373,6 @@ return {
 			text="Dano reduzido em {0}%, se incendiado"
 		},
 	},
-	["damage_+%_while_in_blood_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano aumentado em {0}% em Postura de Sangue"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Dano reduzido em {0}% em Postura de Sangue"
-		},
-	},
 	["damage_+%_while_in_presence_of_companion"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -23452,6 +24415,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano reduzido em {0}% ao roubar mana"
+		},
+	},
+	["damage_+%_while_on_low_mana"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano aumentado em {0}%, se em mana baixo"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano reduzido em {0}%, se em mana baixo"
 		},
 	},
 	["damage_+%_while_shapeshifted"]={
@@ -23562,6 +24536,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades de arauto causam dano reduzido em {0}%"
+		},
+	},
+	["damage_+%_with_invocated_spells"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Magias invocadas causam dano aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Magias invocadas causam dano reduzido em {0}%"
 		},
 	},
 	["damage_+%_with_maces_sceptres_staves"]={
@@ -23724,6 +24709,17 @@ return {
 			text="Dano degenerativo reduzido em {0}%"
 		},
 	},
+	["damage_over_time_+%_per_100_max_life"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano degenerativo aumentado em {0}% por 100 de vida máxima"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano degenerativo reduzido em {0}% por 100 de vida máxima"
+		},
+	},
 	["damage_over_time_+%_per_frenzy_charge"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -23879,6 +24875,12 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Armadura do peitoral equipado é dobrada"
+		},
+	},
+	["damage_removed_from_mana_before_life_%_if_used_mana_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0}% do dano é subtraído do mana antes da vida se você\nusou um frasco de mana nos últimos 8 segundos"
 		},
 	},
 	["damage_removed_from_mana_before_life_%_while_affected_by_clarity"]={
@@ -24232,15 +25234,10 @@ return {
 			text="Dano dos inimigos que atingem você é Azarado, se\na sua Salvaguarda Rúnica sofreu dano recentemente"
 		},
 	},
-	["damage_taken_from_traps_and_mines_+%"]={
+	["damage_taken_from_mana_while_on_low_life"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="Dano sofrido de armadilhas e minas aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Dano sofrido de armadilhas e minas reduzido em {0}%"
+			limit={ { "#", "#" } },
+			text="Todo o dano é subtraído do mana antes da vida se em vida baixa"
 		},
 	},
 	["damage_taken_goes_to_life_mana_es_over_4_seconds_%"]={
@@ -24476,6 +25473,17 @@ return {
 			text="Dano com habilidades elétricas reduzido em {0}%"
 		},
 	},
+	["damage_with_shades_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano com Penumbras aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano com Penumbras reduzido em {0}%"
+		},
+	},
 	["damaging_ailment_duration_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -24496,6 +25504,18 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Duração de afecções danosas reduzida em {0}% por 10 Tributos"
+		},
+	},
+	["damaging_ailment_effect_+%_against_low_life_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Intensidade das afecções danosas infligidas por você aos alvos aumentada em {0}%"
+		},
+	},
+	["damaging_ailment_effect_+%_with_opening_blows"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Intensidade das afecções danosas infligidas por você com Agressões Iniciais aumentada em {0}%"
 		},
 	},
 	["damaging_ailments_deal_damage_+%_faster"]={
@@ -24543,21 +25563,10 @@ return {
 			text="Maldições aplicadas por Perdição têm o efeito reduzido em {0}%"
 		},
 	},
-	["darkness_per_level"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0:+d} de Escuridão máxima por nível"
-		},
-	},
-	["darkness_refresh_rate_+%"]={
+	["darkness_remnants_you_create_grant_X_darkguard_stacks"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Duração da reserva de Escuridão aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Duração da reserva de Escuridão reduzida em {0}%"
+			text="Vestígios de Trevas criados por você também concedem 5 de Manto das Sombras"
 		},
 	},
 	["daytime_fish_caught_size_+%"]={
@@ -24602,6 +25611,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Intensidade de desorientação reduzida em {0}%"
+		},
+	},
+	["daze_on_hit_vs_enemies_at_full_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Acertos desorientam inimigos em vida cheia"
 		},
 	},
 	["deadeye_accuracy_unaffected_by_range"]={
@@ -24767,7 +25782,7 @@ return {
 	["debilitate_enemies_within_X_metres_while_active_blocking"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Aplica Debilidade aos inimigos a {0} metros à sua frente enquanto seu escudo estiver levantado"
+			text="Debilita inimigos a {0} m à sua frente a cada 0,25 s enquanto estiver em bloqueio ativo"
 		},
 	},
 	["debuff_time_passed_+%"]={
@@ -24793,16 +25808,32 @@ return {
 			text="Penalidades em você expiram {0}% mais rápido enquanto sob efeito de Aceleração"
 		},
 	},
+	["decay_inflicted_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Podridão infligida aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Podridão infligida reduzida em {0}%"
+		},
+	},
+	["decay_inflicted_+%_per_100_max_life"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Podridão infligida aumentada em {0}% por 100 de vida máxima"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Podridão infligida reduzida em {0}% por 100 de vida máxima"
+		},
+	},
 	["decimating_strike"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Golpe Dizimador"
-		},
-	},
-	["decoy_rejuvenation_devouring_totem_totem_%_maximum_life_inflicted_as_aoe_fire_damage_when_hit"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Ao serem atingidos, os Totens Chamariz, Devorador e Rejuvenescimento refletem {0}% da própria vida máxima como dano de fogo em inimigos próximos"
 		},
 	},
 	["decoy_totem_life_+%"]={
@@ -24857,6 +25888,12 @@ return {
 			text="Defende com {0}% da armadura quando estiver com o escudo de energia baixo"
 		},
 	},
+	["defend_with_%_armour_while_on_low_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Defende com {0}% da armadura se em vida baixa"
+		},
+	},
 	["defend_with_%_armour_while_you_have_energy_shield"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -24891,6 +25928,18 @@ return {
 			text="Estandarte Desafiador tem a eficiência da reserva de mana reduzida em {0}%"
 		},
 	},
+	["deflect_all_hits_while_in_stealth"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Deflete todos os ataques durante a Furtividade"
+		},
+	},
+	["deflect_chance_is_lucky_if_stealth_has_broken_recently"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="A chance de defletir ataques é Sortuda, se a Furtividade tiver sido interrompida recentemente"
+		},
+	},
 	["deflect_chance_is_lucky_while_on_low_life"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -24915,6 +25964,12 @@ return {
 			text="Ataques defletidos não podem infligir sangramento em você"
 		},
 	},
+	["deflected_hits_do_not_break_stealth"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ataques defletidos não interrompem a Furtividade"
+		},
+	},
 	["deflection_rating_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -24924,6 +25979,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Taxa de deflexão reduzida em {0}%"
+		},
+	},
+	["deflection_rating_+%_if_used_life_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Taxa de deflexão aumentada em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Taxa de deflexão reduzida em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
 		},
 	},
 	["deflection_rating_+%_while_moving"]={
@@ -25481,12 +26547,6 @@ return {
 			text="Não pode usar peitorais"
 		},
 	},
-	["disable_skill_if_melee_attack"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades de ataque reforçadas não podem ser usadas com armas corpo a corpo"
-		},
-	},
 	["discharge_and_voltaxic_burst_nova_spells_cast_at_target_location"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -25667,7 +26727,7 @@ return {
 	["display_ailment_bearer_charge_interval"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Ganha Furor Liberto ao infligir uma afecção elemental com um ataque contra um inimigo\nMáximo de 100 de Furor Liberto\nNão pode ganhar Furor Liberto enquanto Liberto"
+			text="Ganha Furor Liberto ao infligir uma afecção elemental com um ataque contra um inimigo\nMáximo de 100 de Furor Liberto\nNão pode ganhar Furor Liberto enquanto Liberto\nTodo o dano dos ataques contribui para a eletrificação, incêndio, esfriamento e congelamento enquanto Liberto"
 		},
 	},
 	["display_altar_chaos_aura"]={
@@ -25699,6 +26759,8 @@ return {
 			limit={ { 1, "#" } },
 			text="Tentáculos Sobrenaturais"
 		},
+	},
+	["display_apply_X_armour_break_to_targets_when_applying_parry_with_supported_skills"]={
 	},
 	["display_area_contains_alluring_vaal_side_area"]={
 		[1]={
@@ -26421,6 +27483,12 @@ return {
 			text="Conexões levam duas vezes mais tempo para se romper"
 		},
 	},
+	["display_local_soul_captain_oran"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Atualmente temperado com Chamanímica do Capitão Oran"
+		},
+	},
 	["display_mana_cost_reduction_%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -26698,6 +27766,18 @@ return {
 			text="Sem penalidade de precisão a distância"
 		},
 	},
+	["divine_strikes_buff_grant_while_armour_fully_broken"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você tem Golpes Divinos enquanto sua armadura estiver destruída"
+		},
+	},
+	["divine_strikes_while_on_low_energy_shield"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você tem Golpes Divinos quando estiver com o escudo de energia baixo"
+		},
+	},
 	["divine_tempest_beam_width_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -26728,6 +27808,17 @@ return {
 		[2]={
 			limit={ { 2, "#" } },
 			text="Ira Divina causa dano em {0} inimigos próximos adicionais ao ganhar estágios"
+		},
+	},
+	["djinn_ascendancy_energy_shield_recharge_rate_+%_final_on_low_energy_shield"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de velocidade de recarga do escudo de energia quando estiver com o escudo de energia baixo"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de velocidade de recarga do escudo de energia quando estiver com o escudo de energia baixo"
 		},
 	},
 	["do_not_chain"]={
@@ -26764,6 +27855,17 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Cambalhota evasiva {0}% mais rápida"
+		},
+	},
+	["dodge_roll_speed_+%_if_not_dodge_rolled_recently"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Cambalhota evasiva {0}% mais rápida, se você não usou cambalhota evasiva recentemente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Cambalhota evasiva {0}% mais devagar, se você não usou cambalhota evasiva recentemente"
 		},
 	},
 	["dodge_roll_travel_distance_+_if_dodge_rolled_recently"]={
@@ -26971,6 +28073,12 @@ return {
 			text="Evasão é dobrada, se você não sofreu um ataque recentemente"
 		},
 	},
+	["double_evasion_rating_while_sprinting"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Evasão dobrada durante a corrida"
+		},
+	},
 	["double_number_of_poison_you_can_inflict"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -27114,6 +28222,17 @@ return {
 			text="Estandarte Horrendo tem a eficiência da reserva de mana reduzida em {0}%"
 		},
 	},
+	["drenched_magnitude_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Intensidade de encharcamento aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Intensidade de encharcamento reduzida em {0}%"
+		},
+	},
 	["dual_strike_accuracy_rating_+%_while_wielding_sword"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -27215,6 +28334,12 @@ return {
 			text="{0:+d}% à chance de bloquear dano de ataques usando duas armas ou escudo"
 		},
 	},
+	["dummy_display_ascendancy_can_be_allocated_to_weapon_sets"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Outros nós de Ascendência que não fazem parte das opções de escolha podem ser atribuídos usando pontos de Ascendência de conjunto de armas"
+		},
+	},
 	["dummy_display_defeating_arbiter_will_allow_completion_of_a_section_of_fortress"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -27225,6 +28350,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ativa"
+		},
+	},
+	["dummy_display_stat_bejewelled_base"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Cravejado de Joias"
 		},
 	},
 	["dummy_display_stat_inactive"]={
@@ -27279,6 +28410,48 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Atualiza uma runa encaixada"
+		},
+	},
+	["dummy_display_weaponmaster_culture"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Aprenda com uma cultura à sua escolha e desbloqueie benefícios passivos"
+		},
+	},
+	["dummy_display_weaponmaster_culture_karui"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="A Tribo de Guerra Karui"
+		},
+	},
+	["dummy_display_weaponmaster_culture_maraketh"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="A Sekhema Sombria dos Maraketh"
+		},
+	},
+	["dummy_display_weaponmaster_culture_vaal"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="A Legião da Víbora dos Vaal"
+		},
+	},
+	["dummy_display_weaponmaster_warband"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Selecione uma habilidade aprendida durante o período em que você esteve com uma Tropa de Guerra\nHabilita um conjunto de passivas associadas à habilidade selecionada"
+		},
+	},
+	["dummy_display_weaponmaster_youth"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Selecione um truque engenhoso aprendido na juventude"
+		},
+	},
+	["dummy_master_at_arms_warband_required"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Selecione uma Tropa de Guerra para revelar novas habilidades passivas"
 		},
 	},
 	["dummy_stat_display_contains_mapuniquelake_mirror"]={
@@ -27394,10 +28567,45 @@ return {
 			text="Área de efeito de magias ecoadas reduzida em {0}%"
 		},
 	},
+	["effect_of_initimidate_applied_by_boosted_skills_+%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Efeito da intimidação infligida por habilidades impulsionadas aumentado em {0}%"
+		},
+	},
 	["effects_from_blinded_are_inverted"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Efeito de cegueira em você é invertido"
+		},
+	},
+	["electrocute_applied_by_hazards_can_be_consumed_an_additional_time"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="A eletrocussão aplicada por você com ameaças pode ser consumida mais uma vez"
+		},
+	},
+	["electrocute_consumptions_+_vs_rare_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="A eletrocussão infligida por você a inimigos raros pode ser consumida {0:+d} vezes antes de ser removida"
+		},
+	},
+	["electrocute_consumptions_+_vs_unique_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="A eletrocussão infligida por você a inimigos únicos pode ser consumida {0:+d} vezes antes de ser removida"
+		},
+	},
+	["electrocute_duration_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Duração de eletrocussão aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Duração de eletrocussão reduzida em {0}%"
 		},
 	},
 	["electrocuted_enemy_damage_taken_+%"]={
@@ -27926,6 +29134,17 @@ return {
 			text="Dano elemental com ataques reduzido em {0}%"
 		},
 	},
+	["elemental_damage_with_attack_skills_+%_if_used_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano elemental com habilidades de ataque aumentado em {0}%, se você usou um frasco nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano elemental com habilidades de ataque reduzido em {0}%, se você usou um frasco nos últimos 8 segundos"
+		},
+	},
 	["elemental_damage_with_attack_skills_+%_per_power_charge"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -28430,10 +29649,20 @@ return {
 			text="Ataques fortalecidos têm o acúmulo de atordoamento reduzido em {0}%"
 		},
 	},
-	["empowered_attack_physical_damage_%_to_gain_as_fire"]={
+	["empowered_attacks_inflict_impale_X_times_on_hit"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Acertos de ataques fortalecidos empalam"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Acertos de ataques fortalecidos empalam {0} vezes"
+		},
+	},
+	["empowered_slam_aftershock_chance_%"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Ataques fortalecidos ganham {0}% de dano físico como dano de fogo adicional"
+			text="{0}% de chance superior de as pancadas fortalecidas causarem um tremor secundário"
 		},
 	},
 	["enable_chakras"]={
@@ -28446,6 +29675,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="+1 espaço de anel"
+		},
+	},
+	["enable_third_weapon_set"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha 1 conjunto de armas adicional\nSelecione 1 Domínio com Armas grátis para cada conjunto de armas"
 		},
 	},
 	["enable_unfettered_authority_roll_variation"]={
@@ -28671,11 +29906,23 @@ return {
 	["enemies_are_maimed_for_x_seconds_after_becoming_unpinned"]={
 		[1]={
 			limit={ { 1, 1 } },
-			text="Inimigos são mutilados por {0} segundo após serem aprisionados"
+			text="Inimigos são mutilados por {0} segundo após serem desprendidos"
 		},
 		[2]={
 			limit={ { "#", "#" } },
-			text="Inimigos são mutilados por {0} segundos após serem aprisionados"
+			text="Inimigos são mutilados por {0} segundos após serem desprendidos"
+		},
+	},
+	["enemies_are_shocked_when_electrocuted"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Alvos eletrocutados por você são eletrificados"
+		},
+	},
+	["enemies_blinded_by_you_cannot_inflict_damaging_ailments"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Alvos cegados por você não podem infligir afecções danosas"
 		},
 	},
 	["enemies_blinded_by_you_while_blinded_have_malediction"]={
@@ -28785,6 +30032,23 @@ return {
 			text="Dano físico dos inimigos que atingem você é Azarado"
 		},
 	},
+	["enemies_from_which_you_extract_impale_life_regeneration_rate_+%_for_8_seconds_per_impale_extracted"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de regeneração de vida dos alvos aumentada em {0}% por empalamento removido deles por você nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de regeneração de vida dos alvos reduzida em {0}% por empalamento removido deles por você nos últimos 8 segundos"
+		},
+	},
+	["enemies_from_which_you_have_extracted_an_impale_cannot_recover_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Os alvos dos quais você removeu um empalamento nunca mais poderão recuperar vida"
+		},
+	},
 	["enemies_hitting_you_drop_burning_ground_%"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -28821,6 +30085,23 @@ return {
 			text="Inimigos incendiados por você têm {0}% do dano físico causado por eles convertido em fogo"
 		},
 	},
+	["enemies_in_10m_stealth_detection_radius_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Inimigos a até 10 metros têm o alcance de detecção da Furtividade aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Inimigos a até 10 metros têm o alcance de detecção da Furtividade reduzido em {0}%"
+		},
+	},
+	["enemies_in_2m_of_your_shades_are_haunted"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inimigos a até 2 metros das suas Penumbras ficam assombrados"
+		},
+	},
 	["enemies_in_chilled_ground_take_+%_fire_damage"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -28843,6 +30124,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Inimigos em sua presença são cegados"
+		},
+	},
+	["enemies_in_presence_are_haunted"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Inimigos em sua presença ficam assombrados"
 		},
 	},
 	["enemies_in_presence_are_intimidated"]={
@@ -28874,6 +30161,17 @@ return {
 			text="Inimigos em sua presença resistem ao dano elemental com base na resistência mais baixa deles"
 		},
 	},
+	["enemies_in_presence_freeze_threshold_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Inimigos em sua presença têm +{0}% de resistência-limite a congelamento"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Inimigos em sua presença têm -{0}% de resistência-limite a congelamento"
+		},
+	},
 	["enemies_in_presence_gain_critical_weakness_every_second_for_seconds"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -28882,6 +30180,12 @@ return {
 		[2]={
 			limit={ { "#", "#" } },
 			text="A cada segundo, inflige Fraqueza a Críticos aos inimigos em sua presença por {0} segundos"
+		},
+	},
+	["enemies_in_presence_have_double_monster_power"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inimigos em sua presença têm o dobro de poder"
 		},
 	},
 	["enemies_in_presence_have_exposure"]={
@@ -28894,6 +30198,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Inimigos em sua presença têm {0:+d}% à resistência a dano de fogo"
+		},
+	},
+	["enemies_in_presence_have_no_chaos_resistance"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="A resistência a dano de caos dos inimigos em sua presença é 0"
 		},
 	},
 	["enemies_in_presence_have_no_elemental_resistances"]={
@@ -28925,6 +30235,12 @@ return {
 			text="Inimigos em sua presença ganham {0}% do dano como dano de caos adicional"
 		},
 	},
+	["enemies_in_presence_physical_damage_%_to_gain_as_fire"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Inimigos em sua presença ganham {0}% do próprio dano físico como dano de fogo adicional"
+		},
+	},
 	["enemies_in_your_presence_gain_a_stack_of_gruelling_madness_every_second"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -28937,7 +30253,13 @@ return {
 			text="Alvos afetados por Devastação Abissal em sua presença têm o dobro de poder"
 		},
 	},
-	["enemies_intimidated_x_seconds_when_pinned_heavy_stunned_frozen_or_electrocuted"]={
+	["enemies_in_your_storms_have_resist_all_elements_%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inimigos em suas tempestades têm {0:+d}% a todas as resistências elementais"
+		},
+	},
+	["enemies_intimidated_x_seconds_when_immobilised"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Inimigos ficam intimidados por {0} segundos quando você os imobiliza"
@@ -29097,6 +30419,12 @@ return {
 			text="Inimigos não têm bônus de dano crítico por {0} segundos após serem cegados por você"
 		},
 	},
+	["enemies_you_curse_all_resistances_+%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inimigos amaldiçoados por você têm {0:+d}% a todas as resistências"
+		},
+	},
 	["enemies_you_curse_are_intimidated"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -29138,10 +30466,28 @@ return {
 			text="Afecções elementais infligidas em inimigos expostos por você têm a duração reduzida em {0}%"
 		},
 	},
+	["enemies_you_fully_armour_break_count_as_on_full_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inimigos cuja armadura você destruir são considerados como estando em vida cheia"
+		},
+	},
+	["enemies_you_heavy_stun_are_permanently_crushed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inimigos totalmente atordoados por você são devastados permanentemente"
+		},
+	},
 	["enemies_you_heavy_stun_while_shapeshifted_are_intimidated_for_x_seconds"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ao atordoar totalmente os inimigos durante a transformação, você os intimida por {0} segundos"
+		},
+	},
+	["enemies_you_hinder_are_dazed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inimigos tolhidos por você ficam desorientados"
 		},
 	},
 	["enemies_you_hinder_have_life_regeneration_rate_+%"]={
@@ -29172,6 +30518,12 @@ return {
 			text="Inimigos intimidados por você têm a duração dos atordoamentos contra eles reduzida em {0}%"
 		},
 	},
+	["enemies_you_kill_affected_by_blood_ground_explode_for_10%_of_maximum_life_as_physical_damage_chance_%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inimigos mortos por você em chão de sangue têm {0}% de chance de explodir, causando um décimo da própria vida máxima como dano físico"
+		},
+	},
 	["enemies_you_maim_have_damage_taken_over_time_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -29181,6 +30533,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Inimigos mutilados por você sofrem dano degenerativo reduzido em {0}%"
+		},
+	},
+	["enemies_you_pin_are_pacified"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inimigos aprisionados por você ficam pacificados"
 		},
 	},
 	["enemies_you_shock_cast_speed_+%"]={
@@ -29339,6 +30697,12 @@ return {
 			text="Inimigos têm a penalidade de precisão contra você com base na distância"
 		},
 	},
+	["enemy_hits_are_unlucky_vs_rare_and_unique_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O dano dos inimigos raros e únicos que atingem você é Azarado"
+		},
+	},
 	["enemy_hits_roll_low_damage"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -29366,7 +30730,7 @@ return {
 	["enemy_non_skill_physical_damage_%_as_extra_fire_vs_you"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ataques contra você ganham {0}% de dano físico como dano de fogo adicional"
+			text="Ataques contra você ganham {0}% do dano físico como dano de fogo adicional"
 		},
 	},
 	["enemy_on_low_life_damage_taken_+%_per_frenzy_charge"]={
@@ -29534,6 +30898,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Recarga do escudo de energia iniciada {0}% mais devagar"
+		},
+	},
+	["energy_shield_delay_-%_if_stealth_broken_recently"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Recarga do escudo de energia iniciada {0}% mais rápido, se você saiu da Furtividade recentemente"
 		},
 	},
 	["energy_shield_delay_-%_if_stunned_recently"]={
@@ -29717,6 +31087,43 @@ return {
 			text="Velocidade de recarga do escudo de energia reduzida em {0}%, se o amuleto equipado tiver um modificador de evasão"
 		},
 	},
+	["energy_shield_recharge_current_delay_+ms_on_entering_stealth"]={
+		[1]={
+			limit={ { 1000, 1000 } },
+			text="+1 segundo ao adiamento de recarga do escudo de energia ao entrar em Furtividade"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1, "#" } },
+			text="+{0} segundo(s) ao adiamento de recarga do escudo de energia ao entrar em Furtividade"
+		},
+		[3]={
+			limit={ { -1000, -1000 } },
+			text="-1 segundo ao adiamento de recarga do escudo de energia ao entrar em Furtividade"
+		},
+		[4]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0} segundo(s) ao adiamento de recarga do escudo de energia ao entrar em Furtividade"
+		},
+	},
+	["energy_shield_recharge_delay_+_ms_if_all_equipped_armour_items_grant_energy_shield"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { -1000, -1000 } },
+			text="{0:+d} s ao atraso da recarga do escudo de energia, se todos os itens de armadura equipados concederem escudo de energia"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="{0:+d} s ao atraso da recarga do escudo de energia, se todos os itens de armadura equipados concederem escudo de energia"
+		},
+		[3]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="{0:+d} s ao atraso da recarga do escudo de energia, se todos os itens de armadura equipados concederem escudo de energia"
+		},
+	},
 	["energy_shield_recharge_delay_override_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
@@ -29807,6 +31214,17 @@ return {
 			text="Velocidade de recarga do escudo de energia reduzida em {0}% por 4 de Força"
 		},
 	},
+	["energy_shield_recharge_rate_+%_per_5%_missing_energy_shield"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de recarga do escudo de energia aumentada em {0}% por 5% de escudo de energia faltante"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de recarga do escudo de energia reduzida em {0}% por 5% de escudo de energia faltante"
+		},
+	},
 	["energy_shield_recharge_rate_+%_per_X_maximum_ward"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -29822,6 +31240,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Velocidade de recarga do escudo de energia reduzida em {0}% enquanto sob efeito de um bônus de Arconte"
+		},
+	},
+	["energy_shield_recharge_rate_+%_while_in_stealth"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de recarga do escudo de energia aumentada em {0}% durante a Furtividade"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de recarga do escudo de energia reduzida em {0}% durante a Furtividade"
 		},
 	},
 	["energy_shield_recharge_rate_+%_while_shapeshifted"]={
@@ -29868,13 +31297,25 @@ return {
 	["energy_shield_recharge_start_when_minions_reform"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Sua recarga do escudo de energia se inicia quando seus lacaios são reformados"
+			text="Sua recarga do escudo de energia se inicia quando seus lacaios são revividos pelo temporizador"
 		},
 	},
 	["energy_shield_recharge_start_when_stunned"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Recarga do escudo de energia se inicia quando você sofre atordoamento"
+		},
+	},
+	["energy_shield_recharge_starts_X_ms_sooner"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="-{0} segundo ao atraso de recarga do escudo de energia base"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1, "#" } },
+			text="-{0} segundos ao atraso de recarga do escudo de energia base"
 		},
 	},
 	["energy_shield_recharge_starts_after_spending_2000_mana_every_2_seconds"]={
@@ -30097,6 +31538,16 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ataques com esta arma têm dano elétrico máximo adicionado equivalente a {0}% do seu escudo de energia máximo"
+		},
+	},
+	["equipped_amulet_effect_of_bonuses_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Bônus recebidos do amuleto equipado aumentados em {0}%"
+		},
+		[2]={
+			limit={ { "#", -1 } },
+			text="Bônus recebidos do amuleto equipado reduzidos em {0}%"
 		},
 	},
 	["equipped_jewellery_effect_of_bonuses_+%"]={
@@ -30425,6 +31876,17 @@ return {
 			text="Evasão reduzida em {0}% ao correr"
 		},
 	},
+	["evasion_rating_+%_if_used_life_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Evasão aumentada em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Evasão reduzida em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+	},
 	["evasion_rating_+%_if_you_dodge_rolled_recently"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -30525,6 +31987,17 @@ return {
 			text="Evasão global reduzida em {0}% em vida baixa"
 		},
 	},
+	["evasion_rating_+%_when_recently_broken_stealth"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Evasão aumentada em {0}%, caso a Furtividade tenha sido interrompida recentemente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Evasão reduzida em {0}%, caso a Furtividade tenha sido interrompida recentemente"
+		},
+	},
 	["evasion_rating_+%_while_leeching"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -30586,6 +32059,12 @@ return {
 			text="Evasão reduzida em {0}%, se você tiver escudo de energia"
 		},
 	},
+	["evasion_rating_+_if_you_have_deflected_a_hit_recently"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} à evasão, se você defletiu a ataque recentemente"
+		},
+	},
 	["evasion_rating_+_if_you_have_hit_an_enemy_recently"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -30602,6 +32081,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d} à evasão por 1 de escudo de energia de item no elmo equipado"
+		},
+	},
+	["evasion_rating_+_per_50_lightning_damage_taken_from_enemy_hits_recently"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} à evasão por 50 de dano elétrico sofrido de [Hit|Hits|ataques] recentes"
 		},
 	},
 	["evasion_rating_+_per_5_maximum_energy_shield_on_shield"]={
@@ -30633,6 +32118,12 @@ return {
 			text="-{0} de evasão durante a Forma Etérea"
 		},
 	},
+	["evasion_rating_+_while_sprinting"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0:+d} de evasão durante a corrida"
+		},
+	},
 	["evasion_rating_+_while_you_have_tailwind"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -30643,6 +32134,17 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Redução de dano físico da armadura considera a combinação de sua armadura e evasão"
+		},
+	},
+	["evasion_rating_and_energy_shield_+%_final_from_killstreak"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de evasão global e escudo de energia"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de evasão global e escudo de energia"
 		},
 	},
 	["evasion_rating_from_helmet_and_boots_+%"]={
@@ -30666,17 +32168,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Evasão é aumentada pela resistência a dano elétrico sem limite"
-		},
-	},
-	["evasion_rating_plus_in_sand_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="+{0} de evasão em Postura de Areia"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="-{0} de evasão em Postura de Areia"
 		},
 	},
 	["evasion_rating_while_es_full_+%_final"]={
@@ -30765,6 +32256,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Ganho de experiência reduzido em {0}%"
+		},
+	},
+	["experience_gain_+%_per_5_levels"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganho de experiência aumentada em {0}% por 5 níveis do jogador"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Ganho de experiência reduzida em {0}% por 5 níveis do jogador"
 		},
 	},
 	["experience_loss_on_death_-%"]={
@@ -31110,10 +32612,31 @@ return {
 			text="Violência Adicional"
 		},
 	},
+	["extra_life_loss_+%_from_corrupted_blood"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Perda de vida ??adicional causada por Sangue Corrompido aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Perda de vida ??adicional causada por Sangue Corrompido reduzida em {0}%"
+		},
+	},
 	["extra_target_targeting_distance_+%"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades de golpe que atacam inimigos adicionais podem fazer isso de uma distância {0}% maior"
+		},
+	},
+	["extract_up_to_X_additional_impale_stacks_on_hit"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Remove um empalamento adicional ao atingir"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Remove até {0} empalamentos adicionais ao atingir"
 		},
 	},
 	["eye_of_winter_damage_+%"]={
@@ -31149,6 +32672,12 @@ return {
 			text="Olho Invernal dispara projéteis fragmentados com frequência reduzida em {0}% durante o trajeto"
 		},
 	},
+	["fangs_of_agnar_attacks_inflict_bleeding_on_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Presas de Agnar infligem sangramento"
+		},
+	},
 	["faster_bleed_%"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -31175,8 +32704,13 @@ return {
 	},
 	["faster_poison_%"]={
 		[1]={
-			limit={ { "#", "#" } },
+			limit={ { 1, "#" } },
 			text="Envenenamentos infligidos por você causam dano {0}% mais rápido"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Envenenamentos infligidos por você causam dano {0}% mais devagar"
 		},
 	},
 	["fire_ailment_duration_+%"]={
@@ -31202,6 +32736,12 @@ return {
 			text="{0:+d}% à resistência a dano de fogo e frio"
 		},
 	},
+	["fire_and_cold_hit_and_dot_damage_%_taken_as_lightning"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% do dano de fogo e frio sofrido como elétrico"
+		},
+	},
 	["fire_and_cold_hit_and_dot_damage_%_taken_as_lightning_while_affected_by_purity_of_lightning"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -31214,20 +32754,16 @@ return {
 			text="{0:+d}% à resistência a dano de fogo e frio por item equipado com um modificador de resistência a dano elétrico"
 		},
 	},
-	["fire_and_explosive_trap_number_of_additional_traps_to_throw_if_mined"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Armadilha Flamejante e Armadilha Explosiva lançam 1 armadilha adicional, se usadas por uma mina"
-		},
-		[2]={
-			limit={ { 2, "#" } },
-			text="Armadilha Flamejante e Armadilha Explosiva lançam {0} armadilhas adicionais, se usadas por uma mina"
-		},
-	},
 	["fire_and_lightning_damage_resistance_%"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d}% à resistência a dano de fogo e elétrico"
+		},
+	},
+	["fire_and_lightning_hit_and_dot_damage_%_taken_as_cold"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% do dano de fogo e elétrico sofrido como frio"
 		},
 	},
 	["fire_and_lightning_hit_and_dot_damage_%_taken_as_cold_while_affected_by_purity_of_ice"]={
@@ -31387,6 +32923,17 @@ return {
 			text="Dano de fogo reduzido em {0}%"
 		},
 	},
+	["fire_damage_+%_if_consumed_endurance_charge_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano de fogo aumentado em {0}%, se você consumiu uma carga de tolerância nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano de fogo reduzido em {0}%, se você consumiu uma carga de tolerância nos últimos 8 segundos"
+		},
+	},
 	["fire_damage_+%_if_fire_infusion_collected_last_8_seconds"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -31492,6 +33039,12 @@ return {
 			text="Dano de fogo com ataques contra inimigos sangrando reduzido em {0}%"
 		},
 	},
+	["fire_damage_+%_while_5_blade_pillar_in_presence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Dano de fogo aumentado em {0}% enquanto houver pelo menos 5 Lâminas Enterradas em sua presença"
+		},
+	},
 	["fire_damage_+%_while_affected_by_anger"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -31571,6 +33124,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d}% ao multiplicador de dano de fogo degenerativo com habilidades de ataque"
+		},
+	},
+	["fire_damage_prevented_recouped_as_life_%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% do dano de fogo evitado é recuperado como vida"
 		},
 	},
 	["fire_damage_resistance_%_when_on_low_life"]={
@@ -31778,28 +33337,6 @@ return {
 			text="Dano de fogo com maças ou cetros reduzido em {0}%"
 		},
 	},
-	["fire_nova_mine_cast_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de conjuração de Nova de Fogo aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de conjuração de Nova de Fogo reduzida em {0}%"
-		},
-	},
-	["fire_nova_mine_damage_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano de Mina de Nova de Fogo aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Dano de Mina de Nova de Fogo reduzido em {0}%"
-		},
-	},
 	["fire_penetration_%_if_you_have_blocked_recently"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -31835,10 +33372,22 @@ return {
 			text="{0:+d} ao nível de todas as habilidades de fogo"
 		},
 	},
+	["fire_skill_limit_+"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0:+d} ao limite de habilidades de fogo"
+		},
+	},
 	["fire_skills_chance_to_poison_on_hit_%"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades de fogo têm {0}% de chance de envenenar ao atingir"
+		},
+	},
+	["fire_skills_cover_in_ash_for_x_seconds_on_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades de fogo cobrem os inimigos de cinzas por {0} s ao atingi-los"
 		},
 	},
 	["fire_spell_additional_critical_strike_chance_permyriad"]={
@@ -31929,16 +33478,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano de Armadilha Flamejante reduzido em {0}%"
-		},
-	},
-	["fire_trap_number_of_additional_traps_to_throw"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Armadilha Flamejante lança até 1 armadilha adicional"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Armadilha Flamejante lança até {0} armadilhas adicionais"
 		},
 	},
 	["fire_wand_damage_+%"]={
@@ -32603,17 +34142,6 @@ return {
 			text="Explosão Flamejante começa com {0} estágios adicionais"
 		},
 	},
-	["flamethrower_seismic_lightning_spire_trap_base_cooldown_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Armadilhas Lança-chamas, Sísmica e Torre Relampejante têm a velocidade de recarga aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Armadilhas Lança-chamas, Sísmica e Torre Relampejante têm a velocidade de recarga reduzida em {0}%"
-		},
-	},
 	["flamethrower_seismic_lightning_spire_trap_skill_added_cooldown_count"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -32630,28 +34158,6 @@ return {
 		[4]={
 			limit={ { "#", -2 } },
 			text="Armadilhas Lança-chamas, Sísmica e Torre Relampejante têm {0} usos de recarga"
-		},
-	},
-	["flamethrower_tower_trap_cast_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Armadilha Lança-chamas tem a velocidade de conjuração aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Armadilha Lança-chamas tem a velocidade de conjuração reduzida em {0}%"
-		},
-	},
-	["flamethrower_tower_trap_cooldown_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Armadilha Lança-chamas tem a velocidade de recarga aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Armadilha Lança-chamas tem a velocidade de recarga reduzida em {0}%"
 		},
 	},
 	["flamethrower_tower_trap_damage_+%"]={
@@ -32684,17 +34190,6 @@ return {
 		[2]={
 			limit={ { 2, "#" } },
 			text="Armadilha Lança-chamas tem {0} chamas adicionais"
-		},
-	},
-	["flamethrower_tower_trap_throwing_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de lançamento de Armadilha Lança-chamas aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="velocidade de lançamento de Armadilha Lança-chamas reduzida em {0}%"
 		},
 	},
 	["flamethrower_trap_damage_+%_final_vs_burning_enemies"]={
@@ -32785,6 +34280,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Ganha {0}% menos cargas de frasco durante o efeito de um frasco"
+		},
+	},
+	["flask_charges_gained_+%_from_enemy_on_high_alert_killed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0}% mais cargas de Flaskfrasco ao matar inimigos em Alerta Máximo"
 		},
 	},
 	["flask_charges_gained_+%_if_crit_recently"]={
@@ -32934,12 +34435,12 @@ return {
 	["flask_life_recovery_rate_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Recuperação de vida de frasco aumentada em {0}%"
+			text="Velocidade de recuperação de vida de frasco aumentada em {0}%"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Recuperação de vida de frasco reduzida em {0}%"
+			text="Velocidade de recuperação de vida de frasco reduzida em {0}%"
 		},
 	},
 	["flask_life_to_recover_+%"]={
@@ -32968,12 +34469,12 @@ return {
 	["flask_mana_recovery_rate_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Recuperação de mana de frasco aumentada em {0}%"
+			text="Velocidade de recuperação de mana de frasco aumentada em {0}%"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Recuperação de mana de frasco reduzida em {0}%"
+			text="Velocidade de recuperação de mana de frasco reduzida em {0}%"
 		},
 	},
 	["flask_mana_to_recover_+%"]={
@@ -33053,17 +34554,6 @@ return {
 			text="Frascos ganham {0} cargas a cada 3 segundos enquanto inativos"
 		},
 	},
-	["flesh_and_stone_area_of_effect_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Carne e Pedra tem a área de efeito aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Carne e Pedra tem a área de efeito reduzida em {0}%"
-		},
-	},
 	["flesh_offering_attack_speed_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -33095,36 +34585,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Oferenda de Carne tem o efeito reduzido em {0}%"
-		},
-	},
-	["flesh_stone_mana_reservation_efficiency_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Carne e Pedra tem a eficiência da reserva de mana aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Carne e Pedra tem a eficiência da reserva de mana reduzida em {0}%"
-		},
-	},
-	["flesh_stone_mana_reservation_efficiency_-2%_per_1"]={
-		[1]={
-			[1]={ k="double", v=1 },
-			limit={ { 1, "#" } },
-			text="Carne e Pedra tem a eficiência da reserva de mana reduzida em {0}%"
-		},
-		[2]={
-			[1]={ k="negate_and_double", v=1 },
-			[2]={ k="canonical_line", v=true },
-			limit={ { "#", -1 } },
-			text="Carne e Pedra tem a eficiência da reserva de mana aumentada em {0}%"
-		},
-	},
-	["flesh_stone_no_reservation"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Carne e Pedra não tem reserva"
 		},
 	},
 	["flicker_strike_cooldown_speed_+%"]={
@@ -33160,15 +34620,70 @@ return {
 			text="Dano de Golpe Súbito reduzido em {0}% por carga de frenesi"
 		},
 	},
-	["flicker_strike_more_attack_speed_+%_final"]={
+	["foci_mod_all_spell_damage_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="+{0}% de velocidade de ataque"
+			text="+{0}% de dano mágico"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="-{0}% de velocidade de ataque"
+			text="-{0}% de dano mágico"
+		},
+	},
+	["foci_mod_chaos_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano de caos mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano de caos mágico"
+		},
+	},
+	["foci_mod_cold_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano de frio mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano de frio mágico"
+		},
+	},
+	["foci_mod_fire_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano de {Fire|fogo] mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano de {Fire|fogo] mágico"
+		},
+	},
+	["foci_mod_lightning_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano elétrico mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano elétrico mágico"
+		},
+	},
+	["foci_mod_physical_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano físico mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano físico mágico"
 		},
 	},
 	["focus_cooldown_modifier_ms"]={
@@ -33305,6 +34820,101 @@ return {
 			text="-{0}% de dano com acertos de explosões originadas de inimigos únicos"
 		},
 	},
+	["fragment_critical_strike_multiplier_+"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades de fragmento têm o bônus de dano crítico aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades de fragmento têm o bônus de dano crítico reduzido em {0}%"
+		},
+	},
+	["fragment_skill_area_of_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades de fragmento têm a área de efeito aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades de fragmento têm a área de efeito reduzida em {0}%"
+		},
+	},
+	["fragment_skill_area_of_effect_+%_per_second_of_detonation_time"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades de fragmento têm a área de efeito aumentada em {0}% por segundo de tempo de detonação"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades de fragmento têm a área de efeito reduzida em {0}% por segundo de tempo de detonação"
+		},
+	},
+	["fragment_skill_damage_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano de habilidades de fragmento aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano de habilidades de fragmento reduzido em {0}%"
+		},
+	},
+	["fragment_skill_detonation_time_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades de fragmento têm o tempo de detonação aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades de fragmento têm o tempo de detonação reduzido em {0}%"
+		},
+	},
+	["fragment_skill_fires_X_additional_projectiles_if_no_fragments_triggered_recently"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades de fragmento disparam {0} projéteis adicionais, se nenhum fragmento tiver sido ativado recentemente"
+		},
+	},
+	["fragment_skill_hit_damage_freeze_multiplier_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades de fragmento têm o acúmulo de congelamento aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades de fragmento têm o acúmulo de congelamento reduzido em {0}%"
+		},
+	},
+	["fragment_skill_projectile_speed_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades de fragmento têm a velocidade de projétil aumentada {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades de fragmento têm a velocidade de projétil reduzida {0}%"
+		},
+	},
+	["fragment_skills_fire_X_additional_projectiles"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades de fragmento disparam {0} projéteis adicionais"
+		},
+	},
+	["freeze_applied_by_hazards_can_be_consumed_an_additional_time"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O congelamento aplicado por você com ameaças pode ser consumida mais uma vez"
+		},
+	},
 	["freeze_applies_cold_damage_taken_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -33319,6 +34929,41 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Inimigos congelados por você têm {0:+d}% à resistência a dano de frio"
+		},
+	},
+	["freeze_buildup_+%_against_parried_enemy"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Acúmulo de congelamento infligido em alvos aparados aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Acúmulo de congelamento infligido em alvos aparados reduzido em {0}%"
+		},
+	},
+	["freeze_buildup_+%_per_rage"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Cada fúria também concede acúmulo de congelamento aumentado em {0}%"
+		},
+	},
+	["freeze_consumptions_+"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O congelamento infligido por você pode ser consumido {0:+d} vezes antes de ser removido"
+		},
+	},
+	["freeze_consumptions_+_vs_rare_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O congelamento infligido por você a inimigos raros pode ser consumido {0:+d} vezes antes de ser removido"
+		},
+	},
+	["freeze_consumptions_+_vs_unique_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O congelamento infligido por você a inimigos únicos pode ser consumido {0:+d} vezes antes de ser removido"
 		},
 	},
 	["freeze_duration_+%"]={
@@ -33341,35 +34986,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Duração dos congelamentos infligidos por você em inimigos amaldiçoados reduzida em {0}%"
-		},
-	},
-	["freeze_mine_cold_resistance_+_while_frozen"]={
-		[1]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Mina Congelante faz os inimigos perderem {0}% de resistência a dano de frio adicional, se congelados"
-		},
-	},
-	["freeze_mine_damage_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano de Mina Congelante aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Dano de Mina Congelante reduzido em {0}%"
-		},
-	},
-	["freeze_mine_radius_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Área de efeito de Mina Congelante aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Área de efeito de Mina Congelante reduzida em {0}%"
 		},
 	},
 	["freeze_prevention_ms_when_frozen"]={
@@ -33967,6 +35583,12 @@ return {
 			text="Armadura destruída infligida por você também aumenta o dano de frio e elétrico sofrido de ataques"
 		},
 	},
+	["fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_cold_damage"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Armadura destruída infligida por você também aumenta o dano de frio sofrido de ataques"
+		},
+	},
 	["fully_broken_armour_and_sundered_armour_you_inflict_also_applies_to_fire_damage"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -33985,7 +35607,7 @@ return {
 			text="Você tem chão fúngico ao seu redor ao ficar imóvel"
 		},
 	},
-	["gain_%_damage_as_chaos_from_unreserved_darkness"]={
+	["gain_%_damage_as_chaos_from_unreserved_old_darkness"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha {0}% do dano como dano de caos adicional por 20 de Escuridão não reservada"
@@ -34013,16 +35635,22 @@ return {
 			text="Recupera {0}% de vida máxima ao perder 1 carga de espírito"
 		},
 	},
-	["gain_%_maximum_energy_shield_as_freeze_threshold_+"]={
+	["gain_%_of_armour_on_equipped_items_as_guard_for_8_seconds_every_8_seconds"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Ganha {0}% do escudo de energia máximo como resistência-limite a congelamento adicional"
+			text="Ganha {0}% da armadura total nos seus itens equipados como guarda por 8 segundos a cada 8 segundos"
 		},
 	},
 	["gain_%_of_expected_recovery_over_1_second_as_guard_on_life_flask_use"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ao utilizar, ganha o equivalente a {0}% da vida que o frasco recupera por segundo como Guarda por 4 segundos"
+		},
+	},
+	["gain_%_of_total_life_recovery_as_guard_for_4_seconds_on_life_flask_use"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ao utilizar, ganha o equivalente a {0}% da vida que o frasco recupera como Guarda por 4 segundos"
 		},
 	},
 	["gain_%_total_phys_damage_prevented_in_the_past_10_sec_as_life_regen_per_sec"]={
@@ -34036,16 +35664,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha {0}% do dano físico como um elemento aleatório, se você conjurou Fraqueza Elemental nos últimos 10 segundos"
-		},
-	},
-	["gain_1_glory_every_X_seconds_per_rare_unique_monster_in_presence"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Habilidades ganham 1 de glória a cada {0} segundo para cada monstro raro ou único em sua presença"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Habilidades ganham 1 de glória a cada {0} segundos para cada monstro raro ou único em sua presença"
 		},
 	},
 	["gain_1_random_charge_on_reaching_maximum_rage_no_more_than_once_every_X_ms"]={
@@ -34077,6 +35695,22 @@ return {
 			text="Armadura aumentada em {0}% por 50 de mana reservado"
 		},
 	},
+	["gain_X_adaptation_matching_type_when_hit_by_elemental_damage"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Adapta-se ao maior tipo de dano elemental de cada ataque sofrido"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Adapta-se {0} vezes ao maior tipo de dano elemental de cada ataque sofrido"
+		},
+	},
+	["gain_X_darkness_on_hit_with_chaos_skills"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} de Trevas ao atingir com habilidades de caos"
+		},
+	},
 	["gain_X_druidic_prowess_on_heavy_stunning_rare_or_unique_enemy"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -34087,6 +35721,18 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Ganha {0:+d} de escudo de energia ao matar um inimigo eletrificado"
+		},
+	},
+	["gain_X_flask_and_charm_charges_after_4_seconds_after_on_kill"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} de cargas de frasco de vida, frasco de mana e de patuá 4 segundos após você matar um inimigo"
+		},
+	},
+	["gain_X_flask_and_charm_charges_on_kill"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} de cargas de frasco de vida, frasco de mana e de patuá ao matar um inimigo"
 		},
 	},
 	["gain_X_fortification_on_killing_rare_or_unique_monster"]={
@@ -34103,6 +35749,40 @@ return {
 		[2]={
 			limit={ { 1, "#" } },
 			text="Ganha {0} cargas de frenesi após gastar um total de 200 de mana"
+		},
+	},
+	["gain_X_frenzy_charges_when_consuming_if_not_consumed_frenzy_charges_recently"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Você ganha uma carga de frenesi após consumir qualquer carga de frenesi, caso não tenha consumido uma carga de frenesi recentemente"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Você ganha {0} cargas de frenesi após consumir qualquer carga de frenesi, caso não tenha consumido uma carga de frenesi recentemente"
+		},
+	},
+	["gain_X_glory_every_2_seconds_per_rare_unique_monster_in_presence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades ganham {0} de glória a cada 2 segundos para cada monstro raro ou único em sua presença"
+		},
+	},
+	["gain_X_glory_when_a_shade_is_created"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Gera {0} de glória para cada Penumbra que você criar"
+		},
+	},
+	["gain_X_glory_when_an_enemy_is_killed"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Gera {0} de glória ao matar um inimigo"
+		},
+	},
+	["gain_X_glory_when_hit_by_an_enemy"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Gera {0} de glória ao ser atingido por um inimigo"
 		},
 	},
 	["gain_X_instilling_chaos_when_any_charge_is_consumed"]={
@@ -34168,10 +35848,34 @@ return {
 			text="Ao consumir 1 carga, ativa Fúria Elemental para ganhar {0} Fúrias Elétricas"
 		},
 	},
+	["gain_X_killstreak_per_monster_power_on_kill"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha {0} de Sequência de Mortes por poder dos monstros eliminados"
+		},
+	},
+	["gain_X_leviathan_plate_stacks_per_endurance_charge_consumed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} Escamas do Leviatã por carga de tolerância consumida por você"
+		},
+	},
+	["gain_X_life_flask_charges_on_using_corpse"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} cargas de frasco de vida ao consumir um cadáver"
+		},
+	},
 	["gain_X_life_on_stun"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Ganha {0} de vida ao atordoar um inimigo"
+		},
+	},
+	["gain_X_mana_flask_charges_on_using_corpse"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} cargas de frasco de mana ao consumir um cadáver"
 		},
 	},
 	["gain_X_max_life_per_8_armour_on_equipped_helmet"]={
@@ -34226,10 +35930,50 @@ return {
 			text="Ao matar um monstro raro, você ganha {0} de seus modificadores por 20 segundos"
 		},
 	},
+	["gain_X_reapers_touch_per_monster_power_of_slain_rare_or_unique_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} Toque do Ceifador por poder de inimigos raros ou únicos mortos"
+		},
+	},
+	["gain_X_reckoning_when_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} de Acerto de Contas ao ser atingido por um inimigo"
+		},
+	},
+	["gain_X_tailwind_stacks_when_entering_stealth"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Ganha {0} de Vento Favorável ao entrar em Furtividade"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Ganha {0} de Vento Favorável ao entrar em Furtividade"
+		},
+	},
 	["gain_X_vaal_souls_on_rampage_threshold"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha {0} almas para as habilidades vaal com a condição Furor"
+		},
+	},
+	["gain_X_valour_every_2_seconds_while_rare_unique_monster_in_presence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} de bravura a cada 2 segundos enquanto houver um monstro raro ou único em sua presença"
+		},
+	},
+	["gain_X_valour_per_10_glory_consumed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} de bravura por 10 de glória consumida"
+		},
+	},
+	["gain_X_valour_per_metre_travelled"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} de bravura para cada metro percorrido"
 		},
 	},
 	["gain_X_volatility_on_persistent_minion_death"]={
@@ -34240,6 +35984,12 @@ return {
 		[2]={
 			limit={ { 2, "#" } },
 			text="Ganha {0} de Volatilidade quando um lacaio revivente recorrente aliado é morto"
+		},
+	},
+	["gain_a_frenzy_charge_when_you_deflect_if_you_havent_gained_a_frenzy_charge_recently"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Defletir concede 1 carga de frenesi se você não tiver defletido recentemente"
 		},
 	},
 	["gain_a_modifier_from_enemies_in_presence_when_shapeshifting_ms"]={
@@ -34254,6 +36004,13 @@ return {
 			text="Copia um modificador aleatório de cada inimigo em sua presença quando\nvocê se transforma em um animal\nModificadores obtidos desta maneira são perdidos após {0} segundos ou quando você se transformar novamente"
 		},
 	},
+	["gain_a_power_charge_every_x_ms_while_sprinting"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { "#", "#" } },
+			text="Ganha 1 carga de poder a cada {0} s durante a corrida"
+		},
+	},
 	["gain_a_power_charge_when_you_consume_an_elemental_infusion"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -34264,6 +36021,13 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0}% de chance de ganhar 1 carga de poder, se você ou seus totens matarem um inimigo"
+		},
+	},
+	["gain_a_stack_of_entropic_wasting_every_x_ms_unless_you_have_perfectly_timed_a_skill_recently"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { "#", "#" } },
+			text="Ganha 1 de Desgaste Entrópico a cada {0} s se você não usou uma habilidade no momento certo recentemente"
 		},
 	},
 	["gain_absorption_charges_instead_of_power_charges"]={
@@ -34298,18 +36062,6 @@ return {
 		[2]={
 			limit={ { "#", "#" } },
 			text="Chance de atingir com ataques pode exceder 100%\nGanha chance de golpe crítico adicional equivalente a {0}% da chance em excesso de atingir com ataques"
-		},
-	},
-	["gain_adrenaline_for_X_ms_on_swapping_stance"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_0dp", v=1 },
-			limit={ { 1000, 1000 } },
-			text="Ganha Adrenalina por {0} segundo ao mudar de postura"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds_0dp", v=1 },
-			limit={ { 1, "#" } },
-			text="Ganha Adrenalina por {0} segundos ao mudar de postura"
 		},
 	},
 	["gain_adrenaline_for_X_seconds_on_kill"]={
@@ -34381,6 +36133,12 @@ return {
 			text="Ganha Fúria Arcana por 4 segundos ao criar um chão consagrado enquanto sob efeito de Fanatismo"
 		},
 	},
+	["gain_arcane_surge_for_8_seconds_after_spending_100%_of_maximum_mana"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha Fúria Arcana por 8 segundos após gastar um total de {0}% do seu mana máximo"
+		},
+	},
 	["gain_arcane_surge_on_crit_%_chance"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -34433,6 +36191,12 @@ return {
 			text="Ganha Fúria Arcana ao matar um inimigo"
 		},
 	},
+	["gain_arcane_surge_on_mana_flask_use"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha Fúria Arcana ao usar um frasco de mana"
+		},
+	},
 	["gain_arcane_surge_on_reverting_if_you_were_shapeshifted_x_seconds"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -34443,18 +36207,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha Fúria Arcana quando você ou seus totens atingem um inimigo com uma magia"
-		},
-	},
-	["gain_arcane_surge_when_mine_detonated_targeting_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ganha Fúria Arcana quando sua mina é detonada contra um inimigo"
-		},
-	},
-	["gain_arcane_surge_when_trap_triggered_by_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ganha Fúria Arcana quando sua armadilha é ativada por um inimigo"
 		},
 	},
 	["gain_arcane_surge_when_you_summon_a_totem"]={
@@ -34558,6 +36310,13 @@ return {
 			text="Ganha 1 carga de ímpeto com golpes críticos"
 		},
 	},
+	["gain_bloodthirsty_gladiator_for_x_ms_when_enterring_blood_stance"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_0dp", v=1 },
+			limit={ { "#", "#" } },
+			text="Ganha Campeão de Teópolis por {0} s ao entrar em Postura de Sangue"
+		},
+	},
 	["gain_brutal_charges_instead_of_endurance_charges"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -34570,36 +36329,40 @@ return {
 			text="Você e seus aliados próximos não podem ser atordoados,\nse você bloqueou nos últimos 10 segundos"
 		},
 	},
-	["gain_challenger_charge_%_chance_on_hitting_rare_or_unique_enemy_in_blood_stance"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de ganhar 1 carga de provocação ao atingir um inimigo raro ou único em Postura de Sangue"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Ganha 1 carga de provocação ao atingir um inimigo raro ou único em Postura de Sangue"
-		},
-	},
-	["gain_challenger_charge_%_chance_on_kill_in_sand_stance"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de ganhar 1 carga de provocação ao matar um inimigo em Postura de Areia"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Ganha 1 carga de provocação ao matar um inimigo em Postura de Areia"
-		},
-	},
 	["gain_chilling_shocking_igniting_conflux_while_affected_by_glorious_madness"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Você tem Confluência Arrefecedora, Eletrificante e Incendiária enquanto sob efeito de Loucura Gloriosa"
 		},
 	},
+	["gain_coated_in_blood_after_readied_skill_use"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha Ensanguentado após usar uma habilidade com a postura preparada"
+		},
+	},
+	["gain_coated_in_sand_after_readied_skill_use"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha Impregnado de Areia após usar uma habilidade com a postura preparada"
+		},
+	},
 	["gain_convergence_on_hitting_unique_enemy"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha Convergência ao atingir um inimigo único, não mais que uma vez a cada 8 segundos"
+		},
+	},
+	["gain_corrupted_blood_%_maximum_life_on_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha Sangue Corrompido equivalente a {0}% da sua vida máxima ao atingir"
+		},
+	},
+	["gain_corrupted_blood_equal_to_life_you_lose"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Perder vida faz você ganhar uma quantidade equivalente de Sangue Corrompido"
 		},
 	},
 	["gain_crimson_dance_if_have_dealt_critical_strike_recently"]={
@@ -34675,12 +36438,6 @@ return {
 			[1]={ k="milliseconds_to_seconds", v=1 },
 			limit={ { "#", "#" } },
 			text="Ganha Confluência Elemental por {0} segundos ao matar um inimigo raro ou único"
-		},
-	},
-	["gain_elemental_penetration_for_4_seconds_on_mine_detonation"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano ignora {0}% das resistências elementais, se você detonou minas recentemente"
 		},
 	},
 	["gain_elusive_on_crit_%_chance"]={
@@ -34873,6 +36630,18 @@ return {
 			text="Frascos ganham {0} cargas por segundo, se você atingiu um inimigo único recentemente"
 		},
 	},
+	["gain_fortified_on_block_while_shield_raised"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha a condição Fortificado ao bloquear um ataque enquanto seu escudo estiver erguido"
+		},
+	},
+	["gain_fortified_on_block_while_using_redirection"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha Fortificação ao bloquear um ataque com uma habilidade de bloqueio ativo de bastão"
+		},
+	},
 	["gain_fortify_for_x_seconds_on_melee_hit_with_mace_sceptre_staff"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -34889,6 +36658,18 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0}% de chance de ganhar 1 carga de frenesi ao sofrer um ataque ao canalizar"
+		},
+	},
+	["gain_frenzy_charge_every_x_ms_at_maximum_sacrificial_flame"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Ganha 1 carga de frenesi a cada {0} segundo se tiver a Chama Sacrificial máxima"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { 1, "#" } },
+			text="Ganha 1 carga de frenesi a cada {0} segundos se tiver a Chama Sacrificial máxima"
 		},
 	},
 	["gain_frenzy_charge_if_attack_ignites"]={
@@ -34991,6 +36772,13 @@ return {
 			text="Ganha 1 carga de frenesi, poder e tolerância ao usar uma habilidade vaal"
 		},
 	},
+	["gain_gladiators_prowess_for_x_ms_when_you_have_both_bloodthirsty_gladiator_and_skilled_gladiator"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_0dp", v=1 },
+			limit={ { "#", "#" } },
+			text="Ao possuir tanto Campeão de Sarn quanto Campeão de Teópolis, torne-se um Mestre da Arena por {0} s"
+		},
+	},
 	["gain_guard_%_of_max_ward_for_2s_every_4s"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -35007,6 +36795,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ao parar de correr, você ganha Guarda equivalente a {0}% da vida máxima por segundo que passou correndo, até 20%, por 4 segundos"
+		},
+	},
+	["gain_guard_equal_to_%_of_damage_blocked_on_block"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha Guarda por 4 segundos equivalente a {0}% do dano bloqueado"
 		},
 	},
 	["gain_guard_equal_to_%_of_your_missing_energy_shield_for_4_seconds_on_dodge_roll"]={
@@ -35043,6 +36837,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha Arconte Elétrico após gastar 100% do seu mana máximo"
+		},
+	},
+	["gain_magic_barrier_when_you_inflict_parried"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha 1 de Barreira Mágica ao infligir Aparo"
 		},
 	},
 	["gain_magic_monster_mods_on_kill_%_chance"]={
@@ -35183,6 +36983,12 @@ return {
 			text="Ganha Agressividade por 3 segundos ao sofrer um ataque"
 		},
 	},
+	["gain_onslaught_for_4_seconds_after_sprinting_for_at_least_4_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ao parar de correr, você ganha Agressividade por 4 segundos se correu por pelo menos 4 segundos"
+		},
+	},
 	["gain_onslaught_for_4_seconds_on_minion_death"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -35200,12 +37006,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha Agressividade por {0} segundos quando suas marcas são ativadas"
-		},
-	},
-	["gain_onslaught_if_you_have_swapped_stance_recently"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Você tem Agressividade, se mudou de Postura recentemente"
 		},
 	},
 	["gain_onslaught_ms_on_using_a_warcry"]={
@@ -35411,6 +37211,12 @@ return {
 			text="Ganha 1 carga de poder com golpes não críticos"
 		},
 	},
+	["gain_power_charge_on_shade_death_%_chance"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance de ganhar 1 carga de poder quando suas Penumbras morrerem"
+		},
+	},
 	["gain_power_charge_on_vaal_skill_use_%"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -35431,16 +37237,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha 1 carga de poder por segundo, se você não perdeu cargas de poder recentemente"
-		},
-	},
-	["gain_power_charge_when_throwing_trap_%"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de ganhar 1 carga de poder ao lançar uma armadilha"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Ganha 1 carga de poder ao lançar uma armadilha"
 		},
 	},
 	["gain_power_or_frenzy_charge_for_each_second_channeling"]={
@@ -35489,6 +37285,16 @@ return {
 			text="Ganha 1 carga de frenesi, poder ou tolerância a cada segundo ao ficar imóvel"
 		},
 	},
+	["gain_random_infusion_on_mana_flask_use_%_chance"]={
+		[1]={
+			limit={ { 1, 99 } },
+			text="{0}% de chance de ganhar uma Infusão Elemental ao usar um frasco de mana"
+		},
+		[2]={
+			limit={ { 100, "#" } },
+			text="Ganha uma Infusão Elemental ao usar um frasco de mana"
+		},
+	},
 	["gain_rare_monster_mods_on_kill_ms"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -35505,6 +37311,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha 1 Vínculo Rúnico ao atingir com magias, limitado a uma vez a cada 0,5 segundo\nPerde todas as Vínculos Rúnicos ao se Shapeshift|transformar] para ganhar uma quantidade equivalente de Potencial Ilimitado"
+		},
+	},
+	["gain_sand_ingrained_after_applying_x_wind_blades"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha Impregnado de Areia após infligir um total de {0} Lâminas de Vento"
 		},
 	},
 	["gain_scorching_sapping_brittle_confluxes_while_two_highest_attributes_equal"]={
@@ -35537,6 +37349,13 @@ return {
 		[3]={
 			limit={ { 3, 3 } },
 			text="Você tem Confluência Incendiária por 3 segundos a cada 8 segundos"
+		},
+	},
+	["gain_skilled_gladiator_for_x_ms_when_enterring_sand_stance"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_0dp", v=1 },
+			limit={ { "#", "#" } },
+			text="Ganha Campeão de Sarn por {0} s ao entrar em Postura de Areia"
 		},
 	},
 	["gain_soul_eater_during_flask_effect"]={
@@ -35632,10 +37451,28 @@ return {
 			text="Ganha Vento Favorável ao causar golpe crítico, não mais que uma vez por segundo"
 		},
 	},
+	["gain_tailwind_per_x_combo_lost_using_skills_with_global_persistent_remainder"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha 1 de Vento Favorável após gastar um total de {0} de combo"
+		},
+	},
 	["gain_tailwind_stack_on_skill_use"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha Vento Favorável ao usar habilidades"
+		},
+	},
+	["gain_unholy_might_for_X_ms_when_one_of_your_minions_is_revived"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Ganha Poder Profano por {0} s quando seus lacaios reviverem"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Ganha Poder Profano por {0} s quando seus lacaios reviverem"
 		},
 	},
 	["gain_unholy_might_on_block_ms"]={
@@ -35663,10 +37500,16 @@ return {
 			text="Ganha Alma Vaal ao atingir\nÉ possível gerar apenas uma alma a cada {0} segundos"
 		},
 	},
-	["gain_x_es_on_trap_triggered_by_an_enemy"]={
+	["gain_wildwood_empowerment_bonus_per_charm"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Recupera {0} de escudo de energia quando sua armadilha é ativada por um inimigo"
+			text="Concede bônus de Fortalecimento da Selva com base em seus patuás"
+		},
+	},
+	["gain_x_daressos_dance_when_you_consume_a_frenzy_charge"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} Dança de Daresso sempre que você consumir uma carga de frenesi"
 		},
 	},
 	["gain_x_fanatic_charges_every_second_if_have_attacked_in_past_second"]={
@@ -35710,12 +37553,6 @@ return {
 			text="Você ganha {0} Vinhas Constringentes ao sofrer golpes críticos"
 		},
 	},
-	["gain_x_life_on_trap_triggered_by_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Recupera {0} de vida quando sua armadilha é ativada por um inimigo"
-		},
-	},
 	["gain_x_life_when_endurance_charge_expires_or_consumed"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -35740,16 +37577,35 @@ return {
 			text="Ataques com machado ou espada concedem {0} de fúria ao atingir, limitado a uma vez por segundo"
 		},
 	},
+	["gain_x_rage_on_life_flask_effect_ended_if_at_least_200_strength"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} de fúria quando qualquer efeito de frasco de vida terminar, se você tiver pelo menos 200 de Força"
+		},
+	},
 	["gain_x_rage_on_melee_hit"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha {0} de fúria ao atingir corpo a corpo"
 		},
 	},
+	["gain_x_rage_on_melee_hit_while_buried_blade_in_presence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} de fúria ao atingir corpo a corpo enquanto uma Lâmina Enterrada estiver em sua presença"
+		},
+	},
 	["gain_x_rage_per_200_mana_spent"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Ganha {0} de fúria após gastar um total de 200 de mana"
+		},
+	},
+	["gain_x_rage_per_minute_while_sprinting"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { "#", "#" } },
+			text="Ganha {0} de fúria por segundo durante a corrida"
 		},
 	},
 	["gain_x_rage_when_hit"]={
@@ -35762,6 +37618,24 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha {0} de fúria ao sofrer um golpe crítico de um inimigo"
+		},
+	},
+	["gain_x_stacks_of_reapers_touch_when_you_hit_a_rare_or_unique_enemy_with_unarmed_attacks"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} Toque do Ceifador ao atingir um inimigo raro ou único com ataques desarmados"
+		},
+	},
+	["gain_x_tailwind_stacks_on_skill_use"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} instância(s) de Vento Favorável ao usar a habilidade"
+		},
+	},
+	["gain_x_time_infused_sand_each_time_you_activate_a_wind_blade"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganhe {0} de Areia Infundida pelo Tempo para cada Lâmina de Vento que você ativar, até 30"
 		},
 	},
 	["galvanic_arrow_area_damage_+%"]={
@@ -35949,7 +37823,7 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds", v=1 },
 			limit={ { "#", "#" } },
-			text="Acertos de ataque infligem Fogo Espectral por {0} segundos"
+			text="Acertos de ataque infligem Fogo Espectral por {0} s"
 		},
 	},
 	["gifts_from_above_consecrated_ground_while_stationary"]={
@@ -36040,6 +37914,12 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Seus ataques não podem ser evadidos"
+		},
+	},
+	["global_apply_X_armour_break_on_crit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Golpes críticos quebram {0} de armadura"
 		},
 	},
 	["global_armour_evasion_energy_shield_+%"]={
@@ -36381,10 +38261,32 @@ return {
 			text="Gemas de habilidade não têm requisitos de atributo"
 		},
 	},
+	["global_weapon_attribute_requirements_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Armas têm os requisitos de atributo aumentados em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Armas têm os requisitos de atributo reduzidos em {0}%"
+		},
+	},
 	["global_weapon_physical_damage_+%_per_red_socket_on_item"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Dano físico global com armas aumentado em {0}% por por encaixe vermelho"
+		},
+	},
+	["glory_generated_from_unique_monsters_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Esta habilidade gera +{0}% de glória de monstros únicos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Esta habilidade gera -{0}% de glória de monstros únicos"
 		},
 	},
 	["glory_generation_+%"]={
@@ -36408,6 +38310,18 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Geração de glória aumentada em {0}% com 100 ou mais Tributos"
+		},
+	},
+	["glory_skills_generate_X_glory_when_you_warcry"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades geram {0} de glória ao esbravejar um clamor"
+		},
+	},
+	["glory_skills_generate_x_glory_per_second_if_you_have_used_a_life_flask_recently"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades que requerem glória geram {0} de glória a cada\nsegundo se você usou um frasco de vida recentemente"
 		},
 	},
 	["glove_implicit_gain_rage_on_attack_hit_cooldown_ms"]={
@@ -36663,6 +38577,12 @@ return {
 			text="Você concede {0} cargas de frenesi aos aliados ao morrer"
 		},
 	},
+	["grant_agility_for_X_units_travelled_on_landing"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades de salto concedem Agilidade ao tocar o chão"
+		},
+	},
 	["grant_animated_minion_melee_splash_damage_+%_final_for_splash"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -36698,6 +38618,18 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Você e seus aliados próximos têm Vento Favorável, se você usou uma habilidade recentemente"
+		},
+	},
+	["grant_unholy_might_to_minions_for_X_ms_when_they_revive"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Seus lacaios ganham Poder Profano por {0} s quando revivem"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Seus lacaios ganham Poder Profano por {0} s quando revivem"
 		},
 	},
 	["grant_unholy_might_to_self_while_not_on_low_mana allies_in_presence_have_unholy_might_while_you_not_on_low_mana"]={
@@ -36814,12 +38746,12 @@ return {
 	["grenade_skill_duration_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Duração de granada aumentada em {0}%"
+			text="Duração do efeito de habilidade para habilidades de granada aumentada em {0}%"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Duração de granada reduzida em {0}%"
+			text="Duração do efeito de habilidade para habilidades de granada reduzida em {0}%"
 		},
 	},
 	["grenade_skill_gem_level_+"]={
@@ -36906,6 +38838,17 @@ return {
 		[2]={
 			limit={ { 100, 100 } },
 			text="Cria uma Nuvem de Fumaça ao sofrer um ataque"
+		},
+	},
+	["ground_surface_area_of_effect_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de área de efeito de superfícies de chão criadas por você"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de área de efeito de superfícies de chão criadas por você"
 		},
 	},
 	["ground_tar_on_block_base_area_of_effect_radius"]={
@@ -37036,6 +38979,16 @@ return {
 			text="Evasão do peitoral equipado é reduzida à metade"
 		},
 	},
+	["hand_of_chayula_additional_echoing_strikes_per_curse_on_self"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Mão de Chayula ecoa mais uma vez por maldição em você"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Mão de Chayula ecoa mais {0} vezes por maldição em você"
+		},
+	},
 	["hand_wraps_attack_damage_+%_final_on_low_mana"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -37087,6 +39040,18 @@ return {
 			text="Força Vital aumentada em {0}%"
 		},
 	},
+	["has_alternating_armour_and_evasion_+%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="A cada 5 segundos, alternando:\nArmadura aumentada em {0}%\nEvasão aumentada em {0}%"
+		},
+	},
+	["has_alternating_damage_taken_+%_final"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Afluxo Rúnico"
+		},
+	},
 	["has_avoid_shock_as_avoid_all_elemental_ailments"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -37099,16 +39064,34 @@ return {
 			text="Seu limite de maldições é equivalente ao seu máximo de cargas de poder"
 		},
 	},
+	["has_executioner_buff"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Você tem Carrasco"
+		},
+	},
 	["has_ignite_duration_on_self_as_all_elemental_ailments_on_self"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Modificadores de duração de incêndio em você se aplicam a todas as afecções elementais"
 		},
 	},
+	["has_killstreak_inevitable_criticals killstreak_inevitable_criticals_critical_strike_chance_+%_per_second killstreak_inevitable_criticals_critical_strike_chance_+%_cap"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" }, { "#", "#" } },
+			text="Ganha uma chance de golpe crítico aumentada em {1}% por segundo, até {2}%. Essa chance de golpe crítico é perdida sempre que você causar um golpe crítico"
+		},
+	},
 	["has_onslaught_if_totem_summoned_recently"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Você tem Agressividade, se criou um totem recentemente"
+		},
+	},
+	["has_spirit_of_the_boar_player"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Possuído pelo Espírito do Javali"
 		},
 	},
 	["has_stun_prevention_flask"]={
@@ -37297,6 +39280,39 @@ return {
 			text="Penalidades infligidas por ameaças têm a intensidade da desaceleração reduzida em {0}%"
 		},
 	},
+	["hazard_critical_damage_bonus_+_per_second_while_armed_up_to_100%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ameaças ganham {0}% de bônus de dano crítico por segundo enquanto armadas, até 100%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Ameaças ganham {0}% de bônus de dano crítico por segundo enquanto armadas, até 100%"
+		},
+	},
+	["hazard_critical_strike_chance_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Chance de golpe crítico de ameaça aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Chance de golpe crítico de ameaça reduzida em {0}%"
+		},
+	},
+	["hazard_critical_strike_multiplier_+"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Bônus de dano crítico de ameaça aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Bônus de dano crítico de ameaça reduzido em {0}%"
+		},
+	},
 	["hazard_damage_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -37330,14 +39346,10 @@ return {
 			text="Acúmulo de imobilização de ameaça reduzido em {0}%"
 		},
 	},
-	["hazard_rearm_%_chance"]={
+	["hazard_rearm_surpassing_%_chance"]={
 		[1]={
-			limit={ { 100, 100 } },
-			text="Ameaças são rearmadas após serem ativadas"
-		},
-		[2]={
 			limit={ { "#", "#" } },
-			text="Ameaças têm {0}% de chance de serem rearmadas após serem ativadas"
+			text="Ameaças têm {0}% de chance superior de serem rearmadas"
 		},
 	},
 	["hazard_skill_gem_level_+"]={
@@ -37350,6 +39362,41 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ameaças não podem ser ativadas por {0} segundos após serem criadas"
+		},
+	},
+	["headhunter_corruption_mod_index_X_into_random_abyss_mod"]={
+		[1]={
+			[1]={ k="headhunter_indexable_monster_mod_name", v=1 },
+			limit={ { 1, "#" } },
+			text="Ao roubar {0}, passa a ganhar um modificador abissal aleatório por 20 segundos"
+		},
+	},
+	["headhunter_corruption_mod_index_X_into_random_azmerian_spirit"]={
+		[1]={
+			[1]={ k="headhunter_indexable_monster_mod_name", v=1 },
+			limit={ { 1, "#" } },
+			text="Ao roubar {0}, será possuído por um Espírito Azmeri aleatório por 20 segundos"
+		},
+	},
+	["headhunter_corruption_mod_index_X_into_random_base_monster_mod"]={
+		[1]={
+			[1]={ k="headhunter_indexable_monster_mod_name", v=1 },
+			limit={ { 1, "#" } },
+			text="Ao roubar {0}, passa a ganhar um modificador de monstro raro aleatório por 20 segundos"
+		},
+	},
+	["headhunter_corruption_mod_index_X_into_random_runic_mod"]={
+		[1]={
+			[1]={ k="headhunter_indexable_monster_mod_name", v=1 },
+			limit={ { 1, "#" } },
+			text="Ao roubar {0}, passa a ganhar um modificador rúnico aleatório por 20 segundos"
+		},
+	},
+	["headhunter_corruption_mod_index_X_into_random_shrine_mod"]={
+		[1]={
+			[1]={ k="headhunter_indexable_monster_mod_name", v=1 },
+			limit={ { 1, "#" } },
+			text="Ao roubar {0}, passa a ganhar um bônus de altar aleatório por 20 segundos"
 		},
 	},
 	["heat_loss_%_slower"]={
@@ -39528,6 +41575,29 @@ return {
 			text="Dano com ataques contra alvos em sua presença reduzido em {0}%"
 		},
 	},
+	["hit_damage_+%_against_pinned_enemies"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano com ataques contra inimigos aprisionados aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano com ataques contra inimigos aprisionados reduzido em {0}%"
+		},
+	},
+	["hit_damage_+%_final_to_close_range_targets_with_no_ailments"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="+{0}% de dano com ataques contra alvos a até 2 metros que não estejam afetados por afecções"
+		},
+	},
+	["hit_damage_+%_per_different_skill_on_cooldown"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Dano com ataques aumentado em {0}% por habilidade diferente recarregando"
+		},
+	},
 	["hit_damage_+%_vs_bleeding_enemies"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -39647,12 +41717,12 @@ return {
 	["hit_damage_freeze_multiplier_+%_against_ignited_enemies"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Acúmulo de congelamento contra inimigos incendiados aumentado em {0}%"
+			text="Acúmulo de congelamento infligido em alvos incendiados aumentado em {0}%"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Acúmulo de congelamento contra inimigos incendiados reduzido em {0}%"
+			text="Acúmulo de congelamento infligido em alvos incendiados reduzido em {0}%"
 		},
 	},
 	["hit_damage_freeze_multiplier_+%_if_consumed_power_charge_recently"]={
@@ -39791,6 +41861,12 @@ return {
 			text="Sofre {0}% de Chama Infernal como dano de fogo quando a Chama Infernal está no máximo"
 		},
 	},
+	["hits_against_self_have_armour_break_physical_damage_%_dealt_as_armour_break"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques contra você quebram a armadura equivalente a {0}% do dano físico"
+		},
+	},
 	["hits_against_you_overwhelm_x%_of_physical_damage_reduction"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -39845,10 +41921,22 @@ return {
 			text="Ataques ignoram a resistência a dano de caos do monstro inimigo, se todos os itens equipados forem itens do Criador"
 		},
 	},
+	["hits_ignore_enemy_cold_resistance"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques ignoram a resistência a dano de frio do inimigo"
+		},
+	},
 	["hits_ignore_enemy_fire_resistance_while_you_are_ignited"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ataques ignoram a resistência a dano de fogo do monstro inimigo, se você estiver incendiado"
+		},
+	},
+	["hits_ignore_enemy_lightning_resistance"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques ignoram a resistência a dano elétrico do inimigo"
 		},
 	},
 	["hits_ignore_enemy_monster_physical_damage_reduction_%_chance"]={
@@ -39861,6 +41949,12 @@ return {
 			text="Ataques ignoram a redução de dano físico dos monstros inimigos"
 		},
 	},
+	["hits_ignore_enemy_monster_physical_damage_reduction_against_pinned_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques ignoram a redução de dano físico de monstros inimigos aprisionados"
+		},
+	},
 	["hits_ignore_enemy_monster_physical_damage_reduction_if_blocked_in_past_20_seconds"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -39871,6 +41965,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ataques que causam sangramento consomem aprisionamento para ganhar intensidade do sangramento causado aumentada em {0}%"
+		},
+	},
+	["hits_that_freeze_enemies_always_inflict_bleeding"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques que congelam alvos sempre infligem sangramento"
 		},
 	},
 	["hits_treat_enemy_cold_resistance_as_x%"]={
@@ -39943,6 +42043,12 @@ return {
 			text="Relíquias Sagradas invocadas causam dano reduzido em {0}%"
 		},
 	},
+	["honourbound_blade_gain_shrine_buff_for_x_seconds_when_honourbound"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ao se tornar Vinculado à Honra, ganhe um efeito de altar aleatório que não causa dano por {0} segundos"
+		},
+	},
 	["husk_of_dreams_flask_charges_used_-%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -39963,24 +42069,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Hidrosfera tem a frequência de pulsação reduzida em {0}%"
-		},
-	},
-	["ice_and_lightning_trap_base_penetrate_elemental_resistances_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Dano de Armadilha de Gelo e Armadilha de Raios ignora {0}% das resistências elementais do inimigo"
-		},
-	},
-	["ice_and_lightning_trap_can_be_triggered_by_warcries"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Armadilhas de Gelo e Armadilhas de Raios são ativadas por seus clamores"
-		},
-	},
-	["ice_and_lightning_traps_cannot_be_triggered_by_enemies"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Armadilhas de Gelo e Armadilhas de Raios não podem ser ativadas por inimigos"
 		},
 	},
 	["ice_crash_and_glacial_hammer_enemies_covered_in_frost_as_unfrozen"]={
@@ -40082,6 +42170,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Teletransporte Gélido tem a distância máxima de deslocamento reduzida em {0}%"
+		},
+	},
+	["ice_fragment_%_chance_to_explode_twice"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Fragmentos têm {0}% de chance de detonar uma segunda vez"
 		},
 	},
 	["ice_golem_damage_+%"]={
@@ -40440,6 +42534,12 @@ return {
 			text="Intensidade dos incêndios em você reduzida em {0}% durante a transformação"
 		},
 	},
+	["ignite_faster_burn_%_applies_to_ignite_proliferation_delay_ms"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Modificadores que fazem com que o incêndio cause dano mais rapidamente também afetam sua velocidade de alastramento"
+		},
+	},
 	["ignite_ground_as_though_dealing_X_damage_on_using_a_wind_skill"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -40472,7 +42572,7 @@ return {
 	["ignite_proliferation_radius_15"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Seus incêndios se alastram para outros inimigos a até 1,5 metro por {1} segundo"
+			text="Seus incêndios se alastram para outros inimigos em até 1,5 m por 0,5 s"
 		},
 	},
 	["ignite_shock_chill_duration_+%"]={
@@ -40516,6 +42616,18 @@ return {
 			text="Seus incêndios são refletidos em você"
 		},
 	},
+	["ignites_you_inflict_deal_damage_+%_faster_per_ignite_inflicted_recently_up_to_200%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Incêndios infligidos por você causam dano {0}% mais rápido por incêndio\ninfligido por você recentemente, até 200%"
+		},
+	},
+	["ignites_you_inflict_on_blinded_targets_deal_damage_+%_faster"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Incêndios infligidos por você a alvos cegos causam dano {0}% mais rápido"
+		},
+	},
 	["ignore_armour_movement_penalties"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -40543,7 +42655,13 @@ return {
 	["ignore_strength_requirements_of_melee_weapons_and_skills"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ignora os requisitos de Força das armas corpo a corpo e habilidades corpo a corpo"
+			text="Ignora os requisitos de Força para equipar armas corpo a corpo e habilidades corpo a corpo"
+		},
+	},
+	["ignore_strength_requirements_of_weapons_equipped_in_main_hand"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ignora os requisitos de Força para equipar uma arma na mão principal"
 		},
 	},
 	["ignores_enemy_cold_resistance"]={
@@ -40660,16 +42778,22 @@ return {
 			text="Imune a chão ardente, chão eletrificado e chão congelado"
 		},
 	},
-	["immune_to_chill_if_majority_blue_supports_socketed"]={
+	["immune_to_chill_if_majority_blue_supports_socketed immune_to_ignite_if_majority_red_supports_socketed immune_to_shock_if_majority_green_supports_socketed"]={
 		[1]={
-			limit={ { "#", "#" } },
-			text="Imune a esfriamentos, se a maioria de suas gemas de reforço encaixadas for azul"
+			limit={ { "!", 0 }, { "!", 0 }, { "!", 0 } },
+			text="Você ganha imunidade a uma afecção elemental se tiver mais gemas de reforço encaixadas de uma cor do que de qualquer outra:\nVermelha: Incêndio\nVerde: Eletrificação\nAzul: Esfriamento"
 		},
 	},
 	["immune_to_corrupted_blood"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Imune a Sangue Corrompido"
+		},
+	},
+	["immune_to_curses"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Imune a maldições"
 		},
 	},
 	["immune_to_curses_if_cast_dispair_in_past_10_seconds"]={
@@ -40768,12 +42892,6 @@ return {
 			text="Imune a incêndio e eletrificação"
 		},
 	},
-	["immune_to_ignite_if_majority_red_supports_socketed"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Imune a incêndio, se a maioria de suas gemas de reforço encaixadas for vermelha"
-		},
-	},
 	["immune_to_ignite_while_affected_by_purity_of_fire"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -40814,12 +42932,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Imune a dano refletido, se você conjurou Punição nos últimos 10 segundos"
-		},
-	},
-	["immune_to_shock_if_majority_green_supports_socketed"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Imune a eletrificação, se a maioria de suas gemas de reforço encaixadas for verde"
 		},
 	},
 	["immune_to_shock_while_affected_by_purity_of_lightning"]={
@@ -40908,20 +43020,27 @@ return {
 			text="Intensidade dos empalamentos que você infligir em inimigos não empalados reduzida em {0}%"
 		},
 	},
-	["impale_on_hit_%_chance"]={
+	["impale_magnitude_on_self_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="{0}% de chance de empalar inimigos ao atingir"
+			text="Intensidade dos empalamentos infligidos em você aumentada em {0}%"
 		},
 		[2]={
-			limit={ { 100, "#" } },
-			text="Empala inimigos ao atingir"
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Intensidade dos empalamentos infligidos em você reduzida em {0}%"
 		},
 	},
-	["impale_on_hit_%_chance_with_axes_swords"]={
+	["impales_are_electrified"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="{0}% de chance de empalar inimigos ao atingir com machados ou espadas"
+			text="Os empalamentos infligidos por você são eletrificados"
+		},
+	},
+	["impales_are_spectral"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Os {1} empalamentos infligidos são espectrais"
 		},
 	},
 	["impending_doom_base_added_chaos_damage_%_of_current_mana"]={
@@ -40961,6 +43080,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="-{0}% de dano elétrico sofrido"
+		},
+	},
+	["inactive_crossbow_ammo_skills_overload_a_bolt_every_X_ms"]={
+		[1]={
+			limit={ { 1000, 1000 } },
+			text="Habilidades de munição inativas sobrecarregam uma seta a cada segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Habilidades de munição inativas sobrecarregam uma seta a cada {0} s"
 		},
 	},
 	["incinerate_damage_+%"]={
@@ -41156,6 +43286,12 @@ return {
 			text="Alcance infinito para aparar"
 		},
 	},
+	["inflict_%_of_damage_as_corrupted_blood_on_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Acertos infligem Sangue Corrompido equivalente a {0}% do dano"
+		},
+	},
 	["inflict_all_exposure_on_hit"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -41165,7 +43301,7 @@ return {
 	["inflict_blind_on_enemies_within_x_meters_while_shield_is_raised"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Cega os inimigos a 3 metros à sua frente a cada 0,25 segundo enquanto seu escudo estiver erguido"
+			text="Cega inimigos a {0} m à sua frente a cada 0,25 s enquanto estiver em bloqueio ativo"
 		},
 	},
 	["inflict_cold_exposure_if_cast_frostbite_in_past_10_seconds"]={
@@ -41218,6 +43354,36 @@ return {
 			text="Inflige Exposição ao Fogo ao eletrificar um inimigo"
 		},
 	},
+	["inflict_impale_X_times_on_critical_hit"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Golpes críticos empalam"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Golpes críticos empalam {0} vezes"
+		},
+	},
+	["inflict_impale_X_times_on_hit"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Seus ataques empalam"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Seus ataques empalam {0} vezes"
+		},
+	},
+	["inflict_impale_X_times_on_hit_against_frozen_enemies"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Acertos empalam inimigos congelados"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Acertos empalam inimigos congelados {0} vezes"
+		},
+	},
 	["inflict_lightning_exposure_if_cast_conductivity_in_past_10_seconds"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -41244,6 +43410,12 @@ return {
 		[2]={
 			limit={ { 100, "#" } },
 			text="Inflige Exposição à Eletricidade ao atingir com 150 ou mais Devoções"
+		},
+	},
+	["inflict_sundered_armour_on_knock_back"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Inflige Armadura Partida em inimigos empurrados com\narmadura destruída"
 		},
 	},
 	["inflict_withered_for_2_seconds_on_hit_if_cast_dispair_in_past_10_seconds"]={
@@ -41398,6 +43570,12 @@ return {
 			text="Quando sua arma ganha infusão, ganha uma infusão adicional do mesmo tipo"
 		},
 	},
+	["insufficient_mana_does_not_prevent_use_of_sword_skills"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Mana insuficiente não impede suas habilidades de espada"
+		},
+	},
 	["intelligence_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -41504,6 +43682,16 @@ return {
 			text="Intimida inimigos por 4 segundos ao bloquear usando um escudo"
 		},
 	},
+	["intimidate_enemies_for_X_seconds_when_they_hit_you"]={
+		[1]={
+			limit={ { 4, 4 } },
+			text="Intimida inimigos por {0} s ao ser atingido por eles"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Intimida inimigos por {0} s ao ser atingido por eles"
+		},
+	},
 	["intimidate_enemies_on_hit_if_cast_punishment_in_past_10_seconds"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -41599,17 +43787,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Magias invocadas têm o bônus de dano crítico reduzido em {0}%"
-		},
-	},
-	["invocation_spell_damage_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Magias invocadas causam dano aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Magias invocadas causam dano reduzido em {0}%"
 		},
 	},
 	["iron_reflexes_rotation_active"]={
@@ -41869,6 +44046,12 @@ return {
 			text="Acrobacia"
 		},
 	},
+	["keystone_add_mana_to_thresholds_instead_of_energy_shield"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Vontade Indomável"
+		},
+	},
 	["keystone_alternate_dexterity_bonus"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -41897,6 +44080,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Vínculo Ancestral"
+		},
+	},
+	["keystone_arcane_archery"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Arqueiro arcano"
 		},
 	},
 	["keystone_auto_invocation"]={
@@ -41935,6 +44124,12 @@ return {
 			text="Às Armas"
 		},
 	},
+	["keystone_chaos_incarnate"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Caos Encarnado"
+		},
+	},
 	["keystone_chaos_inoculation"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -41969,6 +44164,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Dança com a Morte"
+		},
+	},
+	["keystone_darkness"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aceitar a Noite"
 		},
 	},
 	["keystone_divine_flesh"]={
@@ -42007,6 +44208,12 @@ return {
 			text="Sobrecarga Elemental"
 		},
 	},
+	["keystone_emergency_aid"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ajuda Emergencial"
+		},
+	},
 	["keystone_emperors_heart"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -42023,6 +44230,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Sacrifício Perpétuo"
+		},
+	},
+	["keystone_feral"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Feral"
 		},
 	},
 	["keystone_fire_spells_become_chaos_spells"]={
@@ -42052,19 +44265,13 @@ return {
 	["keystone_hex_master"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Mestre dos Feitiços"
+			text="Sussurros da Ruína"
 		},
 	},
 	["keystone_hollow_palm_technique"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Técnica da Palma Côncava"
-		},
-	},
-	["keystone_impale"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="O Empalador"
 		},
 	},
 	["keystone_iron_grip"]={
@@ -42157,6 +44364,12 @@ return {
 			text="Pastor das Almas"
 		},
 	},
+	["keystone_trarthan_rebellion_technique"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Técnica de Rebelião Trarthana"
+		},
+	},
 	["keystone_unwavering_stance"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -42175,10 +44388,22 @@ return {
 			text="Combatente Versátil"
 		},
 	},
+	["keystone_wayfarer"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Caminhante"
+		},
+	},
 	["keystone_wildsurge_incantation"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Encanto do Surto Selvagem"
+		},
+	},
+	["keystone_withering_disintegration"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Desintegração Fulminante"
 		},
 	},
 	["keystone_zealots_oath"]={
@@ -42203,16 +44428,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Mata inimigos com 20% ou menos de vida ao serem atingidos por suas habilidades"
-		},
-	},
-	["killed_enemies_apply_impale_damage_to_nearby_enemies_on_death_%_chance"]={
-		[1]={
-			limit={ { "#", 99 } },
-			text="{0}% de chance de os empalamentos em inimigos mortos por você refletirem o dano para os inimigos próximos"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Empalamentos em inimigos mortos por você refletem o dano para os inimigos próximos"
 		},
 	},
 	["killed_monster_dropped_item_quantity_+%_when_frozen"]={
@@ -42373,6 +44588,50 @@ return {
 			text="Seta Cinética muda de direção mais {0} vezes"
 		},
 	},
+	["knight_damage_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano enquanto houver um único inimigo raro ou único em sua presença"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano enquanto houver um único inimigo raro ou único em sua presença"
+		},
+	},
+	["knight_damage_+%_final_while_surrounded"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano durante a condição Cercado"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano durante a condição Cercado"
+		},
+	},
+	["knight_damage_taken_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano sofrido enquanto houver um único inimigo raro ou único em sua presença"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano sofrido enquanto houver um único inimigo raro ou único em sua presença"
+		},
+	},
+	["knight_damage_taken_+%_final_while_surrounded"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano sofrido durante a condição Cercado"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano sofrido durante a condição Cercado"
+		},
+	},
 	["knockback_chance_%_against_bleeding_enemies_with_hits"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -42382,7 +44641,7 @@ return {
 	["knockback_chance_%_at_close_range"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="{0}% de chance de empurrar inimigos com ataques à queima-roupa"
+			text="{0}% de chance de empurrar inimigos a até 2 metros com ataques"
 		},
 	},
 	["knockback_distance_+%"]={
@@ -42609,16 +44868,6 @@ return {
 			text="Aço Lancetado causa dano reduzido em {0}%"
 		},
 	},
-	["lancing_steel_impale_chance_%"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="Projéteis adicionais de Aço Lancetado têm {0:+d}% de chance de empalar inimigos"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Projéteis adicionais de Aço Lancetado empalam inimigos"
-		},
-	},
 	["lancing_steel_number_of_additional_projectiles"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -42684,10 +44933,27 @@ return {
 			text="Área de efeito de Salto Impactante reduzida em {0}%"
 		},
 	},
+	["leech_%_blood_loss_of_target_on_kill"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% da perda de vida nos inimigos é roubado como vida com o golpe fatal"
+		},
+	},
 	["leech_%_is_instant"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0}% do roubo de recursos é instantâneo"
+		},
+	},
+	["leech_amount_+%_if_used_life_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Quantidade de vida roubada aumentada em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Quantidade de vida roubada reduzida em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
 		},
 	},
 	["leech_rate_+%"]={
@@ -42797,6 +45063,17 @@ return {
 			text="Perde {0} de vida e mana por inimigo atingido com ataques"
 		},
 	},
+	["life_and_mana_regeneration_rate_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de regeneração de mana e vida aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de regeneração de mana e vida reduzida em {0}%"
+		},
+	},
 	["life_and_mana_regeneration_rate_+%_for_each_minion_in_your_presence_capped"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -42848,6 +45125,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Efeitos do frasco de vida não são removidos quando a vida não reservada é preenchida\nEfeitos do frasco de vida não se enfileiram"
+		},
+	},
+	["life_flask_recovery_amount_%_to_recover_instantly_while_on_low_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% da recuperação de vida do frasco é aplicada instantaneamente em vida baixa"
 		},
 	},
 	["life_flask_recovery_can_overcap_life"]={
@@ -43059,10 +45342,22 @@ return {
 			text="Rouba {0}% da vida máxima ao conjurar uma magia"
 		},
 	},
+	["life_leech_also_recovers_based_on_cold_damage"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recuperações de roubo de vida consideram seu dano de frio e físico"
+		},
+	},
 	["life_leech_also_recovers_based_on_elemental_damage_types"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Recuperações de roubo de vida consideram seu dano elemental e físico"
+		},
+	},
+	["life_leech_also_recovers_based_on_fire_damage"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recuperações de roubo de vida consideram seu dano de fogo e físico"
 		},
 	},
 	["life_leech_also_recovers_based_on_lightning_damage"]={
@@ -43179,6 +45474,13 @@ return {
 			text="Perde {0}% de vida máxima por segundo ao correr"
 		},
 	},
+	["life_loss_%_per_minute_while_you_have_soul_eater"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
+			limit={ { 1, "#" } },
+			text="Perde {0}% de vida máxima por segundo enquanto você tiver uma alma"
+		},
+	},
 	["life_lost_%_per_minute_nonlethal"]={
 		[1]={
 			[1]={ k="per_minute_to_per_second", v=1 },
@@ -43227,6 +45529,12 @@ return {
 			text="Vida recuperada passa a recuperar o escudo de energia"
 		},
 	},
+	["life_recovered_on_kill_per_rage"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Cada fúria também concede {0} de vida recebida por inimigo morto"
+		},
+	},
 	["life_recovery_+%_from_flasks_while_on_low_life"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -43242,6 +45550,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Vida recuperada de frascos também se aplica ao escudo de energia"
+		},
+	},
+	["life_recovery_from_flasks_also_recovers_mana_%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% da vida recuperada de frascos também se aplica ao mana"
 		},
 	},
 	["life_recovery_from_flasks_also_recovers_ward_%"]={
@@ -43369,18 +45683,11 @@ return {
 			text="Degenera {0}% de vida máxima por segundo, se você tiver um totem"
 		},
 	},
-	["life_regeneration_%_per_minute_if_detonated_mine_recently"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { 1, "#" } },
-			text="Regenera {0}% de vida máxima por segundo, se você detonou uma mina recentemente"
-		},
-	},
 	["life_regeneration_%_per_minute_if_player_minion_died_recently"]={
 		[1]={
 			[1]={ k="per_minute_to_per_second", v=1 },
 			limit={ { 1, "#" } },
-			text="Regenera {0}% de vida máxima por segundo, se um lacaio morreu recentemente"
+			text="Regenera {0}% de vida máxima por segundo, se um lacaio foi morto recentemente"
 		},
 	},
 	["life_regeneration_%_per_minute_if_stunned_an_enemy_recently"]={
@@ -43388,6 +45695,12 @@ return {
 			[1]={ k="per_minute_to_per_second", v=1 },
 			limit={ { 1, "#" } },
 			text="Regenera {0}% de vida máxima por segundo, se você atordoou um inimigo recentemente"
+		},
+	},
+	["life_regeneration_can_overcap_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Regeneração de vida pode exceder a vida máxima"
 		},
 	},
 	["life_regeneration_per_minute_%_if_used_a_command_skill_recently"]={
@@ -43467,18 +45780,18 @@ return {
 			text="Regenera {0}% de vida por segundo, se você tiver 500 ou mais de escudo de energia máximo"
 		},
 	},
-	["life_regeneration_per_minute_in_blood_stance"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { 1, "#" } },
-			text="Regenera {0} de vida por segundo em Postura de Sangue"
-		},
-	},
 	["life_regeneration_per_minute_per_1%_uncapped_fire_damage_resistance"]={
 		[1]={
 			[1]={ k="per_minute_to_per_second", v=1 },
 			limit={ { "#", "#" } },
 			text="Regenera {0} de vida por segundo por 1% de resistência a dano de fogo sem limite"
+		},
+	},
+	["life_regeneration_per_minute_per_10_corrupted_blood_removed_by_hits_recently"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
+			limit={ { 1, "#" } },
+			text="Regenera {0} de vida por segundo por 10 de Sangue Corrompido removido pelos seus acertos recentes"
 		},
 	},
 	["life_regeneration_per_minute_per_active_buff"]={
@@ -43546,6 +45859,45 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Regeneração de vida reduzida em {0}%"
+		},
+	},
+	["life_regeneration_rate_+%_final_from_zerips_serape"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de velocidade de regeneração de vida"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de velocidade de regeneração de vida"
+		},
+	},
+	["life_regeneration_rate_+%_if_used_life_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de regeneração de vida aumentada em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de regeneração de vida reduzida em {0}%, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+	},
+	["life_regeneration_rate_+%_per_hazard_triggered_last_8_seconds_up_to_30%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Velocidade de regeneração de vida aumentada em {0}% por ameaça ativada nos últimos 8 segundos, até 30%"
+		},
+	},
+	["life_regeneration_rate_+%_per_soul_eater_stack"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Regeneração de vida aumentada em {0}% por alma"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Regeneração de vida reduzida em {0}% por alma"
 		},
 	},
 	["life_regeneration_rate_+%_while_es_full"]={
@@ -43718,25 +46070,11 @@ return {
 			text="Regenera {0}% de vida máxima por segundo por carga de tolerância"
 		},
 	},
-	["life_regeneration_rate_per_minute_%_per_fragile_regrowth"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second_1dp", v=1 },
-			limit={ { 1, "#" } },
-			text="{0}% de regeneração de vida máxima por segundo por Regeneração Frágil"
-		},
-	},
 	["life_regeneration_rate_per_minute_%_per_frenzy_charge"]={
 		[1]={
 			[1]={ k="per_minute_to_per_second", v=1 },
 			limit={ { 1, "#" } },
 			text="Regenera {0}% de vida máxima por segundo por carga de frenesi"
-		},
-	},
-	["life_regeneration_rate_per_minute_%_per_mine_detonated_recently_up_to_20%"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { 1, "#" } },
-			text="Regenera {0}% de vida máxima por segundo por mina detonada recentemente, até 10% por segundo"
 		},
 	},
 	["life_regeneration_rate_per_minute_%_per_nearby_corpse_up_to_3%"]={
@@ -43751,6 +46089,13 @@ return {
 			[1]={ k="per_minute_to_per_second", v=1 },
 			limit={ { 1, "#" } },
 			text="Regenera {0}% de vida máxima por segundo por carga de poder"
+		},
+	},
+	["life_regeneration_rate_per_minute_%_per_rage"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
+			limit={ { 1, "#" } },
+			text="Cada fúria também concede {0}% de regeneração de vida máxima por segundo"
 		},
 	},
 	["life_regeneration_rate_per_minute_%_per_raised_zombie"]={
@@ -43795,6 +46140,13 @@ return {
 			text="Regenera {0}% de vida máxima por segundo enquanto sob efeito de Vitalidade"
 		},
 	},
+	["life_regeneration_rate_per_minute_%_while_ally_in_presence"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { 1, "#" } },
+			text="Regenera {0}% da vida máxima por segundo enquanto um aliado estiver em sua presença"
+		},
+	},
 	["life_regeneration_rate_per_minute_%_while_moving"]={
 		[1]={
 			[1]={ k="per_minute_to_per_second", v=1 },
@@ -43835,6 +46187,13 @@ return {
 			[1]={ k="per_minute_to_per_second", v=1 },
 			limit={ { 1, "#" } },
 			text="Regenera {0} de vida por segundo por item não corrompido equipado"
+		},
+	},
+	["life_regeneration_rate_per_minute_if_cast_spell_recently"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { "#", "#" } },
+			text="Regenera {0} de vida por segundo, se você conjurou uma magia recentemente"
 		},
 	},
 	["life_regeneration_rate_per_minute_per_level"]={
@@ -44104,6 +46463,12 @@ return {
 			text="Toda fúria também concede dano elétrico reduzido em {0}%"
 		},
 	},
+	["lightning_damage_+%_while_5_blade_pillar_in_presence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Dano elétrico aumentado em {0}% enquanto houver pelo menos 5 Lâminas Enterradas em sua presença"
+		},
+	},
 	["lightning_damage_+%_while_affected_by_herald_of_thunder"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -44154,6 +46519,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Dano elétrico de ataques não contribui para a chance de eletrificar"
+		},
+	},
+	["lightning_damage_is_lucky_against_electrocuted_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O dano elétrico é Sortudo contra alvos eletrocutados"
 		},
 	},
 	["lightning_damage_resistance_%_while_affected_by_herald_of_thunder"]={
@@ -44253,39 +46624,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d}% ao multiplicador de dano elétrico degenerativo"
-		},
-	},
-	["lightning_explosion_mine_aura_effect_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Mina de Explosão Tormentosa tem o efeito de aura aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Mina de Explosão Tormentosa tem o efeito de aura reduzido em {0}%"
-		},
-	},
-	["lightning_explosion_mine_damage_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Mina de Explosão Tormentosa causa dano aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Mina de Explosão Tormentosa causa dano reduzido em {0}%"
-		},
-	},
-	["lightning_explosion_mine_throwing_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Mina de Explosão Tormentosa tem a velocidade de arremesso aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Mina de Explosão Tormentosa tem a velocidade de arremesso reduzida em {0}%"
 		},
 	},
 	["lightning_exposure_effect_+%"]={
@@ -44400,6 +46738,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d} ao nível de todas as habilidades elétricas"
+		},
+	},
+	["lightning_skill_limit_+"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0:+d} ao limite de habilidades elétricas"
 		},
 	},
 	["lightning_skill_stun_threshold_+%"]={
@@ -44569,17 +46913,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Armadilha Torre Relampejante tem a duração do efeito de habilidade reduzida em {0}%"
-		},
-	},
-	["lightning_tower_trap_throwing_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de lançamento de Armadilha Torre Relampejante aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="velocidade de lançamento de Armadilha Torre Relampejante reduzida em {0}%"
 		},
 	},
 	["lightning_trap_additional_pierce"]={
@@ -44816,6 +47149,13 @@ return {
 			text="Seus alvos conectados sofrem dano reduzido em {0}%"
 		},
 	},
+	["link_skills_grant_random_linked_minion_rare_monster_mods_on_kill_centiseconds"]={
+		[1]={
+			[1]={ k="divide_by_one_hundred", v=1 },
+			limit={ { "#", "#" } },
+			text="Ao matar um monstro raro, um lacaio conectado aleatório ganha seus modificadores por {0} s"
+		},
+	},
 	["link_skills_grant_redirect_curses_to_link_source"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -44854,6 +47194,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Acertos com esta arma têm {0}% de chance de ativar Chuva Incandescente por 25 de Força"
+		},
+	},
+	["local_%_of_item_armour_granted_to_allies_in_presence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Concede {0}% da armadura deste item aos aliados em sua presença"
 		},
 	},
 	["local_+%_weapon_range"]={
@@ -44902,11 +47248,11 @@ return {
 	["local_additional_attack_chain_chance_%"]={
 		[1]={
 			limit={ { 1, 99 } },
-			text="{0}% de chance de propagar mais uma vez"
+			text="Ataques de projétil têm {0}% de chance de se propagar"
 		},
 		[2]={
 			limit={ { 100, "#" } },
-			text="Propaga-se mais uma vez"
+			text="Ataques de projétil se propagam mais uma vez"
 		},
 	},
 	["local_additional_block_chance_%"]={
@@ -44918,11 +47264,11 @@ return {
 	["local_additional_charm_slots"]={
 		[1]={
 			limit={ { 1, 1 } },
-			text="{0:+d} espaço de patuá"
+			text="Tem {0:+d} espaço de patuá"
 		},
 		[2]={
 			limit={ { 2, "#" } },
-			text="{0:+d} espaços de patuá"
+			text="Tem {0:+d} espaços de patuá"
 		},
 	},
 	["local_additional_vivisection_random_keystone_index"]={
@@ -45010,10 +47356,22 @@ return {
 			text="Congela inimigos de vida cheia"
 		},
 	},
+	["local_always_freeze_on_opening_strike"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Congela os alvos com Agressões Iniciais"
+		},
+	},
 	["local_always_heavy_stun_on_full_life"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Atordoa totalmente inimigos de vida cheia"
+		},
+	},
+	["local_always_heavy_stun_on_opening_strike"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Atordoa totalmente os alvos com Agressões Iniciais"
 		},
 	},
 	["local_always_hit"]={
@@ -45022,10 +47380,36 @@ return {
 			text="Sempre atinge"
 		},
 	},
+	["local_always_ignite_on_full_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques com esta arma sempre incendeiam alvos de vida cheia"
+		},
+	},
 	["local_always_maim_on_crit"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Mutila ao causar golpe crítico"
+		},
+	},
+	["local_ambushing_strikes_inflict_corrupted_blood_%_damage_dealt"]={
+		[1]={
+			limit={ { 100, 100 } },
+			text="Acertos de emboscada com esta arma corrompem"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Acertos de emboscada com esta arma infligem Sangue Corrompido ao\natingir equivalente a {0}% do dano causado"
+		},
+	},
+	["local_apply_%_damage_as_corrupted_blood_on_crit"]={
+		[1]={
+			limit={ { 100, 100 } },
+			text="Golpes críticos com esta arma corrompem"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Golpes críticos com esta arma infligem Sangue Corrompido ao\natingir equivalente a {0}% do dano causado"
 		},
 	},
 	["local_apply_X_armour_break_on_crit"]={
@@ -45037,7 +47421,7 @@ return {
 	["local_apply_X_armour_break_on_hit"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Acertos quebram {0} de armadura"
+			text="Quebra {0} de armadura ao atingir"
 		},
 	},
 	["local_apply_X_armour_break_on_stun"]={
@@ -45056,6 +47440,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Quando usado no Sintetizador, o novo item terá um modificador de arauto adicional"
+		},
+	},
+	["local_apply_snare_on_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Captura alvos atingidos"
 		},
 	},
 	["local_area_of_effect_+%_per_4%_quality"]={
@@ -45188,16 +47578,6 @@ return {
 			text="Ataques com esta arma têm dano de frio adicionado equivalente a {0}% a {1}% do mana máximo"
 		},
 	},
-	["local_attacks_impale_on_hit_%_chance"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de empalar inimigos ao atingir com ataques"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Empala inimigos ao atingir com ataques"
-		},
-	},
 	["local_attacks_intimidate_on_hit_for_4_seconds_with_melee_abyss_jewel_socketed"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -45241,6 +47621,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Requisitos de atributo reduzidos em {0}%"
+		},
+	},
+	["local_aura_grant_%_base_attack_damage_to_nearby_allies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inspira com {0}% do dano da arma"
 		},
 	},
 	["local_avoid_chill_%_during_flask_effect"]={
@@ -45326,6 +47712,17 @@ return {
 			text="Duração do atordoamento reduzida em {0}%"
 		},
 	},
+	["local_blackfire_implicit_ignite_duration_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de duração de incêndios"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de duração de incêndios"
+		},
+	},
 	["local_bleed_on_critical_strike_chance_%"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -45370,6 +47767,18 @@ return {
 			text="Chance de bloqueio reduzida em {0}%"
 		},
 	},
+	["local_break_X_armour_with_ambushing_skills"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Acertos de emboscada com esta arma quebram {0} de armadura"
+		},
+	},
+	["local_can_entrap_souls"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Pode ser temperado em Chamanímica"
+		},
+	},
 	["local_can_have_additional_crafted_mods"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -45378,6 +47787,12 @@ return {
 		[2]={
 			limit={ { 2, "#" } },
 			text="Pode ter {0} modificadores criados adicionais"
+		},
+	},
+	["local_can_only_be_wielded_in_main_hand"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Só pode ser empunhada na mão principal"
 		},
 	},
 	["local_can_only_deal_damage_with_this_weapon"]={
@@ -45498,6 +47913,18 @@ return {
 			text="Não pode ser usado com Inoculação do Caos"
 		},
 	},
+	["local_cannot_give_spirit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não tem espírito"
+		},
+	},
+	["local_chance_%_to_inflict_sundered_armour_on_hit"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0}% de chance de partir armadura destruída ao atingir"
+		},
+	},
 	["local_chance_bleed_on_hit_%_vs_ignited_enemies"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -45544,6 +47971,16 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0}% de chance de ganhar Agressividade ao matar com ataques desta arma"
+		},
+	},
+	["local_chance_to_inflict_bleeding_%_with_ambushing_skills"]={
+		[1]={
+			limit={ { "#", 99 } },
+			text="Acertos de emboscada com esta arma têm {0}% de chance de infligir sangramento"
+		},
+		[2]={
+			limit={ { 100, "#" } },
+			text="Acertos de emboscada com esta arma infligem sangramento"
 		},
 	},
 	["local_chance_to_intimidate_on_hit_%"]={
@@ -45656,7 +48093,13 @@ return {
 	["local_cold_penetration_%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ataques com esta arma ignoram {0}% da resistência a dano de frio"
+			text="Acertos com esta arma ignoram {0}% da resistência a dano de frio"
+		},
+	},
+	["local_cold_penetration_%_vs_frozen_enemies"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Acertos com esta arma contra inimigos congelados ignoram {0}% da resistência a dano de frio"
 		},
 	},
 	["local_cold_resistance_%_per_2%_quality"]={
@@ -45771,6 +48214,18 @@ return {
 			text="Ataques com esta arma têm Golpe Aniquilador contra inimigos sangrando"
 		},
 	},
+	["local_culling_strike_vs_rare_or_unique_enemy"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Golpe Aniquilador contra inimigos raros ou únicos"
+		},
+	},
+	["local_culling_strike_vs_unique_enemy"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Golpe Aniquilador contra inimigos únicos"
+		},
+	},
 	["local_damage_+%_if_item_corrupted"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -45780,6 +48235,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano reduzido em {0}%, se corrompido"
+		},
+	},
+	["local_damage_lucky_with_ambushing_skills"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O dano dos acertos de emboscada com esta arma é Sortudo"
 		},
 	},
 	["local_damage_roll_always_min_or_max"]={
@@ -47135,12 +49596,6 @@ return {
 			text="Gemas encaixadas recebem reforço de Inspiração de nível {0}"
 		},
 	},
-	["local_display_socketed_gems_get_remote_mine_level"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Gemas encaixadas recebem reforço de Mina de Propagação Explosiva nível {0}"
-		},
-	},
 	["local_display_socketed_gems_get_spell_totem_level"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -47282,7 +49737,7 @@ return {
 	["local_display_socketed_gems_supported_by_level_x_arcane_surge"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Gemas encaixadas recebem reforço de Fúria Arcana nível {0}"
+			text="Gemas encaixadas recebem reforço de Fúria Arcana de nível {0}"
 		},
 	},
 	["local_display_socketed_gems_supported_by_level_x_archmage"]={
@@ -47367,12 +49822,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Gemas encaixadas recebem reforço de Toque Atrofiante de nível {0}"
-		},
-	},
-	["local_display_socketed_gems_supported_by_level_x_charged_mines"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Gemas encaixadas recebem reforço de Minas Carregadas nível {0}"
 		},
 	},
 	["local_display_socketed_gems_supported_by_level_x_close_combat"]={
@@ -47663,12 +50112,6 @@ return {
 			text="Gemas encaixadas recebem reforço de Dano em Vida Cheia de nível {0}"
 		},
 	},
-	["local_display_socketed_gems_supported_by_level_x_minefield"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Gemas encaixadas recebem reforço de Campo Minado nível {0}"
-		},
-	},
 	["local_display_socketed_gems_supported_by_level_x_mirage_archer"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -47801,12 +50244,6 @@ return {
 			text="Gemas encaixadas recebem reforço de Menos Duração de nível {0}"
 		},
 	},
-	["local_display_socketed_gems_supported_by_level_x_remote_mine_2"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Gemas encaixadas recebem reforço de Mina de Alto Impacto nível {0}"
-		},
-	},
 	["local_display_socketed_gems_supported_by_level_x_ruthless"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -47883,12 +50320,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Gemas encaixadas recebem reforço de Marca Repentina de nível {0}"
-		},
-	},
-	["local_display_socketed_gems_supported_by_level_x_trap_and_mine_damage"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Gemas encaixadas recebem reforço de Dano de Armadilha e Mina nível {0}"
 		},
 	},
 	["local_display_socketed_gems_supported_by_level_x_trap_cooldown"]={
@@ -48772,12 +51203,6 @@ return {
 			text="Ativa Banquete de Carne de nível {0} a cada 5 segundos"
 		},
 	},
-	["local_display_trigger_level_X_offering_every_5_seconds"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="A cada 5 segundos, aciona Oferenda Óssea, Oferenda de Carne ou Oferenda Espiritual\nHabilidades de oferenda acionadas desta forma também afetam você"
-		},
-	},
 	["local_display_trigger_level_X_shield_shatter_on_block"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -49120,6 +51545,12 @@ return {
 			text="Intensidades dos modificadores explícitos de dano físico e de caos reduzidas em {0}%"
 		},
 	},
+	["local_explode_on_kill_%_maximum_life_as_physical_damage_per_impale"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inimigos mortos com esta arma explodem, causando a alvos a até 2 metros uma quantidade de dano físico equivalente a {0}% da própria vida máxima por cada empalamento neles infligido"
+		},
+	},
 	["local_explode_on_kill_with_crit_%_physical_damage_to_deal"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -49142,10 +51573,20 @@ return {
 			text="Encaixe adicional"
 		},
 	},
+	["local_extract_up_to_X_additional_impale_stacks_on_hit"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Remove um empalamento adicional ao atingir"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Remove até {0} empalamentos adicionais ao atingir"
+		},
+	},
 	["local_fire_penetration_%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ataques com esta arma ignoram {0}% da resistência a dano de fogo"
+			text="Acertos com esta arma ignoram {0}% da resistência a dano de fogo"
 		},
 	},
 	["local_fire_resistance_%_per_2%_quality"]={
@@ -50291,22 +52732,22 @@ return {
 			text="Você e seus aliados próximos têm de {0} a {1} de dano elétrico adicionado por encaixe azul"
 		},
 	},
-	["local_hand_wraps_energy_shield_per_level"]={
+	["local_hand_wraps_energy_shield_per_2_levels"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Tem {0:+d} de escudo de energia máximo por nível do jogador"
+			text="Tem {0:+d} de escudo de energia máximo a cada 2 níveis do jogador"
 		},
 	},
-	["local_hand_wraps_evasion_rating_per_level"]={
+	["local_hand_wraps_evasion_rating_per_2_levels"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Tem {0:+d} de evasão por nível do jogador"
+			text="Tem {0:+d} de evasão a cada 2 níveis do jogador"
 		},
 	},
-	["local_hand_wraps_ward_per_level"]={
+	["local_hand_wraps_ward_per_2_levels"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Tem {0:+d} de Salvaguarda Rúnica máxima por nível do jogador"
+			text="Tem {0:+d} de Salvaguarda Rúnica máxima a cada 2 níveis do jogador"
 		},
 	},
 	["local_has_X_abyss_sockets"]={
@@ -50579,6 +53020,24 @@ return {
 			text="Ataques com esta arma sempre congelam, eletrificam e incendeiam"
 		},
 	},
+	["local_hits_ignore_cold_resistance_of_chilled_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques com esta arma ignoram a resistência a dano de frio não negativa de monstros esfriados"
+		},
+	},
+	["local_hits_ignore_lightning_resistance_of_shocked_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques com esta arma ignoram a resistência a dano elétrico não negativa de monstros eletrificados"
+		},
+	},
+	["local_hits_minimum_added_physical_damage_per_10_spirit local_hits_maximum_added_physical_damage_per_10_spirit"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Acertos com esta arma têm {0} a {1} de dano físico adicionado por 10 de espírito"
+		},
+	},
 	["local_hits_with_this_weapon_always_hit_if_have_blocked_recently"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -50599,7 +53058,33 @@ return {
 	["local_hits_with_this_weapon_ignore_poison_limit"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Qualquer quantidade de envenenamentos desta arma pode afetar um alvo ao mesmo tempo"
+			text="O envenenamento infligido com esta arma é necrótico"
+		},
+	},
+	["local_hits_with_this_weapon_inflict_X_impales"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Os ataques com esta arma empalam"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Os ataques com esta arma empalam {0} vezes"
+		},
+	},
+	["local_hits_with_this_weapon_inflict_X_impales_against_frozen_enemies"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Os ataques com esta arma empalam inimigos congelados"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Os ataques com esta arma empalam inimigos congelados {0} vezes"
+		},
+	},
+	["local_hits_with_this_weapon_penetrate_infinite_lightning_resistance_on_shocked_monsters"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques com esta arma penetram a resistência a dano elétrico infinita de monstros eletrificados"
 		},
 	},
 	["local_hits_with_this_weapon_shock_as_though_damage_+%_final"]={
@@ -50613,10 +53098,21 @@ return {
 			text="Ataques com esta arma eletrificam inimigos como se causassem -{0}% de dano"
 		},
 	},
-	["local_idols_gain_additional_socketable_mods"]={
+	["local_hits_with_weapon_penetrate_infinite_cold_resistance_on_chilled_monsters"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Ídolos encaixados neste item ganham os benefícios de seus modificadores vinculados"
+			text="Ataques com esta arma penetram a resistência a dano de frio infinita de monstros esfriados"
+		},
+	},
+	["local_ignite_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Intensidade dos incêndios infligidos com esta arma aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Intensidade dos incêndios infligidos com esta arma reduzida em {0}%"
 		},
 	},
 	["local_ignite_effect_+%_final_with_this_weapon"]={
@@ -50630,10 +53126,32 @@ return {
 			text="-{0}% de intensidade dos incêndios infligidos com esta arma"
 		},
 	},
+	["local_ignite_proliferation_radius"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Incêndios infligidos com esta arma se alastram para outros\ninimigos que permaneçam a até 2 m por 0,5 s"
+		},
+	},
 	["local_immune_to_curses_if_item_corrupted"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Imune a maldições, se corrompido"
+		},
+	},
+	["local_impales_are_electrified"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Os empalamentos infligidos com esta arma são eletrificados"
+		},
+	},
+	["local_impaling_hits_impales_inflicted_+"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Os ataques empaladores com esta arma empalam {0:+d} vez"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Os ataques empaladores com esta arma empalam {0:+d} vezes"
 		},
 	},
 	["local_implicit_mod_cannot_be_changed"]={
@@ -50826,6 +53344,12 @@ return {
 		[2]={
 			limit={ { 2, "#" } },
 			text="Pode ter até {0} modificadores implícitos enquanto o item tiver este modificador"
+		},
+	},
+	["local_item_max_sockets_+"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} ao máximo de encaixes"
 		},
 	},
 	["local_item_quality_+"]={
@@ -51469,7 +53993,7 @@ return {
 	["local_lightning_penetration_%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ataques com esta arma ignoram {0}% da resistência a dano elétrico"
+			text="Acertos com esta arma ignoram {0}% da resistência a dano elétrico"
 		},
 	},
 	["local_lightning_resistance_%_per_2%_quality"]={
@@ -51515,12 +54039,12 @@ return {
 	["local_max_charges_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Cargas aumentadas em {0}%"
+			text="Cargas máximas aumentadas em {0}%"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Cargas reduzidas em {0}%"
+			text="Cargas máximas reduzidas em {0}%"
 		},
 	},
 	["local_maximum_added_cold_damage_equal_to_total_monster_power_of_enemies_hit_in_past_20_seconds_up_to_X"]={
@@ -51613,16 +54137,6 @@ return {
 			text="Qualidade máxima é de {0}%"
 		},
 	},
-	["local_maximum_sockets_+"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="+{0} de encaixes máximos"
-		},
-		[2]={
-			limit={ { "#", -1 } },
-			text="{0} de encaixes máximos"
-		},
-	},
 	["local_maximum_suffixes_allowed_+"]={
 		[1]={
 			limit={ { -1, 1 } },
@@ -51631,6 +54145,12 @@ return {
 		[2]={
 			limit={ { "#", "#" } },
 			text="{0:+d} modificadores de sufixo permitidos"
+		},
+	},
+	["local_minimum_added_chaos_attack_damage_+_per_rage local_maximum_added_chaos_attack_damage_+_per_rage"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Ganha de {0} a {1} de dano de caos adicionado por fúria"
 		},
 	},
 	["local_minimum_added_chaos_damage local_maximum_added_chaos_damage"]={
@@ -51643,6 +54163,12 @@ return {
 		[1]={
 			limit={ { "#", "#" }, { "#", "#" } },
 			text="Adiciona de {0} a {1} de dano de frio"
+		},
+	},
+	["local_minimum_added_cold_damage_per_player_level local_maximum_added_cold_damage_per_player_level"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Ataques com esta arma têm de {0} a {1} de dano de frio adicionado por nível do jogador"
 		},
 	},
 	["local_minimum_added_fire_damage local_maximum_added_fire_damage"]={
@@ -51716,6 +54242,12 @@ return {
 			text="Não tem escudo de energia"
 		},
 	},
+	["local_non_fox_idols_gain_additional_socketable_mods"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Outros ídolos encaixados neste item ganham os benefícios de seus modificadores vinculados"
+		},
+	},
 	["local_non_skill_physical_damage_%_to_gain_as_each_element_with_attacks_while_have_this_two_handed_hand_weapon"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -51764,6 +54296,30 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="{0}% do dano físico de ataques com esta arma convertido em um elemento aleatório"
+		},
+	},
+	["local_physical_damage_%_to_gain_as_cold_per_sapphire_jewel"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha {0}% do dano físico como dano de frio adicional por safira encaixada"
+		},
+	},
+	["local_physical_damage_%_to_gain_as_each_type_per_diamond_jewel"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha {0}% do dano físico como cada tipo de dano por diamante encaixado"
+		},
+	},
+	["local_physical_damage_%_to_gain_as_fire_per_ruby_jewel"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha {0}% do dano físico como dano de fogo adicional por rubi encaixado"
+		},
+	},
+	["local_physical_damage_%_to_gain_as_lightning_per_emerald_jewel"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha {0}% do dano físico como dano elétrico adicional por esmeralda encaixada"
 		},
 	},
 	["local_physical_damage_+% local_weapon_no_physical_damage"]={
@@ -51913,6 +54469,17 @@ return {
 			text="Gemas encaixadas recebem reforço de {1} de nível {0}"
 		},
 	},
+	["local_readied_stance_movement_speed_penalty_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Postura preparada tem +{0}% de penalidade de velocidade de movimento"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Postura preparada tem -{0}% de penalidade de velocidade de movimento"
+		},
+	},
 	["local_recharge_on_crit"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -51953,6 +54520,12 @@ return {
 			text="Recarrega {0} cargas quando você sofre golpes críticos"
 		},
 	},
+	["local_refresh_bleeding_duration_on_hit_%_chance"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ataques têm {0}% de chance de reiniciar a duração do sangramento"
+		},
+	},
 	["local_reload_speed_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -51962,6 +54535,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Velocidade de recarregamento reduzida em {0}%"
+		},
+	},
+	["local_repeatable_attacks_repeat_chance_%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance de repetir ataques ao repetir"
 		},
 	},
 	["local_requirements_%_to_convert_to_dexterity"]={
@@ -52260,7 +54839,7 @@ return {
 	["local_shield_double_stun_threshold_while_active_blocking"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Resistência-limite a atordoamento dobrado enquanto o escudo estiver levantado"
+			text="A resistência-limite a atordoamento é dobrada enquanto estiver em bloqueio ativo"
 		},
 	},
 	["local_smoke_ground_on_flask_use_radius"]={
@@ -52567,12 +55146,6 @@ return {
 			text="{0:+d}% à qualidade das gemas de reforço encaixadas"
 		},
 	},
-	["local_socketed_trap_and_mine_gem_level_+"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0:+d} ao nível das gemas de armadilha ou mina encaixadas"
-		},
-	},
 	["local_socketed_trap_gem_level_+"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -52620,10 +55193,23 @@ return {
 			text="Este item recebe bônus dos Núcleos d'Alma encaixados como se também fosse um elmo"
 		},
 	},
+	["local_soul_core_gain_benefits_from_sceptre_as_well"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Este item recebe bônus dos Núcleos d'Alma encaixados como se também fosse um cetro"
+		},
+	},
 	["local_soul_core_gain_benefits_from_shield_as_well"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Este item recebe bônus dos Núcleos d'Alma encaixados como se também fosse um escudo"
+		},
+	},
+	["local_soul_entrapment_soul_index"]={
+		[1]={
+			[1]={ k="soul_entrapment_soul_name", v=1 },
+			limit={ { "#", "#" } },
+			text="Atualmente temperado com Chamanímica de {0}"
 		},
 	},
 	["local_spell_damage_+%_if_item_corrupted"]={
@@ -52663,7 +55249,7 @@ return {
 	["local_spirit_+_per_rune_or_soul_core"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="+{0} de espírito por encaixe preenchido"
+			text="{0:+d} de espírito por encaixe preenchido"
 		},
 	},
 	["local_strength_and_intelligence_requirement_+"]={
@@ -52878,7 +55464,7 @@ return {
 	["local_unique_flask_elemental_damage_%_to_gain_as_chaos_while_healing"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ganha {0}% de dano elemental como dano de caos adicional"
+			text="Ganha {0}% de dano elemental como dano de caos adicional durante o efeito"
 		},
 	},
 	["local_unique_flask_elemental_damage_taken_+%_of_lowest_uncapped_resistance_type"]={
@@ -52962,6 +55548,13 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Campo de visão aumentado em {0}% durante o efeito"
+		},
+	},
+	["local_unique_flask_lose_%_of_current_ward_when_flask_effect_ends local_unique_flask_gain_%_of_lost_ward_as_guard_when_flask_effect_ends local_unique_flask_lost_ward_gained_as_guard_duration_ms_when_flask_effect_ends"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_0dp", v=3 },
+			limit={ { "#", "#" }, { "#", "#" }, { "#", "#" } },
+			text="Perde {0}% da Salvaguarda Rúnica atual ao término do efeito para ganhar\n{1}% dessa quantidade como guarda por {2} s"
 		},
 	},
 	["local_unique_flask_mana_flask_recovery_can_overcap_mana_during_flask_effect"]={
@@ -53085,6 +55678,12 @@ return {
 			[2]={ k="canonical_line", v=true },
 			limit={ { "#", -1 } },
 			text="Habilidades vaal usadas durante o efeito têm a duração do impedimento de ganho de almas reduzida em {0}%"
+		},
+	},
+	["local_unique_greentusk"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Engajar aplica Aparo ao atingir se estiver na mão secundária\nAcertos não removem a penalidade de Aparo se estiver na mão principal\nTodos os acertos contam como se consumissem a penalidade se estiver na mão principal"
 		},
 	},
 	["local_unique_hungry_loop_number_of_gems_to_consume local_unique_hungry_loop_has_consumed_gem"]={
@@ -53286,16 +55885,6 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Com ao menos 40 de Destreza no raio de alcance, Animar Arma pode animar até {0} armas a distância"
-		},
-	},
-	["local_unique_jewel_barrage_final_volley_fires_x_additional_projectiles_simultaneously_with_50_dex_in_radius"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Com ao menos 40 de Destreza no raio de alcance, Barragem dispara 1 projétil adicional simultâneo no primeiro e último ataque"
-		},
-		[2]={
-			limit={ { 2, "#" } },
-			text="Com ao menos 40 de Destreza no raio de alcance, Barragem dispara {0} projéteis adicionais simultâneos no primeiro e último ataque"
 		},
 	},
 	["local_unique_jewel_blight_applies_wither_for_ms_with_40_int_in_radius"]={
@@ -53666,16 +56255,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Passivas que concedem resistência a dano de fogo ou a todas as resistências elementais no raio de alcance\ntambém concedem uma chance equivalente de ganhar 1 carga de tolerância ao matar"
-		},
-	},
-	["local_unique_jewel_fire_trap_number_of_additional_traps_to_throw_with_40_dex_in_radius"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Com ao menos 40 de Destreza no raio de alcance, Armadilha Flamejante lança até 1 armadilha adicional"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Com ao menos 40 de Destreza no raio de alcance, Armadilha Flamejante lança até {0} armadilhas adicionais"
 		},
 	},
 	["local_unique_jewel_fireball_base_radius_up_to_+_at_longer_ranges_with_40_int_in_radius"]={
@@ -54094,12 +56673,6 @@ return {
 			text="Passivas no raio de alcance se aplicam aos lacaios, não a você"
 		},
 	},
-	["local_unique_jewel_passives_in_radius_give_trap_and_mine_minimum_added_physical_damage local_unique_jewel_passives_in_radius_give_trap_and_mine_maximum_added_physical_damage"]={
-		[1]={
-			limit={ { "#", "#" }, { "#", "#" } },
-			text="Habilidades passivas ao alcance também concedem: armadilhas e minas causam de {0} a {1} de dano físico adicionado"
-		},
-	},
 	["local_unique_jewel_physical_attack_damage_+1%_per_x_dex_in_radius"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -54278,7 +56851,7 @@ return {
 	["local_unique_jewel_with_70_dex_physical_damage_to_gain_as_chaos_%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ganha {0}% de dano físico como dano de caos adicional se, no mínimo, 70 de Destreza estiverem atribuídas no raio de alcance"
+			text="Ganha {0}% do dano físico como dano de caos adicional se, no mínimo, 70 de Destreza estiverem atribuídas no raio de alcance"
 		},
 	},
 	["local_unique_jewel_with_70_str_life_recovery_speed_+%"]={
@@ -54349,6 +56922,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Não ganha cargas durante o efeito de um frasco de Cálice Transbordante"
+		},
+	},
+	["local_unique_projectile_attacks_advance_deaths_chords"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Os ataques de projétil com esta arma fazem os Acordes da Morte avançarem"
 		},
 	},
 	["local_unique_remove_life_and_regen_es_from_removed_life local_unique_regen_es_from_removed_life_duration_ms"]={
@@ -54427,6 +57006,50 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ataques com esta arma sobrepujam {0}% da redução de dano físico"
+		},
+	},
+	["local_weapon_hits_do_not_decrement_bell_hit_count_and_cannot_kill_bells"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Acertos com esta arma não contam para o número de acertos necessários para destruir os sinos"
+		},
+	},
+	["local_weapon_implicit_slams_destroy_corpses_for_blood_ground_dealing_%_life_per_minute"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { "#", "#" } },
+			text="Pancadas destroem cadáveres para criar um chão de sangue que causa {0}% da vida máxima do cadáver como dano físico por segundo"
+		},
+	},
+	["local_weapon_implicit_strikes_are_ancestral_boosted_once_every_x_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Golpes recebem recebem Reforço Ancestral, limitado a uma vez a cada {0} s"
+		},
+	},
+	["local_weapon_implicit_strikes_are_holyflame_boosted_once_every_x_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Seus golpes recebem Impulso da Sacrochama uma vez a cada {0} s"
+		},
+	},
+	["local_weapon_implicit_strikes_are_vampirically_boosted_once_every_x_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Seus golpes recebem Impulso Vampírico uma vez a cada {0} s"
+		},
+	},
+	["local_weapon_purifies_corpse_on_killing_blow_chance_%"]={
+		[1]={
+			limit={ { 100, 100 } },
+			text="Purifica no golpe fatal"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance de purificar no golpe fatal"
 		},
 	},
 	["local_weapon_range_+"]={
@@ -54523,6 +57146,16 @@ return {
 			text="{0}% de chance de perder 10% de mana máximo ao usar uma habilidade"
 		},
 	},
+	["lose_X_endurance_charges_when_damaged_by_deflected_hit"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Perde {0} carga de tolerância ao sofrer dano de um ataque defletido"
+		},
+		[2]={
+			limit={ { 1, "#" } },
+			text="Perde {0} cargas de tolerância ao sofrer dano de um ataque defletido"
+		},
+	},
 	["lose_a_frenzy_charge_on_travel_skill_use_%_chance"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -54573,12 +57206,6 @@ return {
 			text="Perde todas as cargas de fanatismo ao atingir o máximo de cargas de fanatismo"
 		},
 	},
-	["lose_all_fragile_regrowth_when_hit"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Perde toda a Regeneração Frágil ao sofrer um ataque"
-		},
-	},
 	["lose_all_power_charges_on_block"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -54595,6 +57222,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Perde toda a fúria ao atingir fúria máxima"
+		},
+	},
+	["lose_all_rage_on_warcry_use_to_empower_1_additional_attack_per_x_rage_lost"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Perde toda a fúria ao esbravejar um clamor para fortalecer 1 ataque adicional por {0} de fúria perdida"
 		},
 	},
 	["lose_all_tailwind_when_hit"]={
@@ -54625,10 +57258,11 @@ return {
 			text="{0}% de chance de perder 1 carga de frenesi ao matar"
 		},
 	},
-	["lose_power_charge_each_second_if_not_detonated_mines_recently"]={
+	["lose_permilliage_of_life_per_rage_over_4_seconds_instead"]={
 		[1]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Perde uma carga de poder por segundo, se você não detonou minas recentemente"
+			text="Evita {0}% da perda de vida de ataques por fúria, até 50%, e depois perde\nessa mesma quantidade de vida ao longo de 4 segundos"
 		},
 	},
 	["lose_power_charge_on_kill_%"]={
@@ -54647,6 +57281,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Você perde todas as cargas de espírito ao sofrer um Ataque Brutal"
+		},
+	},
+	["lose_x_bones_buff_when_hit_with_physical_damage"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Perde 1 de Profanador ao sofrer dano físico de um ataque"
 		},
 	},
 	["lose_x_life_when_you_use_skill"]={
@@ -54760,7 +57400,7 @@ return {
 	["mace_slam_aftershock_chance_%"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="{0}% de chance de causar um tremor secundário adicional com pancadas de maça"
+			text="{0}% de chance superior de as pancadas de maça causarem um tremor secundário"
 		},
 	},
 	["mace_strike_melee_splash_chance_%"]={
@@ -55084,17 +57724,6 @@ return {
 			text="Custo de Habilidades de canalização reduzido em {0}%"
 		},
 	},
-	["mana_cost_+%_for_trap_and_mine_skills"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Custo de habilidades que lançam armadilhas ou minas aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Custo de habilidades que lançam armadilhas ou minas reduzido em {0}%"
-		},
-	},
 	["mana_cost_+%_for_trap_skills"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -55115,18 +57744,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Custo de mana de habilidades ao permanecer em chão consagrado reduzido em {0}%"
-		},
-	},
-	["mana_cost_+%_on_totemified_aura_skills"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Custo de habilidades de aura que criam totens aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			[2]={ k="canonical_line", v=true },
-			limit={ { "#", -1 } },
-			text="Custo de habilidades de aura que criam totens reduzido em {0}%"
 		},
 	},
 	["mana_cost_+%_per_10_devotion"]={
@@ -55258,6 +57875,12 @@ return {
 			text="Efeitos do frasco de mana não são removidos quando o mana não reservado é preenchido\nEfeitos do frasco de mana não se enfileiram"
 		},
 	},
+	["mana_flask_effects_not_removed_at_full_mana_if_used_while_on_low_mana"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Efeitos do frasco de mana não são removidos quando o mana não reservado é preenchido, se for usado em mana baixo"
+		},
+	},
 	["mana_flask_recovery_is_instant_while_on_low_mana"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -55272,6 +57895,19 @@ return {
 		[2]={
 			limit={ { 2, "#" } },
 			text="Frascos de mana ganham {0} cargas a cada 3 segundos"
+		},
+	},
+	["mana_flasks_gain_X_charges_per_power_charge_consumed_every_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Consome todas as cargas de poder a cada 8 segundos para fazer com que os frascos de mana ganhem {0} cargas de frasco por carga de poder consumida"
+		},
+	},
+	["mana_flasks_generate_x_charges_per_minute_while_below_10_charges"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Frascos de mana ganham {0} cargas por segundo enquanto tiverem menos de 10 cargas"
 		},
 	},
 	["mana_gain_per_target"]={
@@ -55364,6 +58000,12 @@ return {
 			text="{0:+d} de mana recebido ao ser atingido"
 		},
 	},
+	["mana_leech_also_recovers_based_on_lightning_damage"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recuperações de roubo de mana consideram o dano elétrico e físico"
+		},
+	},
 	["mana_leech_also_recovers_based_on_other_damage_types"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -55417,6 +58059,12 @@ return {
 			text="Regenera {0} de mana por segundo, se todos os itens equipados estiverem corrompidos"
 		},
 	},
+	["mana_recovery_from_flasks_also_recovers_life_%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% do mana recuperado de frascos também se aplica à vida"
+		},
+	},
 	["mana_recovery_from_regeneration_is_not_applied"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -55443,6 +58091,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Velocidade de recuperação de mana reduzida em {0}%, se você não matou recentemente"
+		},
+	},
+	["mana_recovery_rate_+%_if_used_mana_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de recuperação de mana aumentada em {0}%, se você usou um frasco de mana nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de recuperação de mana reduzida em {0}%, se você usou um frasco de mana nos últimos 8 segundos"
 		},
 	},
 	["mana_recovery_rate_+%_per_10_tribute"]={
@@ -55498,6 +58157,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Regeneração de mana reduzida em {0}%, se você usou uma habilidade de deslocamento recentemente"
+		},
+	},
+	["mana_regeneration_+%_while_in_stealth"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de regeneração de mana durante a Furtividade aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de regeneração de mana durante a Furtividade reduzida em {0}%"
 		},
 	},
 	["mana_regeneration_rate_+%"]={
@@ -55589,15 +58259,33 @@ return {
 			text="Velocidade de regeneração de mana reduzida em {0}% em vida cheia"
 		},
 	},
-	["mana_regeneration_rate_+%_per_fragile_regrowth"]={
+	["mana_regeneration_rate_+%_per_10%_missing_mana"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Velocidade de regeneração de mana aumentada em {0}% por Regeneração Frágil"
+			text="Velocidade de regeneração de mana aumentada em {0}% por 10% de mana faltante"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Velocidade de regeneração de mana reduzida em {0}% por Regeneração Frágil"
+			text="Velocidade de regeneração de mana reduzida em {0}% por 10% de mana faltante"
+		},
+	},
+	["mana_regeneration_rate_+%_per_10_reserved_spirit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Velocidade de regeneração de mana aumentada em {0}% por 10 de espírito reservado"
+		},
+	},
+	["mana_regeneration_rate_+%_per_1_ice_fragment_in_presence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Velocidade de regeneração de mana aumentada em {0}% por fragmento de gelo em sua presença"
+		},
+	},
+	["mana_regeneration_rate_+%_per_hazard_triggered_last_8_seconds_up_to_30%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Velocidade de regeneração de mana aumentada em {0}% por ameaça ativada nos últimos 8 segundos, até 30%"
 		},
 	},
 	["mana_regeneration_rate_+%_per_power_charge"]={
@@ -55620,6 +58308,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Velocidade de regeneração de mana reduzida em {0}% por Espectro invocado"
+		},
+	},
+	["mana_regeneration_rate_+%_while_ally_in_presence"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de regeneração de mana aumentada em {0}% enquanto um aliado estiver em sua presença"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de regeneração de mana reduzida em {0}% enquanto um aliado estiver em sua presença"
 		},
 	},
 	["mana_regeneration_rate_+%_while_moving"]={
@@ -55819,28 +58518,6 @@ return {
 			text="Reserva de habilidades de maldição com aura reduzida em {0}%"
 		},
 	},
-	["mana_reservation_+%_with_skills_that_throw_mines"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Reserva de habilidades que arremessam minas aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Reserva de habilidades que arremessam minas reduzida em {0}%"
-		},
-	},
-	["mana_reservation_efficiency_+%_for_skills_that_throw_mines"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Eficiência da reserva de mana de habilidades que arremessam minas aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Eficiência da reserva de mana de habilidades que arremessam minas reduzida em {0}%"
-		},
-	},
 	["mana_reservation_efficiency_+%_per_250_total_attributes"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -55865,19 +58542,6 @@ return {
 			text="Eficiência da reserva de mana de habilidades aumentada em {0}%"
 		},
 	},
-	["mana_reservation_efficiency_-2%_per_1_for_skills_that_throw_mines"]={
-		[1]={
-			[1]={ k="double", v=1 },
-			limit={ { 1, "#" } },
-			text="Eficiência da reserva de mana de habilidades que arremessam minas reduzida em {0}%"
-		},
-		[2]={
-			[1]={ k="negate_and_double", v=1 },
-			[2]={ k="canonical_line", v=true },
-			limit={ { "#", -1 } },
-			text="Eficiência da reserva de mana de habilidades que arremessam minas aumentada em {0}%"
-		},
-	},
 	["mana_reservation_efficiency_-2%_per_250_total_attributes"]={
 		[1]={
 			[1]={ k="double", v=1 },
@@ -55889,6 +58553,12 @@ return {
 			[2]={ k="canonical_line", v=true },
 			limit={ { "#", -1 } },
 			text="Eficiência da reserva de mana de habilidades aumentada em {0}% por 250 do total de atributos"
+		},
+	},
+	["mana_tempest_affects_attacks"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Os benefícios concedidos por Tormenta de Mana também se aplicam a ataques"
 		},
 	},
 	["manabond_and_stormbind_freeze_as_though_dealt_damage_+%"]={
@@ -60547,16 +63217,6 @@ return {
 			text="Monstros cegam ao atingir"
 		},
 	},
-	["map_monsters_chance_to_impale_%"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="Monstros têm {0}% de chance de empalar com ataques"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Monstros infligem Empalar com ataques"
-		},
-	},
 	["map_monsters_chance_to_inflict_bleeding_%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -60581,12 +63241,6 @@ return {
 		[2]={
 			limit={ { 100, "#" } },
 			text="Monstros infligem Exaurimento"
-		},
-	},
-	["map_monsters_chance_to_poison_on_hit_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Monstros têm uma chance de envenenar ao atingir"
 		},
 	},
 	["map_monsters_chance_to_scorch_%"]={
@@ -62024,12 +64678,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Jogadores e monstros sofrem dano físico reduzido em {0}%"
-		},
-	},
-	["map_players_are_poisoned_while_moving_chaos_damage_per_second"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Jogadores são envenenados durante o movimento"
 		},
 	},
 	["map_players_armour_+%_final"]={
@@ -64548,6 +67196,28 @@ return {
 			text="Inimigos marcados por você têm a precisão reduzida em {0}%"
 		},
 	},
+	["marked_enemy_armour_break_taken_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Inimigos marcados por você sofrem quebra de armadura aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Inimigos marcados por você sofrem quebra de armadura reduzida em {0}%"
+		},
+	},
+	["marked_enemy_critical_hit_damage_taken_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Seus alvos marcados sofrem dano de golpes críticos aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Seus alvos marcados sofrem dano de golpes críticos reduzido em {0}%"
+		},
+	},
 	["marked_enemy_damage_taken_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -64580,6 +67250,28 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Suas marcas não são removidas de inimigos moribundos"
+		},
+	},
+	["master_at_arms_ignite_duration_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de duração de incêndios"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de duração de incêndios"
+		},
+	},
+	["master_at_arms_restraint_rage_effect_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de efeitos de fúria"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de efeitos de fúria"
 		},
 	},
 	["master_of_elements_evasion_rating_+%_final"]={
@@ -64745,6 +67437,12 @@ return {
 			text="{0:+d} de cargas de sangue máximas"
 		},
 	},
+	["maximum_bones_buff_+"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} ao máximo de Profanador"
+		},
+	},
 	["maximum_brutal_charges_is_equal_to_maximum_endurance_charges"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -64816,15 +67514,10 @@ return {
 			text="Chance máxima de golpe crítico com habilidades reforçadas é de {0}%"
 		},
 	},
-	["maximum_darkness_+%"]={
+	["maximum_darkness"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="Escuridão máxima aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Escuridão máxima reduzida em {0}%"
+			limit={ { "#", "#" } },
+			text="{0:+d} ao máximo de Trevas"
 		},
 	},
 	["maximum_divine_charges"]={
@@ -65195,6 +67888,12 @@ return {
 			text="Vida máxima reduzida em {0}% por joia Espectro Grandioso encaixada"
 		},
 	},
+	["maximum_life_+_per_charm"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} de vida máxima por patuá"
+		},
+	},
 	["maximum_life_mana_and_energy_shield_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -65338,10 +68037,27 @@ return {
 			text="Mana máximo reduzido em {0}% por Joia Abissal ativa"
 		},
 	},
+	["maximum_mana_per_50_evasion_rating_from_armour_items"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0:+d} de mana máximo por 50 de evasão de item de itens de armadura equipados"
+		},
+	},
 	["maximum_number_of_blades_left_in_ground"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades que deixam Lâminas Persistentes têm {:+d} de Lâminas Persistentes máximas"
+		},
+	},
+	["maximum_old_darkness_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Escuridão máxima aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Escuridão máxima reduzida em {0}%"
 		},
 	},
 	["maximum_physical_attack_damage_on_crit_+%_final"]={
@@ -65462,6 +68178,17 @@ return {
 			text="Salvaguarda Rúnica máxima reduzida em {0}%"
 		},
 	},
+	["melee_accuracy_rating_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Precisão com armas corpo a corpo aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Precisão com armas corpo a corpo reduzida em {0}%"
+		},
+	},
 	["melee_ancestor_totem_damage_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -65507,6 +68234,12 @@ return {
 			text="{0}% de chance de causar seu dano de espinhos aos inimigos atingidos por você com ataques corpo a corpo"
 		},
 	},
+	["melee_attack_hits_grant_your_clone_chayulas_teachings"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você e seu Protetor da Chama concedem Treinamento em Chamas um ao outro com acertos corpo a corpo"
+		},
+	},
 	["melee_attack_number_of_spirit_strikes"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -65515,12 +68248,6 @@ return {
 		[2]={
 			limit={ { "#", "#" } },
 			text="Habilidades de golpe não vaal atacam {0} inimigos próximos adicionais"
-		},
-	},
-	["melee_attack_skills_additional_totems_allowed"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades de ataque corpo a corpo têm {0:+d} à quantidade máxima de totens criados"
 		},
 	},
 	["melee_attack_speed_+%"]={
@@ -65626,12 +68353,12 @@ return {
 	["melee_damage_+%_at_close_range"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Dano corpo a corpo com ataques à queima-roupa aumentado em {0}%"
+			text="Dano corpo a corpo com ataques contra alvos a até 2 metros aumentado em {0}%"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Dano corpo a corpo com ataques à queima-roupa reduzido em {0}%"
+			text="Dano corpo a corpo com ataques contra alvos a até 2 metros reduzido em {0}%"
 		},
 	},
 	["melee_damage_+%_during_flask_effect"]={
@@ -65914,6 +68641,11 @@ return {
 	},
 	["melee_range_+"]={
 		[1]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="{0:+d} metros para o alcance do golpe corpo a corpo"
+		},
+		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
 			text="{0:+d} metros para o alcance do golpe corpo a corpo"
@@ -66206,192 +68938,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Caixas-forte têm {0}% de chance de serem Caixas-forte Operativas"
-		},
-	},
-	["mine_%_chance_to_detonate_twice"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Minas têm {0}% de chance de serem detonadas mais uma vez"
-		},
-	},
-	["mine_area_damage_+%_if_detonated_mine_recently"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades usadas por minas causam dano em área aumentado em {0}%, se você detonou uma mina recentemente"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades usadas por minas causam dano em área reduzido em {0}%, se você detonou uma mina recentemente"
-		},
-	},
-	["mine_area_of_effect_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades usadas por minas têm a área de efeito aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades usadas por minas têm a área de efeito reduzida em {0}%"
-		},
-	},
-	["mine_area_of_effect_+%_if_detonated_mine_recently"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades usadas por minas têm a área de efeito aumentada em {0}%, se você detonou uma mina recentemente"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades usadas por minas têm a área de efeito reduzida em {0}%, se você detonou uma mina recentemente"
-		},
-	},
-	["mine_arming_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de armação de mina aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de armação de mina reduzida em {0}%"
-		},
-	},
-	["mine_aura_effect_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Efeito de auras das minas aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Efeito de auras das minas reduzido em {0}%"
-		},
-	},
-	["mine_critical_strike_chance_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Chance de golpe crítico com minas aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Chance de golpe crítico com minas reduzida em {0}%"
-		},
-	},
-	["mine_critical_strike_multiplier_+"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0:+d}% ao bônus de dano crítico com minas"
-		},
-	},
-	["mine_damage_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano de mina aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Dano de mina reduzido em {0}%"
-		},
-	},
-	["mine_damage_penetrates_%_elemental_resistance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano de mina ignora {0}% das resistências elementais"
-		},
-	},
-	["mine_detonation_is_instant"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Detonação de minas é instantânea"
-		},
-	},
-	["mine_detonation_radius_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Área de efeito da detonação de mina aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Área de efeito da detonação de mina reduzida em {0}%"
-		},
-	},
-	["mine_detonation_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Minas têm a velocidade de detonação aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Minas têm a velocidade de detonação reduzida em {0}%"
-		},
-	},
-	["mine_duration_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Duração da mina aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Duração da mina reduzida em {0}%"
-		},
-	},
-	["mine_extra_uses"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Minas podem ser detonadas mais uma vez"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Minas podem ser detonadas mais {0} vezes"
-		},
-	},
-	["mine_laying_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de arremessar minas aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de arremessar minas reduzida em {0}%"
-		},
-	},
-	["mine_laying_speed_+%_for_4_seconds_on_detonation"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Velocidade de arremessar minas aumentada em {0}%, se você detonou minas recentemente"
-		},
-	},
-	["mines_hinder_nearby_enemies_for_x_ms_on_arming"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { 1000, 1000 } },
-			text="Minas tolhem os inimigos próximos a elas por {0} segundo ao serem armadas"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { "#", "#" } },
-			text="Minas tolhem os inimigos próximos a elas por {0} segundos ao serem armadas"
-		},
-	},
-	["mines_invulnerable"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Minas não podem sofrer dano"
-		},
-	},
-	["mines_invulnerable_for_duration_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { 1, "#" } },
-			text="Minas não podem sofrer dano por {0:+d} segundos após serem arremessadas"
 		},
 	},
 	["minimum_added_chaos_damage_if_have_crit_recently maximum_added_chaos_damage_if_have_crit_recently"]={
@@ -66749,6 +69295,12 @@ return {
 			text="Reflete de {0} a {1} de dano físico em atacantes corpo a corpo"
 		},
 	},
+	["minimum_physical_melee_attack_damage_+_per_rage maximum_physical_melee_attack_damage_+_per_rage"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Cada fúria também concede de {0} a {1} de dano físico adicionado aos ataques corpo a corpo"
+		},
+	},
 	["minimum_power_charges_at_devotion_threshold"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -66840,6 +69392,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Lacaios têm {0}% de redução de dano físico adicional"
+		},
+	},
+	["minion_all_damage_can_freeze"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Todo o dano causado pelos lacaios contribui para o acúmulo de congelamento"
 		},
 	},
 	["minion_area_of_effect_+%_if_you_have_cast_a_minion_skill_recently"]={
@@ -67091,13 +69649,6 @@ return {
 			text="Lacaios têm a velocidade de conjuração reduzida em {0}%"
 		},
 	},
-	["minion_caustic_cloud_on_death_maximum_life_per_minute_to_deal_as_chaos_damage_%"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { "#", "#" } },
-			text="Seus lacaios espalham chão cáustico ao morrer, causando {0}% da própria vida máxima como dano de caos por segundo"
-		},
-	},
 	["minion_chance_to_apply_gruelling_madness_on_hit_%"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -67142,12 +69693,6 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Lacaios têm {0}% de chance de ganhar uma carga de poder ao atingir"
-		},
-	},
-	["minion_chance_to_impale_on_attack_hit_%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Lacaios têm {0}% de chance de empalar ao atingir com ataques"
 		},
 	},
 	["minion_chance_to_shock_%"]={
@@ -67234,6 +69779,17 @@ return {
 			text="Velocidade de recarga dos lacaios reduzida em {0}% por 10 Tributos"
 		},
 	},
+	["minion_critical_hits_apply_life_regeneration_rate_+%_for_4_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Inimigos atingidos de forma crítica por seus mortos-vivos lacaios têm a velocidade de regeneração de vida aumentada em {0}% por 4 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Inimigos atingidos de forma crítica por seus mortos-vivos lacaios têm a velocidade de regeneração de vida reduzida em {0}% por 4 segundos"
+		},
+	},
 	["minion_critical_strike_chance_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -67243,6 +69799,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Lacaios têm a chance de golpe Crítico reduzida em {0}%"
+		},
+	},
+	["minion_critical_strike_chance_+%_per_100_max_life"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Lacaios têm a chance de golpe crítico aumentada em {0}% por 100 da sua vida máxima"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Lacaios têm a chance de golpe crítico reduzida em {0}% por 100 da sua vida máxima"
 		},
 	},
 	["minion_critical_strike_chance_+%_per_maximum_power_charge"]={
@@ -67299,6 +69866,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Lacaios causam dano reduzido em {0}%, se você usou uma habilidade de lacaio recentemente"
+		},
+	},
+	["minion_damage_+%_per_100_max_life"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Lacaios causam dano aumentado em {0}% por 100 da sua vida máxima"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Lacaios causam dano reduzido em {0}% por 100 da sua vida máxima"
 		},
 	},
 	["minion_damage_+%_per_10_tribute"]={
@@ -67773,6 +70351,17 @@ return {
 			text="Velocidade de movimento dos lacaios reduzida em {0}%"
 		},
 	},
+	["minion_movement_speed_+%_if_crit_recently"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Lacaios ganham velocidade de movimento aumentada em {0}%, se eles causaram um golpe crítico recentemente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Lacaios ganham velocidade de movimento reduzida em {0}%, se eles causaram um golpe crítico recentemente"
+		},
+	},
 	["minion_movement_speed_+%_per_50_dex"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -67823,6 +70412,17 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Lacaios ganham {0}% do próprio dano físico como dano elétrico adicional"
+		},
+	},
+	["minion_physical_damage_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Lacaios causam dano físico aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Lacaios causam dano físico reduzido em {0}%"
 		},
 	},
 	["minion_physical_damage_reduction_rating"]={
@@ -67933,6 +70533,13 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Lacaios revivem {0}% mais devagar com 100 ou mais Tributos"
+		},
+	},
+	["minion_resummon_time_ms_removed_on_bunkerbuster_use"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="-{0} s no temporizador de ressurreição do lacaio ao conjurar Arma Antibunker"
 		},
 	},
 	["minion_skill_area_of_effect_+%"]={
@@ -68109,6 +70716,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Lacaios ganham {0}% do dano físico como dano de caos"
+		},
+	},
+	["minions_die_4_seconds_after_life_reaches_zero"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Lacaios não morrem até 4 segundos após ficarem com 0 de vida"
 		},
 	},
 	["minions_gain_your_dexterity"]={
@@ -68542,51 +71155,6 @@ return {
 			text="Inimigos em sua presença têm Poder adicional equivalente a própria Loucura Exaustiva"
 		},
 	},
-	["mortar_barrage_mine_damage_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Mina Piroclasta causa dano aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Mina Piroclasta causa dano reduzido em {0}%"
-		},
-	},
-	["mortar_barrage_mine_num_projectiles"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Mina Piroclasta dispara 1 projétil adicional"
-		},
-		[2]={
-			limit={ { 2, "#" } },
-			text="Mina Piroclasta dispara {0} projéteis adicionais"
-		},
-	},
-	["mortar_barrage_mine_throwing_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Mina Piroclasta tem a velocidade de arremesso aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Mina Piroclasta tem a velocidade de arremesso reduzida em {0}%"
-		},
-	},
-	["mortar_barrage_mine_throwing_speed_halved_+%"]={
-		[1]={
-			[1]={ k="divide_by_two_0dp", v=1 },
-			limit={ { 1, "#" } },
-			text="Mina Piroclasta tem a velocidade de arremesso aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="divide_by_two_0dp", v=1 },
-			[2]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Mina Piroclasta tem a velocidade de arremesso reduzida em {0}%"
-		},
-	},
 	["movement_attack_skills_attack_speed_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -68680,6 +71248,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Velocidade de movimento aumentada em {0}% com 10 ou mais gemas de reforço verdes encaixadas"
+		},
+	},
+	["movement_speed_+%_if_all_equipped_armour_items_grant_evasion"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Velocidade de movimento aumentada em {0}%, se todos os itens de armadura equipados concederem evasão"
 		},
 	},
 	["movement_speed_+%_if_below_100_dexterity"]={
@@ -68779,17 +71353,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Velocidade de movimento reduzida em {0}%, se você aprisionou um inimigo recentemente"
-		},
-	},
-	["movement_speed_+%_if_placed_trap_or_mine_recently"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de movimento aumentada em {0}%, se você lançou uma mina ou armadilha recentemente"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de movimento reduzida em {0}%, se você lançou uma mina ou armadilha recentemente"
 		},
 	},
 	["movement_speed_+%_if_used_a_mark_recently"]={
@@ -68941,6 +71504,17 @@ return {
 			text="Velocidade de movimento reduzida em {0}% ao usar um escudo"
 		},
 	},
+	["movement_speed_+%_while_in_stealth"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de movimento durante a Furtividade aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de movimento durante a Furtividade reduzida em {0}%"
+		},
+	},
 	["movement_speed_+%_while_not_affected_by_status_ailments"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -69062,20 +71636,6 @@ return {
 			text="Velocidade de movimento reduzida em {0}%, enquanto você tiver ao menos 2 alvos conectados"
 		},
 	},
-	["movement_speed_bonus_when_throwing_trap_ms movement_speed_+%_on_throwing_trap"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { "#", "#" }, { 0, 0 } },
-			text="Velocidade de movimento aumentada em 30% por {0} segundos ao lançar uma armadilha"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds", v=1 },
-			[2]={ k="canonical_line", v=true },
-			[3]={ k="canonical_stat", v=2 },
-			limit={ { "#", "#" }, { 1, "#" } },
-			text="Velocidade de movimento aumentada em {1}% por {0} segundos ao lançar uma armadilha"
-		},
-	},
 	["movement_speed_cannot_be_reduced_below_base"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -69125,6 +71685,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Penalidade de velocidade de movimento ao usar habilidades de fogo durante o movimento reduzida em {0}%"
+		},
+	},
+	["movement_speed_penalty_+%_while_performing_ready_stance"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Penalidade de velocidade de movimento ao usar postura preparada durante o movimento aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Penalidade de velocidade de movimento ao usar postura preparada durante o movimento reduzida em {0}%"
 		},
 	},
 	["movement_velocity_+%_on_full_energy_shield"]={
@@ -69376,12 +71947,6 @@ return {
 			text="Cargas de tolerância máximas dos membros do seu grupo equivalem às suas"
 		},
 	},
-	["nearby_traps_within_x_units_also_trigger_on_triggering_trap"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Quando suas armadilhas são ativadas, as armadilhas próximas também são"
-		},
-	},
 	["necromancer_damage_+%_final_for_you_and_allies_with_nearby_corpse"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -69427,6 +71992,17 @@ return {
 			[1]={ k="per_minute_to_per_second", v=1 },
 			limit={ { "#", "#" } },
 			text="Para cada cadáver próximo, você e seus aliados próximos regeneram {0} de mana\npor segundo, até 50 por segundo"
+		},
+	},
+	["necrosectomy_passive_impale_magnitude_+%_per_necrotic_poison_on_target_up_to_cap necrosectomy_passive_impale_magnitude_+%_per_necrotic_poison_on_target_cap"]={
+		[1]={
+			limit={ { 1, "#" }, { 1, "#" } },
+			text="Intensidade de empalamento aumentada em {0}% por Veneno Necrótico no alvo, até {1}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 }, { "#", -1 } },
+			text="Intensidade de empalamento reduzida em {0}% por Veneno Necrótico no alvo, até {1}%"
 		},
 	},
 	["necrotic_footprints_from_item"]={
@@ -69487,10 +72063,37 @@ return {
 			text="-{0}% de dano físico sofrido de ataques"
 		},
 	},
+	["next_X_fire_spells_are_ancestrally_boosted_after_gaining_a_fire_infusion"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="A próxima {0} magia de fogo que você conjurar após ganhar uma Infusão Quente recebe Impulso Ancestral"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="As próximas {0} magias de fogo que você conjurar após ganhar uma Infusão Quente recebem Impulso Ancestral"
+		},
+	},
 	["next_attack_is_ancestrally_boosted_for_x_seconds_on_heavy_stunning_unique_or_rare_enemy"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="O próximo ataque usado por você em até {0} segundos após atordoar totalmente um inimigo raro ou único recebe Reforço Ancestral"
+			text="O próximo ataque usado por você em até {0} segundo(s) após atordoar totalmente um inimigo raro ou único recebe Impulso Ancestral"
+		},
+	},
+	["next_spell_you_cast_yourself_ignores_upfront_skill_costs_every_x_ms"]={
+		[1]={
+			limit={ { 1000, 1000 } },
+			text="A cada segundo, a próxima magia que você conjurar ignorará os custos iniciais"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { "#", "#" } },
+			text="A cada {0} s, a próxima magia que você conjurar ignorará os custos iniciais"
+		},
+	},
+	["next_strike_is_vampirically_boosted_after_using_life_flask"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Sua próxima habilidade de golpe recebe Reforço Vampírico após usar um frasco de vida"
 		},
 	},
 	["nightblade_elusive_grants_critical_strike_multiplier_+_to_supported_skills"]={
@@ -69503,6 +72106,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Você não tem bônus de dano crítico"
+		},
+	},
+	["no_curse_delay_while_on_low_mana"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Maldições não têm tempo de espera de ativação enquanto você estiver em mana baixo"
 		},
 	},
 	["no_energy_shield"]={
@@ -69562,7 +72171,7 @@ return {
 	["no_mana_regeneration_if_not_crit_recently"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não pode regenerar mana, se você não causou um golpe crítico recentemente"
+			text="Não pode regenerar mana se você não causou um golpe crítico recentemente"
 		},
 	},
 	["no_maximum_power_charges"]={
@@ -69574,7 +72183,7 @@ return {
 	["no_movement_penalty_while_shield_is_raised"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Sem penalidade de velocidade de movimento enquanto o escudo estiver levantado"
+			text="As habilidades de bloqueio ativo não têm penalidade de velocidade de movimento"
 		},
 	},
 	["no_physical_damage_reduction_rating"]={
@@ -69785,10 +72394,22 @@ return {
 			text="Habilidades elétricas propagadoras não relacionadas a projétil se propagam {0:+d} vezes"
 		},
 	},
+	["non_skill_all_damage_%_as_fire_if_heat_is_consumed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades que consomem calor ganham {0}% do dano como dano de fogo adicional"
+		},
+	},
 	["non_skill_all_damage_%_to_gain_as_chaos_per_3_life_cost"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades ganham {0}% do dano como dano de caos por 3 de custo de vida"
+		},
+	},
+	["non_skill_all_damage_%_to_gain_as_cold_vs_frozen_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0}% do dano como dano de frio adicional contra alvos congelados"
 		},
 	},
 	["non_skill_all_damage_%_to_gain_as_fire_+_per_1%_attack_block_chance"]={
@@ -69801,6 +72422,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha {0}% do dano como dano de fogo por 2% de chance de bloqueio"
+		},
+	},
+	["non_skill_all_damage_%_to_gain_as_lightning_vs_frozen_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0}% do dano como dano de elétrico adicional contra alvos congelados"
 		},
 	},
 	["non_skill_attack_skills_all_damage_%_to_gain_as_chaos_while_you_unarmed"]={
@@ -69917,6 +72544,12 @@ return {
 			text="Ganha {0}% do dano como dano de fogo adicional"
 		},
 	},
+	["non_skill_base_all_damage_%_to_gain_as_fire_if_consumed_endurance_charge_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha {0}% do dano como dano de fogo adicional, se você consumiu uma carga de tolerância nos últimos 8 segundos"
+		},
+	},
 	["non_skill_base_all_damage_%_to_gain_as_fire_if_youve_reverted_recently"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -69933,6 +72566,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ganha {0}% de dano como dano de fogo adicional por carga de tolerância consumida recentemente"
+		},
+	},
+	["non_skill_base_all_damage_%_to_gain_as_fire_per_sacrificial_flame"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0}% do dano como dano de fogo adicional por Chama Sacrificial"
 		},
 	},
 	["non_skill_base_all_damage_%_to_gain_as_fire_while_missing_ward"]={
@@ -69957,6 +72596,12 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Ataques ganham {0}% do dano como dano de fogo adicional"
+		},
+	},
+	["non_skill_base_all_damage_%_to_gain_as_fire_with_empowered_attacks"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques fortalecidos ganham {0}% do dano como dano de fogo adicional"
 		},
 	},
 	["non_skill_base_all_damage_%_to_gain_as_fire_with_spells"]={
@@ -70019,6 +72664,18 @@ return {
 			text="Ganha {0}% do dano como dano físico adicional"
 		},
 	},
+	["non_skill_base_all_damage_%_to_gain_as_physical_against_pinned_enemies"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha {0}% do dano como dano físico adicional contra inimigos aprisionados"
+		},
+	},
+	["non_skill_base_all_damage_%_to_gain_as_physical_if_used_from_readied"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades usadas com postura preparada ganham {0}% do dano como dano físico adicional"
+		},
+	},
 	["non_skill_base_all_damage_%_to_gain_as_physical_per_10%_missing_mana_permyriad"]={
 		[1]={
 			[1]={ k="divide_by_one_hundred", v=1 },
@@ -70030,6 +72687,12 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Ataques ganham {0}% do dano como dano físico adicional"
+		},
+	},
+	["non_skill_base_all_damage_%_to_gain_as_physical_with_empowered_attacks"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques fortalecidos ganham {0}% do dano como dano físico adicional"
 		},
 	},
 	["non_skill_base_all_damage_%_to_gain_as_random_element"]={
@@ -70344,6 +73007,12 @@ return {
 			text="Ganha {0}% do dano físico como dano de fogo adicional"
 		},
 	},
+	["non_skill_base_physical_damage_%_to_gain_as_fire_with_empowered_attacks"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques fortalecidos ganham {0}% de dano físico como dano de fogo adicional"
+		},
+	},
 	["non_skill_base_physical_damage_%_to_gain_as_lightning"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -70467,7 +73136,7 @@ return {
 	["non_skill_physical_damage_%_to_gain_as_chaos_vs_bleeding_enemies"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Ganha {0}% de dano físico como dano de caos adicional contra\ninimigos sangrando"
+			text="Ganha {0}% do dano físico como dano de caos adicional contra\ninimigos sangrando"
 		},
 	},
 	["non_skill_physical_damage_%_to_gain_as_chaos_vs_poisoned_enemies"]={
@@ -70479,7 +73148,7 @@ return {
 	["non_skill_physical_damage_%_to_gain_as_cold_with_attacks"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ganha {0}% de dano físico como dano de frio adicional com ataques"
+			text="Ganha {0}% do dano físico como dano de frio adicional com ataques"
 		},
 	},
 	["non_skill_physical_damage_%_to_gain_as_each_element_per_spirit_charge"]={
@@ -70509,7 +73178,7 @@ return {
 	["non_skill_physical_damage_%_to_gain_as_fire_with_attacks"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ganha {0}% de dano físico como dano de fogo adicional com ataques"
+			text="Ganha {0}% do dano físico como dano de fogo adicional com ataques"
 		},
 	},
 	["non_skill_physical_damage_%_to_gain_as_lightning_damage_while_affected_by_wrath"]={
@@ -70521,13 +73190,13 @@ return {
 	["non_skill_physical_damage_%_to_gain_as_lightning_with_attacks"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ganha {0}% de dano físico como dano elétrico adicional com ataques"
+			text="Ganha {0}% do dano físico como dano elétrico adicional com ataques"
 		},
 	},
 	["non_skill_physical_damage_%_to_gain_as_random_element_while_ignited"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ganha {0}% do dano físico como dano de um elemento aleatório adicional, se você estiver incendiado"
+			text="Ganha {0}% do dano físico como dano adicional de um elemento aleatório, se você estiver incendiado"
 		},
 	},
 	["non_skill_projectile_non_chaos_damage_%_to_gain_as_chaos_if_chained"]={
@@ -70681,12 +73350,6 @@ return {
 			text="Ataques com arco disparam {0} flechas adicionais, se a precisão da mão principal for de 3.000 ou maior"
 		},
 	},
-	["number_of_additional_banners_allowed"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="+{0} à quantidade máxima de estandartes criados"
-		},
-	},
 	["number_of_additional_chains_for_projectiles_while_phasing"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -70764,34 +73427,10 @@ return {
 			text="Você pode infligir {0} incêndios adicionais em um inimigo"
 		},
 	},
-	["number_of_additional_mines_to_place"]={
+	["number_of_additional_maximum_impale_stacks"]={
 		[1]={
-			limit={ { 1, 1 } },
-			text="Arremessa 1 mina adicional"
-		},
-		[2]={
-			limit={ { 2, "#" } },
-			text="Arremessa {0} minas adicionais"
-		},
-	},
-	["number_of_additional_mines_to_place_with_at_least_500_dex"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Habilidades que arremessam minas arremessam até 1 mina adicional, se você tiver ao menos 800 de Destreza"
-		},
-		[2]={
-			limit={ { 2, "#" } },
-			text="Habilidades que arremessam minas arremessam até {0} minas adicionais, se você tiver ao menos 800 de Destreza"
-		},
-	},
-	["number_of_additional_mines_to_place_with_at_least_500_int"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Habilidades que arremessam minas arremessam até 1 mina adicional, se você tiver ao menos 800 de Inteligência"
-		},
-		[2]={
-			limit={ { 2, "#" } },
-			text="Habilidades que arremessam minas arremessam até {0} minas adicionais, se você tiver ao menos 800 de Inteligência"
+			limit={ { 1, "#" } },
+			text="Você pode aplicar {0:+d} empalamentos máximos em alvos"
 		},
 	},
 	["number_of_additional_poison_stacks"]={
@@ -70804,6 +73443,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Alvos podem ser afetados por até {0:+d} dos seus venenos simultaneamente com 100 ou mais Tributos"
+		},
+	},
+	["number_of_additional_poison_stacks_while_dual_wielding"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Alvos podem ser afetados por até {0:+d} dos seus venenos simultaneamente enquanto você estiver empunhando duas armas"
 		},
 	},
 	["number_of_additional_projectiles_if_last_movement_skill_was_retreating_throw"]={
@@ -70834,26 +73479,6 @@ return {
 		[2]={
 			limit={ { 2, "#" } },
 			text="Habilidades disparam {0} projéteis adicionais, se você usou uma habilidade de deslocamento recentemente"
-		},
-	},
-	["number_of_additional_remote_mines_allowed"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Pode ter até {0} mina remota adicional armada por vez"
-		},
-		[2]={
-			limit={ { 2, "#" } },
-			text="Pode ter até {0} minas remotas adicionais armadas por vez"
-		},
-		[3]={
-			[1]={ k="negate", v=1 },
-			limit={ { -1, -1 } },
-			text="Pode ter até {0} mina remota a menos armada por vez"
-		},
-		[4]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -2 } },
-			text="Pode ter até {0} minas remotas a menos armadas por vez"
 		},
 	},
 	["number_of_additional_totems_allowed"]={
@@ -70888,20 +73513,30 @@ return {
 			text="Pode ter até {0} armadilhas a menos armadas por vez"
 		},
 	},
-	["number_of_additional_traps_to_throw"]={
+	["number_of_additional_wind_blade_stacks_to_apply"]={
 		[1]={
 			limit={ { 1, 1 } },
-			text="Habilidades que lançam armadilhas lançam até 1 armadilha adicional"
+			text="Acertos que infligem Lâminas de Vento infligem {0:+d} Lâmina de Vento"
 		},
 		[2]={
-			limit={ { "#", "#" } },
-			text="Habilidades que lançam armadilhas lançam até {0} armadilhas adicionais"
+			limit={ { 2, "#" } },
+			text="Acertos que infligem Lâminas de Vento infligem {0:+d} Lâminas de Vento"
 		},
 	},
 	["number_of_animated_weapons_allowed"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d} à quantidade máxima de Armas Animadas"
+		},
+	},
+	["number_of_branching_fissures"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Fendas se ramificam mais {0} vez"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Fendas se ramificam mais {0} vezes"
 		},
 	},
 	["number_of_broken_faces"]={
@@ -70922,6 +73557,17 @@ return {
 			text="Perde apenas {0} Barreiras de Caranguejos ao sofrer dano físico de um ataque"
 		},
 	},
+	["number_of_crossbow_bolts_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades de munição carregam uma quantidade de setas aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades de munição carregam uma quantidade de setas reduzida em {0}%"
+		},
+	},
 	["number_of_endurance_charges_to_gain_every_4_seconds_while_stationary"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -70936,6 +73582,12 @@ return {
 		[1]={
 			limit={ { 1, 1 } },
 			text="{0:+d} à quantidade máxima de golens invocados, se você tiver 3 itens primordiais encaixados ou equipados"
+		},
+	},
+	["number_of_marks_allowed_per_type"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Habilidades de marca têm +{0} de limite"
 		},
 	},
 	["number_of_melee_skeletons_to_summon_as_mage_skeletons"]={
@@ -71195,6 +73847,23 @@ return {
 			text="Chance global de golpe crítico aumentada em 50%"
 		},
 	},
+	["old_darkness_per_level"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} de Escuridão máxima por nível"
+		},
+	},
+	["old_darkness_refresh_rate_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Duração da reserva de Escuridão aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Duração da reserva de Escuridão reduzida em {0}%"
+		},
+	},
 	["on_banner_expiry_recover_%_of_required_glory"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -71217,6 +73886,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Efeitos ao matar ocorrem duas vezes"
+		},
+	},
+	["on_parry_hit_target_for_%_corrupted_blood_as_phys_damage"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Causa dano físico equivalente a {0}% do Sangue Corrompido do alvo ao infligir Aparo"
 		},
 	},
 	["on_weapon_global_damage_+%"]={
@@ -71356,6 +74031,22 @@ return {
 			text="Efeito de Agressividade em você reduzido em {0}%"
 		},
 	},
+	["onslaught_for_X_ms_on_flask_use"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 0, 3999 } },
+			text="Ganha Agressividade por {0} segundos ao usar um frasco"
+		},
+		[2]={
+			limit={ { 4000, 4000 } },
+			text="Ganha Agressividade ao usar um frasco"
+		},
+		[3]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 4001, "#" } },
+			text="Ganha Agressividade por {0} segundos ao usar um frasco"
+		},
+	},
 	["onslaught_on_crit_duration_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds", v=1 },
@@ -71381,6 +74072,45 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="{0}% de chance de abrir baús próximos ao conjurar uma magia"
+		},
+	},
+	["opening_blows_crush_targets"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Agressões Iniciais devastam alvos"
+		},
+	},
+	["opening_strike_critical_damage_bonus_+"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Golpes iniciais têm o bônus de dano crítico aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Golpes iniciais têm o bônus de dano crítico reduzido em {0}%"
+		},
+	},
+	["opening_strike_critical_strike_chance_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Agressões Iniciais têm a chance de golpe crítico aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Agressões Iniciais têm a chance de golpe crítico reduzida em {0}%"
+		},
+	},
+	["opening_strike_damage_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Golpes iniciais causam dano aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Golpes iniciais causam dano reduzido em {0}%"
 		},
 	},
 	["orb_of_storm_strike_rate_while_channelling_+%"]={
@@ -71481,7 +74211,19 @@ return {
 			text="Ganha Peso Excessivo por 4 segundos ao executar uma cambalhota evasiva"
 		},
 	},
-	["overkill_damage_%_as_physical_to_nearby_enemies"]={
+	["overgrow_next_plant_skill_after_spending_200_mana"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Após gastar 200 de mana, sua próxima habilidade de planta receberá crescimento descontrolado"
+		},
+	},
+	["overgrow_plants_in_presence_on_flask_use"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Plantas com crescimento descontrolado aliadas em sua presença ao usar um frasco"
+		},
+	},
+	["overkill_damage_%_to_nearby_enemies"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Causa {0}% de dano de massacre aos inimigos a até 2 metros do inimigo morto"
@@ -71527,17 +74269,6 @@ return {
 			[1]={ k="add_one", v=1 },
 			limit={ { 2, "#" } },
 			text="Esquivar-se pode gastar até {0} Penas de Coruja, concedendo à Recompensa Primal +100%\nde efeito de fortalecimento por pena adicional gasta"
-		},
-	},
-	["pain_attunement_keystone_critical_strike_multiplier_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="+{0}% de bônus de dano crítico"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="-{0}% de bônus de dano crítico"
 		},
 	},
 	["pantheon_abberath_ignite_duration_on_self_+%_final"]={
@@ -71622,6 +74353,18 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="{0}% de chance de causar seu dano de espinhos aos inimigos atingidos por você com aparar"
+		},
+	},
+	["parry_duration_ms_+"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Penalidade de Aparo dura {0:+d} segundo adicional"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Penalidade de Aparo dura {0:+d} segundos adicionais"
 		},
 	},
 	["parry_evasion_rating_+%_during_parry"]={
@@ -71716,12 +74459,12 @@ return {
 	["parry_successfully_parrying_melee_attack_gives_damage_+%_to_your_next_ranged_attack"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Aparar um ataque corpo a corpo concede dano aumentado em {0}% ao seu próximo ataque a distância"
+			text="Aparar um ataque corpo a corpo concede dano aumentado em {0}% ao seu próximo ataque de projétil"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Aparar um ataque corpo a corpo concede dano reduzido em {0}% ao seu próximo ataque a distância"
+			text="Aparar um ataque corpo a corpo concede dano reduzido em {0}% ao seu próximo ataque de projétil"
 		},
 	},
 	["parry_successfully_parrying_projectile_gives_damage_+%_to_your_next_melee_attack"]={
@@ -71859,7 +74602,7 @@ return {
 	["passive_notable_kaomsblessing_fire_spells_ancestral_boosted_when_you_warcry"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="A próxima magia de fogo lançada por você após usar um clamor recebe Reforço Ancestral"
+			text="A próxima magia de fogo lançada por você após usar um clamor recebe Impulso Ancestral"
 		},
 	},
 	["passive_overwhelming_strike_hit_damage_stun_multiplier_+%_final_with_crits"]={
@@ -71899,7 +74642,7 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="O envenenamento mais danoso nos inimigos que você matar se propaga para outros inimigos a até {0} metros"
+			text="Cada envenenamento afetando os inimigos que você matar se propaga para um inimigo a até {0} m"
 		},
 	},
 	["pathfinder_flask_amount_to_recover_+%_final"]={
@@ -72073,40 +74816,26 @@ return {
 			text="Intimida inimigos de forma permanente ao bloquear"
 		},
 	},
-	["petrified_blood_mana_reservation_efficiency_+%"]={
+	["persistent_skill_cooldown_recovery_rate_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Sangue Petrificado tem a eficiência da reserva de mana aumentada em {0}%"
+			text="Velocidade de recarga com habilidades recorrentes aumentada em {0}%"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Sangue Petrificado tem a eficiência da reserva de mana reduzida em {0}%"
+			text="Velocidade de recarga com habilidades recorrentes reduzida em {0}%"
 		},
 	},
-	["petrified_blood_mana_reservation_efficiency_-2%_per_1"]={
-		[1]={
-			[1]={ k="double", v=1 },
-			limit={ { 1, "#" } },
-			text="Sangue Petrificado tem a eficiência da reserva de mana reduzida em {0}%"
-		},
-		[2]={
-			[1]={ k="negate_and_double", v=1 },
-			[2]={ k="canonical_line", v=true },
-			limit={ { "#", -1 } },
-			text="Sangue Petrificado tem a eficiência da reserva de mana aumentada em {0}%"
-		},
-	},
-	["petrified_blood_reservation_+%"]={
+	["persistent_skill_effect_duration_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Sangue Petrificado tem a reserva aumentada em {0}%"
+			text="Duração do efeito de habilidade com habilidades recorrentes aumentada em {0}%"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
-			[2]={ k="canonical_line", v=true },
 			limit={ { "#", -1 } },
-			text="Sangue Petrificado tem a reserva reduzida em {0}%"
+			text="Duração do efeito de habilidade com habilidades recorrentes reduzida em {0}%"
 		},
 	},
 	["phantasm_refresh_duration_on_hit_vs_unique_%_chance"]={
@@ -72161,28 +74890,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Forma Etérea"
-		},
-	},
-	["phasing_%_for_3_seconds_on_trap_triggered_by_an_enemy phasing_on_trap_triggered_by_an_enemy_ms"]={
-		[1]={
-			limit={ { "#", 99 }, { 0, 0 } },
-			text="{0}% de chance de ganhar Forma Etérea por 3 segundos quando sua armadilha é ativada por um inimigo"
-		},
-		[2]={
-			limit={ { 100, "#" }, { 0, 0 } },
-			text="Ganha Forma Etérea por 3 segundos quando sua armadilha é ativada por um inimigo"
-		},
-		[3]={
-			[1]={ k="milliseconds_to_seconds", v=2 },
-			[2]={ k="canonical_line", v=true },
-			[3]={ k="canonical_stat", v=1 },
-			limit={ { "#", 99 }, { 1, "#" } },
-			text="{0}% de chance de ganhar Forma Etérea por {1} segundos quando sua armadilha é ativada por um inimigo"
-		},
-		[4]={
-			[1]={ k="milliseconds_to_seconds", v=2 },
-			limit={ { 100, "#" }, { 1, "#" } },
-			text="Ganha Forma Etérea por {1} segundos quando sua armadilha é ativada por um inimigo"
 		},
 	},
 	["phasing_for_4_seconds_on_kill_%"]={
@@ -72375,7 +75082,7 @@ return {
 	["physical_damage_%_added_as_fire_damage_on_kill"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ganha {0}% de dano físico como dano de fogo adicional, se você matou recentemente"
+			text="Ganha {0}% do dano físico como dano de fogo adicional, se você matou recentemente"
 		},
 	},
 	["physical_damage_%_taken_from_mana_before_life"]={
@@ -72418,6 +75125,17 @@ return {
 			text="Dano físico reduzido em {0}%, se você bloqueou o dano de um inimigo único nos últimos 10 segundos"
 		},
 	},
+	["physical_damage_+%_if_mark_activated_recently"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano físico aumentado em {0}%, se você tiver uma marca ativada recentemente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano físico reduzido em {0}%, se você tiver uma marca ativada recentemente"
+		},
+	},
 	["physical_damage_+%_if_skill_costs_life"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -72438,6 +75156,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Cada 10 de fúria também concede dano físico reduzido em {0}%"
+		},
+	},
+	["physical_damage_+%_per_blind_enemy_in_your_presence"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano físico aumentado em {0}% por inimigo cegado em sua presença"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", 1 } },
+			text="Dano físico reduzido em {0}% por inimigo cegado em sua presença"
 		},
 	},
 	["physical_damage_+%_per_explicit_map_mod_affecting_area"]={
@@ -72596,6 +75325,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Dano físico de ataques contribui para a intensidade de esfriamento e o acúmulo de congelamento"
+		},
+	},
+	["physical_damage_is_lucky"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O dano físico com ataques é Sortudo"
 		},
 	},
 	["physical_damage_on_block_+%"]={
@@ -72815,6 +75550,12 @@ return {
 			text="{0:+d} à armadura por 5 de evasão no escudo equipado"
 		},
 	},
+	["physical_damage_reduction_rating_per_active_undead_minion"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} à armadura por morto-vivo lacaio"
+		},
+	},
 	["physical_damage_reduction_rating_per_endurance_charge"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -72921,6 +75662,12 @@ return {
 			text="Dano físico sofrido de ataques reduzido em {0}%"
 		},
 	},
+	["physical_damage_taken_+%_per_rage"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Cada fúria também concede dano físico sofrido aumentado em {0}%"
+		},
+	},
 	["physical_damage_taken_+%_while_at_maximum_endurance_charges"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -73012,6 +75759,12 @@ return {
 			text="Dano físico com habilidades de ataque reduzido em {0}%"
 		},
 	},
+	["physical_damage_with_plant_skills_can_pin"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Dano físico com habilidades de planta aprisiona"
+		},
+	},
 	["physical_damage_with_spell_skills_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -73079,7 +75832,7 @@ return {
 	["physical_hit_and_dot_damage_%_taken_as_lightning_while_active_blocking"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="{0}% do dano físico sofrido como dano elétrico enquanto seu escudo estiver levantado"
+			text="{0}% do dano físico é sofrido como dano elétrico enquanto estiver em bloqueio ativo"
 		},
 	},
 	["physical_mace_damage_+%"]={
@@ -73225,16 +75978,56 @@ return {
 			text="Inimigos aprisionados não podem executar ações"
 		},
 	},
+	["pinned_consumptions_+_vs_rare_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O aprisionamento infligido por você a inimigos raros pode ser consumido {0:+d} vezes antes de ser removido"
+		},
+	},
+	["pinned_consumptions_+_vs_unique_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O aprisionamento infligido por você a inimigos únicos pode ser consumido {0:+d} vezes antes de ser removido"
+		},
+	},
 	["pinned_enemies_cannot_crit"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Inimigos aprisionados não podem causar golpes críticos"
+			text="Inimigos aprisionados por você não podem causar golpes críticos"
 		},
 	},
 	["pinned_enemies_cannot_evade_your_attacks"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Seus ataques não podem ser evadidos por inimigos aprisionados"
+		},
+	},
+	["pinned_enemies_have_damage_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Inimigos aprisionados por você têm o dano aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Inimigos aprisionados por você têm o dano reduzido em {0}%"
+		},
+	},
+	["pinned_enemies_have_hex_time_does_not_tick"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="As maldições nos inimigos aprisionados por você não expiram"
+		},
+	},
+	["pinned_enemies_have_impale_magnitude_on_self_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Empalamentos infligidos nos alvos aprisionados por você têm a intensidade aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Empalamentos infligidos nos alvos aprisionados por você têm a intensidade reduzida em {0}%"
 		},
 	},
 	["placed_banner_attack_damage_+%"]={
@@ -73459,6 +76252,28 @@ return {
 			text="Intensidade dos envenenamentos infligidos por você reduzida em {0}% por carga de frenesi"
 		},
 	},
+	["poison_effect_+%_per_impale_on_target"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Intensidade dos envenenamentos infligidos por você aumentada em {0}% por empalamento no alvo"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Intensidade dos envenenamentos infligidos por você reduzida em {0}% por empalamento no alvo"
+		},
+	},
+	["poison_effect_+%_per_shade_you_have"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Intensidade dos envenenamentos infligidos por você aumentada em {0}% para cada Penumbra que você possui"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Intensidade dos envenenamentos infligidos por você reduzida em {0}% para cada Penumbra que você possui"
+		},
+	},
 	["poison_effect_+%_vs_bleeding_enemies"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -73571,6 +76386,17 @@ return {
 			text="Dano de Composto Venenoso reduzido em {0}%"
 		},
 	},
+	["poisonous_concoction_damage_+%_final_per_active_poison_consumed"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano por veneno consumido afetando o inimigo"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano por veneno consumido afetando o inimigo"
+		},
+	},
 	["poisonous_concoction_flask_charges_consumed_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -73596,7 +76422,7 @@ return {
 	["poisons_you_inflict_can_stack_infintely"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Alvos podem ser afetados por qualquer quantidade dos seus venenos simultaneamente"
+			text="O envenenamento infligido por você é necrótico"
 		},
 	},
 	["portal_alternate_destination_chance_permyriad"]={
@@ -73830,16 +76656,6 @@ return {
 			text="{0}% de chance de causar dano dobrado ao usar Orgulho"
 		},
 	},
-	["pride_chance_to_impale_with_attacks_%"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de empalar inimigos ao atingir com ataques ao usar Orgulho"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Empala inimigos ao atingir com ataques ao usar Orgulho"
-		},
-	},
 	["pride_intimidate_enemy_for_4_seconds_on_hit"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -73897,12 +76713,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Orgulho não tem reserva"
-		},
-	},
-	["pride_your_impaled_debuff_lasts_+_additional_hits"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Empalamentos infligidos por você duram mais {0} ataques ao usar Orgulho"
 		},
 	},
 	["primalist_charm_charges_gained_+%_final"]={
@@ -74169,17 +76979,6 @@ return {
 			text="Dano de projétil reduzido em {0}%, se você causou um acerto corpo a corpo nos últimos 8 segundos"
 		},
 	},
-	["projectile_damage_+%_in_blood_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano de projétil em Postura de Sangue aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Dano de Projétil em Postura de Sangue reduzido em {0}%"
-		},
-	},
 	["projectile_damage_+%_max_as_distance_travelled_increases"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -74380,6 +77179,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Velocidade de projétil reduzida em {0}% ao usar uma adaga"
+		},
+	},
+	["projectile_speed_additive_modifiers_also_apply_to_projectile_damage"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Aumentos e reduções de velocidade de projétil também se aplicam ao dano de projétil"
 		},
 	},
 	["projectile_spell_cooldown_modifier_ms"]={
@@ -74652,6 +77457,16 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Exposição de Onda de Convicção reduz a resistência elemental total em mais {0}%"
+		},
+	},
+	["purify_corpse_on_killing_blow_chance_%"]={
+		[1]={
+			limit={ { 100, 100 } },
+			text="{0}% de chance de purificar no golpe fatal"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance de purificar no golpe fatal"
 		},
 	},
 	["purifying_flame_%_chance_to_create_consecrated_ground_around_you"]={
@@ -74986,6 +77801,12 @@ return {
 			text="Chance de eletrificar com bastões reduzida em {0}%"
 		},
 	},
+	["quarterstaff_skills_minimum_added_physical_damage_per_1%_block_chance quarterstaff_skills_maximum_added_physical_damage_per_1%_block_chance"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Habilidades de bastão têm de {0} a {1} de dano físico adicionado por 1% de chance de bloqueio"
+		},
+	},
 	["quarterstaff_skills_that_consume_power_charges_count_as_consuming_x_additional_power_charges"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -75084,6 +77905,23 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="A perda natural de fúria é {0}% mais lenta por 10 Tributos"
+		},
+	},
+	["rage_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Efeitos de fúria aumentados em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Efeitos de fúria reduzidos em {0}%"
+		},
+	},
+	["rage_effect_+%_per_blade_pillar_in_presence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Efeito de fúria aumentado em {0}% por Lâmina Enterrada em sua presença"
 		},
 	},
 	["rage_effects_doubled"]={
@@ -75255,16 +78093,26 @@ return {
 			text="Chuva de Flechas tem {0}% de chance de disparar uma sequência de flechas adicional"
 		},
 	},
-	["raise_shield_skill_inflicts_parry_for_duration_ms"]={
+	["rain_skills_fire_X_additional_projectiles"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Habilidades de chuva disparam 1 projétil adicional"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Habilidades de chuva disparam {0} projéteis adicionais"
+		},
+	},
+	["raise_shield_skill_inflicts_parry"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="O escudo erguido inflige Aparar por {0} segundo ao atingir"
+			text="O escudo erguido inflige Aparo ao atingir"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1, "#" } },
-			text="O escudo erguido inflige Aparar por {0} segundos ao atingir"
+			text="O escudo erguido inflige Aparo ao atingir"
 		},
 	},
 	["raise_spectre_gem_level_+"]={
@@ -75285,6 +78133,12 @@ return {
 			text="Custo de mana dos Espectros invocados reduzido em {0}%"
 		},
 	},
+	["raise_zombie_does_not_consume_corpse_or_power_charge"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Invocar Zumbi não consome um cadáver ou carga de poder"
+		},
+	},
 	["raise_zombie_does_not_use_corpses"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -75297,10 +78151,22 @@ return {
 			text="{0:+d} ao nível de todas as gemas de Invocar Zumbi"
 		},
 	},
+	["raise_zombie_self_physical_damage_%_of_maximum_life_and_energy_shield"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Sofre dano físico equivalente a {0}% da sua vida máxima somada ao seu escudo de energia máximo ao invocar um Zumbi"
+		},
+	},
 	["raised_zombie_%_chance_to_taunt"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Zumbis invocados têm {0}% de chance de provocar inimigos ao atingir"
+		},
+	},
+	["raised_zombies_are_always_empowered"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Zumbis invocados são sempre fortalecidos"
 		},
 	},
 	["raised_zombies_are_usable_as_corpses_when_alive"]={
@@ -75330,6 +78196,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Zumbis invocados têm Avatar do Fogo"
+		},
+	},
+	["raised_zombies_have_infinite_duration"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Zumbis invocados têm a duração infinita"
 		},
 	},
 	["rallying_cry_buff_effect_+%"]={
@@ -75406,10 +78278,27 @@ return {
 			text="Projéteis são disparados em direções aleatórias"
 		},
 	},
+	["randomly_curse_self_on_skill_use"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Uma maldição aleatória é infligida em você ao usar uma habilidade, ignorando o limite de maldições"
+		},
+	},
 	["randomly_cursed_when_totems_die_curse_level"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Inflige uma maldição aleatória em você quando seus totens morrem, ignorando o limite de maldições"
+		},
+	},
+	["randomly_possessed_every_x_ms"]={
+		[1]={
+			limit={ { 1000, 1000 } },
+			text="Você é possuído por Espíritos Azmeri aleatórios, mudando a cada segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Você é possuído por Espíritos Azmeri aleatórios, mudando a cada {0} s"
 		},
 	},
 	["ranged_weapon_physical_damage_+%"]={
@@ -75464,6 +78353,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Raridade de itens largados por inimigos mutilados mortos reduzida em {0}%"
+		},
+	},
+	["readied_stance_movement_speed_penalty_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Postura preparada tem +{0}% de penalidade de velocidade de movimento"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Postura preparada tem -{0}% de penalidade de velocidade de movimento"
 		},
 	},
 	["real_weapon_attack_added_physical_damage_%_of_weapon_item_accuracy"]={
@@ -75540,12 +78440,6 @@ return {
 			text="{0}% de chance de receber a condição Sangramento ao sofrer um ataque"
 		},
 	},
-	["received_attack_hits_have_impale_chance_%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Acertos de ataques contra você têm {0}% de chance de empalar"
-		},
-	},
 	["recharge_flasks_on_crit"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -75590,6 +78484,12 @@ return {
 			text="{0}% do dano elemental sofrido é recuperado como escudo de energia"
 		},
 	},
+	["recoup_%_of_damage_taken_by_your_shades_as_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você recupera {0}% de vida com base no dano sofrido por suas Penumbras"
+		},
+	},
 	["recoup_%_of_damage_taken_by_your_totems_as_life"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -75606,6 +78506,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0}% do dano sofrido de inimigos com Fraqueza Exposta é recuperado como vida e escudo de energia"
+		},
+	},
+	["recoup_%_physical_damage_as_energy_shield"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% do dano físico sofrido é recuperado como escudo de energia"
 		},
 	},
 	["recoup_effects_apply_over_4_seconds_instead"]={
@@ -75667,6 +78573,13 @@ return {
 			text="Recupera {0}% de vida máxima por carga de tolerância consumida"
 		},
 	},
+	["recover_%_life_per_minute_while_you_have_picked_up_a_remnant_recently"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Regenera {0}% de vida máxima por segundo, se você coletou um vestígio recentemente"
+		},
+	},
 	["recover_%_life_when_gaining_adrenaline"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -75701,6 +78614,13 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Recupera {}% de mana máximo ao matar por tipo diferente de maestria atribuída"
+		},
+	},
+	["recover_%_mana_per_minute_while_you_have_picked_up_a_remnant_recently"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Regenera {0}% de mana máximo por segundo, se você coletou um vestígio recentemente"
 		},
 	},
 	["recover_%_mana_when_attached_brand_expires"]={
@@ -75744,6 +78664,12 @@ return {
 			text="Perde {0}% de vida máxima ao matar"
 		},
 	},
+	["recover_%_maximum_life_on_kill_if_used_life_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recupera {0}% de vida máxima ao matar, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+	},
 	["recover_%_maximum_life_on_kill_per_50_tribute"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -75765,6 +78691,12 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Recupera {}% de vida máxima ao matar um inimigo amaldiçoado"
+		},
+	},
+	["recover_%_maximum_life_on_killing_enemy_afflicted_with_necrotic_poison"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Recupera {0}% de vida máxima ao matar contra inimigos afetados por Veneno Necrótico"
 		},
 	},
 	["recover_%_maximum_life_on_killing_enemy_while_you_have_rage"]={
@@ -75791,6 +78723,24 @@ return {
 			text="Recupera {0}% de vida máxima com a condição Furor"
 		},
 	},
+	["recover_%_maximum_life_over_10_seconds_on_reaching_low_life_once_per_30_seconds"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recupera {0}% da sua vida máxima ao atingir vida baixa, limitado a uma vez a cada 30 segundos"
+		},
+	},
+	["recover_%_maximum_life_over_4_seconds_per_combo_lost_using_skills"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recupera {0}% de vida máxima durante 4 segundos por combo gasto por uso da habilidade"
+		},
+	},
+	["recover_%_maximum_life_over_4_seconds_when_a_companion_revives"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recupera {0}% da sua vida máxima durante 4 segundos quando um companheiro revive"
+		},
+	},
 	["recover_%_maximum_life_per_glory_consumed"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -75813,6 +78763,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Recupera {0}% de vida máxima ao gastar 10 combos ou mais"
+		},
+	},
+	["recover_%_maximum_life_when_you_place_a_banner"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Recupera {0}% de vida máxima ao posicionar um estandarte"
 		},
 	},
 	["recover_%_maximum_mana_on_charm_use"]={
@@ -75849,6 +78805,24 @@ return {
 			text="Recupera {0}% de mana máximo ao matar um inimigo amaldiçoado"
 		},
 	},
+	["recover_%_maximum_mana_on_killing_enemy_afflicted_with_necrotic_poison"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Recupera {0}% de mana máximo ao matar contra inimigos afetados por Veneno Necrótico"
+		},
+	},
+	["recover_%_maximum_mana_per_second_if_frozen_enemy_in_past_8_seconds"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recupera {0}% de mana máximo por segundo se você congelou um alvo nos últimos 8 segundos"
+		},
+	},
+	["recover_%_maximum_mana_per_second_if_inflicted_curse_recently"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recupera {0}% do seu mana máximo por segundo se você infligiu uma maldição recentemente"
+		},
+	},
 	["recover_%_maximum_mana_when_cursing_non_cursed_enemy"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -75876,6 +78850,18 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Recupera {0}% de mana máximo ao gastar 10 combos ou mais"
+		},
+	},
+	["recover_%_maximum_mana_when_you_place_a_banner"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Recupera {0}% de mana máximo ao posicionar um estandarte"
+		},
+	},
+	["recover_%_of_evasion_rating_on_equipped_items_as_life_over_4_seconds_when_you_deflect"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recupera {0}% da evasão total nos seus itens equipados como vida durante 4 segundos quando você deflete um ataque"
 		},
 	},
 	["recover_%_of_life_over_2_seconds_when_you_use_a_command_skill"]={
@@ -75913,11 +78899,23 @@ return {
 			text="{0}% de chance de recuperar 10% de mana máximo ao usar uma habilidade"
 		},
 	},
-	["recover_1_life_per_x_life_regeneration_per_minute_every_4_seconds"]={
+	["recover_4_life_per_x_life_regeneration_per_minute_every_4_seconds"]={
 		[1]={
 			[1]={ k="per_minute_to_per_second", v=1 },
 			limit={ { 1, "#" } },
-			text="A cada 4 segundos, recupera 1 de vida por {0} de vida recuperada por segundo de regeneração"
+			text="A cada 4 segundos, recupera 4 de vida por {0} de vida recuperada por segundo de regeneração"
+		},
+	},
+	["recover_X%_life_on_killing_blows_which_are_critical_hits"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recupera {0}% de vida ao matar um inimigo com um golpe crítico"
+		},
+	},
+	["recover_X%_mana_on_killing_blows_which_are_critical_hits"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recupera {0}% de mana ao matar um inimigo com um golpe crítico"
 		},
 	},
 	["recover_X_life_on_block"]={
@@ -75932,10 +78930,22 @@ return {
 			text="Recupera {0} de vida ao incendiar um inimigo"
 		},
 	},
+	["recover_X_life_on_killing_blows_which_are_critical_hits"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recupera {0} de vida ao matar um inimigo com um golpe crítico"
+		},
+	},
 	["recover_X_life_when_fortification_expires_per_fortification_lost"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Recupera {0} de vida por Fortificação perdida"
+		},
+	},
+	["recover_X_mana_on_killing_blows_which_are_critical_hits"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recupera {0} de mana ao matar um inimigo com um golpe crítico"
 		},
 	},
 	["recover_X_mana_on_killing_frozen_enemy"]={
@@ -75983,6 +78993,12 @@ return {
 			text="Perde {0}% de escudo de energia máximo ao matar"
 		},
 	},
+	["recover_energy_shield_equal_to_%_of_armour_rating_over_4_seconds_on_block"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recupera escudo de energia equivalente a {0}% da armadura durante 4 segundos ao bloquear"
+		},
+	},
 	["recover_es_as_well_as_life_from_life_regeneration"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -76014,6 +79030,13 @@ return {
 			text="Recupera {0}% de vida máxima ao usar uma habilidade"
 		},
 	},
+	["recover_permyriad_maximum_life_on_killing_bleeding_enemy"]={
+		[1]={
+			[1]={ k="divide_by_one_hundred", v=1 },
+			limit={ { "#", "#" } },
+			text="Recupera {0}% de vida máxima ao matar um inimigo sangrando"
+		},
+	},
 	["recover_permyriad_maximum_life_per_poison_on_enemy_on_kill"]={
 		[1]={
 			[1]={ k="divide_by_one_hundred", v=1 },
@@ -76027,6 +79050,22 @@ return {
 			text="Mana recuperado com regeneração também se aplica à Salvaguarda Rúnica"
 		},
 	},
+	["recover_x%_of_damage_you_extract_from_impales_as_life_over_4_seconds"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Remover empalamentos faz com que você recupere {0}% do dano removido como vida durante 4 segundos"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Recupera {0}% do dano removido dos empalamentos como vida durante 4 segundos"
+		},
+	},
+	["recover_x%_of_max_life_per_max_rage_over_4_seconds_when_you_warcry_at_max_rage"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Recupera {0}% de vida máxima por fúria máxima durante 4 segundos ao esbravejar um clamor enquanto estiver com a fúria máxima"
+		},
+	},
 	["recover_x%_of_maximum_mana_when_you_consume_a_power_charge"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -76037,6 +79076,17 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Recupera {0}% de Salvaguarda Rúnica máxima quando um dos seus lacaios reviventes é morto"
+		},
+	},
+	["recover_x_life_on_hit_with_opening_strike_against_target"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha {0} de vida ao causar uma Agressão Inicial"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Perde {0} de vida ao causar uma Agressão Inicial"
 		},
 	},
 	["reduce_enemy_chaos_resistance_%"]={
@@ -76168,6 +79218,12 @@ return {
 			[2]={ k="canonical_line", v=true },
 			limit={ { "#", -1 } },
 			text="Dano físico refletido sofrido reduzido em {0}% enquanto sob efeito de Determinação"
+		},
+	},
+	["refresh_bleeding_duration_on_hit_%_chance"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ataques têm {0}% de chance de reiniciar a duração do sangramento"
 		},
 	},
 	["refresh_duration_of_shock_chill_ignite_on_enemy_when_cursing_enemy"]={
@@ -76389,6 +79445,24 @@ return {
 			text="Remove todas as afecções danosas ao esbravejar um clamor"
 		},
 	},
+	["remove_all_damaging_ailments_when_you_place_a_banner"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Remove todas as afecções danosas em você ao posicionar um estandarte"
+		},
+	},
+	["remove_all_damaging_ailments_when_you_reach_low_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Remove todas as afecções danosas ao atingir vida baixa"
+		},
+	},
+	["remove_all_entropic_wasting_on_perfectly_timing_a_skill"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Perde todo o Desgaste Entrópico ao usar uma habilidade no momento certo"
+		},
+	},
 	["remove_bleed_on_flask_use"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -76413,6 +79487,24 @@ return {
 			text="Remove esfriamento e congelamento ao usar um frasco"
 		},
 	},
+	["remove_chill_on_mana_flask_use"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Remove esfriamento ao usar um frasco de mana"
+		},
+	},
+	["remove_corrupted_blood_on_life_flask_use"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Remove Sangue Corrompido ao usar um frasco de vida"
+		},
+	},
+	["remove_corrupted_blood_when_corrupted_blood_reaches_maximum_to_gain_petrified_blood"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Quando Sangue Corrompido atingir metade da sua vida máxima, remova-o para ganhar Sangue Petrificado"
+		},
+	},
 	["remove_corrupted_blood_when_you_use_a_flask"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -76431,12 +79523,6 @@ return {
 			text="Remove uma afecção danosa ao usar uma habilidade de comando"
 		},
 	},
-	["remove_damaging_ailments_on_swapping_stance"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Remove as afecções danosas ao mudar de postura"
-		},
-	},
 	["remove_elemental_ailments_on_curse_cast_%"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -76453,6 +79539,12 @@ return {
 			text="Remove incêndio e queimadura ao usar um frasco"
 		},
 	},
+	["remove_ignite_on_mana_flask_use"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Remove incêndio ao usar um frasco de mana"
+		},
+	},
 	["remove_ignite_on_warcry"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -76465,10 +79557,28 @@ return {
 			text="Remove mutilação e tolhimento ao usar um frasco"
 		},
 	},
+	["remove_poison_on_life_flask_use"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Remove envenenamento ao usar um frasco de vida"
+		},
+	},
 	["remove_random_ailment_on_flask_use_if_all_equipped_items_are_elder"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Remove uma afecção ao usar um frasco, se todos os itens equipados forem itens do Ancião"
+		},
+	},
+	["remove_random_ailment_when_you_dodge_roll_if_not_dodge_rolled_recently"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Remove uma afecção aleatória ao executar uma cambalhota evasiva, se você não usou cambalhota evasiva recentemente"
+		},
+	},
+	["remove_random_ailment_when_you_start_sprinting"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Remove uma afecção aleatória ao começar a correr"
 		},
 	},
 	["remove_random_ailment_when_you_warcry"]={
@@ -76501,6 +79611,12 @@ return {
 			text="Remove eletrificação ao usar um frasco"
 		},
 	},
+	["remove_shock_on_mana_flask_use"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Remove eletrificação ao usar um frasco de mana"
+		},
+	},
 	["remove_x_curses_after_channelling_for_2_seconds"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -76509,6 +79625,12 @@ return {
 		[2]={
 			limit={ { "#", "#" } },
 			text="Remove até {0} maldições após canalizar por 2 segundos"
+		},
+	},
+	["repeat_last_step_of_combo_attack"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Golpes finais podem ser executados duas vezes consecutivas"
 		},
 	},
 	["replica_unique_hyrris_truth_hatred_mana_reservation_+%_final"]={
@@ -76531,6 +79653,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Requer {0} inimigos a menos para estar cercado"
+		},
+	},
+	["reservation_efficiency_+%_of_aura_skills"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Eficiência da reserva de habilidades de aura aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Eficiência da reserva de habilidades de aura reduzida em {0}%"
 		},
 	},
 	["reservation_efficiency_+%_of_companion_skills"]={
@@ -76666,6 +79799,18 @@ return {
 			[1]={ k="milliseconds_to_seconds", v=1 },
 			limit={ { 1, "#" } },
 			text="Em vez de perder vida ao sofrer dano, a vida é reservada\naté você passar {0} segundos sem sofrer dano de vida"
+		},
+	},
+	["reserve_mana_when_taking_damage_to_mana_while_on_low_life_for_x_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Em vez de perder mana ao sofrer dano, o mana é reservado\naté você passar {0} segundo sem sofrer dano ao mana"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { 1, "#" } },
+			text="Em vez de perder mana ao sofrer dano, o mana é reservado\naté você passar {0} segundos sem sofrer dano ao mana"
 		},
 	},
 	["resist_all_%"]={
@@ -76866,26 +80011,38 @@ return {
 			text="Ganha 1 de Desafio do Pai das Runas por Poder dos alvos afetados por Ostentação do Pai das Runas que você matar"
 		},
 	},
-	["sabotuer_mines_apply_damage_+%_to_nearby_enemies_up_to_-10%"]={
+	["rupture_bleeding_duration_ms_on_hit ruptured_bleeding_duration_+%_while_dual_wielding"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="Cada mina aplica dano causado aos inimigos próximos a ela aumentado em {0}%, até 10%"
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 }, { 0, 0 } },
+			text="Atingir um alvo sangrando causa ruptura em {0} segundo de sangramento"
 		},
 		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Cada mina aplica dano causado aos inimigos próximos a ela reduzido em {0}%, até 10%"
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" }, { 0, 0 } },
+			text="Atingir um alvo sangrando causa ruptura em {0} segundos de sangramento"
 		},
-	},
-	["sabotuer_mines_apply_damage_taken_+%_to_nearby_enemies_up_to_10%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Cada mina aplica dano sofrido pelos inimigos próximos a ela aumentado em {0}%, até 10%"
+		[3]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 }, { 1, "#" } },
+			text="Atingir um alvo sangrando causa ruptura em {0} segundo de sangramento, aumentado em {1}% ao usar duas armas"
 		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Cada mina aplica dano sofrido pelos inimigos próximos a ela reduzido em {0}%, até 10%"
+		[4]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" }, { 1, "#" } },
+			text="Atingir um alvo sangrando causa ruptura em {0} segundos de sangramento, aumentado em {1}% ao usar duas armas"
+		},
+		[5]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			[2]={ k="negate", v=2 },
+			limit={ { 1000, 1000 }, { "#", -1 } },
+			text="Atingir um alvo sangrando causa ruptura em {0} segundo de sangramento, reduzido em {1}% ao usar duas armas"
+		},
+		[6]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			[2]={ k="negate", v=2 },
+			limit={ { "#", "#" }, { "#", -1 } },
+			text="Atingir um alvo sangrando causa ruptura em {0} segundos de sangramento, reduzido em {1}% ao usar duas armas"
 		},
 	},
 	["sacrifice_%_life_on_spell_skill"]={
@@ -76910,6 +80067,30 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Você sacrifica {0}% da vida máxima para ganhar metade dessa quantidade em Salvaguarda Rúnica ao atacar"
+		},
+	},
+	["sacrifice_minion_to_fire_X_additional_arrows"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques de arco sacrificam um lacaio revivente aleatório para disparar {0} flechas adicionais"
+		},
+	},
+	["sacrificed_minion_bow_attacks_are_pinning"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Ataques de arco que sacrificam um lacaio aprisionam"
+		},
+	},
+	["sacrificed_minion_bow_attacks_gain_%_of_damage_as_extra_physical"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ataques de arco que sacrificam um lacaio ganham {0}% do dano como dano físico adicional"
+		},
+	},
+	["sacrificing_energy_shield_does_not_interrupt_recharge"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Sacrificar escudo de energia não interrompe a recarga"
 		},
 	},
 	["sanctify_area_of_effect_+%_when_targeting_consecrated_ground"]={
@@ -76945,6 +80126,67 @@ return {
 			text="Chama Purificadora causa dano reduzido em {0}%"
 		},
 	},
+	["sand_disk_apply_x_wind_blade_stacks_on_hit"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Os acertos dos seus Discos de Areia infligem {0} Lâmina de Vento"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Os acertos dos seus Discos de Areia infligem {0} Lâminas de Vento"
+		},
+	},
+	["sand_disk_area_of_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Discos de Areia têm a área de efeito aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Discos de Areia têm a área de efeito reduzida em {0}%"
+		},
+	},
+	["sand_disk_damage_+%_final_against_frozen_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Seus Discos de Areia causam +{0}% de dano contra inimigos congelados"
+		},
+	},
+	["sand_disk_duration_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Discos de Areia têm a duração aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Discos de Areia têm a duração reduzida em {0}%"
+		},
+	},
+	["sand_disk_movement_speed_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Distância de deslocamento do Disco de Areia aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Distância de deslocamento do Disco de Areia reduzido em {0}%"
+		},
+	},
+	["sand_disk_trigger_blood_ground_on_end"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ativa Poça de Sangue quando os seus Discos de Areia expirarem"
+		},
+	},
+	["sand_disks_are_vampiric"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Seus Discos de Areia são vampíricos"
+		},
+	},
 	["sap_on_critical_strike_with_lightning_skills"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -76975,7 +80217,7 @@ return {
 	["scorch_enemies_in_close_range_on_block"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Calcina inimigos à queima-roupa ao bloquear"
+			text="Calcina inimigos a até 2 metros ao bloquear"
 		},
 	},
 	["scorched_enemies_explode_on_death_for_8%_life_as_fire_degen_chance"]={
@@ -77037,6 +80279,13 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Resistências elementais de Totem de Elo Calcinante reduzidas em {0}%"
+		},
+	},
+	["secondary_base_fire_damage_to_deal_per_minute"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { 1, "#" } },
+			text="A penalidade secundária causa {0} de dano de fogo base por segundo"
 		},
 	},
 	["secondary_minimum_base_chaos_damage secondary_maximum_base_chaos_damage"]={
@@ -77336,6 +80585,52 @@ return {
 			text="Máximo de {0} Víboras Escavadoras invocadas"
 		},
 	},
+	["shade_duration_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Duração da Penumbra aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Duração da Penumbra reduzida em {0}%"
+		},
+	},
+	["shade_limit_doubled_while_no_helmet"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O limite de Penumbras é dobrado se você não tiver um elmo equipado"
+		},
+	},
+	["shade_maximum_life_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Penumbras têm a vida máxima aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Penumbras têm a vida máxima reduzida em {0}%"
+		},
+	},
+	["shade_takes_%_damage_before_you"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% do dano dos ataques é subtraído da vida da sua Penumbra mais próxima antes de atingir você"
+		},
+	},
+	["shades_cannot_be_damaged_by_enemies_while_no_helmet"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Penumbras não podem sofrer dano dos inimigos se você não tiver um elmo equipado"
+		},
+	},
+	["shades_do_not_expire"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="A duração da Penumbra é infinita"
+		},
+	},
 	["shapers_seed_unique_aura_life_regeneration_rate_per_minute_%"]={
 		[1]={
 			[1]={ k="per_minute_to_per_second", v=1 },
@@ -77351,12 +80646,8 @@ return {
 	},
 	["shapeshift_slam_skill_aftershock_chance_%"]={
 		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de as habilidades de pancada de transformação usadas por você causarem um tremor secundário adicional"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Habilidades de pancada de transformação usadas por você causam um tremor secundário adicional"
+			limit={ { "#", "#" } },
+			text="{0}% de chance superior de as habilidades de pancada de transformação usadas por você causarem um tremor secundário"
 		},
 	},
 	["share_charges_with_allies_in_your_presence"]={
@@ -77578,6 +80869,12 @@ return {
 			text="Escudo de energia do escudo equipado reduzido em {0}%"
 		},
 	},
+	["shield_parry_mantains_readied_stance_state"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Mantém a postura preparada ao aparar"
+		},
+	},
 	["shield_physical_damage_reduction_rating_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -77663,6 +80960,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Intensidade de eletrificação reduzida em {0}%, se você usou uma carga de frenesi recentemente"
+		},
+	},
+	["shock_effect_+%_per_blade_pillar_in_presence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Intensidade das eletrificações infligidas por você aumentada em {0}% por Lâmina Enterrada em sua presença"
 		},
 	},
 	["shock_effect_+%_with_critical_strikes"]={
@@ -78085,6 +81388,12 @@ return {
 			text="Efeito de bônus de altares em você reduzido em {0}%"
 		},
 	},
+	["shrine_buffs_on_self_are_replaced_with_vampiric_shrine_buffs"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Os bônus de altar obtidos se tornam bônus de Altar Vampírico"
+		},
+	},
 	["shrine_effect_duration_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -78436,21 +81745,15 @@ return {
 			text="Área de efeito reduzida em {0}%, se você matou recentemente"
 		},
 	},
-	["skill_area_of_effect_+%_in_sand_stance"]={
+	["skill_area_of_effect_+%_if_used_from_readied"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Área de efeito em Postura de Areia aumentada em {0}%"
+			text="Habilidades usadas com postura preparada têm a área de efeito aumentada em {0}%"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Área de efeito em Postura de Areia reduzida em {0}%"
-		},
-	},
-	["skill_area_of_effect_+%_per_active_mine"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Você ganha área de efeito aumentada em {0}% por mina"
+			text="Habilidades usadas com postura preparada têm a área de efeito reduzida em {0}%"
 		},
 	},
 	["skill_area_of_effect_+%_per_power_charge"]={
@@ -78491,6 +81794,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Enquanto esta gema estiver encaixada, você poderá ver as categorias de monstros nos inimigos"
+		},
+	},
+	["skill_consume_bones_buff_to_gain_critical_strike_chance_+%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Magias de osso removem 1 de Profanador e podem ganhar chance de causar golpe crítico aumentada em {0}%"
 		},
 	},
 	["skill_cooldown_-%"]={
@@ -78563,12 +81872,12 @@ return {
 	["skill_effect_duration_+%_per_enemy_frozen_last_8_seconds"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Duração do efeito de habilidades aumentada em {0}% por inimigo congelado por você nos últimos 8 segundos, até 40%"
+			text="Duração do efeito de habilidade aumentada em {0}% por inimigo congelado por você nos últimos 8 segundos, até 40%"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Duração do efeito de habilidades reduzida em {0}% por inimigo congelado por você nos últimos 8 segundos"
+			text="Duração do efeito de habilidade reduzida em {0}% por inimigo congelado por você nos últimos 8 segundos"
 		},
 	},
 	["skill_effect_duration_+%_when_using_shapeshift_skills"]={
@@ -78699,6 +82008,23 @@ return {
 			text="{0}% dos custos de mana da habilidade convertidos em custos de vida durante o efeito de um frasco de vida"
 		},
 	},
+	["skill_mana_costs_converted_to_life_costs_%_if_used_life_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% dos custos de mana da habilidade são convertidos em custos de vida, se você usou um frasco de vida nos últimos 8 segundos"
+		},
+	},
+	["skill_mysticism_effect_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Efeito de Misticismo aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Efeito de Misticismo reduzido em {0}%"
+		},
+	},
 	["skill_range_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -78742,6 +82068,17 @@ return {
 			text="Velocidade de habilidades reduzida em {0}% enquanto um inimigo com uma Fraqueza Aberta estiver em sua presença"
 		},
 	},
+	["skill_speed_+%_if_consumed_frenzy_charge_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de habilidade aumentada em {0}%, se você usou uma carga de frenesi nos últimos 8 segundos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de habilidade reduzida em {0}%, se você usou uma carga de frenesi nos últimos 8 segundos"
+		},
+	},
 	["skill_speed_+%_if_consumed_frenzy_charge_recently"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -78753,6 +82090,17 @@ return {
 			text="Velocidade de habilidade reduzida em {0}%, se você usou uma carga de frenesi recentemente"
 		},
 	},
+	["skill_speed_+%_if_you_have_hit_a_close_range_target_recently"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de habilidades aumentada em {0}%, se você atingiu um alvo a até 2 metros recentemente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de habilidades reduzida em {0}%, se você atingiu um alvo a até 2 metros recentemente"
+		},
+	},
 	["skill_speed_+%_per_equipped_corrupted_item"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -78762,6 +82110,39 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Velocidade de habilidades reduzida em {0}% por item corrompido equipado"
+		},
+	},
+	["skill_speed_+%_while_at_maximum_rage"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de habilidades aumentada em {0}% enquanto estiver com a fúria máxima"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de habilidades reduzida em {0}% enquanto estiver com a fúria máxima"
+		},
+	},
+	["skill_speed_+%_while_in_storm_skills_you_use_yourself"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de habilidade aumentada em {0}% ao permanecer em habilidades de tempestade usadas por você"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de habilidade reduzida em {0}% ao permanecer em habilidades de tempestade usadas por você"
+		},
+	},
+	["skill_speed_+%_while_on_full_mana"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de habilidades aumentada em {0}%, se com o mana cheio"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de habilidades reduzida em {0}%, se com o mana cheio"
 		},
 	},
 	["skill_speed_+%_while_on_low_mana"]={
@@ -78796,6 +82177,24 @@ return {
 			text="Velocidade de habilidades reduzida em {0}% com habilidades de canalização"
 		},
 	},
+	["skill_stealth_grace_period_override_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Não pode ser detectado por {0} s após entrar em Furtividade"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Não pode ser detectado por {0} s após entrar em Furtividade"
+		},
+	},
+	["skills_boosted_by_elemental_ground_effects_can_also_be_boosted_by_blood_ground"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades que podem ser potencializadas por chão elemental também\npodem ser potencializadas por Impulso por Chão de Sangue"
+		},
+	},
 	["skills_cost_divinity_instead_of_mana_or_life"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -78806,6 +82205,27 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades sem aura não custam mana ou vida ao Focar"
+		},
+	},
+	["skills_count_as_consuming_X_more_frenzy_charges"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Habilidades que consomem cargas de frenesi contam como se consumissem mais 1 carga de frenesi"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Habilidades que consomem cargas de frenesi contam como se consumissem mais {0} cargas de frenesi"
+		},
+	},
+	["skills_count_as_consuming_darkness_amount_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades que consomem Trevas contam como se consumissem uma quantidade de Trevas aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades que consomem Trevas contam como se consumissem uma quantidade de Trevas reduzida em {0}%"
 		},
 	},
 	["skills_deal_you_x%_of_mana_cost_as_physical_damage"]={
@@ -78881,6 +82301,12 @@ return {
 			text="Magias que ganharam intensidade recentemente perdem 1 de intensidade a cada {0} segundos"
 		},
 	},
+	["skills_maximum_glory_is_double_required_glory"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades podem armazenar até o dobro da glória máxima delas"
+		},
+	},
 	["skills_supported_by_nightblade_have_elusive_effect_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -78890,6 +82316,51 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="habilidades reforçadas por Lâmina Noturna têm o efeito de elusividade reduzido em {}%"
+		},
+	},
+	["skills_that_consume_coatings_minimum_added_physical_damage_per_10_blood_loss_you_have skills_that_consume_coatings_maximum_added_physical_damage_per_10_blood_loss_you_have"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Ataques que consomem Ensanguentado causam de {0} a {1} de dano físico\nadicionado por 10 de perda de sangue em você"
+		},
+	},
+	["skills_treat_electrocuted_targets_as_frozen"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Suas habilidades tratam alvos eletrocutados como se também estivessem congelados\nPodem consumir a eletrocussão de alvos como se fosse congelamento"
+		},
+	},
+	["skills_used_by_totem_cost_efficiency_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Eficiência de custo de habilidades usadas por totens aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Eficiência de custo de habilidades usadas por totens reduzida em {0}%"
+		},
+	},
+	["skills_used_by_totem_mana_cost_efficiency_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Eficiência de custo de mana de habilidades usadas por totens aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Eficiência de custo de mana de habilidades usadas por totens reduzida em {0}%"
+		},
+	},
+	["skills_which_are_ambushing_count_as_consuming_+%_darkness"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades de emboscada que consomem Trevas contam como se consumissem uma quantidade de Trevas aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Habilidades de emboscada que consomem Trevas contam como se consumissem uma quantidade de Trevas reduzida em {0}%"
 		},
 	},
 	["skitterbots_mana_reservation_efficiency_+%"]={
@@ -78918,12 +82389,8 @@ return {
 	},
 	["slam_aftershock_chance_%"]={
 		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de as habilidades de pancada causarem um tremor secundário adicional"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Habilidades de pancada causam um tremor secundário adicional"
+			limit={ { "#", "#" } },
+			text="{0}% de chance superior de as habilidades de pancada causarem um tremor secundário"
 		},
 	},
 	["slam_ancestor_totem_damage_+%"]={
@@ -78980,6 +82447,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades de pancada usadas por você recebem Impulso Ancestral"
+		},
+	},
+	["slams_create_jagged_ground_chance_%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance de as habilidades de pancada criarem um chão de estacas"
 		},
 	},
 	["slash_ancestor_totem_damage_+%"]={
@@ -79083,6 +82556,17 @@ return {
 			text="Passo Definhante inflige {0} penalidades de Atrofia adicionais"
 		},
 	},
+	["slow_potency_+%_final_if_no_enemies_in_close_range"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de potência de penalidades de desaceleração em você enquanto não houver inimigos a até 2 metros"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de potência de penalidades de desaceleração em você enquanto não houver inimigos a até 2 metros"
+		},
+	},
 	["slow_potency_+%_if_you_have_used_a_charm_recently"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -79099,6 +82583,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Sua velocidade não é afetada por desacelerações"
+		},
+	},
+	["slows_have_no_potency_on_you_while_dodge_rolling"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Sua velocidade não é afetada por desacelerações durante a cambalhota evasiva"
 		},
 	},
 	["slows_have_no_potency_on_you_while_missing_ward"]={
@@ -79157,28 +82647,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Você tem uma Nuvem de Fumaça ao seu redor, se ficar imóvel"
-		},
-	},
-	["smoke_mine_base_movement_velocity_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Mina de Fumaça concede um aumento de {0}% de velocidade de movimento adicional"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Mina de Fumaça concede uma redução de {0}% de velocidade de movimento adicional"
-		},
-	},
-	["smoke_mine_duration_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Duração de Mina de Fumaça aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Duração de Mina de Fumaça reduzida em {0}%"
 		},
 	},
 	["snap_damage_+%_final_if_created_from_unique"]={
@@ -79776,6 +83244,17 @@ return {
 			text="Habilidades de magia têm a área de efeito reduzida em {0}%"
 		},
 	},
+	["spell_area_of_effect_+%_if_not_cast_spell_recently"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Área de efeito de magias aumentada em {0}%, se você não conjurou uma magia recentemente"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Área de efeito de magias reduzida em {0}%, se você não conjurou uma magia recentemente"
+		},
+	},
 	["spell_bow_damage_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -79867,11 +83346,11 @@ return {
 	["spell_critical_strike_chance_+%_per_100_max_life_with_non_channelling_skills"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Magias não canalizadoras têm a chance de golpe crítico aumentada em {0}% por 100 de vida máxima"
+			text="Habilidades não canalizadoras têm uma chance de golpe crítico mágico aumentada em {0}% por 100 de vida máxima"
 		},
 		[2]={
 			limit={ { "#", -1 } },
-			text="Magias não canalizadoras têm a chance de golpe crítico reduzida em {0}% por 100 de vida máxima"
+			text="Habilidades não canalizadoras têm uma chance de golpe crítico mágico reduzida em {0}% por 100 de vida máxima"
 		},
 	},
 	["spell_critical_strike_chance_+%_per_100_max_mana_with_non_channelling_skills"]={
@@ -80038,12 +83517,12 @@ return {
 	["spell_damage_+%_if_minion_died_recently"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Dano mágico aumentado em {0}%, se um de seus lacaios morreu recentemente"
+			text="Dano mágico aumentado em {0}%, se um lacaio foi morto recentemente"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Dano mágico reduzido em {0}%, se um de seus lacaios morreu recentemente"
+			text="Dano mágico reduzido em {0}%, se um lacaio foi morto recentemente"
 		},
 	},
 	["spell_damage_+%_if_other_ring_is_elder_item"]={
@@ -80055,6 +83534,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano mágico reduzido em {0}%, se o seu outro anel for um Item do Ancião"
+		},
+	},
+	["spell_damage_+%_if_used_mana_flask_in_past_8_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano mágico aumentado em {0}%, se você usou um frasco de mana nos últimos 8 segundos"
 		},
 	},
 	["spell_damage_+%_if_you_have_blocked_recently"]={
@@ -80092,21 +83577,21 @@ return {
 	["spell_damage_+%_per_100_max_life_with_non_channelling_skills"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Magias não canalizadoras causam dano aumentado em {0}% por 100 de vida máxima"
+			text="Habilidades não canalizadoras causam dano mágico aumentado em {0}% por 100 de vida máxima"
 		},
 		[2]={
 			limit={ { "#", -1 } },
-			text="Magias não canalizadoras causam dano reduzido em {0}% por 100 de vida máxima"
+			text="Habilidades não canalizadoras causam dano mágico reduzido em {0}% por 100 de vida máxima"
 		},
 	},
 	["spell_damage_+%_per_100_max_mana_with_non_channelling_skills"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Magias não canalizadoras causam dano aumentado em {0}% por 100 de mana máximo"
+			text="Habilidades não canalizadoras causam dano mágico aumentado em {0}% por 100 de mana máximo"
 		},
 		[2]={
 			limit={ { "#", -1 } },
-			text="Magias não canalizadoras causam dano reduzido em {0}% por 100 de mana máximo"
+			text="Habilidades não canalizadoras causam dano mágico reduzido em {0}% por 100 de mana máximo"
 		},
 	},
 	["spell_damage_+%_per_100_maximum_mana"]={
@@ -80146,6 +83631,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano mágico reduzido em {0}% por 10 de Força"
+		},
+	},
+	["spell_damage_+%_per_10_unreserved_spirit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Dano mágico aumentado em {0}% por 10 de espírito não reservado"
 		},
 	},
 	["spell_damage_+%_per_16_dex"]={
@@ -80313,6 +83804,28 @@ return {
 			text="Dano mágico reduzido em {0}%, se eletrificado"
 		},
 	},
+	["spell_damage_+%_while_totem_active"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano mágico aumentado em {0}%, se você tiver um totem"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano mágico reduzido em {0}%, se você tiver um totem"
+		},
+	},
+	["spell_damage_+%_while_wielding_martial_weapon"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano mágico aumentado em {0}% ao usar uma arma marcial"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano mágico reduzido em {0}% ao usar uma arma marcial"
+		},
+	},
 	["spell_damage_+%_while_wielding_melee_weapon"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -80428,16 +83941,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Intensidade dos empalamentos infligidos com magias reduzida em {0}%"
-		},
-	},
-	["spell_impale_on_crit_%_chance"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="Golpes críticos com magias têm {0}% de chance de infligir Empalamento"
-		},
-		[2]={
-			limit={ { 99, "#" } },
-			text="Golpes críticos com magias infligem Empalamento"
 		},
 	},
 	["spell_minimum_added_chaos_damage spell_maximum_added_chaos_damage"]={
@@ -80666,12 +84169,6 @@ return {
 			text="Velocidade de projétil de habilidades de magia reduzida em {0}%"
 		},
 	},
-	["spell_skills_additional_totems_allowed"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades de magia têm {0:+d} à quantidade máxima de totens criados"
-		},
-	},
 	["spell_skills_deal_no_damage"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -80757,16 +84254,6 @@ return {
 			text="Magias infligem Atrofia por 4 segundos ao atingir"
 		},
 	},
-	["spells_impale_on_hit_%_chance"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de empalar ao atingir com magias"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Empala ao atingir com magias"
-		},
-	},
 	["spells_number_of_additional_projectiles"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -80781,6 +84268,18 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Dano mágico ignora {0}% das resistências elementais do inimigo com a Salvaguarda Rúnica baixa"
+		},
+	},
+	["spells_remove_%_of_maximum_life_from_a_nearby_minion spells_deal_%_more_damage_when_life_removed_from_a_nearby_minion"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Magias conjuradas por você removem {0}% da sua vida máxima de um lacaio\npróximo para causar +{1}% de dano"
+		},
+	},
+	["spells_trigger_raise_husk_when_they_kill_a_nearby_minion"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ativa Invocar Carapaça se um lacaio for morto dessa maneira"
 		},
 	},
 	["spells_you_cast_gain_%_of_base_main_hand_weapon_damage_as_added_spell_damage"]={
@@ -81104,12 +84603,23 @@ return {
 	["sprint_movement_speed_+%_per_active_persistent_minion"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Velocidade de movimento ao correr aumentada em {0}% por lacaio recorrente"
+			text="Velocidade de movimento durante a corrida aumentada em {0}% por lacaio recorrente"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Velocidade de movimento ao correr reduzida em {0}% por lacaio recorrente"
+			text="Velocidade de movimento durante a corrida reduzida em {0}% por lacaio recorrente"
+		},
+	},
+	["squire_command_skill_skill_speed_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Escudeiro tem a velocidade de habilidades de comando aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Escudeiro tem a velocidade de habilidades de comando reduzida em {0}%"
 		},
 	},
 	["stacking_damage_+%_on_kill_for_4_seconds"]={
@@ -81152,6 +84662,72 @@ return {
 			text="Dano elemental com cajados reduzido em {0}%"
 		},
 	},
+	["staff_mod_all_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano mágico"
+		},
+	},
+	["staff_mod_chaos_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano de caos mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano de caos mágico"
+		},
+	},
+	["staff_mod_cold_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano de frio mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano de frio mágico"
+		},
+	},
+	["staff_mod_fire_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano de {Fire|fogo] mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano de {Fire|fogo] mágico"
+		},
+	},
+	["staff_mod_lightning_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano elétrico mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano elétrico mágico"
+		},
+	},
+	["staff_mod_physical_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano físico mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano físico mágico"
+		},
+	},
 	["staff_stun_duration_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -81161,46 +84737,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Duração de atordoamento com cajados em inimigos reduzida em {0}%"
-		},
-	},
-	["stance_skill_cooldown_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de recarga de habilidades de postura aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de recarga de habilidades de postura reduzida em {0}%"
-		},
-	},
-	["stance_skill_reservation_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Reserva de habilidades de postura aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Reserva de habilidades de postura reduzida em {0}%"
-		},
-	},
-	["stance_skills_mana_reservation_efficiency_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Eficiência da reserva de mana de habilidades de postura aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Eficiência da reserva de mana de habilidades de postura reduzida em {0}%"
-		},
-	},
-	["stance_swap_cooldown_modifier_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { "#", "#" } },
-			text="Habilidades de postura têm {0:+d} segundos de recarga"
 		},
 	},
 	["start_at_zero_energy_shield"]={
@@ -81304,6 +84840,17 @@ return {
 			text="Furtividade reduzida em {0}%, se você atingiu com uma garra recentemente"
 		},
 	},
+	["stealth_duration_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Duração de Furtividade aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Duração de Furtividade reduzida em {0}%"
+		},
+	},
 	["steel_ammo_consumed_per_use_with_attacks_that_fire_projectiles"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -81384,12 +84931,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d}% às resistências elementais do Golem Pétreo"
-		},
-	},
-	["stone_golem_impale_on_hit_if_same_number_of_summoned_carrion_golems"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Golens Pétreos invocados empalam ao atingir, se você tiver a mesma quantidade deles como Golens Carniceiros invocados"
 		},
 	},
 	["storm_armageddon_sigils_can_target_reaper_minions"]={
@@ -81645,23 +85186,6 @@ return {
 			text="Controle de Tempestades causa dano reduzido em {0}%"
 		},
 	},
-	["stormblast_icicle_pyroclast_mine_aura_effect_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Mina de Explosão Tormentosa, Sincelos e Piroclasta têm o efeito de aura aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Mina de Explosão Tormentosa, Sincelos e Piroclasta têm o efeito de aura reduzido em {0}%"
-		},
-	},
-	["stormblast_icicle_pyroclast_mine_base_deal_no_damage"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Mina de Explosão Tormentosa, Sincelos e Piroclasta não causam dano"
-		},
-	},
 	["stormweaver_chill_effect_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -81751,6 +85275,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Enquanto você tiver Finalização, as habilidades de golpe usadas sempre executam um golpe final, se puderem fazê-lo"
+		},
+	},
+	["stun_and_ailment_threshold_+"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0:+d} ao atordoamento e à resistência-limite a afecções"
 		},
 	},
 	["stun_and_ailment_threshold_+%_while_surrounded"]={
@@ -81979,12 +85509,6 @@ return {
 			text="Resistência-limite a atordoamento reduzida em {0}% durante a transformação"
 		},
 	},
-	["stun_threshold_+_from_%_maximum_energy_shield"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Ganhe resistência-limite a atordoamento adicional equivalente a {0}% do escudo de energia máximo"
-		},
-	},
 	["stun_threshold_+_from_lowest_of_base_helmet_evasion_rating_and_armour"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -82011,6 +85535,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="+{0} para a resistência-limite a atordoamento por Força"
+		},
+	},
+	["stun_threshold_+_while_stationary"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} à resistência-limite a atordoamento ao ficar imóvel"
 		},
 	},
 	["stun_threshold_based_on_%_energy_shield_instead_of_life"]={
@@ -82442,12 +85972,6 @@ return {
 			text="Partimento tem o adiamento entre áreas na onda reduzido em {0}%"
 		},
 	},
-	["support_additional_trap_mine_%_chance_for_1_additional_trap_mine"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de lançar até 1 armadilha ou mina adicional"
-		},
-	},
 	["support_approaching_storms_area_of_effect_+%_final"]={
 		[1]={
 			[1]={ k="negate", v=1 },
@@ -82518,6 +86042,28 @@ return {
 			text="Habilidades reforçadas causam -{0}% de dano"
 		},
 	},
+	["support_deaths_fury_gain_x%_of_darkness_consumed_as_rage"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades reforçadas concedem fúria equivalente a {0}% da Trevas consumida"
+		},
+	},
+	["support_empowers_x_additional_other_skills"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Habilidades que fortalecem outras habilidades fortalecem 1 uso de habilidade adicional"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Habilidades que fortalecem outras habilidades fortalecem {0} usos de habilidade adicionais"
+		},
+	},
+	["support_enter_shadow_gain_darkness_on_entering_stealth"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha {0} de Trevas ao entrar em Furtividade"
+		},
+	},
 	["support_fast_forward_detonation_time_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -82560,12 +86106,6 @@ return {
 		[2]={
 			limit={ { "#", -1 } },
 			text="Habilidades reforçadas causam -{0}% de dano"
-		},
-	},
-	["support_jagged_ground_chance_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades reforçadas têm {0}% de chance de criar um chão de estacas"
 		},
 	},
 	["support_last_gasp_duration_ms"]={
@@ -82621,8 +86161,6 @@ return {
 			text="Habilidades de projéteis reforçadas causam -{0}% de dano de projétil"
 		},
 	},
-	["support_trigger_mana_flare_on_crit"]={
-	},
 	["supported_active_skill_gem_expereince_gained_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -82640,10 +86178,52 @@ return {
 			text="{0:+d}% à qualidade das habilidades reforçadas"
 		},
 	},
+	["surpassing_chance_%_per_monster_power_for_electrocute_consumptions_+"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance superior por poder de monstro de a eletrocussão infligida por você ser consumida mais uma vez antes de ser removida"
+		},
+	},
+	["surpassing_chance_%_per_monster_power_for_freeze_consumptions_+"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance superior por poder de monstro de o congelamento infligido por você ser consumido mais uma vez antes de ser removido"
+		},
+	},
+	["surpassing_chance_%_per_monster_power_for_pinned_consumptions_+"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance superior por poder de monstro de o aprisionamento infligido por você ser consumido mais uma vez antes de ser removido"
+		},
+	},
+	["surpassing_chance_%_to_create_an_additional_fissure"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance superior de criar uma fenda adicional"
+		},
+	},
+	["surpassing_chance_%_to_extract_up_to_an_additional_impale_stack"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance superior de remover um empalamento adicional"
+		},
+	},
 	["surpassing_chance_%_to_gain_1_puppeteer_stack_on_using_command_skill"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0}% de chance superior de ganhar 1 instância de Mestre das Marionetes sempre que você usar uma habilidade de comando"
+		},
+	},
+	["surpassing_chance_%_to_gain_1_puppeteer_stack_when_one_of_your_minions_is_revived"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance superior de ganhar uma instância de Mestre das Marionetes quando um de seus lacaios for revivido"
+		},
+	},
+	["surprise_enemies_in_presence_when_you_lose_stealth"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Surpreende inimigos em sua presença quando sua Furtividade é interrompida"
 		},
 	},
 	["surrounded_area_of_effect_+%"]={
@@ -82748,6 +86328,30 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano com espadas reduzido em {0}%"
+		},
+	},
+	["sword_notable_area_of_effect_+%_per_enemy_killed_recently_with_cap sword_notable_area_of_effect_+%_per_enemy_killed_recently_cap"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Habilidades de espada têm a área de efeito aumentada em {0}% por inimigo morto recentemente, até {1}%"
+		},
+	},
+	["sword_notable_attack_speed_+%_per_enemy_killed_recently_with_cap sword_notable_attack_speed_+%_per_enemy_killed_recently_cap"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Velocidade de ataque com espadas aumentada em {0}% por inimigo morto recentemente, até {1}%"
+		},
+	},
+	["sword_skill_gem_level_+"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} ao nível de todas as gemas de habilidade de espada"
+		},
+	},
+	["sword_skills_used_from_readied_stance_gain_additional_echoing_strike_chance_%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades de espada usadas com a postura preparada têm {0}% de chance de serem ecoadas"
 		},
 	},
 	["synthesis_map_adjacent_nodes_global_mod_values_doubled"]={
@@ -83233,6 +86837,17 @@ return {
 			text="Concede Frenesi, Poder e Tolerância de Malachai por 6 segundos cada, em sequência"
 		},
 	},
+	["the_eternal_spark_flask_mana_to_recover_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de mana recuperado de frascos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de mana recuperado de frascos"
+		},
+	},
 	["the_wendigo_manifests_every_x_seconds"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -83368,17 +86983,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Esfera Magmática causa -{0}% de dano"
-		},
-	},
-	["threshold_jewel_magma_orb_damage_+%_final_per_chain"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Esfera Magmática causa +{0}% de dano por propagação"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Esfera Magmática causa -{0}% de dano por propagação"
 		},
 	},
 	["threshold_jewel_molten_strike_damage_projectile_count_+%_final"]={
@@ -83541,10 +87145,16 @@ return {
 			text="Aliados em sua presença recebem {0}% da sua regeneração de vida base"
 		},
 	},
-	["totem_%_maximum_life_inflicted_as_aoe_fire_damage_when_hit"]={
+	["total_cast_time_+_ms"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="Ao serem atingidos, os totens refletem {0}% da própria vida máxima como dano de fogo em inimigos próximos"
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Magias têm {0:+d} segundo ao tempo de conjuração total"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Magias têm {0:+d} segundos ao tempo de conjuração total"
 		},
 	},
 	["totem_additional_physical_damage_reduction_%"]={
@@ -83776,6 +87386,17 @@ return {
 			text="Alcance do totem reduzido em {0}%"
 		},
 	},
+	["totem_reservation_efficiency_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Eficiência da reserva de habilidades de totem aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Eficiência da reserva de habilidades de totem reduzida em {0}%"
+		},
+	},
 	["totem_skill_area_of_effect_+%"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -83850,6 +87471,12 @@ return {
 		[1]={
 			limit={ { 1, "#" } },
 			text="Totens explodem ao morrer, causando {0}% da própria vida como dano físico"
+		},
+	},
+	["totems_gain_fire_thorns_damage_equal_to_x%_of_maximum_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Totens ganham dano de espinhos de fogo equivalente a {0}% de sua vida máxima"
 		},
 	},
 	["totems_nearby_enemies_damage_taken_+%"]={
@@ -84010,50 +87637,6 @@ return {
 			text="Maldições infligidas por você se espalham para os inimigos a até 3 metros quando um inimigo amaldiçoado morre"
 		},
 	},
-	["trap_%_chance_to_trigger_twice"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de as armadilhas ativarem mais uma vez"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Armadilhas ativam mais uma vez"
-		},
-	},
-	["trap_and_mine_damage_+%_if_armed_for_4_seconds"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Armadilhas causam dano com ataques aumentado em {0}%, se elas não foram armadas recentemente"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Armadilhas causam dano com ataques reduzido em {0}%, se elas não foram armadas recentemente"
-		},
-	},
-	["trap_and_mine_damage_penetrates_%_elemental_resistance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano de armadilha e mina ignora {0}% das resistências elementais"
-		},
-	},
-	["trap_and_mine_minimum_added_physical_damage trap_and_mine_maximum_added_physical_damage"]={
-		[1]={
-			limit={ { "#", "#" }, { "#", "#" } },
-			text="Armadilhas e minas causam de {0} a {1} de dano físico adicional"
-		},
-	},
-	["trap_and_mine_throwing_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de lançar armadilhas e minas aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de lançar armadilhas e minas reduzida em {0}%"
-		},
-	},
 	["trap_critical_strike_chance_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -84082,28 +87665,6 @@ return {
 			text="Dano de armadilha reduzido em {0}%"
 		},
 	},
-	["trap_damage_buildup_damage_+%_final_after_4_seconds"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Armadilhas causam +{0}% de dano com ataques, se elas não foram armadas recentemente"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Armadilhas causam -{0}% de dano com ataques, se elas não foram armadas recentemente"
-		},
-	},
-	["trap_damage_buildup_damage_+%_final_when_first_set"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Armadilhas causam +{0}% de dano com ataques, se elas foram armadas recentemente"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Armadilhas causam -{0}% de dano com ataques, se elas foram armadas recentemente"
-		},
-	},
 	["trap_damage_penetrates_%_elemental_resistance"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -84121,15 +87682,22 @@ return {
 			text="Duração da armadilha reduzida em {0}%"
 		},
 	},
-	["trap_or_mine_damage_+%"]={
+	["trap_implicit_trap_rearm_time_override_ms"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="Dano de armadilha e mina aumentado em {0}%"
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { 1000, 1000 } },
+			text="O tempo de rearmamento da armadilha é de {0} s"
 		},
 		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Dano de armadilha e mina reduzido em {0}%"
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { "#", "#" } },
+			text="O tempo de rearmamento da armadilha é de {0} s"
+		},
+	},
+	["trap_rearm_surpassing_%_chance"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Armadilhas têm {0}% de chance superior de serem rearmadas"
 		},
 	},
 	["trap_skill_added_cooldown_count"]={
@@ -84156,7 +87724,7 @@ return {
 	["trap_skill_gem_level_+"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="{0:+d} ao nível de todas as gemas de habilidade de armadilha"
+			text="{0:+d} ao nível de todas as habilidades de armadilha"
 		},
 	},
 	["trap_spread_+%"]={
@@ -84176,28 +87744,6 @@ return {
 			text="Habilidades que lançam armadilhas custam vida em vez de mana"
 		},
 	},
-	["trap_throwing_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de lançamento da armadilha aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de lançamento da armadilha reduzida em {0}%"
-		},
-	},
-	["trap_throwing_speed_+%_per_frenzy_charge"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de lançamento de armadilhas aumentada em {0}% por carga de frenesi"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de lançamento de armadilhas reduzida em {0}% por carga de frenesi"
-		},
-	},
 	["trap_trigger_radius_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -84207,47 +87753,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Área de efeito da ativação da armadilha reduzida em {0}%"
-		},
-	},
-	["traps_and_mines_%_chance_to_poison"]={
-		[1]={
-			limit={ { "#", 99 } },
-			text="Armadilhas e minas têm {0}% de chance de envenenar ao atingir"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Armadilhas e minas envenenam ao atingir"
-		},
-	},
-	["traps_cannot_be_triggered_by_enemies"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Armadilhas não podem ser ativadas por inimigos"
-		},
-	},
-	["traps_do_not_explode_on_timeout"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Armadilhas não são ativadas ao final de sua duração"
-		},
-	},
-	["traps_explode_on_timeout"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Armadilhas são ativadas ao final de sua duração"
-		},
-	},
-	["traps_invulnerable"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Armadilhas não podem ser danificadas"
-		},
-	},
-	["traps_invulnerable_for_duration_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { 1, "#" } },
-			text="Armadilhas não podem sofrer dano por {0:+d} segundos após serem lançadas"
 		},
 	},
 	["travel_skill_cooldown_speed_+%"]={
@@ -84294,6 +87799,12 @@ return {
 			text="Ataques consideram os valores de resistência elemental dos monstros inimigos como invertidos"
 		},
 	},
+	["treat_frozen_enemy_monster_resistances_as_inverted"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques consideram os valores de resistência elemental dos monstros inimigos congelados como invertidos"
+		},
+	},
 	["trickster_cannot_take_damage_over_time_for_X_ms_every_10_seconds"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds", v=1 },
@@ -84328,10 +87839,40 @@ return {
 			text="-{0}% de dano degenerativo"
 		},
 	},
+	["trigger_anchor_drop_on_heavy_stunning_rare_or_unique_enemy"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ativa a habilidade Queda da Âncora ao atordoar totalmente inimigos raros e únicos"
+		},
+	},
+	["trigger_blood_moon_crystals_on_hitting_bleeding_frozen_enemy"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ativa Cristais da Lua de Sangue ao atingir um alvo sangrando e congelado"
+		},
+	},
 	["trigger_elemental_storm_on_crit"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Ativa Tormenta Elemental ao causar golpe crítico com magias"
+		},
+	},
+	["trigger_engulfed_in_darkness_on_hit_with_chaos_skills"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ativa Envolver em Trevas ao atingir com habilidades de caos"
+		},
+	},
+	["trigger_eternal_screams_on_applying_pin"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ativa Gritos Eternos ao aprisionar um alvo"
+		},
+	},
+	["trigger_geyser_on_flask_use"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ativa a habilidade Gêiser ao usar um frasco"
 		},
 	},
 	["trigger_skills_refund_half_energy_spent_chance_%"]={
@@ -84392,6 +87933,12 @@ return {
 		[2]={
 			limit={ { 100, "#" } },
 			text="Ativa uma habilidade de clamor encaixada ao perder cargas de tolerância, com recarga de 0,25 segundo"
+		},
+	},
+	["trigger_suspend_in_time_on_spell_cast"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ativa Suspender no Tempo ao conjurar uma magia"
 		},
 	},
 	["trigger_wild_strike_on_attack_crit"]={
@@ -84684,217 +88231,175 @@ return {
 	["unaffected_by_bleed_if_cast_vulnerability_in_past_10_seconds"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Você não sofre sangramento, se conjurou Vulnerabilidade nos últimos 10 segundos"
+			text="Você não é afetado por sangramento, se conjurou Vulnerabilidade nos últimos 10 segundos"
 		},
 	},
 	["unaffected_by_bleeding_while_affected_by_malevolence"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre sangramento enquanto sob efeito de Malevolência"
+			text="Você não é afetado por sangramento enquanto sob efeito de Malevolência"
 		},
 	},
 	["unaffected_by_bleeding_while_leeching"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Você não sofre sangramento ao roubar recursos"
+			text="Você não é afetado por sangramento ao roubar recursos"
 		},
 	},
 	["unaffected_by_blind"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de cegueira"
-		},
-	},
-	["unaffected_by_burning_ground"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Não sofre de chão incendiado"
-		},
-	},
-	["unaffected_by_burning_ground_while_affected_by_purity_of_fire"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Não sofre de chão ardente enquanto sob efeito de Pureza de Fogo"
+			text="Você não é afetado por Cegueira"
 		},
 	},
 	["unaffected_by_chill"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de esfriamento"
+			text="Você não é afetado por esfriamento"
 		},
 	},
 	["unaffected_by_chill_during_dodge_roll"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de esfriamento durante a cambalhota evasiva"
+			text="Você não é afetado por esfriamento durante a cambalhota evasiva"
 		},
 	},
 	["unaffected_by_chill_while_channelling"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de esfriamento ao canalizar"
+			text="Você não é afetado por esfriamento ao canalizar"
 		},
 	},
 	["unaffected_by_chill_while_mana_leeching"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de esfriamento ao roubar mana"
-		},
-	},
-	["unaffected_by_chilled_ground"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Não sofre de chão congelado"
-		},
-	},
-	["unaffected_by_chilled_ground_while_affected_by_purity_of_ice"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Não sofre de chão congelado enquanto sob efeito de Pureza de Gelo"
+			text="Você não é afetado por esfriamento ao roubar mana"
 		},
 	},
 	["unaffected_by_conductivity_while_affected_by_purity_of_lightning"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre Condutividade enquanto sob efeito de Pureza Elétrica"
+			text="Você não é afetado por Condutividade enquanto sob efeito de Pureza Elétrica"
 		},
 	},
 	["unaffected_by_corrupted_blood_while_leeching"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Você não sofre de Sangue Corrompido ao roubar recursos"
+			text="Você não é afetado por Sangue Corrompido ao roubar recursos"
 		},
 	},
 	["unaffected_by_curses"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre efeitos de maldições"
+			text="Você não é afetado por maldições"
 		},
 	},
 	["unaffected_by_curses_while_affected_by_zealotry"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de maldições enquanto sob efeito de Fanatismo"
+			text="Você não é afetado por maldições enquanto sob efeito de Fanatismo"
 		},
 	},
 	["unaffected_by_damaging_ailments"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre afecções danosas"
+			text="Você não é afetado por afecções danosas"
 		},
 	},
 	["unaffected_by_desecrated_ground"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de chão profanado"
+			text="Você não é afetado por chão profanado"
 		},
 	},
 	["unaffected_by_elemental_weakness"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de Fraqueza Elemental"
+			text="Você não é afetado por Fraqueza Elemental"
 		},
 	},
 	["unaffected_by_elemental_weakness_while_affected_by_purity_of_elements"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre Fraqueza Elemental enquanto sob efeito de Pureza Elemental"
+			text="Você não é afetado por Fraqueza Elemental enquanto sob efeito de Pureza Elemental"
 		},
 	},
 	["unaffected_by_enfeeble_while_affected_by_grace"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre Enfraquecimento enquanto sob efeito de Graça"
+			text="Você não é afetado por Enfraquecimento enquanto sob efeito de Graça"
 		},
 	},
 	["unaffected_by_flammability_while_affected_by_purity_of_fire"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre Inflamabilidade enquanto sob efeito de Pureza de Fogo"
+			text="Você não é afetado por Inflamabilidade enquanto sob efeito de Pureza de Fogo"
 		},
 	},
 	["unaffected_by_freeze_if_cast_frostbite_in_past_10_seconds"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Você não sofre congelamento, se conjurou Enregelamento nos últimos 10 segundos"
-		},
-	},
-	["unaffected_by_frostbite_while_affected_by_purity_of_ice"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Não sofre Enregelamento enquanto sob efeito de Pureza de Gelo"
+			text="Você não é afetado por congelamento, se conjurou Enregelamento nos últimos 10 segundos"
 		},
 	},
 	["unaffected_by_ignite"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de incêndio"
+			text="Você não é afetado por incêndio"
 		},
 	},
 	["unaffected_by_ignite_and_shock_while_max_life_mana_within_500"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de incêndio ou eletrificação, se a vida e mana máximos não passarem de 500"
+			text="Você não é afetado por incêndio ou eletrificação, se a vida e mana máximos não passarem de 500"
 		},
 	},
 	["unaffected_by_ignite_if_cast_flammability_in_past_10_seconds"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Você não sofre de incêndio, se conjurou Inflamabilidade nos últimos 10 segundos"
+			text="Você não é afetado por incêndio, se conjurou Inflamabilidade nos últimos 10 segundos"
 		},
 	},
 	["unaffected_by_poison_while_affected_by_malevolence"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de envenenamento enquanto sob efeito de Malevolência"
+			text="Você não é afetado por envenenamento enquanto sob efeito de Malevolência"
 		},
 	},
 	["unaffected_by_shock"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de eletrificação"
+			text="Você não é afetado por eletrificação"
 		},
 	},
 	["unaffected_by_shock_if_cast_conductivity_in_past_10_seconds"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Você não sofre de eletrificação, se conjurou Condutividade nos últimos 10 segundos"
+			text="Você não é afetado por eletrificação, se conjurou Condutividade nos últimos 10 segundos"
 		},
 	},
 	["unaffected_by_shock_while_channelling"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de eletrificação ao canalizar"
-		},
-	},
-	["unaffected_by_shocked_ground"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Não sofre de chão eletrificado"
-		},
-	},
-	["unaffected_by_shocked_ground_while_affected_by_purity_of_lightning"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Não sofre de chão eletrificado enquanto sob efeito de Pureza Elétrica"
+			text="Você não é afetado por eletrificação ao canalizar"
 		},
 	},
 	["unaffected_by_temporal_chains"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de Grilhões Temporais"
+			text="Você não é afetado por Grilhões Temporais"
 		},
 	},
 	["unaffected_by_temporal_chains_while_affected_by_haste"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de Grilhões Temporais enquanto sob efeito de Aceleração"
+			text="Você não é afetado por Grilhões Temporais enquanto sob efeito de Aceleração"
 		},
 	},
 	["unaffected_by_vulnerability_while_affected_by_determination"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não sofre de Vulnerabilidade enquanto sob efeito de Determinação"
+			text="Você não é afetado por Vulnerabilidade enquanto sob efeito de Determinação"
 		},
 	},
 	["unarmed_attack_area_of_effect_+1%_per_X_intelligence"]={
@@ -85002,6 +88507,17 @@ return {
 			text="-{0}% de acúmulo de afecções elementais enquanto Liberto"
 		},
 	},
+	["undead_minion_command_skill_cooldown_speed_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de recarga dos mortos-vivos lacaios aumentada em {0}% para as habilidades de comando"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de recarga dos mortos-vivos lacaios reduzida em {0}% para as habilidades de comando"
+		},
+	},
 	["undead_minion_reservation_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -85012,6 +88528,23 @@ return {
 			[2]={ k="canonical_line", v=true },
 			limit={ { "#", -1 } },
 			text="Reserva dos lacaios mortos-vivos reduzida em {0}%"
+		},
+	},
+	["undead_minions_cannot_die"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Mortos-vivos lacaios não podem ser mortos"
+		},
+	},
+	["undead_minions_damage_+%_final_per_5%_of_maximum_life_missing"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Mortos-vivos lacaios causam +{0}% de dano por 5% da vida máxima que lhes faltar"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Mortos-vivos lacaios causam -{0}% de dano por 5% da vida máxima que lhes faltar"
 		},
 	},
 	["unearth_additional_corpse_level"]={
@@ -85053,32 +88586,6 @@ return {
 			text="Ganha 1 carga de poder ao empurrar um inimigo com dano corpo a corpo"
 		},
 	},
-	["unique_blood_barrier_applies_x_stacks_of_corrupted_blood_on_block unique_blood_barrier_corrupted_blood_duration_ms unique_blood_barrier_corrupted_blood_base_physical_damage_per_minute_as_%_of_maximum_life"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
-			[2]={ k="per_minute_to_per_second", v=3 },
-			limit={ { 1, 1 }, { 1000, 1000 }, { 1, "#" } },
-			text="Inflige Sangue Corrompido por {1} segundo ao bloquear, causando {2}% da\nsua vida máxima como dano físico por segundo"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
-			[2]={ k="per_minute_to_per_second", v=3 },
-			limit={ { 1, 1 }, { "#", "#" }, { 1, "#" } },
-			text="Inflige Sangue Corrompido por {1} segundos ao bloquear, causando {2}% da\nsua vida máxima como dano físico por segundo"
-		},
-		[3]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
-			[2]={ k="per_minute_to_per_second", v=3 },
-			limit={ { 2, "#" }, { 1000, 1000 }, { 1, "#" } },
-			text="Inflige {0} penalidades de Sangue Corrompido por {1} segundo ao bloquear, causando {2}% da\nsua vida máxima como dano físico por segundo"
-		},
-		[4]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
-			[2]={ k="per_minute_to_per_second", v=3 },
-			limit={ { 2, "#" }, { "#", "#" }, { 1, "#" } },
-			text="Inflige {0} penalidades de Sangue Corrompido por {1} segundos ao bloquear, causando {2}% da\nsua vida máxima como dano físico por segundo"
-		},
-	},
 	["unique_blood_price_enemies_in_presence_have_at_least_%_life_reserved"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -85089,6 +88596,19 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Dano degenerativo ignora seu escudo de energia\nEnquanto não estiver em vida cheia, sacrifica {0}% do mana máximo por segundo para recuperar a mesma quantidade de vida"
+		},
+	},
+	["unique_body_armour_consume_nearest_corpse_in_presence_every_x_seconds"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Consome um cadáver em sua presença a cada {0} segundos"
+		},
+	},
+	["unique_body_armour_gain_1_leviathan_plate_every_Xms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { "#", "#" } },
+			text="Ganha 1 Escama do Leviatã a cada {0} segundos"
 		},
 	},
 	["unique_body_armour_item_rarity_only_+%"]={
@@ -85169,6 +88689,17 @@ return {
 			text="Ataques repetíveis com este arco se repetem {0:+d} vezes, se não houver inimigos em sua presença"
 		},
 	},
+	["unique_bow_ignite_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de intensidade de incêndios infligidos por você"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de intensidade de incêndios infligidos por você"
+		},
+	},
 	["unique_chaos_damage_to_reflect_to_self_on_attack_%_chance unique_minimum_chaos_damage_to_reflect_to_self_on_attack unique_maximum_chaos_damage_to_reflect_to_self_on_attack"]={
 		[1]={
 			limit={ { 1, 99 }, { "#", "#" }, { "#", "#" } },
@@ -85242,6 +88773,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Inimigos imobilizados por você sofrem +{0}% de dano"
+		},
+	},
+	["unique_dagger_freeze_duration_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de duração de congelamento nos inimigos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de duração de congelamento nos inimigos"
 		},
 	},
 	["unique_damage_+%_vs_rare_or_unique_enemy_per_second_ever_in_presence_up_to_max"]={
@@ -85340,6 +88882,12 @@ return {
 			text="Raridade de itens encontrados reduzida em {0}%\nSeus outros modificadores para raridade de itens encontrados não se aplicam"
 		},
 	},
+	["unique_goldshaper_apply_molten_gold_on_hit_if_heavy_stunned_an_enemy_in_past_10_seconds"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inflige Ouro Derretido ao atingir, se você atordoou totalmente um alvo nos últimos 10 segundos"
+		},
+	},
 	["unique_helmet_cast_speed_+%_applies_to_attack_speed_at_%_of_original_value"]={
 		[1]={
 			limit={ { 100, 100 } },
@@ -85359,6 +88907,44 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Habilidades causam -{0}% de dano por clamor as fortalecendo"
+		},
+	},
+	["unique_hrimnors_hymn_slams_you_use_+1_aftershock"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades de pancada usadas por você causam um tremor secundário adicional"
+		},
+	},
+	["unique_jewel_conquerors_demand_greater_affinity_selection"]={
+		[1]={
+			[1]={ k="greater_affinity", v=1 },
+			limit={ { "#", "#" } },
+			text="Concede {0}"
+		},
+	},
+	["unique_jewel_conquerors_demand_lesser_affinity_selection"]={
+		[1]={
+			[1]={ k="lesser_affinity", v=1 },
+			limit={ { "#", "#" } },
+			text="Concede {0}"
+		},
+	},
+	["unique_jewel_conquerors_demand_medium_affinity_selection"]={
+		[1]={
+			[1]={ k="medium_affinity", v=1 },
+			limit={ { "#", "#" } },
+			text="Concede {0}"
+		},
+	},
+	["unique_jewel_curse_duration_+%_final"]={
+		[1]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de duração de maldições"
+		},
+		[2]={
+			limit={ { 1, "#" } },
+			text="+{0}% de duração de maldições"
 		},
 	},
 	["unique_jewel_flask_charges_gained_+%_final_from_kills"]={
@@ -85451,6 +89037,20 @@ return {
 			text="{0} ao nível de todas as habilidades {1}"
 		},
 	},
+	["unique_kaoms_roots_gain_unyielding_stance_every_X_ms_while_not_moving"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
+			limit={ { "#", "#" } },
+			text="Ganha 1 de Pressão Devastadora a cada {0} segundos ao ficar imóvel, até 15"
+		},
+	},
+	["unique_kaoms_roots_trigger_mountains_wake_every_X_ms_while_moving"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
+			limit={ { "#", "#" } },
+			text="Ganha 1 de Pressão Devastadora para ativar Despertar da Montanha a cada {0} segundos durante o movimento"
+		},
+	},
 	["unique_lightning_damage_freezes"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -85461,6 +89061,30 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d}% à resistência a dano elétrico com uma gema azul encaixada"
+		},
+	},
+	["unique_local_flask_consumes_all_charges_on_use_to_grant_bloodwell_for_x_seconds"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Consome todas as cargas quando usado para conceder Poço de Sangue por {0} s"
+		},
+	},
+	["unique_local_flask_gain_x_charges_for_each_%_of_maximum_life_spent_on_upfront_skill_costs"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ganha {0} carga(s) ao usar uma habilidade por 1% de vida máxima que compõe o custo inicial dessa habilidade"
+		},
+	},
+	["unique_local_flask_recovers_no_mana"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não recupera mana"
+		},
+	},
+	["unique_local_flask_uses_no_charges"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não requer cargas para ser usado"
 		},
 	},
 	["unique_local_minimum_added_chaos_damage_when_in_off_hand unique_local_maximum_added_chaos_damage_when_in_off_hand"]={
@@ -85518,18 +89142,6 @@ return {
 			text="Chefe único larga {0} {1} raro(s) adicional(is)"
 		},
 	},
-	["unique_mine_damage_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="+{0}% de dano de mina"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			[2]={ k="canonical_line", v=true },
-			limit={ { "#", -1 } },
-			text="-{0}% de dano de mina"
-		},
-	},
 	["unique_minions_explode_on_death_for_%_max_life_as_physical_damage_in_2m_radius"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -85574,7 +89186,7 @@ return {
 	["unique_no_curse_delay"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Maldições não tem atraso de ativação"
+			text="Maldições não têm tempo de espera de ativação"
 		},
 	},
 	["unique_primordial_tether_golem_damage_+%_final"]={
@@ -85624,21 +89236,6 @@ return {
 			text="A cada 10 segundos:\nGanha 2% de vida máxima por inimigo atingido com ataques por 5 segundos\nGanha 5% de vida máxima por inimigo abatido por 5 segundos"
 		},
 	},
-	["unique_redblade_banner_enemies_in_presence_monster_power_+%_final"]={
-		[1]={
-			limit={ { 100, 100 } },
-			text="Inimigos em sua presença são considerados como tendo poder dobrado"
-		},
-		[2]={
-			limit={ { 1, "#" } },
-			text="Inimigos em sua presença são considerados como tendo +{0}% de poder"
-		},
-		[3]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Inimigos em sua presença são considerados como tendo -{0}% de poder"
-		},
-	},
 	["unique_replica_volkuurs_guidance_ignite_duration_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -85685,10 +89282,22 @@ return {
 			text="-{0}% de dano de ataque físico mínimo"
 		},
 	},
+	["unique_shield_redblade_banner_warcry_power_threshold unique_shield_redblade_banner_ferocity_duration_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds", v=2 },
+			limit={ { "#", "#" }, { 1000, 1000 } },
+			text="Ganha Ferocidade da Lâmina Vermelha por {1} s quando seu clamor contabilizar pelo menos {0} de poder"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds", v=2 },
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Ganha Ferocidade da Lâmina Vermelha por {1} s quando seu clamor contabilizar pelo menos {0} de poder"
+		},
+	},
 	["unique_shield_window_of_paradise_apply_elemental_exposure_while_raised"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Inflige Exposição Elemental aos inimigos a 3 metros na sua frente\npor 4 segundos a cada 0,25 segundo enquanto erguido"
+			text="Inflige Exposição Elemental aos inimigos a 3 metros à sua frente\npor 4 segundos a cada 0,25 segundo enquanto estiver em bloqueio ativo"
 		},
 	},
 	["unique_soulless_elegance_energy_shield_recharge_rate_+%_final"]={
@@ -85712,6 +89321,36 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Armadilhas de habilidades são lançadas aleatoriamente ao redor do local escolhido"
+		},
+	},
+	["unique_sword_physical_damage_with_sword_skills_%_to_convert_to_chaos"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades de espada convertem {0}% do dano físico em dano de caos"
+		},
+	},
+	["unique_take_damage_equal_to_%_of_maximum_life_inflicting_blood_loss_when_you_use_an_attack"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Sofre dano físico equivalente a {0}% da sua vida máxima ao usar um ataque\nO dano físico sofrido dessa maneira causa perda de sangue"
+		},
+	},
+	["unique_torchoak_step_totems_ignite_for_%_max_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Seus totens incendeiam inimigos dentro de um raio de 2 metros, como se causassem dano de fogo base equivalente a {0}% da própria vida máxima"
+		},
+	},
+	["unique_trigger_hold_your_applause_when_mark_activates"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ativa Fechar de Cortinas quando suas marcas são ativadas"
+		},
+	},
+	["unique_trigger_thunderous_impact_on_landing"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades de salto ativam Impacto Trovejante ao tocar o chão"
 		},
 	},
 	["unique_two_handed_weapon_lightning_stun_multiplier_+%_final"]={
@@ -85778,10 +89417,22 @@ return {
 			text="Enerva inimigos próximos por {0} segundos"
 		},
 	},
+	["unravelling_cycling_buff_every_x_ms"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Concede desencadeamento"
+		},
+	},
 	["unveiled_mod_effect_+%"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Intensidades dos modificadores profanados aumentadas em {0}%"
+		},
+	},
+	["use_a_random_charm_when_you_deflect_a_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Usa um patuá aleatório quando você deflete um ataque"
 		},
 	},
 	["using_mana_flask_grants_%_recovery_amount_as_guard_for_4s"]={
@@ -86062,6 +89713,8 @@ return {
 			text="Você sofre {0}% do dano dos ataques que bloquear"
 		},
 	},
+	["virtual_cannot_apply_parried"]={
+	},
 	["virtual_chance_to_gain_1_more_endurance_charge_%"]={
 	},
 	["virtual_chance_to_gain_1_more_frenzy_charge_%"]={
@@ -86089,18 +89742,6 @@ return {
 			limit={ { "#", -1 } },
 			text="Velocidade de recarga do escudo de energia reduzida em {0}%"
 		},
-	},
-	["virtual_glory_generation_+%"]={
-	},
-	["virtual_hundred_times_active_skill_generates_mp_%_glory_per_armour_break"]={
-	},
-	["virtual_hundred_times_active_skill_generates_mp_%_glory_per_attack_hit"]={
-	},
-	["virtual_hundred_times_active_skill_generates_mp_%_glory_per_chaos_hit"]={
-	},
-	["virtual_hundred_times_active_skill_generates_mp_%_glory_per_heavy_stun"]={
-	},
-	["virtual_hundred_times_active_skill_generates_mp_%_glory_per_ignite"]={
 	},
 	["virtual_light_radius_+%"]={
 		[1]={
@@ -86136,8 +89777,6 @@ return {
 			limit={ { "#", -1 } },
 			text="Lacaios causam dano reduzido em {0}%"
 		},
-	},
-	["virtual_number_of_banners_allowed"]={
 	},
 	["virtual_number_of_ranged_animated_weapons_allowed"]={
 		[1]={
@@ -86629,6 +90268,72 @@ return {
 			text="Dano elemental com varinhas reduzido em {0}%"
 		},
 	},
+	["wand_mod_all_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano mágico"
+		},
+	},
+	["wand_mod_chaos_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano de caos mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano de caos mágico"
+		},
+	},
+	["wand_mod_cold_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano de frio mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano de frio mágico"
+		},
+	},
+	["wand_mod_fire_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano de {Fire|fogo] mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano de {Fire|fogo] mágico"
+		},
+	},
+	["wand_mod_lightning_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano elétrico mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano elétrico mágico"
+		},
+	},
+	["wand_mod_physical_spell_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano físico mágico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano físico mágico"
+		},
+	},
 	["war_banner_aura_effect_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -86672,7 +90377,7 @@ return {
 	["warcries_bypass_cooldown"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Ignora a recarga de clamores"
+			text="Clamores não consomem seu tempo de recarga ao serem usados"
 		},
 	},
 	["warcries_cost_no_mana"]={
@@ -86691,6 +90396,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Clamores têm um mínimo de 10 de poder"
+		},
+	},
+	["warcries_inflict_blind"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Clamores infligem cegueira"
 		},
 	},
 	["warcries_inflict_x_critical_weakness_on_enemies"]={
@@ -86786,6 +90497,12 @@ return {
 		[2]={
 			limit={ { "#", "#" } },
 			text="Clamores fortalecem {0} ataques adicionais com 100 ou mais Tributos"
+		},
+	},
+	["warcry_grant_X_rage_per_5_power"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Clamores concedem {0} de fúria por 5 de poder dos inimigos ao alcance"
 		},
 	},
 	["warcry_monster_power_+%"]={
@@ -87020,6 +90737,12 @@ return {
 			text="Dano de frio com armas reduzido em {0}%"
 		},
 	},
+	["weapon_damage_%_granted_to_companions"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Companheiros causam dano de ataque adicional equivalente a {0}% do dano da arma da mão principal"
+		},
+	},
 	["weapon_damage_+%_per_10_str"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -87114,6 +90837,40 @@ return {
 			text="Velocidade de troca de armas reduzida em {0}%"
 		},
 	},
+	["weaponmaster_enemies_in_presence_stun_freeze_electrocute_cull_threshold_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Inimigos em sua presença têm +{0}% de resistência-limite a atordoamento, congelamento e eletrocussão"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Inimigos em sua presença têm -{0}% de resistência-limite a atordoamento, congelamento e eletrocussão"
+		},
+	},
+	["weaponmaster_life_leech_+%_final_while_at_or_above_maximum_life"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de vida roubada quando estiver com a vida cheia"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de vida roubada quando estiver com a vida cheia"
+		},
+	},
+	["weaponmaster_targets_take_+%_damage_for_each_recent_hit weaponmaster_targets_take_+%_damage_for_each_recent_hit_cap"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Alvos atingidos por você sofrem dano aumentado em {0}% por cada acerto recebido de você recentemente, até {1}"
+		},
+	},
+	["when_placing_a_ballista_totem_place_totems_equal_to_your_max_totem_count"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ao posicionar um Totem Balista, você pode posicionar até o seu limite de totens"
+		},
+	},
 	["while_curse_is_25%_expired_hinder_enemy_%"]={
 		[1]={
 			limit={ { 30, 30 } },
@@ -87133,12 +90890,12 @@ return {
 	["while_curse_is_50%_expired_curse_effect_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Suas maldições têm intensidades aumentadas em {0}%, se 50% da duração da maldição expirou"
+			text="Suas maldições têm o efeito aumentado em {0}%, se 50% da duração da maldição expirou"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Suas maldições têm intensidades reduzidas em {0}%, se 50% da duração da maldição expirou"
+			text="Suas maldições têm o efeito reduzido em {0}%, se 50% da duração da maldição expirou"
 		},
 	},
 	["while_curse_is_75%_expired_enemy_damage_taken_+%"]={
@@ -87225,16 +90982,31 @@ return {
 			text="Área de efeito de Golpe Selvagem reduzida em {0}%"
 		},
 	},
+	["wildwood_empowerment_damage_over_time_taken_+%_final_while_poisoned"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano degenerativo sofrido, se envenenado"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano degenerativo, se envenenado"
+		},
+	},
+	["wind_blade_skills_apply_x_additional_wind_blades_to_unique_enemies"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Acertos que infligem Lâminas de Vento em alvos únicos infligem {0:+d} Lâmina de Vento"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Acertos que infligem Lâminas de Vento em alvos únicos infligem {0:+d} Lâminas de Vento"
+		},
+	},
 	["wind_skill_gem_level_+"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d} ao nível de todas as habilidades de vento"
-		},
-	},
-	["wind_skills_can_be_empowered_by_multiple_elements"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Habilidades de vento que podem ser potencializadas por superfícies de chão elemental podem ser potencializadas por várias superfícies de chão elemental"
 		},
 	},
 	["wind_skills_count_as_empowered_by_chilled_ground wind_skills_count_as_empowered_by_ignited_ground wind_skills_count_as_empowered_by_shocked_ground"]={
@@ -87267,10 +91039,46 @@ return {
 			text="Habilidades de vento que podem ser potencializadas por superfícies de chão elemental são consideradas\ncomo sendo potencializadas por chão incendiado, eletrificado e congelado"
 		},
 	},
+	["wind_skills_count_as_empowered_by_ignited_ground_chance_% wind_skills_count_as_empowered_by_shocked_ground_chance_% wind_skills_count_as_empowered_by_chilled_ground_chance_%"]={
+		[1]={
+			limit={ { "!", 0 }, { 0, 0 }, { 0, 0 } },
+			text="Habilidades de vento que podem ser potencializadas por superfícies de chão elemental têm {0}% de chance\nde serem consideradas como sendo potencializadas por chão incendiado"
+		},
+		[2]={
+			limit={ { 0, 0 }, { "!", 0 }, { 0, 0 } },
+			text="Habilidades de vento que podem ser potencializadas por superfícies de chão elemental têm {1}% de chance\nde serem consideradas como sendo potencializadas por chão eletrificado"
+		},
+		[3]={
+			limit={ { 0, 0 }, { 0, 0 }, { "!", 0 } },
+			text="Habilidades de vento que podem ser potencializadas por superfícies de chão elemental têm {2}% de chance\nde serem consideradas como sendo potencializadas por chão congelado"
+		},
+		[4]={
+			limit={ { "!", 0 }, { "!", 0 }, { 0, 0 } },
+			text="Habilidades de vento que podem ser potencializadas por superfícies de chão elemental têm:\n{0}% de chance de serem consideradas como sendo potencializadas por chão incendiado,\n{1}% de chance de serem consideradas como sendo potencializadas por chão eletrificado"
+		},
+		[5]={
+			limit={ { "!", 0 }, { 0, 0 }, { "!", 0 } },
+			text="Habilidades de vento que podem ser potencializadas por superfícies de chão elemental têm:\n{0}% de chance de serem consideradas como sendo potencializadas por chão incendiado,\n{2}% de chance de serem consideradas como sendo potencializadas por chão congelado"
+		},
+		[6]={
+			limit={ { 0, 0 }, { "!", 0 }, { "!", 0 } },
+			text="Habilidades de vento que podem ser potencializadas por superfícies de chão elemental têm:\n{0}% de chance de serem consideradas como sendo potencializadas por chão eletrificado,\n{1}% de chance de serem consideradas como sendo potencializadas por chão congelado"
+		},
+		[7]={
+			limit={ { "!", 0 }, { "!", 0 }, { "!", 0 } },
+			text="Habilidades de vento que podem ser potencializadas por superfícies de chão elemental têm:\n{0}% de chance de serem consideradas como sendo potencializadas por chão incendiado,\n{1}% de chance de serem consideradas como sendo potencializadas por chão eletrificado,\n{2}% de chance de serem consideradas como sendo potencializadas por chão congelado"
+		},
+	},
 	["wind_skills_deal_no_non_elemental_damage"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades de vento não podem causar dano não elemental"
+		},
+	},
+	["windblade_stacks_do_not_expire_on_targets_you_have_applied_windblades_to"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Lâminas de Vento infligidas por você fazem com que todas as Lâminas de Vento presentes nos alvos não expirem"
 		},
 	},
 	["winter_brand_chill_effect_+%"]={
@@ -87364,10 +91172,10 @@ return {
 			text="Definhar tem a duração reduzida em {0}%"
 		},
 	},
-	["wither_inflicted_also_does_fire"]={
+	["wither_inflicted_also_does_fire_hits"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Atrofia infligida por você também aumenta o dano de fogo sofrido"
+			text="Atrofia infligida por você também aumenta o dano de ataque de fogo sofrido"
 		},
 	},
 	["wither_never_expires"]={
@@ -87385,6 +91193,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Definhar tem a área de efeito reduzida em {0}%"
+		},
+	},
+	["withered_%_chance_to_inflict_per_necrotic_poison_on_targets"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance de Atrofiar por 4 segundos ao atingir por Veneno Necrótico nos alvos"
 		},
 	},
 	["withered_effect_on_self_+%"]={
@@ -87416,6 +91230,12 @@ return {
 			text="Intensidade de Atrofia reduzida em {0}%"
 		},
 	},
+	["withered_on_hit_%_chance_with_ambushing_dagger_skills"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance de Atrofiar por 4 segundos ao atingir com habilidades de adaga emboscadoras"
+		},
+	},
 	["withered_on_hit_for_2_seconds_%_chance"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -87444,6 +91264,12 @@ return {
 		[2]={
 			limit={ { 100, "#" } },
 			text="Inflige Atrofia por 4 segundos ao atingir"
+		},
+	},
+	["wolf_and_ice_fragment_non_skill_base_all_damage_%_to_convert_to_lightning"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% do dano com habilidades de lobisomem e de fragmento de gelo convertido em dano elétrico"
 		},
 	},
 	["wrath_aura_effect_+%"]={
@@ -87516,10 +91342,28 @@ return {
 			text="Salvaguarda Mágica é recuperada {0}% mais devagar"
 		},
 	},
+	["x%_of_armour_applies_to_elemental_damage_per_5%_chance_to_deflect_each_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d}% da armadura também se aplica ao dano elemental por 5% de chance de defletir o ataque"
+		},
+	},
+	["x%_of_armour_applies_to_elemental_damage_per_elemental_resistance_below_50%"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% da armadura também se aplica ao dano elemental para cada uma das suas resistências elementais que estiverem abaixo de 50%"
+		},
+	},
 	["x%_of_armour_applies_to_elemental_damage_while_shapeshifted"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d}% da armadura também se aplica ao dano elemental durante a transformação"
+		},
+	},
+	["x%_of_chaos_damage_from_hits_prevented_recouped_as_life_and_mana"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% do dano de caos que você impediu ao sofrer um ataque é recuperado como vida e mana"
 		},
 	},
 	["x%_of_damage_taken_while_channelling_recouped_as_life"]={
@@ -87752,6 +91596,24 @@ return {
 			text="Você conta como se estivesse em vida cheia, se sofrer uma maldição de vulnerabilidade"
 		},
 	},
+	["you_count_as_full_life_while_on_low_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você conta como se estivesse em vida cheia enquanto estiver em vida baixa"
+		},
+	},
+	["you_count_as_full_mana_while_on_low_mana"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você conta como se estivesse em mana cheio enquanto estiver em mana baixo"
+		},
+	},
+	["you_count_as_low_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você conta como se estivesse em vida baixa"
+		},
+	},
 	["you_count_as_low_life_while_affected_by_vulnerability"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -87768,6 +91630,18 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Recupera {0}% de vida máxima quando um dos seus lacaios é revivido"
+		},
+	},
+	["you_have_packleader_buff"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Líder do Grupo"
+		},
+	},
+	["you_have_stolen_sight_while_blind_enemy_in_your_presence"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você tem Visão Roubada enquanto um inimigo cego estiver em sua presença"
 		},
 	},
 	["your_aegis_skills_except_primal_are_disabled"]={
@@ -87790,7 +91664,7 @@ return {
 	["your_ailments_deal_damage_faster_%_while_affected_by_malevolence"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Afecções danosas infligidas por você causam dano {0}% mais rápido enquanto sob efeito de Malevolência"
+			text="Afecções danosas infligidas por você enquanto sob efeito de Malevolência causam dano {0}% mais rápido"
 		},
 	},
 	["your_auras_except_anger_are_disabled"]={
@@ -87895,6 +91769,18 @@ return {
 			text="Habilidades de aura que não sejam Fanatismo são desabilitadas"
 		},
 	},
+	["your_bell_skills_are_ancestrally_boosted"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades de golpes que criam sinos recebem Impulso Ancestral"
+		},
+	},
+	["your_bells_are_immune_to_elemental_ailments"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Sinos criados por você são imunes a afecções elementais"
+		},
+	},
 	["your_consecrated_ground_effect_lingers_for_ms_after_leaving_the_area"]={
 		[1]={
 			limit={ { 1000, 1000 } },
@@ -87936,14 +91822,16 @@ return {
 			text="Seu frasco de vida também se aplica aos seus lacaios"
 		},
 	},
+	["your_lightning_resistance_does_not_exist"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você não tem resistência a dano elétrico"
+		},
+	},
 	["your_mace_slam_aftershock_chance_%"]={
 		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de as habilidades de pancada de maça usadas por você causarem um tremor secundário adicional"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Habilidades de pancada de maça usadas por você causam um tremor secundário adicional"
+			limit={ { "#", "#" } },
+			text="{0}% de chance superior de as habilidades de pancada de maça usadas por você causarem um tremor secundário"
 		},
 	},
 	["your_mace_strike_melee_splash_chance_%"]={
@@ -87976,6 +91864,12 @@ return {
 			text="Efeitos do chão profano criado por você perduram por {} segundos"
 		},
 	},
+	["your_shades_are_spectral"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Suas Penumbras são Espectrais"
+		},
+	},
 	["your_shield_skills_are_disabled"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -87984,12 +91878,8 @@ return {
 	},
 	["your_slam_aftershock_chance_%"]={
 		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de as habilidades de pancada usadas por você causarem um tremor secundário adicional"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Habilidades de pancada usadas por você causam um tremor secundário adicional"
+			limit={ { 1, "#" } },
+			text="{0}% de chance superior de as habilidades de pancada usadas por você causarem um tremor secundário"
 		},
 	},
 	["your_spells_are_disabled"]={

@@ -7,24 +7,24 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Raio da explosão com Infusão Quente: {0} metro"
+			text="Raio da explosão com Infusão Quente: {0} m"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Raio da explosão com Infusão Quente: {0} metros"
+			text="Raio da explosão com Infusão Quente: {0} m"
 		},
 	},
 	["ball_lightning_infused_burning_ground_interval_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Cria um chão incendiado a cada {0} segundo"
+			text="Cria um chão incendiado a cada {0} s"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Cria um chão incendiado a cada {0} segundos"
+			text="Cria um chão incendiado a cada {0} s"
 		},
 	},
 	["spell_minimum_base_fire_damage spell_maximum_base_fire_damage"]={

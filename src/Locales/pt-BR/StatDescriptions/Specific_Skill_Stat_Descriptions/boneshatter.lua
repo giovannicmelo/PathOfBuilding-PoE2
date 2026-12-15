@@ -33,4 +33,38 @@ return {
 			text="-{0}% de dano com acertos de ondas de choque originadas\nde inimigos únicos"
 		},
 	},
+	["skill_grant_X_endurance_charges_against_normal_and_magic_monsters skill_grant_X_endurance_charges_against_rare_monsters skill_grant_X_endurance_charges_against_unique_monsters"]={
+		[1]={
+			limit={ { 1, 1 }, { 1, 1 }, { 1, 1 } },
+			text="Atordoar um monstro concede {2} cargas de tolerância"
+		},
+		[2]={
+			limit={ { 1, 1 }, { 1, 1 }, { "#", "#" } },
+			text="Monstros normais e mágicos concedem {0} carga de tolerância\nMonstros raros concedem {1} carga de tolerância\nMonstros únicos concedem {2} cargas de tolerância"
+		},
+		[3]={
+			limit={ { 1, 1 }, { "#", "#" }, { 1, 1 } },
+			text="Monstros normais e mágicos concedem {0} carga de tolerância\nMonstros raros concedem {1} cargas de tolerância\nMonstros únicos concedem {2} carga de tolerância"
+		},
+		[4]={
+			limit={ { "#", "#" }, { 1, 1 }, { 1, 1 } },
+			text="Monstros normais e mágicos concedem {0} cargas de tolerância\nMonstros raros concedem {1} carga de tolerância\nMonstros únicos concedem {2} carga de tolerância"
+		},
+		[5]={
+			limit={ { "#", "#" }, { 1, 1 }, { "#", "#" } },
+			text="Monstros normais e mágicos concedem {0} cargas de tolerância\nMonstros raros concedem {1} carga de tolerância\nMonstros únicos concedem {2} cargas de tolerância"
+		},
+		[6]={
+			limit={ { "#", "#" }, { "#", "#" }, { 1, 1 } },
+			text="Monstros normais e mágicos concedem {0} cargas de tolerância\nMonstros raros concedem {1} cargas de tolerância\nMonstros únicos concedem {2} carga de tolerância"
+		},
+		[7]={
+			limit={ { 1, 1 }, { "#", "#" }, { "#", "#" } },
+			text="Monstros normais e mágicos concedem {0} carga de tolerância\nMonstros raros concedem {1} cargas de tolerância\nMonstros únicos concedem {2} cargas de tolerância"
+		},
+		[8]={
+			limit={ { "#", "#" }, { "#", "#" }, { "#", "#" } },
+			text="Monstros normais e mágicos concedem {0} cargas de tolerância\nMonstros raros concedem {1} cargas de tolerância\nMonstros únicos concedem {2} cargas de tolerância"
+		},
+	},
 }

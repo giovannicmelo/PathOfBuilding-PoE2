@@ -9,12 +9,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Raio de alcance de pancada: {0} metro"
+			text="Raio de alcance de pancada: {0} m"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Raio de alcance de pancada: {0} metros"
+			text="Raio de alcance de pancada: {0} m"
 		},
 	},
 	["active_skill_base_physical_damage_%_to_convert_to_fire"]={

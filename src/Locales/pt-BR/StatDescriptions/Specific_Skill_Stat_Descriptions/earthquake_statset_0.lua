@@ -45,6 +45,18 @@ return {
 			text="Limite de {0} trechos de chão de estacas"
 		},
 	},
+	["base_skill_detonation_time"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Cria um chão de estacas com {0} segundo de tempo de detonação"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Cria um chão de estacas com {0} segundo(s) de tempo de detonação"
+		},
+	},
 	["number_of_earthquakes_allowed"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -52,17 +64,5 @@ return {
 		},
 	},
 	["skill_effect_duration"]={
-	},
-	["skill_jagged_ground_base_duration_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { 1000, 1000 } },
-			text="Chão de estacas dura {0} segundo"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { "#", "#" } },
-			text="Chão de estacas dura {0} segundos"
-		},
 	},
 }

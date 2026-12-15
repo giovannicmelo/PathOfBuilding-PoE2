@@ -17,6 +17,12 @@ return {
 			text="Raio do Fluxo Energético: {0} metros"
 		},
 	},
+	["skill_leylines_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Causa +{0}% de dano enquanto em um Fluxo Energético"
+		},
+	},
 	["skill_leylines_respawn_time_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
@@ -27,12 +33,6 @@ return {
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
 			text="Fluxos energéticos reaparecem {0} segundos após se dissiparem"
-		},
-	},
-	["skill_leylines_spell_damage_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Causa +{0}% de dano mágico enquanto em um Fluxo Energético"
 		},
 	},
 	["skill_leylines_ward_degeneration_per_minute"]={

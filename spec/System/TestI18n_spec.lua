@@ -90,13 +90,13 @@ describe("I18n", function()
 		end)
 
 		it("describes gem stats with the game client's text", function()
-			local stats = { ["%_chance_to_gain_frenzy_charge_on_mine_detonated_targeting_an_enemy"] = 50 }
+			local stats = { ["chance_to_gain_frenzy_charge_on_killing_frozen_enemy_%"] = 50 }
 			i18n.SetLanguage("pt-BR")
 			local lines = data.describeStats(stats, "gem_stat_descriptions")
-			assert.are.equals("50% de chance de ganhar 1 carga de frenesi quando uma mina de habilidade\nreforcada e detonada contra um inimigo", StripAccents(lines[1]))
+			assert.are.equals("Habilidades reforcadas tem 50% de chance de ganhar 1 carga de frenesi ao matar um inimigo congelado", StripAccents(lines[1]))
 			i18n.SetLanguage("en-US")
 			lines = data.describeStats(stats, "gem_stat_descriptions")
-			assert.are.equals("50% chance to gain a Frenzy Charge when a Mine from Supported\nSkills is Detonated targeting an Enemy", lines[1])
+			assert.are.equals("Supported Skills have 50% chance to gain a Frenzy Charge on killing a Frozen enemy", lines[1])
 		end)
 
 		it("translates passive tree names and stat lines by template", function()

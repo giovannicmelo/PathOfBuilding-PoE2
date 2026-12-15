@@ -42,6 +42,13 @@ return {
 			text="Máximo de {0} estágios\nCanalização termina 1 segundo após atingir o máximo de estágios\nLibera 1 tremor secundário por estágio"
 		},
 	},
+	["channelled_slam_max_stages_from_quality"]={
+		[1]={
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="{0:+d} estágio máximo"
+		},
+	},
 	["virtual_channelled_slam_max_stages"]={
 	},
 }

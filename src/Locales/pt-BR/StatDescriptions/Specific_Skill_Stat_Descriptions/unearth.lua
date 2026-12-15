@@ -22,6 +22,13 @@ return {
 			text="Extensão do cone: {0} metros"
 		},
 	},
+	["active_skill_minion_attack_speed_+%_final"]={
+		[1]={
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="+{0}% de velocidade de ataque de lacaio"
+		},
+	},
 	["base_skill_effect_duration quality_display_base_skill_effect_duration_is_gem"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },

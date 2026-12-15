@@ -7,43 +7,55 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Espalha Sangue Corrompido aos alvos a até@{0} m"
+			text="Raio de aplicação de Sangue Corrompido@{0} m"
 		},
 	},
 	["active_skill_base_area_of_effect_radius"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, 1 } },
-			text="Inflige uma instância de Sangue Corrompido nos alvos a até {0} metro por Furúnculo Sangrento no inimigo morto"
+			text="Raio de aplicação de Sangue Corrompido: {0} m"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 2, "#" } },
-			text="Inflige uma instância de Sangue Corrompido nos alvos a até {0} metros por Furúnculo Sangrento no inimigo morto"
+			text="Raio de aplicação de Sangue Corrompido: {0} m"
 		},
 	},
-	["base_skill_effect_duration quality_display_base_skill_effect_duration_is_gem"]={
+	["blood_boil_%_health_as_corrupted_blood"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Cada Furúnculo Sangrento em inimigos mortos explode, infligindo\nSangue Corrompido equivalente a {0}% da vida do inimigo morto"
+		},
+	},
+	["blood_boil_application_interval_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { 1000, 1000 }, { 0, 0 } },
-			text="{0:+d} segundo à duração de Sangue Corrompido"
+			limit={ { 1000, 1000 } },
+			text="Aplica Furúnculo Sangrento a inimigos não únicos\nem sua presença a cada segundo"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { "#", "#" }, { 0, 0 } },
-			text="{0:+d} segundos à duração de Sangue Corrompido"
-		},
-		[3]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { 1000, 1000 }, { "#", "#" } },
-			text="Sangue Corrompido dura {0} segundo"
-		},
-		[4]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { "#", "#" }, { "#", "#" } },
-			text="Sangue Corrompido dura {0} segundos"
+			limit={ { "#", "#" } },
+			text="Aplica Furúnculo Sangrento a inimigos não únicos\nem sua presença a cada {0} s"
 		},
 	},
-	["skill_effect_duration"]={
+	["blood_boil_explosion_area_+%_final_per_boil"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de área de efeito da aplicação de Sangue Corrompido\npor Furúnculo Sangrento no inimigo morto"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de área de efeito da aplicação de Sangue Corrompido\npor Furúnculo Sangrento no inimigo morto"
+		},
+	},
+	["blood_boil_phys_damage_per_minute_%_corrupted_blood"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { "#", "#" } },
+			text="Ao aplicar Furúnculos Sangrentos, os alvos passam a sofrer {0}% do Sangue Corrompido como dano físico durante 1 segundo por Furúnculo Sangrento"
+		},
 	},
 }

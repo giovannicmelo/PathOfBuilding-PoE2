@@ -3,46 +3,6 @@
 -- pt-BR text of the stat descriptions, keyed by their stats (pob-i18n-tools/ggpk/statdesc_pt.py)
 
 return {
-	["%_chance_to_gain_frenzy_charge_on_mine_detonated_targeting_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de ganhar 1 carga de frenesi quando uma mina é detonada contra um inimigo"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Ganha 1 carga de frenesi quando uma mina é detonada contra um inimigo"
-		},
-	},
-	["%_chance_to_gain_frenzy_charge_on_trap_triggered_by_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de ganhar 1 carga de frenesi quando sua armadilha é ativada por um inimigo"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Ganha 1 carga de frenesi quando sua armadilha é ativada por um inimigo"
-		},
-	},
-	["%_chance_to_gain_power_charge_on_mine_detonated_targeting_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de ganhar 1 carga de poder quando uma mina é detonada contra um inimigo"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Ganha 1 carga de poder quando uma mina é detonada contra um inimigo"
-		},
-	},
-	["%_chance_to_gain_power_charge_on_trap_triggered_by_an_enemy"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de ganhar 1 carga de poder quando sua armadilha é ativada por um inimigo"
-		},
-		[2]={
-			limit={ { 100, 100 } },
-			text="Ganha 1 carga de poder quando sua armadilha é ativada por um inimigo"
-		},
-	},
 	["absolution_blast_chance_to_summon_on_hitting_rare_or_unique_%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -128,6 +88,17 @@ return {
 			text="{0:+d}% à chance de golpe crítico ao conjurar em Seta Gélida"
 		},
 	},
+	["active_skill_aftershock_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Tremores secundários causam +{0}% de dano"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Tremores secundários causam -{0}% de dano"
+		},
+	},
 	["active_skill_area_damage_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -183,21 +154,16 @@ return {
 			text="-{0}% de velocidade de ataque"
 		},
 	},
-	["active_skill_attack_speed_+%_final_while_dual_wielding"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Ao usar duas armas, ambas as armas atacam com\n+{0}% de velocidade de ataque"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Ao usar duas armas, ambas as armas atacam com\n-{0}% de velocidade de ataque"
-		},
-	},
 	["active_skill_base_all_damage_%_to_gain_as_chaos"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Ganha {0}% do dano como dano de caos adicional"
+		},
+	},
+	["active_skill_base_all_damage_%_to_gain_as_chaos_vs_engulfed_enemies"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ganha {0}% do dano como dano de caos contra alvos\nEnvolvidos em Trevas"
 		},
 	},
 	["active_skill_base_all_damage_%_to_gain_as_cold"]={
@@ -230,6 +196,58 @@ return {
 			text="{0:+d} de extensão da área de efeito"
 		},
 	},
+	["active_skill_base_cold_damage_%_to_convert_to_fire"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Converte {0}% do dano de frio em dano de fogo"
+		},
+	},
+	["active_skill_base_fire_damage_%_to_convert_to_chaos"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Converte {0}% do dano de fogo em dano de caos"
+		},
+	},
+	["active_skill_base_lightning_damage_%_to_convert_to_chaos"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Converte {0}% do dano elétrico em dano de caos"
+		},
+	},
+	["active_skill_base_physical_damage_%_to_convert_to_chaos"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Converte {0}% do dano físico em dano de caos"
+		},
+	},
+	["active_skill_base_physical_damage_%_to_convert_to_cold active_skill_display_suppress_physical_to_cold_damage_conversion"]={
+		[1]={
+			limit={ { 1, "#" }, { 0, 0 } },
+			text="Converte {0}% do dano físico em dano de frio"
+		},
+	},
+	["active_skill_base_physical_damage_%_to_convert_to_fire"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Converte {0}% do dano físico em dano de fogo"
+		},
+	},
+	["active_skill_base_physical_damage_%_to_convert_to_lightning"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Converte {0}% do dano físico em dano elétrico"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			["gem_quality"]=true,
+			limit={ { "#", 1 } },
+			text="Converte -{0}% do dano físico em dano elétrico"
+		},
+		[3]={
+			limit={ { 1, "#" } },
+			text="Converte {0}% do dano físico em dano elétrico"
+		},
+	},
 	["active_skill_base_radius_+"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -252,17 +270,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="-{0}% de intensidade do sangramento infligido"
-		},
-	},
-	["active_skill_bleeding_effect_+%_final_in_blood_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="+{0}% de efeito de sangramentos em Postura de Sangue"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="-{0}% de efeito de sangramentos em Postura de Sangue"
 		},
 	},
 	["active_skill_can_overload"]={
@@ -345,6 +352,28 @@ return {
 			text="Consome a armadura destruída do\ninimigo para causar +{0}% de dano"
 		},
 	},
+	["active_skill_consume_wind_blade_with_magnitude_+%_final_on_hit"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ataques imediatamente ativam Lâminas de Vento nos alvos, como se tivessem acumulado +{0}% de dano"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Ataques imediatamente ativam Lâminas de Vento nos alvos, como se tivessem acumulado -{0}% de dano"
+		},
+	},
+	["active_skill_cooldown_speed_+%_while_in_stealth"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Velocidade de recarga aumentada em {0}% se usada durante a Furtividade"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Velocidade de recarga reduzida em {0}% se usada durante a Furtividade"
+		},
+	},
 	["active_skill_damage_+%_final_against_enemies_on_full_life"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -360,6 +389,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="-{0}% de dano contra inimigos totalmente atordoados"
+		},
+	},
+	["active_skill_damage_+%_final_if_detonated_by_detonator"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano ao ser detonada por um detonador"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano ao ser detonada por um detonador"
 		},
 	},
 	["active_skill_damage_+%_final_per_time_chained"]={
@@ -398,12 +438,12 @@ return {
 	["active_skill_damage_+%_final_vs_fully_broken_armour"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="+{0}% de dano com ataques contra inimigos com armadura destruída"
+			text="+{0}% de dano contra alvos com armadura destruída"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="-{0}% de dano com ataques contra inimigos com armadura destruída"
+			text="-{0}% de dano contra alvos com armadura destruída"
 		},
 	},
 	["active_skill_damage_+%_final_vs_immobilised_enemies quality_display_active_skill_damage_+%_final_vs_immobilised_enemies_is_gem"]={
@@ -432,15 +472,26 @@ return {
 			text="-{0}% de dano contra inimigos únicos"
 		},
 	},
-	["active_skill_damage_+%_final_while_dual_wielding"]={
+	["active_skill_damage_+%_final_when_ambushing"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ao usar duas armas, ambas as armas atacam com +{0}% de dano"
+			text="+{0}% de dano ao emboscar"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Ao usar duas armas, ambas as armas atacam com -{0}% de dano"
+			text="-{0}% de dano ao emboscar"
+		},
+	},
+	["active_skill_damage_+%_final_while_dual_wielding_when_ambushing"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Ao emboscar, ambas as armas atingem separadamente com\n+{0}% de dano"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Ao emboscar, ambas as armas atingem separadamente com\n-{0}% de dano"
 		},
 	},
 	["active_skill_damage_+%_when_cast_on_frostbolt"]={
@@ -476,6 +527,17 @@ return {
 			text="-{0}% de intensidade das afecções danosas infligidas"
 		},
 	},
+	["active_skill_drenched_magnitude_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de intensidade de encharcamento"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de intensidade de encharcamento"
+		},
+	},
 	["active_skill_electrocutes_as_though_dealt_damage_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -487,10 +549,92 @@ return {
 			text="-{0}% de acúmulo de eletrocussão"
 		},
 	},
+	["active_skill_fire_damage_+%_final"]={
+		[1]={
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="Causa +{0}% de dano de fogo"
+		},
+		[2]={
+			limit={ { 1, "#" } },
+			text="Causa +{0}% de dano de fogo"
+		},
+		[3]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Causa -{0}% de dano de fogo"
+		},
+	},
+	["active_skill_freeze_duration_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de duração de congelamento nos inimigos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de duração de congelamento nos inimigos"
+		},
+	},
+	["active_skill_generates_%_of_ward_spent_as_glory"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Esta habilidade gera {0}% de Salvaguarda Rúnica gasta por você como glória"
+		},
+	},
+	["active_skill_generates_X_glory_per_boosted_skill_use"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Habilidades ganham {0} de glória ao usar uma habilidade impulsionada"
+		},
+	},
+	["active_skill_generates_hundred_times_glory_per_sand_disk_radius"]={
+		[1]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Habilidades ganham {0} de glória por 1 m de raio dos Discos de Areia criados"
+		},
+	},
+	["active_skill_generates_mp_%_glory_on_inflicting_bleed_on_a_non_bleeding_enemy"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Esta habilidade gera {0}% de poder de monstro como glória ao infligir sangramento em um alvo sem sangramento"
+		},
+	},
+	["active_skill_generates_mp_%_glory_per_armour_break"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Esta habilidade gera {0}% de poder de monstro como glória ao destruir a armadura"
+		},
+	},
+	["active_skill_generates_mp_%_glory_per_attack_hit"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Esta habilidade gera {0}% de poder de monstro como glória ao atingir com um ataque"
+		},
+	},
 	["active_skill_generates_mp_%_glory_per_chaos_hit"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Gera {0}% de poder de monstro como glória para esta habilidade ao causar dano de ataque de caos a um inimigo ou infligir uma penalidade de dano de caos degenerativo a um inimigo"
+			text="Esta habilidade gera {0}% de poder de monstro como glória ao causar um acerto de caos ou infligir uma penalidade de dano de caos degenerativo"
+		},
+	},
+	["active_skill_generates_mp_%_glory_per_heavy_stun"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Esta habilidade gera {0}% de poder de monstro como glória ao atordoar totalmente um alvo"
+		},
+	},
+	["active_skill_generates_mp_%_glory_per_hit"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Esta habilidade gera {0}% de poder de monstro como glória ao atingir"
+		},
+	},
+	["active_skill_generates_mp_%_glory_per_ignite"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Esta habilidade gera {0}% de poder de monstro como glória ao incendiar um alvo"
 		},
 	},
 	["active_skill_ground_consecration_radius_+"]={
@@ -499,7 +643,7 @@ return {
 			text="{0:+d} de raio de alcance do chão consagrado"
 		},
 	},
-	["active_skill_ground_effect_area_of_effect_+%_final_per_second active_skill_ground_effect_area_of_effect_+%_final_per_second_max quality_display_active_skill_ground_effect_area_of_effect_+%_final_per_second_max_is_gem"]={
+	["active_skill_ground_effect_radius_+%_final_per_second active_skill_ground_effect_radius_+%_final_per_second_max quality_display_active_skill_ground_effect_radius_+%_final_per_second_max_is_gem"]={
 		[1]={
 			limit={ { "!", 0 }, { "!", 0 }, { 0, 0 } },
 			text="Ganha {0:+d}% mais raio de alcance por segundo, até {1:+d}%"
@@ -543,6 +687,13 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="-{0}% de acúmulo de atordoamento"
+		},
+	},
+	["active_skill_hundred_times_generates_glory_per_shock"]={
+		[1]={
+			[1]={ k="divide_by_one_hundred_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Esta habilidade gera {0} de glória ao eletrificar um alvo"
 		},
 	},
 	["active_skill_if_used_through_frostbolt_damage_+%_final"]={
@@ -593,12 +744,23 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Incêndios infligidos por esta habilidade se alastram para outros\ninimigos que fiquem a até {0} metro por 1 segundo"
+			text="Incêndios infligidos por esta habilidade se espalham para outros\ninimigos que estejam em até {0} m, por 0,5 s"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, "#" } },
-			text="Incêndios infligidos por esta habilidade se alastram para outros\ninimigos que fiquem a até {0} metros por 1 segundo"
+			text="Incêndios infligidos por esta habilidade se espalham para outros\ninimigos que estejam em até {0} m, por 0,5 s"
+		},
+	},
+	["active_skill_impale_magnitude_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de intensidade de empalamento"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de intensidade de empalamento"
 		},
 	},
 	["active_skill_knockback_distance_+%_final"]={
@@ -706,6 +868,39 @@ return {
 			text="-{0}% de duração de venenos"
 		},
 	},
+	["active_skill_poison_effect_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de intensidade do veneno infligido"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de intensidade do veneno infligido"
+		},
+	},
+	["active_skill_poison_effect_+%_final_when_ambushing"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de intensidade de envenenamento ao emboscar"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de intensidade de envenenamento ao emboscar"
+		},
+	},
+	["active_skill_projectile_count_+%_final_while_dual_wielding"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dispara {0}% mais projéteis ao empunhar duas armas, que serão distribuídos entre elas"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dispara {0}% menos projéteis ao empunhar duas armas, que serão distribuídos entre elas"
+		},
+	},
 	["active_skill_projectile_damage_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -739,6 +934,22 @@ return {
 			text="-{0}% de dano de projétil após perfurar um inimigo"
 		},
 	},
+	["active_skill_projectile_speed_+%_final"]={
+		[1]={
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="+{0}% de velocidade de projétil"
+		},
+		[2]={
+			limit={ { 1, "#" } },
+			text="+{0}% de velocidade de projétil"
+		},
+		[3]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de velocidade de projétil"
+		},
+	},
 	["active_skill_reload_speed_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -759,6 +970,16 @@ return {
 		[2]={
 			limit={ { "#", "#" }, { "#", "#" } },
 			text="Requer {0} de combo para usar"
+		},
+	},
+	["active_skill_requires_X_frenzy_charges"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Esta habilidade requer {0} carga de frenesi para ser usada"
+		},
+		[2]={
+			limit={ { 1, "#" } },
+			text="Esta habilidade requer {0} carga de frenesi para ser usada"
 		},
 	},
 	["active_skill_requires_X_glory"]={
@@ -889,6 +1110,23 @@ return {
 		[2]={
 			limit={ { 100, "#" } },
 			text="Ganha 1 carga de poder com golpes críticos"
+		},
+	},
+	["additional_base_combo_stacks_decay_delay_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="{0:+d} s ao temporizador de perda de combo base"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { -1000, -1000 } },
+			text="{0:+d} s ao temporizador de perda de combo base"
+		},
+		[3]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="{0:+d} s ao temporizador de perda de combo base"
 		},
 	},
 	["additional_base_critical_strike_chance"]={
@@ -1022,6 +1260,12 @@ return {
 			text="Se não tiver Estilhaços de Aço, os projéteis contam como se já tivessem se dividido"
 		},
 	},
+	["always_chain_from_bloodstalker_designated_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Sempre se propaga de alvos Marcados pela Morte"
+		},
+	},
 	["always_chain_from_cursed_enemies"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -1091,17 +1335,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Área de efeito com habilidades corpo a corpo aumentada em {0}% enquanto o totem estiver ativo"
-		},
-	},
-	["ancestor_totem_parent_activation_range_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Alcance da ativação aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Alcance da ativação reduzido em {0}%"
 		},
 	},
 	["ancestral_aid_required_count_of_recent_blocks"]={
@@ -1189,6 +1422,28 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Esta maldição é aplicada por Perdição"
+		},
+	},
+	["apply_modifiers_to_damage_with_shades"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Modificadores de dano de Penumbra se aplicam ao dano desta habilidade"
+		},
+	},
+	["apply_weakness_for_%_of_max_health_on_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inflige uma fraqueza equivalente a {0}% da vida máxima do alvo"
+		},
+	},
+	["apply_x_wind_blade_stacks_on_hit"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Ataques infligem {0} Lâmina de Vento"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Ataques infligem {0} Lâminas de Vento"
 		},
 	},
 	["apply_x_wither_on_hit"]={
@@ -1406,12 +1661,36 @@ return {
 			text="Área de efeito reduzida em {0}% ao não usar duas armas"
 		},
 	},
+	["armour_break_for_%_of_ignite_damage_over_ignite_duration"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O incêndio infligido também quebra a armadura equivalente\na {0}% do dano de incêndio"
+		},
+	},
 	["armour_break_for_%_of_poison_damage_over_poison_duration"]={
 	},
 	["armour_break_physical_damage_%_dealt_as_armour_break"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Quebra de armadura equivalente a {0}% do dano físico causado"
+		},
+	},
+	["ascendancy_cadigans_masterwork_chance_%_for_1_mod"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance de conceder um modificador rúnico"
+		},
+	},
+	["ascendancy_cadigans_masterwork_chance_%_for_2_mods"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance de conceder dois modificadores rúnicos"
+		},
+	},
+	["ascendancy_cadigans_masterwork_chance_%_for_3_mods"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance de conceder três modificadores rúnicos"
 		},
 	},
 	["attack_and_cast_speed_+%"]={
@@ -1434,17 +1713,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano de ataque reduzido em {0}%"
-		},
-	},
-	["attack_damage_taken_+%_final_from_enemies_unaffected_by_sand_armour"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Inimigos próximos são cegados em Postura de Areia\nVocê sofre +{0}% de dano de ataques de inimigos que não estejam próximos em Postura de Areia\nInimigos próximos são mutilados em Postura de Sangue"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Inimigos próximos são cegados em Postura de Areia\nVocê sofre -{0}% de dano de ataques de inimigos que não estejam próximos em Postura de Areia\nInimigos próximos são mutilados em Postura de Sangue"
 		},
 	},
 	["attack_duration_ms"]={
@@ -1497,12 +1765,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Velocidade de ataque desta habilidade não pode ser modificada"
-		},
-	},
-	["attack_speed_modifiers_apply_to_over_time_cost"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Modificadores de velocidade de ataque também afetam o custo desta habilidade"
 		},
 	},
 	["attack_trigger_on_hit_%"]={
@@ -1559,16 +1821,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Não é possível usar este ataque diretamente"
-		},
-	},
-	["attacks_impale_on_hit_%_chance"]={
-		[1]={
-			limit={ { "#", 99 } },
-			text="{0}% de chance de empalar inimigos ao atingir"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Empala inimigos ao atingir"
 		},
 	},
 	["atziri_unique_staff_storm_call_number_of_markers_to_place"]={
@@ -1704,6 +1956,12 @@ return {
 			text="{0:+d} segundos à duração base por carga de tolerância removida"
 		},
 	},
+	["base_cannot_apply_parried"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não pode aplicar Aparo"
+		},
+	},
 	["base_cast_speed_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -1766,17 +2024,13 @@ return {
 	["base_chance_to_pierce_%"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Chance de perfurar@{0}%"
+			text="Chance superior de perfurar@{0}%"
 		},
 	},
 	["base_chance_to_poison_on_hit_%"]={
 		[1]={
-			limit={ { 1, 99 } },
+			limit={ { 1, "#" } },
 			text="{0}% de chance de envenenar ao atingir"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Sempre envenena ao atingir"
 		},
 	},
 	["base_chance_to_shock_%"]={
@@ -1811,18 +2065,6 @@ return {
 			text="{0:+d}% à resistência a dano de frio"
 		},
 	},
-	["base_combo_stacks_decay_delay_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { 1000, 1000 } },
-			text="Esta habilidade perde combo se ela não gerar combo por {0} segundo"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { "#", "#" } },
-			text="Esta habilidade perde combo se ela não gerar combo por {0} segundos"
-		},
-	},
 	["base_consume_enemy_freeze_on_hit"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -1833,6 +2075,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Consome eletrificações ao atingir"
+		},
+	},
+	["base_cooldown_count"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0:+d} aos usos da recarga"
 		},
 	},
 	["base_cooldown_modifier_ms"]={
@@ -1992,6 +2240,54 @@ return {
 			text="Regenera {0} de mana por segundo"
 		},
 	},
+	["base_maximum_active_block_distance_for_non_projectiles"]={
+		[1]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="Pode bloquear dano de inimigos a até {0} m"
+		},
+		[2]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { 10, 10 } },
+			text="Pode bloquear dano de inimigos a até {0} m"
+		},
+		[3]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Pode bloquear dano de inimigos a até {0} m"
+		},
+	},
+	["base_maximum_active_block_distance_for_projectiles"]={
+		[1]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="Pode bloquear dano de projétil de inimigos a até {0} m"
+		},
+		[2]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { 10, 10 } },
+			text="Pode bloquear dano de projétil de inimigos a até {0} m"
+		},
+		[3]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Pode bloquear dano de projétil de inimigos a até {0} m"
+		},
+	},
+	["base_maximum_channel_time_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="O tempo máximo de canalização é de {0} segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="O tempo máximo de canalização é de {0} segundos"
+		},
+	},
 	["base_maximum_seals_for_skill"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -2034,6 +2330,16 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 }, { "#", "#" } },
 			text="-{0} setas carregadas por pente"
+		},
+	},
+	["base_number_of_dominated_spectres_allowed"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Limite de {0} lacaio dominado"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Limite de {0} lacaios dominados"
 		},
 	},
 	["base_number_of_effigies_allowed"]={
@@ -2084,6 +2390,16 @@ return {
 		[2]={
 			limit={ { 2, "#" } },
 			text="Limite de {0} Sinos"
+		},
+	},
+	["base_number_of_traps_allowed"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Limite de {0} armadilha"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Limite de {0} armadilhas"
 		},
 	},
 	["base_physical_damage_%_of_maximum_energy_shield_to_deal_per_minute"]={
@@ -2196,6 +2512,12 @@ return {
 			text="Causa {0}% da sua vida máxima como dano de fogo base por segundo"
 		},
 	},
+	["base_skill_applies_parry"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inflige Aparo ao atingir"
+		},
+	},
 	["base_skill_area_of_effect_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -2205,6 +2527,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Área de efeito reduzida em {0}%"
+		},
+	},
+	["base_skill_avoids_cooldown"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não consome tempo de recarga ao usar"
 		},
 	},
 	["base_skill_seal_gain_interval_ms"]={
@@ -2280,8 +2608,6 @@ return {
 			limit={ { 1, "#" } },
 			text="Penalidade aplica velocidade de recarga reduzida em {0}% aos inimigos afetados"
 		},
-	},
-	["bear_companion_intimidate_on_hit_with_warcry_for_ms"]={
 	},
 	["bear_skills_additional_base_attack_time_when_performing_from_default_stance"]={
 		[1]={
@@ -2444,59 +2770,19 @@ return {
 			text="{0}% de chance de criar uma lâmina adicional"
 		},
 	},
-	["blade_vortex_critical_strike_chance_+%_per_blade"]={
+	["blade_vortex_number_of_extractions_per_use_time"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="Chance de golpe crítico aumentada em {0}% por lâmina"
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="Atinge até {0:+d} alvos por tempo de ataque"
 		},
 		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Chance de golpe crítico reduzida em {0}% por lâmina"
+			limit={ { 1, 1 } },
+			text="Atinge um alvo empalado a cada tempo de ataque para criar uma lâmina\nSe nenhum alvo for atingido, remove um empalamento de um cadáver"
 		},
-	},
-	["blade_vortex_damage_+%_per_blade_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="+{0}% de dano por lâmina"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="-{0}% de dano por lâmina"
-		},
-	},
-	["blade_vortex_damage_+%_with_5_or_fewer_blades"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano aumentado em {0}%, se você tiver 5 lâminas ou menos"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Dano reduzido em {0}%, se você tiver 5 lâminas ou menos"
-		},
-	},
-	["blade_vortex_hit_rate_+%_per_blade"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Frequência de acerto por lâmina aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Frequência de acerto por lâmina reduzida em {0}%"
-		},
-	},
-	["blade_vortex_hit_rate_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
-			limit={ { 1, "#" } },
-			text="Atinge inimigos a cada {0} segundos"
-		},
-		[2]={
-			limit={ { "#", -1 } },
-			text="Não atinge os inimigos"
+		[3]={
+			limit={ { 2, "#" } },
+			text="Atinge até {0} alvos por ataque\nRemove empalamentos de cadáveres caso nenhum alvo tenha sido atingido"
 		},
 	},
 	["bladefall_critical_strike_chance_+%_per_stage"]={
@@ -2676,13 +2962,14 @@ return {
 	["blink_travel_distance"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			["gem_quality"]=true,
 			limit={ { "#", "#" } },
-			text="Teletransporta-se {0} metros"
+			text="Teletransporta-se {0} m"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Teletransporta-se {0} metros"
+			text="Teletransporta-se {0} m"
 		},
 	},
 	["blood_boil_%_health_as_corrupted_blood_damage_per_minute"]={
@@ -2690,29 +2977,6 @@ return {
 			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
 			limit={ { 1, "#" } },
 			text="Sangue corrompido causa {0}% da vida máxima do inimigo morto como dano físico por segundo"
-		},
-	},
-	["blood_boil_application_interval_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { 1000, 1000 } },
-			text="Aplica Furúnculo Sangrento a inimigos não únicos\nem sua presença a cada segundo"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { "#", "#" } },
-			text="Aplica Furúnculo Sangrento a inimigos não únicos\nem sua presença a cada {0} segundos"
-		},
-	},
-	["blood_boil_explosion_area_+%_final_per_boil"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="+{0}% de área de efeito da aplicação de Sangue Corrompido\npor Furúnculo Sangrento no inimigo morto"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="-{0}% de área de efeito da aplicação de Sangue Corrompido\npor Furúnculo Sangrento no inimigo morto"
 		},
 	},
 	["blood_ground_leaving_area_lasts_for_ms"]={
@@ -2735,70 +2999,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Esta habilidade custa -{0}% de vida"
-		},
-	},
-	["blood_sand_stance_melee_skills_area_damage_+%_final_in_blood_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades corpo a corpo causam +{0}% de dano de área em Postura de Sangue"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades corpo a corpo causam -{0}% de dano de área em Postura de Sangue"
-		},
-	},
-	["blood_sand_stance_melee_skills_area_damage_+%_final_in_sand_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades corpo a corpo causam +{0}% de dano de área em Postura de Areia"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades corpo a corpo causam -{0}% de dano de área em Postura de Areia"
-		},
-	},
-	["blood_sand_stance_melee_skills_area_of_effect_+%_final_in_blood_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades corpo a corpo têm +{0}% de área de efeito em Postura de Sangue"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades corpo a corpo têm -{0}% de área de efeito em Postura de Sangue"
-		},
-	},
-	["blood_sand_stance_melee_skills_area_of_effect_+%_final_in_sand_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidades corpo a corpo têm +{0}% de área de efeito em Postura de Areia"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidades corpo a corpo têm -{0}% de área de efeito em Postura de Areia"
-		},
-	},
-	["blood_sand_triggered_blind_on_attack_chance_%"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de cegar inimigos ao atingir com ataques em Postura de Areia"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Cega inimigos ao atingir com ataques em Postura de Areia"
-		},
-	},
-	["blood_sand_triggered_change_bleed_on_attack_chance_%"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="Ataques têm {0}% de chance de causar sangramento em Postura de Sangue"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Ataques causam sangramento em Postura de Sangue"
 		},
 	},
 	["blood_scythe_cost_+%_final_per_charge"]={
@@ -2872,17 +3072,6 @@ return {
 		[1]={
 			limit={ { "#", "#" }, { "#", "#" } },
 			text="Golens concedem de {0} a {1} de dano físico adicional por lacaio não golem"
-		},
-	},
-	["bone_offering_damage_taken_+%_final_after_shield_loss"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Lacaios protegidos sofrem +{0}% de dano por 1 segundo após perder a proteção"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Lacaios protegidos sofrem -{0}% de dano por 1 segundo após perder a proteção"
 		},
 	},
 	["boneshatter_chance_to_gain_+1_trauma"]={
@@ -2973,16 +3162,6 @@ return {
 			text="Concede {0} Estilhaços de Aço a cada {1} segundos"
 		},
 	},
-	["caltrops_on_dodge_X_triggers"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Espalha uma rajada de estrepes ao se esquivar"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Espalha {0} estrepes ao se esquivar"
-		},
-	},
 	["cannot_be_empowered_by_warcries"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -3009,10 +3188,36 @@ return {
 			text="Não pode infligir desorientação"
 		},
 	},
+	["cannot_electrocute"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não pode contribuir para o acúmulo de eletrocussão"
+		},
+	},
+	["cannot_gain_frenzy_charges_during_skill"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você não pode ganhar cargas de frenesi durante a utilização desta habilidade"
+		},
+	},
 	["cannot_gain_power_charges_during_skill"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Você não pode ganhar cargas de poder durante a utilização desta habilidade"
+		},
+	},
+	["cannot_impale cannot_extract_impale"]={
+		[1]={
+			limit={ { "#", "#" }, { 0, 0 } },
+			text="Não pode empalar"
+		},
+		[2]={
+			limit={ { 0, 0 }, { "#", "#" } },
+			text="Não pode remover empalamentos"
+		},
+		[3]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Não pode infligir ou remover empalamentos"
 		},
 	},
 	["cannot_inflict_blind"]={
@@ -3025,6 +3230,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Não pode infligir Lanças de Heliotrópio"
+		},
+	},
+	["cannot_inflict_decay"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não pode infligir Podridão"
 		},
 	},
 	["cannot_inflict_elemental_ailments"]={
@@ -3043,6 +3254,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Não pode causar acúmulo de aprisionamento"
+		},
+	},
+	["cannot_stun"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Não é possível atordoar inimigos"
 		},
 	},
 	["cast_fire_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit"]={
@@ -3162,12 +3379,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Bônus concede {0:+d} metro de alcance da cambalhota evasiva"
+			text="Bônus concede {0:+d} m de alcance da cambalhota evasiva"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Bônus concede {0:+d} metros de alcance da cambalhota evasiva"
+			text="Bônus concede {0:+d} m de alcance da cambalhota evasiva"
 		},
 	},
 	["cast_on_dodge_roll_gain_X_centienergy_per_unit_travelled_while_dodge_rolling"]={
@@ -3423,16 +3640,6 @@ return {
 			text="Gera 1 vestígio de infusão adicional"
 		},
 	},
-	["chance_%_when_poison_to_also_poison_another_enemy"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de também envenenar um inimigo próximo ao infligir veneno"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Envenena um inimigo próximo ao infligir veneno"
-		},
-	},
 	["chance_for_exerted_attacks_to_not_reduce_count_%"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -3455,32 +3662,16 @@ return {
 			text="{}% de chance de invocar um Esqueleto Arqueiro em vez de um Esqueleto Guerreiro"
 		},
 	},
-	["chance_to_bleed_on_hit_%_chance_in_blood_stance"]={
+	["chance_to_apply_wind_blade_on_hit_%"]={
 		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de infligir sangramento em Postura de Sangue"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Causa sangramento em Postura de Sangue"
+			limit={ { 1, "#" } },
+			text="Ataques têm {0}% de chance de infligir 1 Lâmina de Vento"
 		},
 	},
 	["chance_to_bleed_on_hit_%_vs_maimed"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0}% de chance de infligir sangramento com ataques em inimigos mutilados"
-		},
-	},
-	["chance_to_cast_a_stance_change_on_perforate_or_lacerate_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Esta habilidade é ativada ao atacar com Perfurar ou Dilacerar"
-		},
-	},
-	["chance_to_cast_on_bear_warcry_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Este clamor é ativado por Rugido Feroz"
 		},
 	},
 	["chance_to_cast_on_kill_%"]={
@@ -3654,12 +3845,6 @@ return {
 			text="Feitiço tem {0}% de chance de afetar inimigos imunes a feitiços"
 		},
 	},
-	["chance_to_inflict_additional_impale_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de infligir um empalamento adicional ao infligir empalamento com esta habilidade"
-		},
-	},
 	["chance_to_inflict_scorch_brittle_sap_%"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -3747,60 +3932,6 @@ return {
 	},
 	["chance_to_trigger_fiery_death_on_ignited_enemy_death_%"]={
 	},
-	["chance_to_trigger_level_20_blink_arrow_on_attack_from_mirror_arrow_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Esta habilidade é ativada ao atacar com Flecha Espelhada"
-		},
-	},
-	["chance_to_trigger_level_20_body_swap_on_detonate_dead_cast_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Esta habilidade é ativada ao explodir um cadáver com Detonar Morto"
-		},
-	},
-	["chance_to_trigger_level_20_bone_corpses_on_stun_with_heavy_strike_or_boneshatter_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Esta habilidade é ativada ao atordoar um inimigo com Golpe Pesado ou Esmaga-ossos"
-		},
-	},
-	["chance_to_trigger_level_20_gravity_sphere_on_cast_with_storm_burst_or_divine_ire_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Esta habilidade é ativada ao conjurar Estouro Tempestuoso ou Ira Divina"
-		},
-	},
-	["chance_to_trigger_level_20_hydrosphere_while_channeling_winter_orb_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Esta habilidade é ativada a cada segundo ao canalizar Orbe Invernal"
-		},
-	},
-	["chance_to_trigger_level_20_ice_nova_on_final_burst_of_glacial_cascade_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Esta habilidade é ativada no local da rajada final da Cascata Glacial"
-		},
-	},
-	["chance_to_trigger_level_20_mirror_arrow_on_attack_from_blink_arrow_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Esta habilidade é ativada ao atacar com Flecha Translocadora"
-		},
-	},
-	["chance_to_trigger_level_20_summon_spectral_wolf_on_crit_from_cleave_or_reave_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Esta habilidade é ativada ao causar golpe crítico com Clivagem ou Devastação"
-		},
-	},
-	["chance_to_trigger_level_20_tornado_on_attack_from_split_arrow_or_tornado_shot_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Esta habilidade é ativada ao atacar com Flecha Dividida ou Disparo Tornado"
-		},
-	},
 	["chance_to_trigger_on_animate_guardian_kill_%"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -3831,6 +3962,12 @@ return {
 			text="Enerva inimigos por 4 segundos ao atingir"
 		},
 	},
+	["channelled_skill_does_not_break_stealth_until_channelling_ends"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não interrompe a Furtividade até ser liberada"
+		},
+	},
 	["channelled_skill_suppress_ongoing_rage_cost_for_first_X_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
@@ -3859,6 +3996,17 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d} de raio de alcance por estágio"
+		},
+	},
+	["channelled_slam_damage_+%_final_per_stage"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano por estágio"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano por estágio"
 		},
 	},
 	["chaos_damage_resisted_by_lowest_resistance"]={
@@ -4068,17 +4216,6 @@ return {
 			text="Não pode congelar"
 		},
 	},
-	["cold_projectile_mine_enemy_critical_strike_chance_+%_against_self"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Cada mina aplica uma chance de golpe crítico de ataques contra inimigos próximos a ela aumentada em {0}%, até 500%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Cada mina aplica uma chance de golpe crítico de ataques contra inimigos próximos a ela reduzida em {0}%, até 500%"
-		},
-	},
 	["cold_snap_%_chance_to_not_remove_freeze"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -4281,6 +4418,16 @@ return {
 			text="Consome incêndios ao atingir"
 		},
 	},
+	["consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Consome ataques aparados ao atingir para conceder {0} carga de frenesi"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Consome ataques aparados ao atingir para conceder {0} cargas de frenesi"
+		},
+	},
 	["contagion_number_of_additional_targets"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -4351,7 +4498,7 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, "#" } },
-			text="Envenena inimigos como se causasse dano de caos equivalente a {0}% da vida máxima do cadáver"
+			text="Inflige Veneno Gasoso nos alvos como se causasse dano de caos equivalente a {0}% da vida máxima do cadáver"
 		},
 	},
 	["corpse_explosion_monster_life_permillage_fire"]={
@@ -4404,12 +4551,8 @@ return {
 	},
 	["cover_in_ash_on_hit_%"]={
 		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de cobrir os inimigos em cinzas ao atingir"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Cobre os inimigos em cinzas ao atingir"
+			limit={ { 1, "#" } },
+			text="{0}% de chance de cobrir os inimigos em cinzas ao atingi-los"
 		},
 	},
 	["created_slipstream_action_speed_+%"]={
@@ -4508,12 +4651,6 @@ return {
 			text="Chance de golpe crítico contra inimigos eletrificados reduzida em {0}%"
 		},
 	},
-	["critical_strike_multiplier_+_per_blade"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="{0:+d}% de bônus de dano crítico por lâmina"
-		},
-	},
 	["critical_strike_multiplier_+_per_power_charge"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -4535,6 +4672,12 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Sempre recarrega ao trocar para esta munição"
+		},
+	},
+	["crossbow_barrage_uses_manual_cooldown_each_time"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Gasta um uso de tempo de recarga por projétil disparado"
 		},
 	},
 	["crossbow_reload_on_heavy_stun"]={
@@ -4570,6 +4713,14 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Golpe Aniquilador contra inimigos congelados"
+		},
+	},
+	["culling_strike_vs_rare_or_unique_enemy"]={
+	},
+	["curse_apply_as_aura curse_supported_by_blasphemy"]={
+		[1]={
+			limit={ { "#", "#" }, { 0, 0 } },
+			text="Habilidades de maldição encaixadas se aplicam em uma aura ao seu redor"
 		},
 	},
 	["curse_apply_as_curse_zone"]={
@@ -4658,6 +4809,17 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0:+d} de raio de alcance por estágio"
+		},
+	},
+	["cyclone_movement_speed_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de velocidade de movimento ao canalizar"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de velocidade de movimento ao canalizar"
 		},
 	},
 	["cyclone_stage_decay_time_ms"]={
@@ -4761,6 +4923,17 @@ return {
 			text="Dano com ataques reduzido em {0}% por congelamento, eletrificação ou incêndio nos inimigos"
 		},
 	},
+	["damage_+%_when_ambushing_while_dual_wielding"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano aumentado em {0}% ao emboscar ao empunhar duas armas"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano reduzido em {0}% ao emboscar ao empunhar duas armas"
+		},
+	},
 	["damage_+%_while_life_leeching"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -4811,6 +4984,17 @@ return {
 			text="{0}% de dano aumentado com ataques contra inimigos em vida baixa"
 		},
 	},
+	["damage_with_shades_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Dano com Penumbras aumentado em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Dano com Penumbras reduzido em {0}%"
+		},
+	},
 	["damaging_ailments_deal_damage_+%_faster"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -4833,6 +5017,17 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Duração da penalidade aumentada em {0}% por maldição aplicada"
+		},
+	},
+	["darkness_gained_+%_final_from_eclipse_to_grant"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de Trevas recebidas enquanto estiver ativa"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de Trevas recebidas enquanto estiver ativa"
 		},
 	},
 	["dash_grants_phasing_after_use_ms"]={
@@ -4990,13 +5185,6 @@ return {
 			text="Explosão causa dano reduzido em {0}%, se o cadáver estiver incendiado"
 		},
 	},
-	["detonate_mines_recover_permyriad_of_life_per_mine_detonated"]={
-		[1]={
-			[1]={ k="divide_by_one_hundred", v=1 },
-			limit={ { 1, "#" } },
-			text="Recupera {0}% de vida máxima por mina detonada"
-		},
-	},
 	["detonating_arrow_all_damage_%_to_gain_as_fire_per_stage detonating_arrow_max_number_of_stages"]={
 		[1]={
 			limit={ { 0, 0 }, { 1, "#" } },
@@ -5005,12 +5193,6 @@ return {
 		[2]={
 			limit={ { 1, "#" }, { 1, "#" } },
 			text="Ganha {0}% do dano como dano de fogo adicional por estágio\nMáximo de {1} estágios"
-		},
-	},
-	["disable_mine_detonation_cascade"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Apenas uma mina deste tipo pode ser detonada em cada sequência de detonação"
 		},
 	},
 	["discharge_chance_not_to_consume_charges_%"]={
@@ -5068,22 +5250,38 @@ return {
 			text="Ângulo de ramificação reduzido em {0}%"
 		},
 	},
-	["display_additional_projectile_per_2_mines_in_detonation_sequence"]={
+	["display_attack_X_hits_with_both_weapons_while_dual_wielding"]={
 		[1]={
-			limit={ { "#", "#" } },
-			text="Dispara 1 projétil adicional para cada 2 minas anteriores na sequência de detonação"
+			limit={ { 1, 1 } },
+			text="O primeiro ataque atinge separadamente com\nambas as armas ao empunhar duas armas"
 		},
-	},
-	["display_additional_projectile_per_4_mines_in_detonation_sequence"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Dispara 1 projétil adicional para cada 4 minas anteriores na sequência de detonação"
+		[2]={
+			limit={ { 2, 2 } },
+			text="O segundo ataque atinge separadamente com\nambas as armas ao empunhar duas armas"
 		},
-	},
-	["display_additional_projectile_per_mine_in_detonation_sequence"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Dispara 1 projétil adicional para cada mina anterior na sequência de detonação"
+		[3]={
+			limit={ { 3, 3 } },
+			text="O terceiro ataque atinge separadamente com\nambas as armas ao empunhar duas armas"
+		},
+		[4]={
+			limit={ { 4, 4 } },
+			text="O quarto ataque atinge separadamente com\nambas as armas ao empunhar duas armas"
+		},
+		[5]={
+			limit={ { 5, 5 } },
+			text="O quinto ataque atinge separadamente com\nambas as armas ao empunhar duas armas"
+		},
+		[6]={
+			limit={ { 6, 6 } },
+			text="O sexto ataque atinge separadamente com\nambas as armas ao empunhar duas armas"
+		},
+		[7]={
+			limit={ { 23, 23 } },
+			text="O segundo e o terceiro ataque atingem separadamente com\nambas as armas ao empunhar duas armas"
+		},
+		[8]={
+			limit={ { 23, 23 } },
+			text="O segundo e o terceiro ataque atingem separadamente com\nambas as armas ao empunhar duas armas"
 		},
 	},
 	["display_battlemage_cry_exerted_attacks_trigger_supported_spell"]={
@@ -5104,6 +5302,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", "#" } },
 			text="100% do dano físico é convertido em outro tipo de dano que combine com as identificações da gema de glifo"
+		},
+	},
+	["display_causes_shockwave_when_readied"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Causa uma onda de choque ao atacar com postura preparada"
 		},
 	},
 	["display_charge_speed_is_move_speed"]={
@@ -5156,25 +5360,37 @@ return {
 	["display_fake_attack_hit_bleed"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não atinge, mas inflige sangramento nos inimigos como se os atingisse"
+			text="Não atinge, mas inflige sangramento nos alvos como se os atingisse"
 		},
 	},
 	["display_fake_attack_hit_chill"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não atinge, mas inflige esfriamentos nos inimigos como se os atingisse"
+			text="Não atinge, mas esfria alvos como se os atingisse"
+		},
+	},
+	["display_fake_attack_hit_gas_poison"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não atinge, mas inflige Veneno Gasoso nos alvos como se os atingisse"
 		},
 	},
 	["display_fake_attack_hit_ignite"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não atinge, mas inflige Incêndios nos inimigos como se os atingisse"
+			text="Não atinge, mas incendeia alvos como se os atingisse"
 		},
 	},
 	["display_fake_attack_hit_poison"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não atinge, mas inflige envenenamentos nos inimigos como se os atingisse"
+			text="Não atinge, mas envenena alvos como se os atingisse"
+		},
+	},
+	["display_fake_attack_hit_stacking_poison"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não atinge, mas inflige Veneno Necrótico nos alvos como se os atingisse"
 		},
 	},
 	["display_herald_of_thunder_storm create_herald_of_thunder_storm_on_shocking_enemy"]={
@@ -5185,6 +5401,20 @@ return {
 		[2]={
 			limit={ { "!", 0 }, { "!", 0 } },
 			text="Cria uma tempestade ao matar um inimigo eletrificado ou eletrificar um inimigo"
+		},
+	},
+	["display_hits_X_additional_times_while_dual_wielding display_additional_dual_wield_hits_use_off_hand"]={
+		[1]={
+			limit={ { 1, 1 }, { 0, 0 } },
+			text="Executa um ataque adicional com a mão principal ao empunhar duas armas"
+		},
+		[2]={
+			limit={ { 1, 1 }, { 1, 1 } },
+			text="Executa um ataque adicional com a mão secundária ao empunhar duas armas"
+		},
+		[3]={
+			limit={ { 2, "#" }, { 0, 0 } },
+			text="Executa {0} ataques adicionais ao empunhar duas armas"
 		},
 	},
 	["display_linked_curse_effect_+%"]={
@@ -5214,6 +5444,8 @@ return {
 	["display_main_hand_chance_to_hit_%_at_mid_range display_main_hand_hit_chance_estimate_range_mid"]={
 	},
 	["display_main_hand_chance_to_hit_%_at_min_range display_main_hand_hit_chance_estimate_range_min"]={
+	},
+	["display_main_hand_number_of_impales_to_inflict"]={
 	},
 	["display_max_ailment_bearer_charges"]={
 	},
@@ -5247,17 +5479,6 @@ return {
 		[2]={
 			limit={ { 2, "#" } },
 			text="Máximo de {0} Sentinelas da Dominação Ascendidas\nSentinelas Ascendidas não contam para os limites normais"
-		},
-	},
-	["display_mine_deontation_mechanics_detonation_speed_+%_final_per_sequence_mine"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="A primeira mina é detonada instantaneamente\nMinas recebem +{0}% de velocidade de detonação por mina anterior na sequência de detonação"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { 1, "#" } },
-			text="A primeira mina é detonada instantaneamente\nMinas recebem -{0}% de velocidade de detonação por mina anterior na sequência de detonação"
 		},
 	},
 	["display_minimum_roll_main_hand_bleeding_damage_per_minute display_maximum_roll_main_hand_bleeding_damage_per_minute"]={
@@ -5308,11 +5529,15 @@ return {
 			text="Contagem de propagações@{0}"
 		},
 	},
+	["display_number_of_impales_to_inflict"]={
+	},
 	["display_off_hand_chance_to_hit_%_at_max_range display_off_hand_hit_chance_estimate_range_max"]={
 	},
 	["display_off_hand_chance_to_hit_%_at_mid_range display_off_hand_hit_chance_estimate_range_mid"]={
 	},
 	["display_off_hand_chance_to_hit_%_at_min_range display_off_hand_hit_chance_estimate_range_min"]={
+	},
+	["display_off_hand_number_of_impales_to_inflict"]={
 	},
 	["display_projectile_number_of_targets_to_pierce virtual_always_pierce virtual_projectiles_cannot_pierce"]={
 		[1]={
@@ -5342,12 +5567,178 @@ return {
 			text="Mínimo de 1 segundo entre os ganhos de estágio"
 		},
 	},
-	["display_skill_cooldown_time_ms"]={
+	["display_skill_cooldown_time_ms_including_speed_modifiers"]={
 	},
 	["display_skill_fixed_duration_buff"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="A taxa de término do bônus não pode ser modificada"
+		},
+	},
+	["display_skill_hits_with_both_weapons_when_dual_wielding active_skill_damage_+%_final_while_dual_wielding active_skill_attack_speed_+%_final_while_dual_wielding attack_speed_modifiers_apply_to_over_time_cost"]={
+		[1]={
+			limit={ { 0, 0 }, { 0, 0 }, { 0, 0 }, { "#", "#" } },
+			text="Modificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[2]={
+			limit={ { "#", "#" }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
+			text="Ambas as armas atingem separadamente ao empunhar duas armas"
+		},
+		[3]={
+			limit={ { 0, 0 }, { 1, "#" }, { 0, 0 }, { 0, 0 } },
+			text="+{1}% de dano ao empunhar duas armas"
+		},
+		[4]={
+			[1]={ k="negate", v=2 },
+			limit={ { 0, 0 }, { "#", -1 }, { 0, 0 }, { 0, 0 } },
+			text="-{1}% de dano ao empunhar duas armas"
+		},
+		[5]={
+			limit={ { "#", "#" }, { 1, "#" }, { 0, 0 }, { 0, 0 } },
+			text="Ao usar duas armas, ambas as armas atingem separadamente com\n+{1}% de dano"
+		},
+		[6]={
+			[1]={ k="negate", v=2 },
+			limit={ { "#", "#" }, { "#", -1 }, { 0, 0 }, { 0, 0 } },
+			text="Ao usar duas armas, ambas as armas atingem separadamente com\n-{1}% de dano"
+		},
+		[7]={
+			limit={ { 0, 0 }, { 0, 0 }, { 1, "#" }, { 0, 0 } },
+			text="+{2}% de velocidade de ataque ao empunhar duas armas"
+		},
+		[8]={
+			[1]={ k="negate", v=3 },
+			limit={ { 0, 0 }, { 0, 0 }, { "#", -1 }, { 0, 0 } },
+			text="-{2}% de velocidade de ataque ao empunhar duas armas"
+		},
+		[9]={
+			limit={ { "#", "#" }, { 0, 0 }, { 1, "#" }, { 0, 0 } },
+			text="Ao empunhar duas armas, ambas as armas atingem separadamente e com +{2}% de velocidade de ataque"
+		},
+		[10]={
+			[1]={ k="negate", v=3 },
+			limit={ { "#", "#" }, { 0, 0 }, { "#", -1 }, { 0, 0 } },
+			text="Ao empunhar duas armas, ambas as armas atingem separadamente e com -{2}% de velocidade de ataque"
+		},
+		[11]={
+			limit={ { 0, 0 }, { 1, "#" }, { 1, "#" }, { 0, 0 } },
+			text="+{1}% de dano e +{2}% de velocidade de\nataque ao empunhar duas armas"
+		},
+		[12]={
+			[1]={ k="negate", v=3 },
+			limit={ { 0, 0 }, { 1, "#" }, { "#", -1 }, { 0, 0 } },
+			text="+{1}% de dano e -{2}% de velocidade de\nataque ao empunhar duas armas"
+		},
+		[13]={
+			[1]={ k="negate", v=2 },
+			limit={ { 0, 0 }, { "#", -1 }, { 1, "#" }, { 0, 0 } },
+			text="-{1}% de dano e +{2}% de velocidade de\nataque ao empunhar duas armas"
+		},
+		[14]={
+			[1]={ k="negate", v=2 },
+			[2]={ k="negate", v=3 },
+			limit={ { 0, 0 }, { "#", -1 }, { "#", -1 }, { 0, 0 } },
+			text="-{1}% de dano e -{2}% de velocidade de\nataque ao empunhar duas armas"
+		},
+		[15]={
+			limit={ { "#", "#" }, { 1, "#" }, { 1, "#" }, { 0, 0 } },
+			text="Ao empunhar duas armas, +{2}% de velocidade de ataque e ambas as armas atingem separadamente com +{1}% dano"
+		},
+		[16]={
+			[1]={ k="negate", v=3 },
+			limit={ { "#", "#" }, { 1, "#" }, { "#", -1 }, { 0, 0 } },
+			text="Ao empunhar duas armas, -{2}% de velocidade de ataque e ambas as armas atingem separadamente com +{1}% dano"
+		},
+		[17]={
+			[1]={ k="negate", v=2 },
+			limit={ { "#", "#" }, { "#", -1 }, { 1, "#" }, { 0, 0 } },
+			text="Ao empunhar duas armas, +{2}% de velocidade de ataque e ambas as armas atingem separadamente com -{1}% dano"
+		},
+		[18]={
+			[1]={ k="negate", v=2 },
+			[2]={ k="negate", v=3 },
+			limit={ { "#", "#" }, { "#", -1 }, { "#", -1 }, { 0, 0 } },
+			text="Ao empunhar duas armas, -{2}% de velocidade de ataque e ambas as armas atingem separadamente com -{1}% dano"
+		},
+		[19]={
+			limit={ { "#", "#" }, { 0, 0 }, { 0, 0 }, { "#", "#" } },
+			text="Ambas as armas atingem separadamente ao empunhar duas armas\nModificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[20]={
+			limit={ { 0, 0 }, { 1, "#" }, { 0, 0 }, { "#", "#" } },
+			text="+{1}% de dano ao empunhar duas armas\nModificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[21]={
+			[1]={ k="negate", v=2 },
+			limit={ { 0, 0 }, { "#", -1 }, { 0, 0 }, { "#", "#" } },
+			text="-{1}% de dano ao empunhar duas armas\nModificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[22]={
+			limit={ { "#", "#" }, { 1, "#" }, { 0, 0 }, { "#", "#" } },
+			text="Ao empunhar duas armas, ambas as armas atingem separadamente com +{1}% de dano\nModificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[23]={
+			[1]={ k="negate", v=2 },
+			limit={ { "#", "#" }, { "#", -1 }, { 0, 0 }, { "#", "#" } },
+			text="Ao empunhar duas armas, ambas as armas atingem separadamente com -{1}% de dano\nModificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[24]={
+			limit={ { 0, 0 }, { 0, 0 }, { 1, "#" }, { "#", "#" } },
+			text="+{2}% de velocidade de ataque ao empunhar duas armas\nOutros modificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[25]={
+			[1]={ k="negate", v=3 },
+			limit={ { 0, 0 }, { 0, 0 }, { "#", -1 }, { "#", "#" } },
+			text="-{2}% de velocidade de ataque ao empunhar duas armas\nOutros modificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[26]={
+			limit={ { "#", "#" }, { 0, 0 }, { 1, "#" }, { "#", "#" } },
+			text="Ao empunhar duas armas, +{2}% de velocidade de ataque e ambas as armas atingem separadamente\nOutros modificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[27]={
+			[1]={ k="negate", v=3 },
+			limit={ { "#", "#" }, { 0, 0 }, { "#", -1 }, { "#", "#" } },
+			text="Ao empunhar duas armas, -{2}% de velocidade de ataque e ambas as armas atingem separadamente\nOutros modificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[28]={
+			limit={ { 0, 0 }, { 1, "#" }, { 1, "#" }, { "#", "#" } },
+			text="+{1}% de dano e +{2}% de\nvelocidade de ataque ao empunhar duas armas\nOutros modificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[29]={
+			[1]={ k="negate", v=3 },
+			limit={ { 0, 0 }, { 1, "#" }, { "#", -1 }, { "#", "#" } },
+			text="+{1}% de dano e -{2}% de\nvelocidade de ataque ao empunhar duas armas\nOutros modificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[30]={
+			[1]={ k="negate", v=2 },
+			limit={ { 0, 0 }, { "#", -1 }, { 1, "#" }, { "#", "#" } },
+			text="-{1}% de dano e +{2}% de\nvelocidade de ataque ao empunhar duas armas\nOutros modificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[31]={
+			[1]={ k="negate", v=2 },
+			[2]={ k="negate", v=3 },
+			limit={ { 0, 0 }, { "#", -1 }, { "#", -1 }, { "#", "#" } },
+			text="-{1}% de dano e -{2}% de\nvelocidade de ataque ao empunhar duas armas\nOutros modificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[32]={
+			limit={ { "#", "#" }, { 1, "#" }, { 1, "#" }, { "#", "#" } },
+			text="Ao empunhar duas armas, +{2}% de velocidade de ataque e ambas as armas atingem separadamente com +{1}% de dano\nOutros modificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[33]={
+			[1]={ k="negate", v=3 },
+			limit={ { "#", "#" }, { 1, "#" }, { "#", -1 }, { "#", "#" } },
+			text="Ao empunhar duas armas, -{2}% de velocidade de ataque e ambas as armas atingem separadamente com +{1}% de dano\nOutros modificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[34]={
+			[1]={ k="negate", v=2 },
+			limit={ { "#", "#" }, { "#", -1 }, { 1, "#" }, { "#", "#" } },
+			text="Ao empunhar duas armas, +{2}% de velocidade de ataque e ambas as armas atingem separadamente com -{1}% de dano\nOutros modificadores de velocidade de ataque também afetam o custo desta habilidade"
+		},
+		[35]={
+			[1]={ k="negate", v=2 },
+			[2]={ k="negate", v=3 },
+			limit={ { "#", "#" }, { "#", -1 }, { "#", -1 }, { "#", "#" } },
+			text="Ao empunhar duas armas, -{2}% de velocidade de ataque e ambas as armas atingem separadamente com -{1}% de dano\nOutros modificadores de velocidade de ataque também afetam o custo desta habilidade"
 		},
 	},
 	["display_skill_increased_item_rarity_+%"]={
@@ -5393,6 +5784,12 @@ return {
 			text="Recarga não se recupera durante o efeito do Buff"
 		},
 	},
+	["display_thrown_weapon_is_unusable"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não é possível atacar com a arma arremessada até pegá-la de volta"
+		},
+	},
 	["display_total_bleeding_duration"]={
 	},
 	["display_total_chill_duration"]={
@@ -5433,12 +5830,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Monstros da Fenda não concedem experiência e nem largam itens"
-		},
-	},
-	["display_what_freezing_pulse_does"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Projéteis perdem dano continuamente, até -50% no momento em que se dissipam\nProjéteis têm 25% de chance de congelar, que é perdida no primeiro um quarto do trajeto"
 		},
 	},
 	["distance_scaled_accuracy_rating_penalty_+%"]={
@@ -5534,6 +5925,18 @@ return {
 			text="Duplicatas têm a velocidade de movimento reduzida em {0}%"
 		},
 	},
+	["drench_on_hit_duration_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Encharca alvos por {0} segundos ao atingir"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1, "#" } },
+			text="Encharca alvos por {0} segundos ao atingir"
+		},
+	},
 	["dual_strike_critical_strike_chance_+%_final_against_enemies_on_full_life"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -5544,6 +5947,30 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="+{0}% de velocidade de ataque com duas armas"
+		},
+	},
+	["dummy_+_maximum_number_of_blade_pillars_allowed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} ao limite ao ativar Lâmina Enterrada desta forma"
+		},
+	},
+	["dummy_display_blueflame_chargedflame_trigger"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ativa Centelhas Voláteis nos inimigos ao incendiá-los"
+		},
+	},
+	["dummy_display_blueflame_frostflame_trigger"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ativa Gelo Volátil nos inimigos ao incendiá-los"
+		},
+	},
+	["duplicant_skill_base_maximum_life_%_of_owner_maximum_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Penumbras têm {0}% da sua vida máxima"
 		},
 	},
 	["earthquake_aftershock_minimum_added_physical_damage earthquake_aftershock_maximum_added_physical_damage"]={
@@ -5566,15 +5993,31 @@ return {
 	["earthshatter_damage_+%_final_per_spike"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="+{0}% de dano com ataques por estaca"
+			text="+{0}% de dano com ataques para cada Pilar de Terra"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="-{0}% de dano com ataques por estaca"
+			text="-{0}% de dano com ataques para cada Pilar de Terra"
 		},
 	},
 	["echoed_spell_area_of_effect_+%"]={
+	},
+	["eclipse_base_darkness_drain_per_minute eclipse_darkness_drain_+% eclipse_duration_until_darkness_drain_starts_ms eclipse_darkness_drain_update_delay_ms"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
+			[2]={ k="milliseconds_to_seconds_2dp_if_required", v=3 },
+			[3]={ k="milliseconds_to_seconds_2dp_if_required", v=4 },
+			limit={ { "#", "#" }, { "#", "#" }, { "#", "#" }, { 1000, 1000 } },
+			text="Ataques contam como sendo realizados com Furtividade e\nconsomem o máximo de Trevas\nAs durações das Penumbras são pausadas\nApós o(s) primeiro(s) {2} segundo(s), drena {0} de Trevas por\nsegundo, aumentando em {1}% a cada segundo"
+		},
+		[2]={
+			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
+			[2]={ k="milliseconds_to_seconds_2dp_if_required", v=3 },
+			[3]={ k="milliseconds_to_seconds_2dp_if_required", v=4 },
+			limit={ { "#", "#" }, { "#", "#" }, { "#", "#" }, { "#", "#" } },
+			text="Ataques contam como sendo realizados com Furtividade e\nconsomem o máximo de Trevas\nAs durações das Penumbras são pausadas\nApós o(s) primeiro(s) {2} segundo(s), drena {0} de Trevas por\n{3} segundo(s), aumentando em {1}% a cada vez"
+		},
 	},
 	["elemental_damage_+%_final_per_righteous_charge"]={
 		[1]={
@@ -5928,6 +6371,16 @@ return {
 			text="Alvos adicionais podem ser encontrados a uma distância {0}% maior"
 		},
 	},
+	["extract_up_to_X_additional_impale_stacks_on_hit"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Remove um empalamento adicional ao atingir"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Remove até {0} empalamentos adicionais ao atingir"
+		},
+	},
 	["eye_of_winter_display_number_of_explosion_shards"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -6225,12 +6678,6 @@ return {
 			text="-{0}% de dano com ataques por estágio"
 		},
 	},
-	["flamethrower_tower_trap_display_cast_speed_affects_rotation"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Modificadores à velocidade de conjuração se aplicam à velocidade de rotação das chamas"
-		},
-	},
 	["flamethrower_tower_trap_number_of_flamethrowers"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -6344,7 +6791,7 @@ return {
 	["flask_throw_minimum_lightning_damage_if_used_topaz_flask flask_throw_maximum_lightning_damage_if_used_topaz_flask"]={
 		[1]={
 			limit={ { "#", "#" }, { "#", "#" } },
-			text="Causa de {0} a {1} de dano elétrico adicionado, se cargas de um Frasco de Topaz foram consumidas"
+			text="Causa de {0} a {1} de dano elétrico adicionado, se cargas de um Frasco de Topázio foram consumidas"
 		},
 	},
 	["flask_throw_poison_effect_+%_final"]={
@@ -6375,14 +6822,14 @@ return {
 			text="Inimigos abatidos por seus ataques têm {0}% de chance de explodir, causando 10% da vida deles como dano físico, se cargas foram consumidas de um Frasco de Enxofre"
 		},
 	},
-	["flicker_strike_additional_flickers_from_power_charges"]={
+	["flicker_strike_additional_flickers_from_power_charges flicker_strike_repeat_attack_speed_+%_final"]={
 		[1]={
-			limit={ { 1, 1 } },
-			text="Teletransporta e golpeia mais {0} vez por carga de poder, com +285% de velocidade de ataque"
+			limit={ { 1, 1 }, { "#", "#" } },
+			text="Teletransporta e golpeia mais {0} vez por carga de poder, com +{1}% de velocidade de ataque"
 		},
 		[2]={
-			limit={ { "#", "#" } },
-			text="Teletransporta e golpeia mais {0} vezes por carga de poder, com +285% de velocidade de ataque"
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Teletransporta e golpeia mais {0} vezes por carga de poder, com +{1}% de velocidade de ataque"
 		},
 	},
 	["flicker_strike_buff_movement_speed_+%"]={
@@ -6464,13 +6911,6 @@ return {
 			text="Congelamentos infligidos por esta habilidade duram {0} segundos a mais"
 		},
 	},
-	["freeze_mine_cold_resistance_+_while_frozen"]={
-		[1]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Inimigos perdem {0}% de resistência a dano de frio enquanto congelados"
-		},
-	},
 	["freezing_pulse_damage_+%_final_at_long_range"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -6491,17 +6931,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="-{0}% de dano de ataque por carga de frenesi"
-		},
-	},
-	["frenzy_skill_attack_speed_+%_final_per_frenzy_charge"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="+{0}% de velocidade de ataque por carga de frenesi"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="-{0}% de velocidade de ataque por carga de frenesi"
 		},
 	},
 	["from_quality_brand_activation_rate_+%_final_if_75%_attached_duration_expired"]={
@@ -6682,7 +7111,7 @@ return {
 	["gain_X_volatility_on_empowered_skill_use"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Ganha {0} de Volatilidade ao usar enquanto esta habilidade estiver fortalecida"
+			text="Ganha {0} de Volatilidade se esta habilidade estiver fortalecida ao ser usada"
 		},
 	},
 	["gain_elusive_on_crit_%_chance"]={
@@ -6967,7 +7396,7 @@ return {
 	["global_poison_on_hit"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Envenena inimigos ao atingir"
+			text="Os ataques infligem envenenamento"
 		},
 	},
 	["glorious_madness_timer_ms"]={
@@ -6991,6 +7420,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Efeito de bônus reduzido em {0}%"
+		},
+	},
+	["grave_command_damage_+%_final_per_undead_minion"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Lacaio causa +{0}% de dano para cada lacaio morto-vivo que você possui"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Lacaio causa -{0}% de dano para cada lacaio morto-vivo que você possui"
 		},
 	},
 	["greater_projectile_intensity_projectile_damage_+%_final_per_intensity"]={
@@ -7045,14 +7485,10 @@ return {
 			text="+{0}% de dano se destruído em até 0,5 segundo por algo que não seja você"
 		},
 	},
-	["hazard_rearm_%_chance"]={
+	["hazard_rearm_surpassing_%_chance"]={
 		[1]={
-			limit={ { 100, 100 } },
-			text="Ameaças criadas por esta habilidade são rearmadas após serem ativadas"
-		},
-		[2]={
 			limit={ { "#", "#" } },
-			text="Ameaças criadas por esta habilidade têm {0}% de chance de serem rearmadas após serem ativadas"
+			text="Ameaças criadas por esta habilidade têm {0}% de chance superior de serem rearmadas"
 		},
 	},
 	["herald_of_agony_add_stack_on_poison"]={
@@ -7081,6 +7517,17 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Bônus concede dano de fogo reduzido em {0}%"
+		},
+	},
+	["herald_of_blood_bleeding_effect_granted_+%"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Bônus concede intensidade dos sangramentos infligidos por você aumentada em {0}%"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Bônus concede intensidade dos sangramentos infligidos por você reduzida em {0}%"
 		},
 	},
 	["herald_of_blood_global_physical_damage_granted_+%"]={
@@ -7503,25 +7950,25 @@ return {
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			[2]={ k="milliseconds_to_seconds", v=2 },
 			limit={ { 10, 10 }, { 1000, 1000 } },
-			text="Incêndios causados por esta habilidade se alastram para outros inimigos a até {0} metro por {1} segundo"
+			text="Incêndios causados por esta habilidade se alastram para outros inimigos a até {0} m por {1} s"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			[2]={ k="milliseconds_to_seconds", v=2 },
 			limit={ { 1, "#" }, { 1000, 1000 } },
-			text="Incêndios causados por esta habilidade se alastram para outros inimigos a até {0} metros por {1} segundo"
+			text="Incêndios causados por esta habilidade se alastram para outros inimigos a até {0} m por {1} s"
 		},
 		[3]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			[2]={ k="milliseconds_to_seconds", v=2 },
 			limit={ { 10, 10 }, { "#", "#" } },
-			text="Incêndios causados por esta habilidade se alastram para outros inimigos a até {0} metro por {1} segundos"
+			text="Incêndios causados por esta habilidade se alastram para outros inimigos a até {0} m por {1} s"
 		},
 		[4]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			[2]={ k="milliseconds_to_seconds", v=2 },
 			limit={ { 1, "#" }, { "#", "#" } },
-			text="Incêndios causados por esta habilidade se alastram para outros inimigos a até {0} metros por {1} segundos"
+			text="Incêndios causados por esta habilidade se alastram para outros inimigos a até {0} m por {1} s"
 		},
 	},
 	["ignites_apply_fire_resistance_+"]={
@@ -7570,14 +8017,10 @@ return {
 			text="Intensidade de empalamento reduzida em {0}%"
 		},
 	},
-	["impale_on_hit_%_chance"]={
+	["impales_are_spectral"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="{0}% de chance de empalar inimigos ao atingir"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Empala inimigos ao atingir"
+			limit={ { 1, 1 } },
+			text="Os {1} empalamentos infligidos são espectrais"
 		},
 	},
 	["impurity_cold_damage_taken_+%_final"]={
@@ -7674,6 +8117,12 @@ return {
 			text="Causa +{0}% de dano de fogo por 1 de poder do cadáver explodido"
 		},
 	},
+	["inflict_%_of_damage_as_corrupted_blood_on_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inflige Sangue Corrompido ao atingir equivalente a {0}% do dano causado"
+		},
+	},
 	["inflict_all_exposure_on_hit"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -7709,6 +8158,16 @@ return {
 		[2]={
 			limit={ { 100, "#" } },
 			text="Inflige Exposição ao atingir"
+		},
+	},
+	["inflict_impale_X_times_on_hit"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Empala ao atingir"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Empala vezes ao atingir"
 		},
 	},
 	["infusion_remnants_%_chance_to_spawn_cold_infusion_on_freezing_an_enemy"]={
@@ -7766,20 +8225,6 @@ return {
 			text="Dano reduzido em {0}% por 100 inimigos próximos"
 		},
 	},
-	["intermediary_chaos_area_damage_to_deal_per_minute"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { "#", "#" } },
-			text="Causa {0} de dano de caos por segundo"
-		},
-	},
-	["intermediary_chaos_damage_to_deal_per_minute"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { "#", "#" } },
-			text="Causa {0} de dano de caos por segundo"
-		},
-	},
 	["intermediary_chaos_skill_dot_area_damage_to_deal_per_minute"]={
 		[1]={
 			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
@@ -7787,25 +8232,13 @@ return {
 			text="Dano de caos por segundo@{0}"
 		},
 	},
+	["intermediary_chaos_skill_dot_area_damage_to_deal_per_minute_if_target_has_decay"]={
+	},
 	["intermediary_chaos_skill_dot_damage_to_deal_per_minute"]={
 		[1]={
 			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
 			text="Dano de caos por segundo@{0}"
-		},
-	},
-	["intermediary_cold_area_damage_to_deal_per_minute"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { "#", "#" } },
-			text="Causa {0} de dano de frio por segundo"
-		},
-	},
-	["intermediary_cold_damage_to_deal_per_minute"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { "#", "#" } },
-			text="Causa {0} de dano de frio por segundo"
 		},
 	},
 	["intermediary_cold_skill_dot_area_damage_to_deal_per_minute"]={
@@ -7820,20 +8253,6 @@ return {
 			[1]={ k="per_minute_to_per_second_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
 			text="Dano de frio por segundo@{0}"
-		},
-	},
-	["intermediary_fire_area_damage_to_deal_per_minute"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { "#", "#" } },
-			text="Causa {0} de dano de fogo por segundo"
-		},
-	},
-	["intermediary_fire_damage_to_deal_per_minute"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { "#", "#" } },
-			text="Causa {0} de dano de fogo por segundo"
 		},
 	},
 	["intermediary_fire_skill_dot_area_damage_to_deal_per_minute"]={
@@ -7904,26 +8323,6 @@ return {
 			text="Bônus faz com que seus ataques sobrepujam {0}% da redução de dano físico por 5 de Poder, até 30%"
 		},
 	},
-	["is_remote_mine number_of_mines_to_place"]={
-		[1]={
-			limit={ { 1, "#" }, { 1, 1 } },
-			text="Arremessa 1 Mina Remota que usa esta habilidade ao ser detonada"
-		},
-		[2]={
-			limit={ { 1, "#" }, { 2, "#" } },
-			text="Arremessa {1} Minas Remotas que usam esta habilidade ao serem detonadas"
-		},
-	},
-	["is_trap number_of_traps_to_throw"]={
-		[1]={
-			limit={ { 1, "#" }, { 1, 1 } },
-			text="Lança 1 armadilha que usa esta habilidade ao ser ativada"
-		},
-		[2]={
-			limit={ { 1, "#" }, { 2, "#" } },
-			text="Lança até {1} armadilhas que usam esta habilidade ao serem ativadas"
-		},
-	},
 	["jagged_ground_duration_ms"]={
 	},
 	["keystone_minion_instability"]={
@@ -7972,6 +8371,12 @@ return {
 			text="Golpes fatais consomem cadáveres para recuperar {0}% de vida máxima"
 		},
 	},
+	["killing_blows_will_slice_enemies"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Golpes fatais desmembram alvos"
+		},
+	},
 	["kinetic_blast_projectiles_gain_%_aoe_after_forking"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -7993,7 +8398,7 @@ return {
 	["knockback_chance_%_at_close_range"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="{0}% de chance de empurrar inimigos com ataques à queima-roupa"
+			text="{0}% de chance de empurrar inimigos a até 2 metros com ataques"
 		},
 	},
 	["knockback_distance_+%"]={
@@ -8126,17 +8531,6 @@ return {
 			text="-{0}% de dano com ataques por 5% de efeito de eletrificação no inimigo"
 		},
 	},
-	["lightning_explosion_mine_aura_damage_taken_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Cada mina aplica dano sofrido aumentado em {0}% aos inimigos próximos a ela, até 150%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Cada mina aplica dano sofrido reduzido em {0}% aos inimigos próximos a ela, até 150%"
-		},
-	},
 	["lightning_golem_grants_attack_and_cast_speed_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -8177,17 +8571,6 @@ return {
 			text="Pulsos mais fortes têm {0:+d} de raio de alcance"
 		},
 	},
-	["lightning_tower_trap_number_of_beams lightning_tower_trap_interval_duration_ms"]={
-		[1]={
-			limit={ { "#", "#" }, { 0, 0 } },
-			text="Ataca {0} áreas"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds_2dp", v=2 },
-			limit={ { "#", "#" }, { "#", "#" } },
-			text="Ataca {0} áreas a cada {1} segundos"
-		},
-	},
 	["lightning_trap_projectiles_leave_shocking_ground"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -8226,6 +8609,28 @@ return {
 		[3]={
 			limit={ { 0, 0 }, { "!", 0 } },
 			text="Recupera {1}% da vida máxima quando um inimigo morrer durante a penalidade desta habilidade"
+		},
+	},
+	["machinations_area_of_effect_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Armadilhas ativadas têm +{0}% de área de efeito"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Armadilhas ativadas têm -{0}% de área de efeito"
+		},
+	},
+	["machinations_damage_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Armadilhas ativadas causam +{0}% de dano"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Armadilhas ativadas causam -{0}% de dano"
 		},
 	},
 	["magma_barrier_maximum_block_chance_granted_%"]={
@@ -8395,6 +8800,10 @@ return {
 			limit={ { "#", "#" } },
 			text="Máximo de {0} Estilhaços de Aço"
 		},
+	},
+	["maximum_active_block_distance_for_non_projectiles"]={
+	},
+	["maximum_active_block_distance_for_projectiles"]={
 	},
 	["maximum_life_%_damage_absorbed_per_jade_consumed"]={
 		[1]={
@@ -8576,8 +8985,25 @@ return {
 	["melee_range_+"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { 10, 10 } },
+			text="{0:+d} m para o alcance do golpe corpo a corpo"
+		},
+		[2]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="{0:+d} metros para o alcance do golpe corpo a corpo"
+			text="{0:+d} m para o alcance do golpe corpo a corpo"
+		},
+	},
+	["melee_range_+_when_ambushing"]={
+		[1]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { 10, 10 } },
+			text="Habilidades de emboscada têm {0:+d} m para o alcance do golpe corpo a corpo"
+		},
+		[2]={
+			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Habilidades de emboscada têm {0:+d} m para o alcance do golpe corpo a corpo"
 		},
 	},
 	["melee_weapon_range_+"]={
@@ -8590,91 +9016,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="O custo base desta habilidade equivale a {0}% dos custos base\ndas habilidades encaixadas"
-		},
-	},
-	["mine_cannot_rearm"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Minas não podem ser rearmadas"
-		},
-	},
-	["mine_critical_strike_chance_+%_per_power_charge"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Esta habilidade tem uma chance de golpe crítico aumentada em {0}% por carga de poder, se usada por uma mina"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Esta habilidade tem uma chance de golpe crítico reduzida em {0}% por carga de poder, se usada por uma mina"
-		},
-	},
-	["mine_detonates_instantly"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Detonação da mina é instantânea"
-		},
-	},
-	["mine_detonation_radius_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Área de efeito da detonação de mina aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Área de efeito da detonação de mina reduzida em {0}%"
-		},
-	},
-	["mine_detonation_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Minas têm a velocidade de detonação aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Minas têm a velocidade de detonação reduzida em {0}%"
-		},
-	},
-	["mine_duration"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds", v=1 },
-			limit={ { "#", "#" } },
-			text="Mina dura {0} segundos"
-		},
-	},
-	["mine_laying_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de arremessar minas aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de arremessar minas reduzida em {0}%"
-		},
-	},
-	["mine_projectile_speed_+%_per_frenzy_charge"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de projétil aumentada em {0}% por carga de frenesi, se usada por uma mina"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de projétil reduzida em {0}% por carga de frenesi, se usada por uma mina"
-		},
-	},
-	["mine_throwing_speed_+%_per_frenzy_charge"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de arremessar minas aumentada em {0}% por carga de frenesi"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de arremessar minas reduzida em {0}% por carga de frenesi"
 		},
 	},
 	["minimum_added_cold_damage_per_frenzy_charge maximum_added_cold_damage_per_frenzy_charge"]={
@@ -9071,10 +9412,15 @@ return {
 			text="-{0}% de dano físico sofrido por carga de tolerância removida"
 		},
 	},
-	["mortar_barrage_mine_minimum_added_fire_damage_taken mortar_barrage_mine_maximum_added_fire_damage_taken mortar_barrage_mine_minimum_added_fire_damage_taken_limit mortar_barrage_mine_maximum_added_fire_damage_taken_limit"]={
+	["movement_speed_penalty_+%_while_performing_action"]={
 		[1]={
-			limit={ { "#", "#" }, { "#", "#" }, { "#", "#" }, { "#", "#" } },
-			text="Cada mina adiciona de {0} a {1} de dano de fogo com ataques contra inimigos próximos a elas,\naté de {2} a {3}"
+			limit={ { 1, "#" } },
+			text="Penalidade de velocidade de movimento aumentada em {0}% durante o movimento"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Penalidade de velocidade de movimento reduzida em {0}% durante o movimento"
 		},
 	},
 	["movement_velocity_cap"]={
@@ -9092,6 +9438,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dispersão de projéteis reduzida em {0}%"
+		},
+	},
+	["multishot_empowered_damage_%_to_gain_as_cold"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Habilidades fortalecidas ganham {0}% do dano como dano de frio adicional"
 		},
 	},
 	["multishot_empowered_projectile_speed_+%"]={
@@ -9182,7 +9534,7 @@ return {
 	["non_modifiable_totem_limit"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Não pode ter mais do que {0} Totens do Guerreiro Ancestral ativos"
+			text="Não pode ter mais do que {0} Totens do Guerreiro Ancestral"
 		},
 	},
 	["non_skill_base_all_damage_%_to_gain_as_cold_with_spells_from_buff"]={
@@ -9213,6 +9565,16 @@ return {
 	},
 	["nova_skills_cast_at_target_location"]={
 	},
+	["num_additional_projectiles_per_darkness_consumed"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Dispara 1 projétil adicional por\nTrevas consumida ao emboscar"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Dispara {0} projéteis adicionais por\nTrevas consumida ao emboscar"
+		},
+	},
 	["number_of_additional_chain_targets"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -9223,16 +9585,36 @@ return {
 			text="Propagação cria {0} projéteis adicionais"
 		},
 	},
-	["number_of_additional_fissures"]={
-	},
-	["number_of_additional_impaled_debuffs_to_apply"]={
+	["number_of_additional_chains_to_add_after_hitting_the_first_poisoned_target"]={
 		[1]={
 			limit={ { 1, 1 } },
-			text="Inflige 1 empalamento adicional"
+			text="Propaga-se {0:+d} vez após atingir um alvo envenenado"
 		},
 		[2]={
-			limit={ { 2, "#" } },
-			text="Inflige {0} empalamentos adicionais"
+			limit={ { "#", "#" } },
+			text="Propaga-se {0:+d} vezes após atingir um alvo envenenado"
+		},
+	},
+	["number_of_additional_chains_when_ambushing"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Propaga-se {0:+d} vez ao emboscar"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Propaga-se {0:+d} vezes ao emboscar"
+		},
+	},
+	["number_of_additional_fissures"]={
+	},
+	["number_of_additional_poison_stacks_while_dual_wielding"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Alvos podem ser afetados por {0:+d} envenenamento desta habilidade simultaneamente enquanto você estiver empunhando duas armas"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Alvos podem ser afetados por {0:+d} envenenamentos desta habilidade simultaneamente enquanto você estiver empunhando duas armas"
 		},
 	},
 	["number_of_allowed_storm_arrows"]={
@@ -9249,6 +9631,26 @@ return {
 		[2]={
 			limit={ { 2, "#" } },
 			text="Fendas ramificam {0} vezes"
+		},
+	},
+	["number_of_chains"]={
+		[1]={
+			["gem_quality"]=true,
+			limit={ { 1, 1 } },
+			text="Propaga-se {0:+d} vez"
+		},
+		[2]={
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="Propaga-se {0:+d} vezes"
+		},
+		[3]={
+			limit={ { 1, 1 } },
+			text="Propaga-se {0} vez"
+		},
+		[4]={
+			limit={ { "#", "#" } },
+			text="Propaga-se {0} vezes"
 		},
 	},
 	["number_of_champions_of_light_allowed"]={
@@ -9325,6 +9727,8 @@ return {
 	},
 	["number_of_runic_aftershocks_allowed"]={
 	},
+	["number_of_shades_limit"]={
+	},
 	["number_of_skeletal_constructs_allowed"]={
 	},
 	["number_of_support_ghosts_allowed"]={
@@ -9344,6 +9748,8 @@ return {
 			limit={ { 2, "#" } },
 			text="Totens posicionados por uso@{0}"
 		},
+	},
+	["number_of_traps_allowed"]={
 	},
 	["number_of_warcries_exerting_this_action"]={
 		[1]={
@@ -9506,17 +9912,6 @@ return {
 			text="Concede Forma Etérea"
 		},
 	},
-	["phys_cascade_trap_number_of_cascades phys_cascade_trap_interval_duration_ms"]={
-		[1]={
-			limit={ { "#", "#" }, { 0, 0 } },
-			text="Libera {0} ondas"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds", v=2 },
-			limit={ { "#", "#" }, { "#", "#" } },
-			text="Libera {0} ondas a cada {1} segundos"
-		},
-	},
 	["physical_damage_reduction_%_per_crab_aspect_stack"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -9554,7 +9949,7 @@ return {
 	["plague_bearer_gains_%_of_damage_from_inflicted_poisons plague_bearer_maximum_stored_poison_damage"]={
 		[1]={
 			limit={ { "#", "#" }, { "#", "#" } },
-			text="Guarda {0}% de dano de veneno esperado, até {1}\nCausa dano físico equivalente ao veneno guardado"
+			text="Guarda {0}% de dano por segundo de venenos, até {1}\nCausa dano físico fixo equivalente ao veneno guardado"
 		},
 	},
 	["plague_bearer_movement_speed_+%_while_infecting"]={
@@ -9603,6 +9998,12 @@ return {
 			text="+{0}% de dano com crescimento descontrolado"
 		},
 	},
+	["poisons_you_inflict_can_stack_infintely"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O envenenamento infligido é necrótico"
+		},
+	},
 	["portal_alternate_destination_chance_permyriad"]={
 		[1]={
 			[1]={ k="divide_by_one_hundred_2dp", v=1 },
@@ -9622,16 +10023,6 @@ return {
 			text="Vida máxima do totem@{0}"
 		},
 	},
-	["primary_projectile_impale_chance_%"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="Projétil primário tem {0:+d}% de chance de empalar inimigos ao atingir"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Projétil primário empala inimigos ao atingir"
-		},
-	},
 	["prismatic_rain_beam_frequency_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
@@ -9642,17 +10033,6 @@ return {
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
 			text="Flechas disparam feixes a cada {0} segundos"
-		},
-	},
-	["projectile_attack_damage_+%_in_blood_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Dano de ataque de projétil aumentado em {0}% em Postura de Sangue"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Dano de ataque de projétil reduzido em {0}% em Postura de Sangue"
 		},
 	},
 	["projectile_chance_to_be_able_to_chain_from_terrain_%"]={
@@ -9734,17 +10114,6 @@ return {
 		},
 	},
 	["projectile_speed_+%"]={
-	},
-	["projectile_speed_+%_in_sand_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de projétil aumentada em {0}% em Postura de Areia"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de projétil reduzida em {0}% em Postura de Areia"
-		},
 	},
 	["projectiles_can_shotgun"]={
 	},
@@ -9838,13 +10207,6 @@ return {
 		[2]={
 			limit={ { "#", "#" } },
 			text="{0}% de chance de também criar um chão consagrado ao seu redor"
-		},
-	},
-	["pustules_grow_as_though_dealing_X_poison_damage_per_minute_when_wet"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second_1dp", v=1 },
-			limit={ { "#", "#" } },
-			text="Pústulas com crescimento descontrolado crescem como se tivessem causado {0} de dano de veneno por segundo"
 		},
 	},
 	["quake_slam_fully_charged_explosion_damage_+%_final"]={
@@ -10082,12 +10444,6 @@ return {
 			text="Vestígios desta habilidade têm o efeito reduzido em {0}%"
 		},
 	},
-	["remove_freeze_on_ignite"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Consome congelamento dos inimigos ao incendiá-los"
-		},
-	},
 	["repeat_last_step_of_combo_attack"]={
 	},
 	["returning_projectiles_always_pierce"]={
@@ -10139,6 +10495,17 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Consome um uso de recarga por Estátua invocada"
+		},
+	},
+	["rolling_magma_damage_+%_final_per_chain"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano com ataques para cada vez que esta habilidade for propagada"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano com ataques para cada vez que esta habilidade for propagada"
 		},
 	},
 	["rune_paint_area_of_effect_+%_final_per_rune_level"]={
@@ -10218,6 +10585,41 @@ return {
 			text="Onda de choque causa -{0}% de dano"
 		},
 	},
+	["sand_disk_base_number_of_disks_to_create"]={
+		[1]={
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="Emite +{0} Discos de Areia"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Emite {0} discos"
+		},
+	},
+	["sand_disk_final_area_of_effect_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Os discos ganham até +{0}% de área de efeito ao longo de sua duração base"
+		},
+		[2]={
+			limit={ { "#", -1 } },
+			text="Os discos perdem até {0}% de área de efeito ao longo de sua duração base"
+		},
+	},
+	["sand_disk_hit_frequency_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Discos atingem a cada {0} segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
+			limit={ { 1, "#" } },
+			text="Discos atingem a cada {0} segundos"
+		},
+	},
+	["sand_disk_number_of_disks_to_create"]={
+	},
 	["sandstorm_swipe_max_stages"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -10289,13 +10691,6 @@ return {
 	["secondary_critical_strike_chance"]={
 	},
 	["secondary_effetive_total_chance_permyriad_for_hit_to_be_critical"]={
-	},
-	["secondary_intermediary_fire_skill_dot_damage_to_deal_per_minute"]={
-		[1]={
-			[1]={ k="per_minute_to_per_second", v=1 },
-			limit={ { "#", "#" } },
-			text="A penalidade secundária causa {0} de dano de fogo por segundo"
-		},
 	},
 	["secondary_minimum_chaos_damage secondary_maximum_chaos_damage"]={
 	},
@@ -10384,6 +10779,8 @@ return {
 			limit={ { "#", -1 } },
 			text="Velocidade de recarga das Sentinelas invocadas reduzida em {0}%"
 		},
+	},
+	["shade_total_active_lifetime_ms"]={
 	},
 	["share_charges_with_allies_in_your_presence"]={
 		[1]={
@@ -10664,6 +11061,18 @@ return {
 			text="Esqueletos revividos são imunes a dano por {0} segundos após serem revividos"
 		},
 	},
+	["skill_added_attack_time_by_distance_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Até {0:+d} s ao tempo do ataque com base na distância percorrida"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Até {0:+d} s ao tempo do ataque com base na distância percorrida"
+		},
+	},
 	["skill_additional_fissure_chance_%"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -10671,12 +11080,6 @@ return {
 		},
 	},
 	["skill_additional_projectiles_per_seal_broken"]={
-	},
-	["skill_angle_+%_in_sand_stance"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Ângulo aumentado em {0}% em Postura de Areia"
-		},
 	},
 	["skill_area_angle_+%"]={
 		[1]={
@@ -10687,16 +11090,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Ângulo da área de efeito reduzido em {0}%"
-		},
-	},
-	["skill_area_of_effect_+%_final_in_sand_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="+{0}% de área de efeito em Postura de Areia"
-		},
-		[2]={
-			limit={ { "#", -1 } },
-			text="-{0}% de área de efeito em Postura de Areia"
 		},
 	},
 	["skill_area_of_effect_+%_per_broken_seal"]={
@@ -10741,6 +11134,16 @@ return {
 			text="Aura concede velocidade de ataque e de conjuração reduzida em {0}%"
 		},
 	},
+	["skill_buff_grants_caltrops_on_dodge_X_triggers skill_buff_grants_caltrops_on_travel_skill_X_triggers"]={
+		[1]={
+			limit={ { 1, 1 }, { "#", "#" } },
+			text="Espalha uma rajada de estrepes ao se esquivar ou ao usar uma habilidade de deslocamento"
+		},
+		[2]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Espalha {0} estrepes ao se esquivar ou ao usar uma habilidade de deslocamento"
+		},
+	},
 	["skill_buff_grants_chance_to_poison_%"]={
 		[1]={
 			limit={ { 1, 99 } },
@@ -10760,12 +11163,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Concede redução de {0}% de chance de golpe crítico"
-		},
-	},
-	["skill_can_flicker"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Avança e golpeia alvos válidos adicionais"
 		},
 	},
 	["skill_can_only_use_bow"]={
@@ -10820,30 +11217,10 @@ return {
 	},
 	["skill_detonation_time"]={
 	},
-	["skill_display_number_of_remote_mines_allowed"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Pode ter até {0} mina remota armada por vez"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Pode ter até {0} minas remotas armadas por vez"
-		},
-	},
 	["skill_display_number_of_totems_allowed"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Limite de totens@{0}"
-		},
-	},
-	["skill_display_number_of_traps_allowed"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Pode ter até {0} armadilha armada por vez"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Pode ter até {0} armadilhas armadas por vez"
 		},
 	},
 	["skill_echoes_per_seal_broken"]={
@@ -11043,10 +11420,26 @@ return {
 			text="Concede Elusividade ao usar"
 		},
 	},
-	["skill_has_trigger_from_unique_item"]={
+	["skill_grants_%_of_physical_hit_damage_you_deal_causes_additional_blood_loss"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="{0}% do dano físico causado por seus ataques causam perda de sangue"
+		},
+	},
+	["skill_grants_leech_%_blood_loss_of_target_on_kill"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Esta habilidade é ativada por um item único"
+			text="{0}% da perda de vida nos inimigos é roubado como vida com o golpe fatal"
+		},
+	},
+	["skill_grants_leech_life_equal_to_%_blood_loss_consumed"]={
+		[1]={
+			limit={ { 100, 100 } },
+			text="A perda de vida consumida é roubada como vida"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="{0}% da perda de vida consumida é roubada como vida"
 		},
 	},
 	["skill_hyena_cackle_size"]={
@@ -11059,22 +11452,16 @@ return {
 			text="Invoca {0} Hienas"
 		},
 	},
-	["skill_is_steel_skill_reload"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Reflete dano físico ao redor de cada inimigo equivalente ao dano dos empalamentos removidos, multiplicado pelo número de acertos que ainda tiverem\nConcede 1 Estilhaço de Aço por empalamento removido"
-		},
-	},
 	["skill_jagged_ground_base_duration_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Chão de estacas dura {0} segundo"
+			text="Cria um chão de estacas com {0} segundo de duração base"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Chão de estacas dura {0} segundos"
+			text="Cria um chão de estacas com {0} segundos de duração base"
 		},
 	},
 	["skill_main_hand_total_attack_fire_damage_permyriad_to_add_as_unscalable_damage_to_oil_ground_ignite"]={
@@ -11082,6 +11469,16 @@ return {
 			[1]={ k="divide_by_one_hundred", v=1 },
 			limit={ { 1, "#" } },
 			text="Ao ser incendiado, o chão oleado adiciona {0}% do dano de fogo do ataque como dano não escalonável ao incêndio"
+		},
+	},
+	["skill_maximum_culling_dashes"]={
+		[1]={
+			limit={ { "#", 1 } },
+			text="Avança e golpeia {0} alvo válido adicional"
+		},
+		[2]={
+			limit={ { 1, "#" } },
+			text="Avança e golpeia {0} alvos válidos adicionais"
 		},
 	},
 	["skill_maximum_number_of_combo_stacks"]={
@@ -11092,6 +11489,18 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Distância máxima de deslocamento aumentada em {0}%"
+		},
+	},
+	["skill_minimum_use_time_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Tempo de uso mínimo de {0} s"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Tempo de uso mínimo de {0} s"
 		},
 	},
 	["skill_minion_explosion_life_%"]={
@@ -11106,7 +11515,35 @@ return {
 	},
 	["skill_rapid_fire_repeats_per_broken_seal"]={
 	},
+	["skill_reset_a_cooldown_charge_on_kill_with_any_skill"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Matar um inimigo redefine o tempo de recarga desta habilidade"
+		},
+	},
+	["skill_reset_a_cooldown_charge_only_from_empty_on_kill_with_any_skill skill_cannot_reset_cooldown_charges_when_above_X_level"]={
+		[1]={
+			limit={ { "#", "#" }, { 0, 0 } },
+			text="Matar um inimigo redefine o tempo de recarga desta habilidade\nse ela não tiver usos disponíveis"
+		},
+		[2]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Matar um inimigo redefine o tempo de recarga desta habilidade\nse ela não tiver usos disponíveis e você estiver no nível {1} ou inferior"
+		},
+	},
 	["skill_seal_gain_interval_ms"]={
+	},
+	["skill_shade_base_maximum_life"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Penumbras têm {0} de vida máxima"
+		},
+	},
+	["skill_ticks_cooldown_in_stealth"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="O tempo de recarga desta habilidade é recuperado durante a Furtividade"
+		},
 	},
 	["skill_travel_distance_+%"]={
 		[1]={
@@ -11114,16 +11551,16 @@ return {
 			text="Distância de deslocamento aumentada em {0}%"
 		},
 	},
+	["skill_triggered_by_bear_warcry"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Esta habilidade é ativada por Rugido Feroz"
+		},
+	},
 	["skill_triggered_by_owl_feathers"]={
 		[1]={
 			limit={ { "#", "#" } },
 			text="Esta habilidade é ativada ao consumir uma Pena de Coruja Primal ao executar uma cambalhota evasiva"
-		},
-	},
-	["skill_triggered_by_snipe"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Esta habilidade é ativada por Tiro de Precisão"
 		},
 	},
 	["skill_triggered_on_hit_while_have_vivid_stag_wisps"]={
@@ -11160,6 +11597,16 @@ return {
 			text="Habilidades usadas pelos Salvadores Miragem causam -{0}% de dano"
 		},
 	},
+	["skill_werewolf_pack_size"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Invoca {0} Lobisomem"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Invoca {0} Lobisomens"
+		},
+	},
 	["skill_withered_duration_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
@@ -11180,7 +11627,7 @@ return {
 	["slam_aftershock_chance_%"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="{0}% de chance de causar um tremor secundário adicional"
+			text="{0}% de chance superior de causar um tremor secundário"
 		},
 	},
 	["slam_ancestor_totem_grant_owner_melee_damage_+%"]={
@@ -11204,6 +11651,14 @@ return {
 			limit={ { "#", -1 } },
 			text="-{0}% de dano corpo a corpo enquanto o totem estiver ativo"
 		},
+	},
+	["slam_number_of_aftershocks"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Número de tremores secundários@{0}"
+		},
+	},
+	["slams_create_jagged_ground_chance_%"]={
 	},
 	["slash_ancestor_totem_grant_owner_physical_damage_added_as_fire_+%"]={
 		[1]={
@@ -11302,28 +11757,6 @@ return {
 			text="Espectros duram {0} segundos"
 		},
 	},
-	["spell_area_damage_+%_in_blood_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Magias causam dano de área aumentado em {0}% em Postura de Sangue"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Magias causam dano de área reduzido em {0}% em Postura de Sangue"
-		},
-	},
-	["spell_area_of_effect_+%_in_sand_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Magias têm a área de efeito aumentada em {0}% em Postura de Areia"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Magias têm a área de efeito reduzida em {0}% em Postura de Areia"
-		},
-	},
 	["spell_cast_duration_ms"]={
 	},
 	["spell_cast_time_cannot_be_modified"]={
@@ -11354,12 +11787,6 @@ return {
 		},
 	},
 	["spell_effetive_total_chance_permyriad_for_hit_to_be_critical"]={
-	},
-	["spell_has_trigger_from_crafted_item_mod"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Esta magia é ativada por um modificador criado"
-		},
 	},
 	["spell_minimum_added_cold_damage spell_maximum_added_cold_damage"]={
 		[1]={
@@ -11901,7 +12328,7 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="{0:+d} metros ao tamanho da onda por cada onda na sequência"
+			text="{0:+d} m ao tamanho da onda por cada onda na sequência"
 		},
 	},
 	["support_%_chance_to_shock_nearby_enemy_on_shock shock_nearby_enemy_area_of_effect_radius shock_nearby_enemy_base_area_of_effect_radius"]={
@@ -11912,24 +12339,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0}% de chance de lançar 1 armadilha adicional"
-		},
-	},
-	["support_additional_trap_mine_%_chance_for_1_additional_trap_mine"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de lançar até 1 armadilha ou mina adicional"
-		},
-	},
-	["support_additional_trap_mine_%_chance_for_2_additional_trap_mine"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de lançar até 2 armadilhas ou minas adicionais"
-		},
-	},
-	["support_additional_trap_mine_%_chance_for_3_additional_trap_mine"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de lançar até 3 armadilhas ou minas adicionais"
 		},
 	},
 	["support_ambush_critical_strike_chance_vs_enemies_on_full_life_+%_final"]={
@@ -11980,13 +12389,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="-{0}% de velocidade de ataque"
-		},
-	},
-	["support_aura_duration_buff_duration"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
-			limit={ { 1, "#" } },
-			text="Aura dura {0} segundos"
 		},
 	},
 	["support_better_ailments_damaging_ailment_effect_+%_final"]={
@@ -12113,9 +12515,9 @@ return {
 			text="Inimigos atordoados por esta habilidade também são devastados por {0} segundos"
 		},
 	},
-	["support_culling_strike_vs_rare_or_unique_enemy"]={
-	},
 	["support_culmination_damage_+%_final_per_combo_stack"]={
+	},
+	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds"]={
 	},
 	["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"]={
 	},
@@ -12125,7 +12527,7 @@ return {
 	},
 	["support_dazed_cry_duration_ms"]={
 	},
-	["support_debilitate_hit_damage_+%_final_per_poison_stack support_debilitate_hit_damage_max_poison_stacks"]={
+	["support_debilitate_hit_damage_+%_final_per_poison_stack support_debilitate_hit_damage_+%_final_max"]={
 		[1]={
 			limit={ { 1, "#" }, { "#", "#" } },
 			text="+{0}% de dano com ataques por veneno no inimigo, até {1}"
@@ -12200,10 +12602,10 @@ return {
 			text="Habilidades de granada causam -{0}% de dano"
 		},
 	},
-	["support_ground_effect_area_of_effect_+%_final_per_second support_ground_effect_area_of_effect_+%_final_per_second_max"]={
+	["support_ground_effect_radius_+%_final_per_second support_ground_effect_radius_+%_final_per_second_max"]={
 		[1]={
 			limit={ { "#", "#" }, { "#", "#" } },
-			text="Ganha +{0}% de área de efeito por segundo, até {1}%"
+			text="Ganha +{0}% de raio de alcance por segundo, até {1}%"
 		},
 	},
 	["support_herbalism_life_recovery_+%_from_life_flasks"]={
@@ -12233,8 +12635,6 @@ return {
 			limit={ { "#", -1 } },
 			text="-{0}% de acúmulo de congelamento"
 		},
-	},
-	["support_ice_bite_buff_grant_%_added_cold_attack_damage support_ice_bite_virtual_buff_duration"]={
 	},
 	["support_ignite_duration_ignite_effect_+%_final"]={
 		[1]={
@@ -12327,6 +12727,8 @@ return {
 			text="Máximo de mais acúmulo de aprisionamento contra inimigos a até 2 m@{0}%"
 		},
 	},
+	["support_lunaris_boost_skill_lunaris_boosted_once_every_x_ms"]={
+	},
 	["support_maim_chance_physical_damage_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -12350,17 +12752,6 @@ return {
 		},
 	},
 	["support_mana_flask_charges_gained_+%_final_from_killing_blow"]={
-	},
-	["support_minefield_mine_throwing_speed_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="+{0}% de velocidade de arremessar minas"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="-{0}% de velocidade de arremessar minas"
-		},
 	},
 	["support_minion_defensive_stance_minion_damage_+%_final_against_enemies_near_you"]={
 		[1]={
@@ -12430,12 +12821,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 }, { 1, "#" } },
-			text="Mais dano após se mover {0} metro@{1}%"
+			text="Mais dano após se mover {0} m@{1}%"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" }, { 1, "#" } },
-			text="Mais dano após se mover {0} metros@{1}%"
+			text="Mais dano após se mover {0} m@{1}%"
 		},
 	},
 	["support_mothers_ward_duration_ms"]={
@@ -12560,23 +12951,6 @@ return {
 			[1]={ k="per_minute_to_per_second", v=1 },
 			limit={ { "#", "#" } },
 			text="Regenera {0} de mana por segundo por 4 segundos quando esta habilidade eletrifica um inimigo"
-		},
-	},
-	["support_remote_mine_2_chance_to_deal_double_damage_%_against_enemies_near_mines"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Cada mina aplica {0}% de chance de causar dano dobrado com ataques contra inimigos próximos a elas, até 100%"
-		},
-	},
-	["support_remote_mine_damage_+%_final_per_mine_detonation_cascade"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="+{0}% de dano por mina anterior na sequência de detonação"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="-{0}% de dano por mina anterior na sequência de detonação"
 		},
 	},
 	["support_rupture_aggravate_bleeding_on_hitting_heavy_stunned_enemy"]={
@@ -12912,6 +13286,24 @@ return {
 			text="Esta habilidade pode ser usada apenas com maças, cetros ou cajados"
 		},
 	},
+	["sword_dash_consume_%_of_blood_loss sword_dash_%_consumed_blood_loss_to_deal_as_life_loss sword_dash_blood_loss_percent_of_max_life_consumed_to_apply_1_sec_life_loss"]={
+		[1]={
+			limit={ { 100, 100 }, { 100, 100 }, { "#", "#" } },
+			text="Consome a perda de sangue do alvo para fazê-lo perder essa quantidade de vida a uma taxa de {2}% da vida máxima por segundo"
+		},
+		[2]={
+			limit={ { 100, 100 }, { "#", "#" }, { "#", "#" } },
+			text="Consome a perda de sangue do alvo para fazê-lo perder vida equivalente a {1}% da perda de sangue consumida a uma taxa de {2}% da vida máxima por segundo"
+		},
+		[3]={
+			limit={ { "#", "#" }, { 100, 100 }, { "#", "#" } },
+			text="Consome {0}% da perda de sangue no alvo para fazê-lo perder essa quantidade de vida a uma taxa de {2}% da vida máxima por segundo"
+		},
+		[4]={
+			limit={ { "#", "#" }, { "#", "#" }, { "#", "#" } },
+			text="Consome {0}% da perda de sangue no alvo para fazê-lo perder vida equivalente a {1}% da perda de sangue consumida a uma taxa de {2}% da vida máxima por segundo"
+		},
+	},
 	["tectonic_slam_side_crack_additional_chance_%"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -12950,6 +13342,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Onda de choque causa -{0}% de dano por ataque sofrido pelo Sino"
+		},
+	},
+	["tempest_of_the_mutewind_projectile_added_cold_damage_%_of_weapon_damage"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Projéteis copiados ganham dano de frio adicionado equivalente a {0}% do dano da arma arremessada"
 		},
 	},
 	["tethered_enemies_take_attack_projectile_damage_taken_+%"]={
@@ -13010,12 +13408,6 @@ return {
 	["thorns_minimum_physical_damage thorns_maximum_physical_damage"]={
 	},
 	["thorns_minimum_total_damage thorns_maximum_total_damage"]={
-	},
-	["throw_traps_in_circle_radius"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Armadilhas são lançadas aleatoriamente ao redor do local escolhido"
-		},
 	},
 	["thunderous_leap_%_chance_for_shocked_ground_when_detonating"]={
 		[1]={
@@ -13080,21 +13472,10 @@ return {
 	},
 	["total_number_of_projectiles_to_fire_from_stats"]={
 	},
-	["totem_%_maximum_life_inflicted_as_aoe_fire_damage_when_hit"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Ao serem atingidos, os totens refletem {0}% da própria vida máxima como dano de fogo em inimigos próximos"
-		},
-	},
 	["totem_chaos_resistance_%"]={
 		[1]={
-			limit={ { 1, "#" } },
-			text="Totem ganha +{0}% de resistência a dano de caos"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Totem perde -{0}% de resistência a dano de caos"
+			limit={ { "#", "#" } },
+			text="Totem tem {0:+d}% à resistência a dano de caos"
 		},
 	},
 	["totem_duration"]={
@@ -13146,31 +13527,7 @@ return {
 			text="Totens regeneram {0}% de vida máxima por segundo"
 		},
 	},
-	["toxic_pustule_burst_1%_more_damage_per_x_stored_poison toxic_pustule_max_burst_damage_+%_final_from_stored_poison"]={
-		[1]={
-			limit={ { 1, "#" }, { 1, "#" } },
-			text="Envenenamentos guardados concedem até +{1}% de dano de explosão"
-		},
-	},
-	["toxic_pustule_burst_base_radius_+1_per_x_stored_poison toxic_pustule_max_additional_burst_base_radius_+"]={
-		[1]={
-			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
-			limit={ { 1, "#" }, { 10, 10 } },
-			text="Envenenamentos guardados adicionam até {1} metro ao raio de alcance base da explosão"
-		},
-		[2]={
-			[1]={ k="divide_by_ten_1dp_if_required", v=2 },
-			limit={ { 1, "#" }, { 1, "#" } },
-			text="Envenenamentos guardados adicionam até {1} metros ao raio de alcance base da explosão"
-		},
-	},
 	["transfer_hexes_to_X_nearby_enemies_on_kill"]={
-	},
-	["trap_can_be_triggered_by_warcries"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Armadilhas desta habilidade são ativadas por seus clamores"
-		},
 	},
 	["trap_critical_strike_multiplier_+_per_power_charge"]={
 		[1]={
@@ -13179,10 +13536,16 @@ return {
 		},
 	},
 	["trap_duration"]={
+	},
+	["trap_rearm_surpassing_%_chance"]={
 		[1]={
-			[1]={ k="milliseconds_to_seconds", v=1 },
+			["gem_quality"]=true,
 			limit={ { "#", "#" } },
-			text="Armadilha dura {0} segundos"
+			text="{0:+d}% de chance superior de rearmar"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="{0}% de chance superior de rearmar"
 		},
 	},
 	["trap_spread_+%"]={
@@ -13194,39 +13557,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Propagação da armadilha reduzida em {0}%"
-		},
-	},
-	["trap_throwing_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de lançamento da armadilha aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de lançamento da armadilha reduzida em {0}%"
-		},
-	},
-	["trap_throwing_speed_+%_per_frenzy_charge"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de lançamento de armadilhas aumentada em {0}% por carga de frenesi"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de lançamento de armadilhas reduzida em {0}% por carga de frenesi"
-		},
-	},
-	["trap_trigger_radius_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Área de efeito da ativação da armadilha aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Área de efeito da ativação da armadilha reduzida em {0}%"
 		},
 	},
 	["trap_trigger_radius_+%_per_power_charge"]={
@@ -13308,6 +13638,10 @@ return {
 			limit={ { "#", -1 } },
 			text="Causa -{0}% de dano com ataques contra inimigos com glifo"
 		},
+	},
+	["trigger_doom_blast_when_curse_is_removed"]={
+	},
+	["trigger_doom_blast_when_target_is_killed"]={
 	},
 	["trigger_on_attack_hit_against_rare_or_unique"]={
 		[1]={
@@ -13401,16 +13735,6 @@ return {
 			text="Ativa esta magia ao usar uma habilidade encaixada no peitoral equipado"
 		},
 	},
-	["trigger_on_slam_%_chance"]={
-		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de ativar esta magia ao atacar com uma habilidade de pancada não vaal próximo a um inimigo"
-		},
-		[2]={
-			limit={ { 100, "#" } },
-			text="Ativa esta magia ao atacar com uma habilidade de pancada não vaal próximo a um inimigo"
-		},
-	},
 	["trigger_on_trigger_link_target_hit"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -13428,8 +13752,6 @@ return {
 		},
 	},
 	["trigger_skills_refund_half_energy_spent_chance_%"]={
-	},
-	["trigger_vicious_hex_explosion_when_curse_ends"]={
 	},
 	["triggered_by_brand_support"]={
 		[1]={
@@ -13451,12 +13773,6 @@ return {
 		[2]={
 			limit={ { "#", "#" }, { "!", 0 }, { "#", "#" } },
 			text="Ativada por uma habilidade de invocação\nConsome {2} de Energia quando ativada"
-		},
-	},
-	["triggered_by_item_buff"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Esta habilidade é ativada pelo item que a concede"
 		},
 	},
 	["triggered_by_spiritual_cry"]={
@@ -13521,12 +13837,6 @@ return {
 			text="Gelo se quebra após você sofrer {0} ataques danosos ou a duração expirar"
 		},
 	},
-	["vaal_blade_vortex_has_10_spinning_blades"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Possui 10 lâminas"
-		},
-	},
 	["vaal_charged_attack_damage_taken_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -13571,12 +13881,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Raio da explosão tem {0} metro por estágio"
+			text="Raio da explosão tem {0} m por estágio"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Raio da explosão tem {0} metros por estágio"
+			text="Raio da explosão tem {0} m por estágio"
 		},
 	},
 	["vaal_ice_shot_modifiers_to_projectile_count_do_not_apply_to_mirages"]={
@@ -13612,12 +13922,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="{0}% do dano de ataques contra alvos afetados pela aura é subtraído da vida do totem antes de atingir o alvo"
-		},
-	},
-	["vaal_righteous_fire_life_and_es_%_to_lose_on_use vaal_righteous_fire_life_and_es_%_as_damage_per_second"]={
-		[1]={
-			limit={ { "#", "#" }, { "#", "#" } },
-			text="Sacrifica {0}% do seu total de escudo de energia e vida\nCausa {1}% de escudo de energia e de vida sacrificados como dano de fogo por segundo"
 		},
 	},
 	["vaal_righteous_fire_spell_damage_+%_final"]={
@@ -13753,6 +14057,8 @@ return {
 			text="Cria {0} Estacas"
 		},
 	},
+	["virtual_cannot_electrocute"]={
+	},
 	["virtual_chance_to_daze_%"]={
 	},
 	["virtual_chill_effect_+%_final"]={
@@ -13830,16 +14136,26 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 1, "#" } },
-			text="Congelar um inimigo esfria os inimigos em um raio de {0} metro"
+			text="Congelar um inimigo esfria os inimigos em um raio de {0} m"
 		},
 	},
 	["virtual_generic_ongoing_trigger_maximum_energy"]={
 	},
-	["virtual_ground_effect_area_of_effect_+%_final_per_second virtual_ground_effect_area_of_effect_+%_final_per_second_max"]={
+	["virtual_glory_generation_+%"]={
+	},
+	["virtual_grenade_limit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Limite de granadas@{0}"
+		},
+	},
+	["virtual_ground_effect_radius_+%_final_per_second virtual_ground_effect_radius_+%_final_per_second_max"]={
 		[1]={
 			limit={ { "#", "#" }, { "#", "#" } },
-			text="Ganha +{0}% de área de efeito por segundo, até {1}%"
+			text="Ganha +{0}% de raio de alcance por segundo, até {1}%"
 		},
+	},
+	["virtual_ground_effect_radius_total_%_expansion_per_sec virtual_ground_effect_radius_total_%_expansion_max"]={
 	},
 	["virtual_herald_of_thunder_bolt_base_frequency"]={
 		[1]={
@@ -13862,6 +14178,18 @@ return {
 			limit={ { "#", -1 } },
 			text="-{0}% de acúmulo de atordoamento"
 		},
+	},
+	["virtual_hundred_times_active_skill_generates_glory_per_kill"]={
+	},
+	["virtual_hundred_times_active_skill_generates_mp_%_glory_per_armour_break"]={
+	},
+	["virtual_hundred_times_active_skill_generates_mp_%_glory_per_attack_hit"]={
+	},
+	["virtual_hundred_times_active_skill_generates_mp_%_glory_per_chaos_hit"]={
+	},
+	["virtual_hundred_times_active_skill_generates_mp_%_glory_per_heavy_stun"]={
+	},
+	["virtual_hundred_times_active_skill_generates_mp_%_glory_per_ignite"]={
 	},
 	["virtual_intensity_loss_ms_while_moving_interval virtual_intensity_lost_on_teleport"]={
 		[1]={
@@ -13914,7 +14242,7 @@ return {
 	},
 	["virtual_main_hand_melee_splash_chance_%"]={
 	},
-	["virtual_main_hand_slam_aftershock_chance_%"]={
+	["virtual_main_hand_slam_surpassing_aftershock_chance_%"]={
 	},
 	["virtual_mana_modified_amount_on_skill_use"]={
 	},
@@ -13928,13 +14256,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Habilidades de golpe corpo a corpo causam dano propagado aos alvos próximos"
-		},
-	},
-	["virtual_mine_detonation_time_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
-			limit={ { "#", "#" } },
-			text="Tempo de detonação de mina é de {0} segundos"
 		},
 	},
 	["virtual_minion_damage_+%"]={
@@ -13987,7 +14308,7 @@ return {
 			text="Você pode aplicar {0} maldições adicionais"
 		},
 	},
-	["virtual_number_of_banners_allowed"]={
+	["virtual_number_of_additional_traps_to_attempt_to_throw"]={
 	},
 	["virtual_number_of_forks_for_projectiles_final"]={
 		[1]={
@@ -14017,7 +14338,7 @@ return {
 	},
 	["virtual_off_hand_melee_splash_chance_%"]={
 	},
-	["virtual_off_hand_slam_aftershock_chance_%"]={
+	["virtual_off_hand_slam_surpassing_aftershock_chance_%"]={
 	},
 	["virtual_onslaught_on_hit_%_chance"]={
 		[1]={
@@ -14047,7 +14368,11 @@ return {
 	},
 	["virtual_ritual_of_power_maximum_number_of_rituals"]={
 	},
+	["virtual_rupture_bleeding_duration_ms_on_hit"]={
+	},
 	["virtual_sandstorm_swipe_max_stages"]={
+	},
+	["virtual_shade_maximum_life"]={
 	},
 	["virtual_skill_gains_intensity"]={
 		[1]={
@@ -14115,16 +14440,9 @@ return {
 	},
 	["virtual_totem_lightning_resistance_%"]={
 	},
-	["virtual_trap_and_mine_throwing_time_+%_final"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Habilidade tem {0}% mais tempo de arremesso de armadilhas e minas"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Habilidade tem {0}% menos tempo de arremesso de armadilhas e minas"
-		},
+	["virtual_trap_arming_duration_ms"]={
+	},
+	["virtual_trap_detonation_radius"]={
 	},
 	["virtual_vaal_lightning_arrow_number_of_redirects"]={
 		[1]={
@@ -14313,6 +14631,18 @@ return {
 			text="Ataques impelidos sobrepujam {0}% da redução de dano físico"
 		},
 	},
+	["warcry_intimidate_for_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="[Intimidate|Intimidates|Intimida] inimigos por {0} segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="[Intimidate|Intimidates|Intimida] inimigos por {0} segundos"
+		},
+	},
 	["warding_steel_gains_%_of_damage_from_mitigated_physical_damage warding_steel_maximum_stored_mitigated_physical_damage quality_display_warding_steel_is_gem"]={
 		[1]={
 			limit={ { 1, "#" }, { "#", "#" }, { 0, 0 } },
@@ -14459,6 +14789,17 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Invoca {0} lobos adicionais por carga de tolerância consumida"
+		},
+	},
+	["world_cutter_damage_+%_final_per_additional_stage"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de dano por estágio"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de dano por estágio"
 		},
 	},
 	["zombie_slam_area_of_effect_+%"]={

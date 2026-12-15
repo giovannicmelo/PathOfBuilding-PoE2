@@ -17,10 +17,4 @@ return {
 			text="Raio da explosão: {0} metros"
 		},
 	},
-	["attack_speed_modifiers_apply_to_over_time_cost"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Modificadores de velocidade de ataque também afetam o custo desta habilidade"
-		},
-	},
 }

@@ -17,6 +17,12 @@ return {
 			text="Raio da explosão: {0} metros"
 		},
 	},
+	["cannot_electrocute"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Não pode contribuir para o acúmulo de eletrocussão"
+		},
+	},
 	["skill_specific_stat_description_mode"]={
 		[1]={
 			limit={ { "#", "#" } },

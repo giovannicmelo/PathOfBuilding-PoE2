@@ -29,6 +29,17 @@ return {
 			text="Raio de alcance da chuva: {0} metros"
 		},
 	},
+	["active_skill_freeze_duration_+%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="+{0}% de duração de congelamento nos inimigos"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="-{0}% de duração de congelamento nos inimigos"
+		},
+	},
 	["active_skill_secondary_area_of_effect_radius"]={
 	},
 }

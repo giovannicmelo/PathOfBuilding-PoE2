@@ -3,30 +3,30 @@
 -- pt-BR text of the stat descriptions, keyed by their stats (pob-i18n-tools/ggpk/statdesc_pt.py)
 
 return {
-	["skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%"]={
+	["skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Inimigos em sua presença têm a\nresistência-limite a afecções elementais aumentada em {0}%"
+			text="Inimigos em sua presença têm +{0}% de\nresistência-limite a afecções elementais"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Inimigos em sua presença têm a\nresistência-limite a afecções elementais reduzida em {0}%"
+			text="Inimigos em sua presença têm -{0}% de\nresistência-limite a afecções elementais"
 		},
 	},
-	["skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_to_apply"]={
+	["skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_final_to_apply"]={
 	},
-	["skill_overwhelming_pressure_aura_enemy_stun_threshold_+%"]={
+	["skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="Inimigos em sua presença têm a resistência-limite a atordoamento aumentada em {0}%"
+			text="Inimigos em sua presença têm +{0}% de resistência-limite a atordoamento"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="Inimigos em sua presença têm a resistência-limite a atordoamento reduzida em {0}%"
+			text="Inimigos em sua presença têm -{0}% de resistência-limite a atordoamento"
 		},
 	},
-	["skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_to_apply"]={
+	["skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_final_to_apply"]={
 	},
 }

@@ -60,17 +60,17 @@ return {
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			["gem_quality"]=true,
 			limit={ { "#", "#" } },
-			text="Ativa Fragmentos de Gelo a cada {0:+d} segundos"
+			text="Ativa fragmentos de gelo a cada {0:+d} s"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Ativa Fragmentos de Gelo a cada segundo"
+			text="Ativa fragmentos de gelo a cada segundo"
 		},
 		[3]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Ativa Fragmentos de Gelo a cada {0} segundos"
+			text="Ativa fragmentos de gelo a cada {0} s"
 		},
 	},
 	["skill_effect_duration"]={

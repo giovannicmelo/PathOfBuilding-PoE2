@@ -8,12 +8,12 @@ return {
 	["wind_dancer_evasion_rating_+%_final_per_stage"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="+{0}% de evasão por estágio\nAo ser atingido por um inimigo, consome todos\nos estágios para ativar Vendaval"
+			text="+{0}% de evasão por estágio\nPerde todos os estágios ao ser atingido por um inimigo para ativar Vendaval"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="-{0}% de evasão por estágio\nAo ser atingido por um inimigo, consome todos\nos estágios para ativar Vendaval"
+			text="-{0}% de evasão por estágio\nPerde todos os estágios ao ser atingido por um inimigo para ativar Vendaval"
 		},
 	},
 	["wind_dancer_maximum_number_of_stages"]={

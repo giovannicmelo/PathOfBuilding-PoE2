@@ -15,12 +15,6 @@ return {
 			text="Lacaio dura {0} segundos"
 		},
 	},
-	["display_minion_level_from_triggering_skill_level"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Nível dos lacaios tem como base o nível da habilidade ativadora"
-		},
-	},
 	["maximum_hatching_elementals_allowed"]={
 		[1]={
 			limit={ { 1, 1 } },

@@ -12,6 +12,12 @@ return {
 			text="Imagens podem ser criadas em um raio de {0} metro ao seu redor"
 		},
 	},
+	["cannot_gain_power_charges_during_skill"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Você não pode ganhar cargas de poder durante a utilização desta habilidade"
+		},
+	},
 	["mantra_of_illusions_bonus_illusions_when_consuming_power_charge"]={
 		[1]={
 			limit={ { 1, 1 } },

@@ -9,24 +9,24 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Saraivada de Granizo tem {0} metro de raio"
+			text="Saraivada de Granizo tem {0} m de raio"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Saraivada de Granizo tem {0} metros de raio"
+			text="Saraivada de Granizo tem {0} m de raio"
 		},
 	},
 	["active_skill_base_secondary_area_of_effect_radius"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Impacto do granizo tem {0} metro de raio"
+			text="Impacto do granizo tem {0} m de raio"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Impacto do granizo tem {0} metros de raio"
+			text="Impacto do granizo tem {0} m de raio"
 		},
 	},
 	["specific_active_skill_area_modifiers_also_apply_to_spell_damage do_not_apply_area_modifiers"]={

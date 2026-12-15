@@ -16,6 +16,12 @@ return {
 			text="Habilidades do bando de corvos têm a área de efeito reduzida em {0}%"
 		},
 	},
+	["skill_specific_stat_description_mode"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Até {0} corvos podem se juntar ao seu bando"
+		},
+	},
 	["tangmazu_raven_added_to_your_flock_every_x_msec_a_rare_or_unique_enemy_is_in_your_presence"]={
 		[1]={
 			[1]={ k="divide_by_one_thousand", v=1 },

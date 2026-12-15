@@ -23,6 +23,16 @@ return {
 			text="Ganha um estágio ao gastar um total de {0}% de seu mana máximo enquanto estiver na área"
 		},
 	},
+	["base_number_of_sigil_of_power_allowed"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Limite de {0} Signo do Poder"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="Limite de {0} Signos do Poder"
+		},
+	},
 	["base_skill_effect_duration"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },

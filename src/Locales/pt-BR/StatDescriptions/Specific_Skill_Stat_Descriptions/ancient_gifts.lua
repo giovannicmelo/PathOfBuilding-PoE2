@@ -21,17 +21,6 @@ return {
 			text="Flores Ancestrais a até 5 m de você são reveladas"
 		},
 	},
-	["breach_flame_spawn_rate_ms"]={
-		[1]={
-			limit={ { 1000, 1000 } },
-			text="Flor Ancestral se manifesta a até 8,5 m de\nvocê a cada segundo"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { "#", "#" } },
-			text="Flor Ancestral se manifesta a até 8,5 m de\nvocê a cada segundos"
-		},
-	},
 	["remnant_effect_+%"]={
 		[1]={
 			limit={ { 1, "#" } },

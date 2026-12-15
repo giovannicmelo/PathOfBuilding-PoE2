@@ -9,7 +9,7 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Esfria inimigos em um raio de {0} metro"
+			text="Esfria inimigos em um raio de {0} m"
 		},
 	},
 	["spell_minimum_base_cold_damage spell_maximum_base_cold_damage"]={

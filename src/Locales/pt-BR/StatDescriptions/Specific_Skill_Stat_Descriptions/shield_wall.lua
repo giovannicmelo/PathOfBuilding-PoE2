@@ -26,15 +26,15 @@ return {
 	["base_number_of_shield_walls_allowed quality_display_shield_wall_is_gem"]={
 		[1]={
 			limit={ { "#", "#" }, { 0, 0 } },
-			text="{0:+d} de limite de Paredes de Escudos ativas"
+			text="{0:+d} de limite de Paredes de Escudos de Terra ativas"
 		},
 		[2]={
 			limit={ { 1, 1 }, { "#", "#" } },
-			text="Limite de {0} Parede de Escudos ativa"
+			text="Limite de {0} Parede de Escudos de Terra ativa"
 		},
 		[3]={
 			limit={ { 2, "#" }, { "#", "#" } },
-			text="Limite de {0} Paredes de Escudos ativas"
+			text="Limite de {0} Paredes de Escudos de Terra ativas"
 		},
 	},
 	["base_skill_effect_duration"]={

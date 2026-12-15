@@ -17,10 +17,4 @@ return {
 			text="Raio da explosão: {0} metros"
 		},
 	},
-	["skill_has_trigger_from_unique_item"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Este ataque é ativado pelo Borrifador de Chumbo de Brutus"
-		},
-	},
 }

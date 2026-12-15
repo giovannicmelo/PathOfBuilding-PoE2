@@ -29,12 +29,6 @@ return {
 			text="Tufão dura {0} segundos"
 		},
 	},
-	["sandstorm_swipe_hit_frequency_attack_speed_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Tufão atinge com {0}% da velocidade de ataque"
-		},
-	},
 	["skill_effect_duration"]={
 	},
 	["twister_%_chance_for_additional_twister"]={
@@ -65,13 +59,6 @@ return {
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
 			text="Tufões disparados ao mesmo tempo podem atingir o mesmo\nalvo, limitado a uma vez a cada {0} segundos"
-		},
-	},
-	["virtual_sandstorm_swipe_hit_interval"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { "#", "#" } },
-			text="Intervalo entre os acertos do Tufão@{0} s"
 		},
 	},
 }

@@ -9,12 +9,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Raio de alcance do Hemocristal: {0} metro"
+			text="Raio da explosão: {0} metro"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Raio de alcance do Hemocristal: {0} metros"
+			text="Raio da explosão: {0} metros"
 		},
 	},
 	["base_skill_effect_duration"]={
@@ -44,11 +44,11 @@ return {
 	["support_haemocrystals_physical_damage_equal_to_%_of_remaining_bleed_damage"]={
 		[1]={
 			limit={ { 100, 100 } },
-			text="Hemocristais causam dano equivalente ao maior dano restante esperado dos sangramento consumidos"
+			text="Causam dano físico fixo equivalente ao maior dano restante esperado do sangramento no alvo"
 		},
 		[2]={
 			limit={ { "#", "#" } },
-			text="Hemocristais causam dano equivalente a {0}% do maior dano restante esperado dos sangramento consumidos"
+			text="Causam dano físico fixo equivalente a {0}% do maior dano restante esperado do sangramento no alvo"
 		},
 	},
 }

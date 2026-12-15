@@ -20,6 +20,31 @@ return {
 			text="Gera um vestígio ao matar um inimigo"
 		},
 	},
+	["ward_remnants_chance_to_spawn_remnant_on_immobilise_% ward_remnants_spawn_remnant_on_immobilise_cooldown_ms"]={
+		[1]={
+			["gem_quality"]=true,
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="{0:+d}% de chance de gerar um vestígio ao imobilizar um inimigo"
+		},
+		[2]={
+			limit={ { 1, 99 }, { 1000, 1000 } },
+			text="{0}% de chance de gerar um vestígio ao imobilizar um inimigo, limitado a uma vez por segundo"
+		},
+		[3]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
+			limit={ { 1, 99 }, { "#", "#" } },
+			text="{0}% de chance de gerar um vestígio ao imobilizar um inimigo, limitado a uma vez a cada {1} s"
+		},
+		[4]={
+			limit={ { 100, "#" }, { 1000, 1000 } },
+			text="Gera um vestígio ao imobilizar um inimigo, limitado a uma vez por segundo"
+		},
+		[5]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
+			limit={ { 100, "#" }, { "#", "#" } },
+			text="Gera um vestígio ao imobilizar um inimigo, limitado a uma vez a cada {1} s"
+		},
+	},
 	["ward_remnants_chance_to_spawn_remnant_on_stun_% ward_remnants_spawn_remnant_on_stun_cooldown_ms"]={
 		[1]={
 			["gem_quality"]=true,
@@ -47,6 +72,10 @@ return {
 	},
 	["ward_remnants_gain_per_globe"]={
 		[1]={
+			limit={ { 1, "#" } },
+			text="Cada vestígio concede {0} de Salvaguarda Rúnica"
+		},
+		[2]={
 			limit={ { 1, "#" } },
 			text="Cada vestígio concede {0} de Salvaguarda Rúnica"
 		},

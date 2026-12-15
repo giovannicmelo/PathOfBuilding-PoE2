@@ -15,6 +15,12 @@ return {
 			text="Bônus dura {0} segundos"
 		},
 	},
+	["skill_can_flicker"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Avança e golpeia alvos válidos adicionais"
+		},
+	},
 	["skill_effect_duration"]={
 	},
 	["staggering_palm_buff_max_duration_ms"]={

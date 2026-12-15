@@ -24,6 +24,12 @@ return {
 			text="Ganha {0} de fúria por poder do inimigo ao alcance"
 		},
 	},
+	["display_warcry_grant_break_X_armour_on_hit"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Ataques fortalecidos quebram {0} de armadura ao atingir"
+		},
+	},
 	["warcry_grant_break_X_armour_on_hit"]={
 		[1]={
 			limit={ { "#", "#" } },

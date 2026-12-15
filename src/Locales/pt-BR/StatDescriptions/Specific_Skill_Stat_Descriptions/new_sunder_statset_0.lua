@@ -21,7 +21,7 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Duração de Armadura Partida é de {0} segundo ou até a armadura destruída ser removida"
+			text="Armadura Partida dura até a armadura destruída ser removida"
 		},
 	},
 	["skill_effect_duration"]={

@@ -26,14 +26,15 @@ return {
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Prende vinhas em inimigos a até {0} metros"
+			text="Prende vinhas em inimigos a até {0} metro(s)"
 		},
 	},
 	["active_skill_secondary_area_of_effect_radius"]={
 	},
 	["base_number_of_entangle_roots_allowed"]={
 		[1]={
-			limit={ { 1, 1 } },
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
 			text="Limite de {0} Fissura"
 		},
 		[2]={
@@ -66,7 +67,7 @@ return {
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Fixa uma vinha a cada {0} segundos"
+			text="Fixa uma vinha a cada {0} segundo(s)"
 		},
 	},
 	["entangle_duration_speed_+%_when_wet"]={

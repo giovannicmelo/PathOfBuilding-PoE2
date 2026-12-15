@@ -15,6 +15,48 @@ return {
 			text="Penalidade dura {0} segundos"
 		},
 	},
+	["blood_tendrils_beam_count quality_display_exsanguinate_beam_targets_is_gem"]={
+		[1]={
+			limit={ { 1, 1 }, { "!", 0 } },
+			text="Dispara gavinhas em até {0} alvo"
+		},
+		[2]={
+			limit={ { 2, "#" }, { "!", 0 } },
+			text="Dispara gavinhas em até {0} alvos"
+		},
+		[3]={
+			limit={ { 0, 0 }, { 0, 0 } },
+			text="Dispara gavinhas em até {0:+d} alvos"
+		},
+		[4]={
+			limit={ { 1, 1 }, { 0, 0 } },
+			text="Dispara gavinhas em até {0:+d} alvo"
+		},
+		[5]={
+			limit={ { 2, "#" }, { 0, 0 } },
+			text="Dispara gavinhas em até {0:+d} alvos"
+		},
+	},
+	["number_of_chains"]={
+		[1]={
+			["gem_quality"]=true,
+			limit={ { 1, 1 } },
+			text="Propaga-se {0:+d} vez"
+		},
+		[2]={
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="Propaga-se {0:+d} vezes"
+		},
+		[3]={
+			limit={ { 1, 1 } },
+			text="Propaga-se {0} vez"
+		},
+		[4]={
+			limit={ { "#", "#" } },
+			text="Propaga-se {0} vezes"
+		},
+	},
 	["skill_effect_duration"]={
 	},
 }

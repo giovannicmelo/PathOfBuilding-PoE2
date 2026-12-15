@@ -55,12 +55,12 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Pancadas fortalecidas criam um chão congelado por {0} segundo"
+			text="Pancadas fortalecidas criam um chão congelado por {0} s"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Pancadas fortalecidas criam um chão congelado por {0} segundos"
+			text="Pancadas fortalecidas criam um chão congelado por {0} s"
 		},
 	},
 }

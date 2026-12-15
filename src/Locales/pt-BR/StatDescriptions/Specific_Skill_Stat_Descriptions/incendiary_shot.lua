@@ -22,11 +22,22 @@ return {
 		[1]={
 			["gem_quality"]=true,
 			limit={ { "#", "#" } },
-			text="{0:+d}% à duração do incêndio por fragmento em um único acerto"
+			text="{0:+d}% ao aumento da duração do incêndio por fragmento em um único acerto"
 		},
 		[2]={
 			limit={ { "#", "#" } },
 			text="Duração do incêndio aumentada em {0}% por fragmento em um único acerto"
+		},
+	},
+	["incendiary_shot_ignite_duration_+%_final_per_shotgun_pellet_hit"]={
+		[1]={
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="+{0:+d}% à duração do incêndio por fragmento em um único acerto"
+		},
+		[2]={
+			limit={ { "#", "#" } },
+			text="+{0} de duração do incêndio em {0}% por fragmento em um único acerto"
 		},
 	},
 }

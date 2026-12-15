@@ -46,7 +46,7 @@ return {
 			text="Chão incendiado dura {0} segundos"
 		},
 	},
-	["skill_effect_duration"]={
+	["skill_ignited_ground_effect_duration_ms"]={
 	},
 	["spell_minimum_base_fire_damage spell_maximum_base_fire_damage"]={
 		[1]={

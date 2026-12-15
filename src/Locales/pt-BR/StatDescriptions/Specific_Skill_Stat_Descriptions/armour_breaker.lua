@@ -3,15 +3,15 @@
 -- pt-BR text of the stat descriptions, keyed by their stats (pob-i18n-tools/ggpk/statdesc_pt.py)
 
 return {
-	["active_skill_attack_speed_+%_final_while_dual_wielding"]={
+	["armour_breaker_armour_break_amount_+%_final"]={
 		[1]={
 			limit={ { 1, "#" } },
-			text="+{0}% de velocidade de ataque com duas armas"
+			text="Quebra +{0}% de armadura"
 		},
 		[2]={
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
-			text="-{0}% de velocidade de ataque com duas armas"
+			text="Quebra -{0}% de armadura"
 		},
 	},
 }

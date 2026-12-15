@@ -29,13 +29,13 @@ return {
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			["gem_quality"]=true,
 			limit={ { 1000, 1000 } },
-			text="{0:+d} segundo para o tempo de armação"
+			text="{0:+d} segundo ao tempo de armação"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			["gem_quality"]=true,
 			limit={ { "#", "#" } },
-			text="{0:+d} segundos para o tempo de armação"
+			text="{0:+d} segundos ao tempo de armação"
 		},
 		[3]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
@@ -45,7 +45,7 @@ return {
 		[4]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Runas se armam após {0} segundos"
+			text="Runas se armam após {0} segundo(s)"
 		},
 	},
 	["rune_hazard_base_number_of_runes_allowed"]={

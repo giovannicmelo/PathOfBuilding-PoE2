@@ -9,12 +9,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Raio de alcance de clamor: {0} metro"
+			text="Raio de alcance de clamor: {0} m"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Raio de alcance de clamor: {0} metros"
+			text="Raio de alcance de clamor: {0} m"
 		},
 	},
 	["ancestral_cry_duration_+%_final_per_removable_endurance_charge"]={
@@ -31,31 +31,31 @@ return {
 	["ancestral_cry_non_skill_physical_to_fire_convert_%"]={
 		[1]={
 			limit={ { "#", "#" } },
-			text="Converte {0}% do dano físico em dano de fogo com ataques com Reforço Ancestral"
+			text="Converte {0}% do dano físico em dano de fogo com ataques com Impulso Ancestral"
 		},
 	},
 	["ancestral_cry_triggers_shockwave_every_X_units_travelled"]={
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Ativa Passos Vulcânicos a cada {0} metro percorrido"
+			text="Ativa Passos Vulcânicos a cada {0} m percorrido"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Ativa Passos Vulcânicos a cada {0} metros percorridos"
+			text="Ativa Passos Vulcânicos a cada {0} m percorridos"
 		},
 	},
 	["base_skill_effect_duration"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Clamor dura {0} segundo"
+			text="Clamor dura {0} s"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Clamor dura {0} segundos"
+			text="Clamor dura {0} s"
 		},
 	},
 	["skill_effect_duration"]={

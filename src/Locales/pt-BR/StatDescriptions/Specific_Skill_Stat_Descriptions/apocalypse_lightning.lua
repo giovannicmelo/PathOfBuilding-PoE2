@@ -9,12 +9,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Raio Retumbante tem {0} metro de raio"
+			text="Raio Retumbante tem {0} m de raio"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Raio Retumbante tem {0} metros de raio"
+			text="Raio Retumbante tem {0} m de raio"
 		},
 	},
 	["specific_active_skill_area_modifiers_also_apply_to_spell_damage do_not_apply_area_modifiers"]={
@@ -41,12 +41,12 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Golpe final ocorre após {0} segundo"
+			text="Golpe final ocorre após {0} s"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Golpe final ocorre após {0} segundos"
+			text="Golpe final ocorre após {0} s"
 		},
 	},
 }

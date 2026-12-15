@@ -21,12 +21,12 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="+{0} metro ao raio da explosão se uma\ncarga de poder foi consumida"
+			text="+{0} m ao raio da explosão se uma\ncarga de poder foi consumida"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="+{0} metros ao raio da explosão se uma\ncarga de poder foi consumida"
+			text="+{0} m ao raio da explosão se uma\ncarga de poder foi consumida"
 		},
 	},
 	["bone_spear_power_charged_aoe_+%_final_per_additional_power_charge"]={

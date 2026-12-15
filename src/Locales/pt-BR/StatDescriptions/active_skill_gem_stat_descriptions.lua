@@ -86,58 +86,6 @@ return {
 			text="-{0}% de velocidade de ataque com armas de duas mãos"
 		},
 	},
-	["active_skill_base_cold_damage_%_to_convert_to_fire"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Converte {0}% do dano de frio em dano de fogo"
-		},
-	},
-	["active_skill_base_fire_damage_%_to_convert_to_chaos"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Converte {0}% do dano de fogo em dano de caos"
-		},
-	},
-	["active_skill_base_lightning_damage_%_to_convert_to_chaos"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Converte {0}% do dano elétrico em dano de caos"
-		},
-	},
-	["active_skill_base_physical_damage_%_to_convert_to_chaos"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Converte {0}% do dano físico em dano de caos"
-		},
-	},
-	["active_skill_base_physical_damage_%_to_convert_to_cold active_skill_display_suppress_physical_to_cold_damage_conversion"]={
-		[1]={
-			limit={ { 1, "#" }, { 0, 0 } },
-			text="Converte {0}% do dano físico em dano de frio"
-		},
-	},
-	["active_skill_base_physical_damage_%_to_convert_to_fire"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Converte {0}% do dano físico em dano de fogo"
-		},
-	},
-	["active_skill_base_physical_damage_%_to_convert_to_lightning"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Converte {0}% do dano físico em dano elétrico"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			["gem_quality"]=true,
-			limit={ { "#", 1 } },
-			text="Converte -{0}% do dano físico em dano elétrico"
-		},
-		[3]={
-			limit={ { 1, "#" } },
-			text="Converte {0}% do dano físico em dano elétrico"
-		},
-	},
 	["active_skill_base_physical_damage_%_to_gain_as_cold"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -219,6 +167,17 @@ return {
 			text="Esta magia ganha até 3 de intensidade ao ser conjurada"
 		},
 	},
+	["active_skill_faster_burn_%_final"]={
+		[1]={
+			limit={ { 1, "#" } },
+			text="Incêndios infligidos por você com esta habilidade causam dano {0}% mais rápido"
+		},
+		[2]={
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Incêndios infligidos por você com esta habilidade causam dano {0}% mais devagar"
+		},
+	},
 	["active_skill_has_%_standard_scaling_attack_damage"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -289,6 +248,12 @@ return {
 			text="{0}% de chance de ganhar 1 carga de poder ao matar"
 		},
 	},
+	["additional_ballista_totems_allowed"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="{0:+d} ao limite de Totens Balista"
+		},
+	},
 	["additional_base_critical_strike_chance"]={
 		[1]={
 			[1]={ k="divide_by_one_hundred", v=1 },
@@ -300,12 +265,6 @@ return {
 		[1]={
 			limit={ { "#", "#" } },
 			text="Aumentos e reduções à velocidade de conjuração também se aplicam à frequência de ativação desta habilidade"
-		},
-	},
-	["additive_mine_duration_modifiers_apply_to_buff_effect_duration"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Aumentos e reduções de duração de mina também se aplicam à duração dos bônus desta habilidade"
 		},
 	},
 	["alt_attack_container_main_hand_base_weapon_attack_duration_ms"]={
@@ -354,17 +313,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Efeito do bônus do Totem Ancestral reduzido em {0}%"
-		},
-	},
-	["ancestor_totem_parent_activation_range_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Alcance da ativação aumentado em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Alcance da ativação reduzido em {0}%"
 		},
 	},
 	["arc_chain_hit_damage_+%_final"]={
@@ -462,12 +410,6 @@ return {
 			text="{0} a {1} de dano físico de ataque adicionado"
 		},
 	},
-	["attack_skills_additional_ballista_totems_allowed"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0:+d} ao número máximo de Totens Balista criados"
-		},
-	},
 	["attack_speed_+%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -477,6 +419,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Velocidade de ataque reduzida em {0}%"
+		},
+	},
+	["attack_speed_+%_applies_to_critical_bonus"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Aumentos de velocidade de ataque se aplicam ao bônus de dano crítico"
 		},
 	},
 	["attack_speed_+%_granted_from_skill"]={
@@ -493,11 +441,17 @@ return {
 	["attacks_chance_to_blind_on_hit_%"]={
 		[1]={
 			limit={ { 1, 99 } },
-			text="{0}% de chance de cegar os inimigos"
+			text="{0}% de chance de cegar os alvos atingidos"
 		},
 		[2]={
 			limit={ { 100, "#" } },
-			text="Cega os Inimigos"
+			text="Cega os alvos atingidos"
+		},
+	},
+	["attacks_do_not_cost_mana"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="ataques encaixados não custam mana"
 		},
 	},
 	["aura_effect_+%"]={
@@ -559,13 +513,6 @@ return {
 			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
 			limit={ { "#", "#" } },
 			text="Pulsa a cada {0} segundos"
-		},
-	},
-	["base_blade_vortex_hit_rate_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
-			limit={ { 1, "#" } },
-			text="Atinge inimigos a cada {0} segundos"
 		},
 	},
 	["base_bleed_duration_+%"]={
@@ -654,6 +601,13 @@ return {
 			text="Duração de maldição reduzida em {0}%"
 		},
 	},
+	["base_decay_to_inflict_per_minute"]={
+		[1]={
+			[1]={ k="per_minute_to_per_second", v=1 },
+			limit={ { 1, "#" } },
+			text="Inflige {0} de Podridão por segundo"
+		},
+	},
 	["base_global_chance_to_knockback_%"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -730,13 +684,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Reserva de mana reduzida em {0}%"
-		},
-	},
-	["base_mine_detonation_time_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp", v=1 },
-			limit={ { "#", "#" } },
-			text="Tempo base de detonação de mina é de {0} segundos"
 		},
 	},
 	["base_modifiers_to_number_of_projectiles_instead_apply_to_repeats"]={
@@ -993,6 +940,30 @@ return {
 			text="Duração de atordoamentos em inimigos reduzida em {0}%"
 		},
 	},
+	["base_totem_duration"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			["gem_quality"]=true,
+			limit={ { 1000, 1000 } },
+			text="{0:+d} segundo à duração dos totens"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			["gem_quality"]=true,
+			limit={ { "#", "#" } },
+			text="{0:+d} segundos à duração dos totens"
+		},
+		[3]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Totem dura {0} segundo"
+		},
+		[4]={
+			[1]={ k="milliseconds_to_seconds", v=1 },
+			limit={ { "#", "#" } },
+			text="Totem dura {0} segundos"
+		},
+	},
 	["base_use_life_in_place_of_mana"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -1071,12 +1042,6 @@ return {
 			text="Duração de cegueira reduzida em {0}%"
 		},
 	},
-	["blood_spears_additional_number_of_spears_if_changed_stance_recently"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Cria {0} estacas adicionais se mudou de Postura recentemente"
-		},
-	},
 	["blood_spears_base_number_of_spears"]={
 		[1]={
 			limit={ { 1, "#" } },
@@ -1086,17 +1051,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Cria {0} estacas a menos"
-		},
-	},
-	["blood_spears_damage_+%_final_in_blood_stance"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="+{0}% de dano em Postura de Sangue"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="-{0}% de dano em Postura de Sangue"
 		},
 	},
 	["bone_spear_minimum_added_attack_physical_damage_taken bone_spear_maximum_added_attack_physical_damage_taken"]={
@@ -1133,14 +1087,15 @@ return {
 			text="Dano abrasador reduzido em {0}%"
 		},
 	},
-	["chance_%_when_poison_to_also_poison_another_enemy"]={
+	["cast_speed_+%_final_per_skill_socketed_into_minion_gem"]={
 		[1]={
-			limit={ { 1, 99 } },
-			text="{0}% de chance de também envenenar um inimigo próximo ao infligir veneno"
+			limit={ { 1, "#" } },
+			text="Lacaio tem +{0}% de velocidade de conjuração por habilidade diferente encaixada"
 		},
 		[2]={
-			limit={ { 100, "#" } },
-			text="Envenena um inimigo próximo ao infligir veneno"
+			[1]={ k="negate", v=1 },
+			limit={ { "#", -1 } },
+			text="Lacaio tem -{0}% de velocidade de conjuração por habilidade diferente encaixada"
 		},
 	},
 	["chance_to_double_stun_duration_%"]={
@@ -1173,12 +1128,6 @@ return {
 		[2]={
 			limit={ { 100, "#" } },
 			text="Ganha 1 carga de frenesi ao matar um inimigo congelado"
-		},
-	},
-	["chance_to_place_an_additional_mine_%"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="{0}% de chance de arremessar até 1 mina adicional ao arremessar minas"
 		},
 	},
 	["chance_to_scorch_%"]={
@@ -1388,6 +1337,12 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano reduzido em {0}%"
+		},
+	},
+	["damage_+%_final_per_skill_socketed_into_minion_gem"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Lacaio causa +{0}% de dano por habilidade diferente encaixada"
 		},
 	},
 	["damage_+%_on_full_energy_shield"]={
@@ -1606,20 +1561,27 @@ return {
 			text="Ataques fortalecidos se repetem {0:+d} vezes, e mais {1:+d} vezes por carga de frenesi usada"
 		},
 	},
-	["empower_barrage_damage_-%_final_with_repeated_projectiles quality_display_barrage_is_gem"]={
+	["empower_barrage_damage_-%_final_with_repeated_projectiles"]={
 		[1]={
 			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 }, { 0, 0 } },
+			["gem_quality"]=true,
+			limit={ { "#", -1 } },
 			text="Repetições causam {0:+d}% mais dano"
 		},
 		[2]={
-			limit={ { 1, "#" }, { "#", "#" } },
+			limit={ { 1, "#" } },
 			text="Repetições causam -{0}% de dano"
 		},
 		[3]={
 			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 }, { "#", "#" } },
+			limit={ { "#", -1 } },
 			text="Repetições causam +{0}% de dano"
+		},
+	},
+	["enduring_legacy_base_spirit_reservation_per_socketed_banner"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Reserva {0} de espírito por habilidade de estandarte encaixada"
 		},
 	},
 	["enemy_phys_reduction_%_penalty_vs_hit"]={
@@ -2042,50 +2004,6 @@ return {
 			text="Dano físico corpo a corpo reduzido em {0}%"
 		},
 	},
-	["mine_detonation_radius_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Área de efeito da detonação de mina aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Área de efeito da detonação de mina reduzida em {0}%"
-		},
-	},
-	["mine_detonation_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Minas têm a velocidade de detonação aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Minas têm a velocidade de detonação reduzida em {0}%"
-		},
-	},
-	["mine_duration_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Duração de mina aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Duração de mina reduzida em {0}%"
-		},
-	},
-	["mine_laying_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de arremessar minas aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de arremessar minas reduzida em {0}%"
-		},
-	},
 	["minion_chance_to_deal_double_damage_%"]={
 		[1]={
 			limit={ { "#", "#" } },
@@ -2131,16 +2049,6 @@ return {
 			text="Dispara {0} flechas adicionais"
 		},
 	},
-	["number_of_additional_remote_mines_allowed"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Pode ter até {0} mina remota adicional armada por vez"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Pode ter até {0} minas remotas adicionais armadas por vez"
-		},
-	},
 	["number_of_additional_traps_allowed"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -2149,16 +2057,6 @@ return {
 		[2]={
 			limit={ { "#", "#" } },
 			text="Pode ter até {0} armadilhas adicionais armadas por vez"
-		},
-	},
-	["number_of_additional_traps_to_throw"]={
-		[1]={
-			limit={ { 1, 1 } },
-			text="Lança até 1 armadilha adicional"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Lança até {0} armadilhas adicionais"
 		},
 	},
 	["number_of_animated_weapons_allowed"]={
@@ -2242,6 +2140,12 @@ return {
 		[1]={
 			limit={ { "#", "#" }, { "#", "#" } },
 			text="{0} a {1} de dano físico adicionado por 5 de armadura no escudo"
+		},
+	},
+	["off_hand_minimum_added_physical_damage_per_5_shield_armour_and_evasion_rating off_hand_maximum_added_physical_damage_per_5_shield_armour_and_evasion_rating"]={
+		[1]={
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="{0} a {1} de dano físico adicionado por 5 de armadura ou evasão no escudo"
 		},
 	},
 	["off_hand_weapon_minimum_cold_damage off_hand_weapon_maximum_cold_damage"]={
@@ -2516,6 +2420,12 @@ return {
 			text="Causa {0}% da sua vida máxima como dano de caos base por segundo"
 		},
 	},
+	["skill_corrupted_blood_amount_to_apply"]={
+		[1]={
+			limit={ { "#", "#" } },
+			text="Inflige {0} de Sangue Corrompido"
+		},
+	},
 	["skill_cross_slash_triggered_summon_+_wolves_if_rare"]={
 		[1]={
 			limit={ { 1, 1 } },
@@ -2553,7 +2463,7 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp", v=1 },
 			limit={ { "#", "#" } },
-			text="Magias de fogo de área invocam um Espírito por {0} metros de raio\nProjéteis das magias de fogo invocam um Espírito ao atingir"
+			text="Magias de fogo de área invocam um Espírito por {0} m de raio\nProjéteis das magias de fogo invocam um Espírito ao atingir"
 		},
 	},
 	["skill_raging_spirits_max_per_action"]={
@@ -2572,6 +2482,13 @@ return {
 			text="{}% de chance de disparar um projétil apanhado ao ser atingido"
 		},
 	},
+	["solar_orb_base_pulse_frequency_ms"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Pulsa a cada {0} segundos"
+		},
+	},
 	["soulfeast_take_%_maximum_life_as_chaos_damage soulfeast_take_%_maximum_energy_shield_as_chaos_damage"]={
 		[1]={
 			limit={ { "#", "#" }, { "#", "#" } },
@@ -2587,7 +2504,7 @@ return {
 		[2]={
 			[1]={ k="divide_by_one_hundred_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Cria 1 Lança por {0} metros de raio"
+			text="Cria 1 Lança por {0} m de raio"
 		},
 	},
 	["spectral_spiral_weapon_base_number_of_bounces"]={
@@ -2616,12 +2533,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Dano mágico reduzido em {0}%"
-		},
-	},
-	["spirit_vessel_damage_+%_final_per_skill_socketed_in_meta_gem"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Receptáculo Espiritual causa +{0}% de dano por habilidade diferente encaixada"
 		},
 	},
 	["static_strike_number_of_beam_targets"]={
@@ -2708,40 +2619,6 @@ return {
 			text="Dispara {0} projéteis secundários"
 		},
 	},
-	["total_attack_time_+_ms skill_added_attack_time_by_distance_ms"]={
-		[1]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { 1000, 1000 }, { 0, 0 } },
-			text="{0:+d} segundo ao tempo total do ataque"
-		},
-		[2]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			limit={ { "#", "#" }, { 0, 0 } },
-			text="{0:+d} segundos ao tempo total do ataque"
-		},
-		[3]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
-			limit={ { 0, 0 }, { 1000, 1000 } },
-			text="Até {1:+d} segundo ao tempo total do\nataque com base na distância percorrida"
-		},
-		[4]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
-			limit={ { 0, 0 }, { "#", "#" } },
-			text="Até {1:+d} segundos ao tempo total do\nataque com base na distância percorrida"
-		},
-		[5]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			[2]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
-			limit={ { 1000, 1000 }, { "#", "#" } },
-			text="{0:+d} segundo ao tempo total do ataque, mais até\n{1:+d} segundos com base na distância percorrida"
-		},
-		[6]={
-			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
-			[2]={ k="milliseconds_to_seconds_2dp_if_required", v=2 },
-			limit={ { "#", "#" }, { "#", "#" } },
-			text="{0:+d} segundos ao tempo total do ataque, mais até\n{1:+d} segundos com base na distância percorrida"
-		},
-	},
 	["total_cast_time_+_ms"]={
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
@@ -2787,17 +2664,6 @@ return {
 			[1]={ k="negate", v=1 },
 			limit={ { "#", -1 } },
 			text="Duração de armadilha reduzida em {0}%"
-		},
-	},
-	["trap_throwing_speed_+%"]={
-		[1]={
-			limit={ { 1, "#" } },
-			text="Velocidade de lançamento da armadilha aumentada em {0}%"
-		},
-		[2]={
-			[1]={ k="negate", v=1 },
-			limit={ { "#", -1 } },
-			text="Velocidade de lançamento da armadilha reduzida em {0}%"
 		},
 	},
 	["trap_trigger_radius_+%"]={

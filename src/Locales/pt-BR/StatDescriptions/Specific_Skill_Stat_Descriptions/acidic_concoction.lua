@@ -21,28 +21,30 @@ return {
 		[1]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { 10, 10 } },
-			text="Raio da rajada: {0} metro"
+			text="Raio de alcance da nuvem: {0} metro"
 		},
 		[2]={
 			[1]={ k="divide_by_ten_1dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Raio da rajada: {0} metros"
+			text="Raio de alcance da nuvem: {0} metros"
+		},
+	},
+	["base_skill_effect_duration"]={
+		[1]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { 1000, 1000 } },
+			text="Nuvem dura {0} segundo"
+		},
+		[2]={
+			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
+			limit={ { "#", "#" } },
+			text="Nuvem dura {0} segundos"
 		},
 	},
 	["cannot_poison"]={
 		[1]={
 			limit={ { 1, "#" } },
 			text="Não pode envenenar"
-		},
-	},
-	["poison_concoction_poison_burst_physical_damage_equal_to_%_of_strongest_active_poison"]={
-		[1]={
-			limit={ { 100, 100 } },
-			text="Inimigos perdem vida equivalente ao dano restante esperado dos venenos consumidos"
-		},
-		[2]={
-			limit={ { "#", "#" } },
-			text="Inimigos perdem vida equivalente a {0}% do dano restante esperado dos venenos consumidos"
 		},
 	},
 	["poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed"]={

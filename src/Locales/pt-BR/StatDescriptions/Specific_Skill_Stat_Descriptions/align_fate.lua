@@ -16,6 +16,8 @@ return {
 			text="Modificadores de velocidade de recarga também se aplicam\nà frequência de aparecimento das Projeções"
 		},
 	},
+	["spellflux_delay_between_fluxes_ms"]={
+	},
 	["spellflux_frequency_+%_final_per_socketed_valid_spell"]={
 		[1]={
 			limit={ { 1, "#" } },

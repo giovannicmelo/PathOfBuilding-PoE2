@@ -17,4 +17,11 @@ return {
 			text="Raio de alcance de impacto: {0} metros"
 		},
 	},
+	["active_skill_hundred_times_generates_glory_per_ignite active_skill_hundred_times_generates_glory_per_shock"]={
+		[1]={
+			[1]={ k="divide_by_one_hundred_2dp_if_required", v=1 },
+			limit={ { "#", "#" }, { "#", "#" } },
+			text="Esta habilidade gera {0} de glória ao eletrificar ou incendiar um alvo"
+		},
+	},
 }

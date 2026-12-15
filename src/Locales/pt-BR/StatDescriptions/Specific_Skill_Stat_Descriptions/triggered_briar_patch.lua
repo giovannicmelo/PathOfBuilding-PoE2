@@ -29,6 +29,16 @@ return {
 			text="Espinheiro dura {0} segundos"
 		},
 	},
+	["create_X_briar_thorns_on_slam"]={
+		[1]={
+			limit={ { 1, 1 } },
+			text="Cria {0} espinheiro"
+		},
+		[2]={
+			limit={ { 2, "#" } },
+			text="Cria {0} espinheiros"
+		},
+	},
 	["maximum_briarpatches_allowed"]={
 		[1]={
 			limit={ { 1, 1 } },

@@ -28,7 +28,7 @@ return {
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Vinhas permanecem fixadas por até {0} segundos"
+			text="Vinhas permanecem fixadas por até {0} segundo(s)"
 		},
 	},
 	["entangle_vines_additional_number_of_vines_allowed_when_wet"]={

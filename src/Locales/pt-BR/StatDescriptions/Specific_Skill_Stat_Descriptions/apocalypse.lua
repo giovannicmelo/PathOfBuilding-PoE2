@@ -7,12 +7,12 @@ return {
 		[1]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Apocalipse dura {0} segundo"
+			text="Apocalipse dura {0} s"
 		},
 		[2]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Apocalipse dura {0} segundos"
+			text="Apocalipse dura {0} s"
 		},
 	},
 	["skill_effect_duration"]={
@@ -33,12 +33,12 @@ return {
 		[3]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { 1000, 1000 } },
-			text="Ativa um de três desastres a cada {0} segundo"
+			text="Ativa um de três desastres a cada {0} s"
 		},
 		[4]={
 			[1]={ k="milliseconds_to_seconds_2dp_if_required", v=1 },
 			limit={ { "#", "#" } },
-			text="Ativa um de três desastres a cada {0} segundos"
+			text="Ativa um de três desastres a cada {0} s"
 		},
 	},
 	["unleash_the_elements_trigger_frequency_+%"]={

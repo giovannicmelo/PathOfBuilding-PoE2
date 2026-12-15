@@ -17,12 +17,6 @@ return {
 			text="Raio de alcance de impacto: {0} metros"
 		},
 	},
-	["active_skill_generates_%_of_ward_spent_as_glory"]={
-		[1]={
-			limit={ { "#", "#" } },
-			text="Gera {0}% de Salvaguarda Rúnica gasta como glória para esta habilidade"
-		},
-	},
 	["base_number_of_verisium_octopus_minions_allowed"]={
 		[1]={
 			limit={ { 1, 1 } },
